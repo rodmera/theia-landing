@@ -40,7 +40,6 @@ def test_mercado_publico_content_and_pillars():
 
     # Llamada orgánica al Pack Despegue
     assert "/auditoria-contactabilidad" in source
-    assert "$50.000" in visible
     assert "pack despegue" in visible
 
 

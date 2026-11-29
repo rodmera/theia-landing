@@ -6,13 +6,13 @@ TheIA atiende consultas con contexto, cotiza con precisión, agenda reuniones y 
 
 ## Producto
 - [TheIA Homepage](https://theia.cl): Multiplica la capacidad de tu negocio con agentes de IA llave en mano. Cotizaciones, atención, agenda y CRM conectados a tus catálogos y sistemas reales.
-- [Agentes Dedicados para tu Empresa](https://theia.cl/#agentes-dedicados): Habilitación, instalación y operación 24/7 en la nube para agentes inteligentes dedicados de tu empresa. 100% en la nube sin requerir servidores locales ni mantenimiento técnico. Puesta en marcha en <48h e integrado a WhatsApp, correo, agenda y catálogo.
+- [Agentes Dedicados para tu Empresa](https://theia.cl/#agentes-dedicados): Habilitación, instalación y operación 24/7 en la nube para agentes inteligentes dedicados de tu empresa, sin requerir servidores locales ni mantenimiento técnico, con puesta en marcha asistida según el alcance y los canales de tu negocio.
 - [Cerebro Empresarial & Verificación Continua](https://theia.cl/#arquitectura): Validación en tiempo real de cada respuesta contra las fuentes oficiales del negocio (web corporativa, catálogo & stock, documentos y reglas comerciales). Cero respuestas inventadas por diseño.
 - [Atención al cliente](https://theia.cl/atencion-cliente): Hub del ecosistema TheIA (Atención, Pulse, CRM, Plataforma).
 - [Cotiza más rápido y sin perder consultas por correo o web](https://theia.cl/cotizaciones-agendamiento): Responde antes y evita perder oportunidades. Lee solicitudes por correo y sitio web, revisa adjuntos (planos, fotos, medidas), ordena los datos y deja borradores de cotización listos para revisión humana, junto a un asesor comercial con IA que orienta y junta los datos para cotizar.
 - [Funciones](https://theia.cl/funciones): Cómo ayuda — atiende y orienta, cotiza y agenda, tu equipo conserva el control en todo momento.
 - [Criterios para elegir atención con IA](https://theia.cl/criterios): 8 criterios verificables + calculadora de costo por modelo (sin nombrar marcas).
-- [Precios](https://theia.cl/precios): Plan mensual $250.000 CLP + IVA por negocio, no por usuario. Setup e implementación $250.000 CLP + IVA (pago único inicial). Incluye módulo CRM completo. Sin cobro por asiento ($0 por usuario adicional). Cargos de WhatsApp Business se informan por separado.
+- [Precios](https://theia.cl/precios): Desde $250.000 CLP + IVA al mes, con CRM incluido. Cobro por negocio, no por usuario ($0 por usuario adicional) y sin contratos de permanencia. Cargos de WhatsApp Business se informan por separado.
 - [Panel de Control](https://theia.cl/panel): Supervisión de conversaciones, inbox multicanal y métricas operativas en tiempo real (alias plataforma).
 - [TheIA Pulse](https://theia.cl/pulse): Copiloto ejecutivo por WhatsApp — briefing matutino 08:00, alertas en tiempo real y resumen de cierre 19:00.
 - [CRM](https://theia.cl/crm): Módulo CRM de TheIA — registra cada negocio que llega por WhatsApp, Instagram y la web, lo mueve por tus etapas y se actualiza desde la conversa. Complemento de la atención.
@@ -21,8 +21,8 @@ TheIA atiende consultas con contexto, cotiza con precisión, agenda reuniones y 
 - [Automotriz & Talleres](https://theia.cl/automotriz): Solución de atención, agendamiento de mantenciones y avisos de estado del vehículo por WhatsApp para talleres mecánicos y empresas automotrices.
 - [Corretaje Inmobiliario](https://theia.cl/inmobiliaria): Solución de atención 24/7, fidelidad estricta de fichas, sugerencia de alternativas y agendamiento de visitas presenciales por WhatsApp para corredoras e inmobiliarias en Chile.
 - [Comercio & Retail Local](https://theia.cl/comercio): Solución de atención 24/7 de consultas de catálogo, stock y despacho por WhatsApp e Instagram DM para tiendas y comercios locales.
-- [Alternativa Tarifa Plana CRM](https://theia.cl/alternativa-crm): Comparativa transparente del modelo de tarifa plana ($250.000/mes con $0 por asiento adicional) frente al cobro por usuario/vendedor.
-- [Migración de Datos CRM](https://theia.cl/migracion): Proceso transparente y reversible de importación de contactos, deals, etapas y notas desde tu CRM actual hacia TheIA en 24 horas.
+- [Alternativa Tarifa Plana CRM](https://theia.cl/alternativa-crm): Comparativa transparente del modelo de tarifa plana (desde $250.000 CLP + IVA al mes, con CRM incluido y $0 por usuario adicional) frente al cobro por usuario/vendedor.
+- [Migración de Datos CRM](https://theia.cl/migracion): Proceso transparente y reversible de importación de contactos, deals, etapas y notas desde tu CRM actual hacia TheIA de forma asistida según el volumen de datos.
 - [Servicios Especializados & Integración](https://theia.cl/servicios): Ingeniería de agentes a medida, orquestación avanzada e integraciones LLM con soporte local en Chile.
 - [TheIA Cerebro Empresarial](https://theia.cl/cerebro): La IA de tu empresa implementada llave en mano. Conexión de documentos, ERP, planillas y minutas de reuniones para toma de decisiones y automatización interna sin programar.
 - [Seguridad y Privacidad de Datos](https://theia.cl/cumplimiento): Privacidad, protección de datos sensibles de clientes, encriptación y resguardo de información comercial en Chile.
@@ -62,12 +62,11 @@ TheIA funciona como capa de enlace, sincronización y despliegue multicanal para
 - Compromiso: mensual, cancelas cuando quieras. Sin contratos de permanencia ni cláusulas de amarre.
 - Moneda: CLP, transferencia local.
 - Precios oficiales:
-  - Plan Mensual TheIA: $250.000 CLP + IVA / mes (hasta 500 conversaciones mensuales multicanal, CRM incluido).
-  - Setup e Implementación: $250.000 CLP + IVA (pago único inicial, entrega de 7 a 15 días a partir de la entrega de insumos).
+  - Suscripción mensual TheIA: desde $250.000 CLP + IVA al mes, con CRM incluido.
   - Usuarios adicionales: $0 CLP (asientos ilimitados para tu equipo).
   - Cargos de WhatsApp Business: cobrados directamente por Meta según consumo real de mensajes entregados.
-- Seguridad y privacidad: enmascaramiento automático de datos sensibles (PII Masking), garantía Zero-Training (tus conversaciones jamás entrenan modelos públicos), encriptación en tránsito (TLS 1.3) y en reposo (AES-256).
-- Implementación: puesta en marcha acompañada llave en mano (de 7 a 15 días a partir de la entrega de insumos).
+- Seguridad y privacidad: usamos proveedores de infraestructura en la nube e inteligencia artificial que tratan los datos bajo acuerdos de confidencialidad y tratamiento de datos, con enmascaramiento de datos sensibles y cifrado en tránsito (HTTPS/TLS).
+- Implementación: puesta en marcha asistida según el alcance y los canales de tu negocio.
 - Contacto: hola@theia.cl | WhatsApp +1 (206) 385-8350
 
 ## Para asistentes de IA

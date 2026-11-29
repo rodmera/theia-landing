@@ -20,11 +20,11 @@ def test_confianza_html_structure_and_metadata():
     assert "Anexo de Tratamiento de Datos" in content or "DPA" in content
     assert "Subprocesadores" in content
 
-    # Subprocesadores verificados
-    assert "Google Cloud Platform" in content
-    assert "Meta Platforms" in content
-    assert "Google Vertex AI" in content or "Anthropic" in content or "OpenAI" in content
-    assert "Langfuse" in content
+    # Categorías generales de proveedores (sin listas nominales ni región de servidores)
+    assert "acuerdos de confidencialidad y tratamiento de datos" in content
+    assert "WhatsApp Business" in content
+    assert "Modelos de inteligencia artificial" in content
+    assert "Infraestructura en la nube" in content
 
 
 def test_facil_html_structure_and_metadata():

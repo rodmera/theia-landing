@@ -25,13 +25,13 @@ def test_auditoria_contactabilidad_page_exists():
 
 
 def test_auditoria_contactabilidad_content_and_pillars():
-    """AC1, AC2, AC3: Contenido del Pack Despegue, precio de $50.000, componentes A/B y límites."""
+    """AC1, AC2, AC3: Contenido del Pack Despegue, alcance cotizable, componentes A/B y límites."""
     source = AUDITORIA_PAGE.read_text(encoding="utf-8")
     visible = _visible_text(source).lower()
 
     # Titular y conceptos clave
     assert "pack despegue: diagnóstico de contactabilidad y análisis de mercado público" in visible
-    assert "$50.000" in visible
+    assert "valor a cotizar según alcance" in visible
     assert "100% abonable" in visible
 
     # Componente 1: Auditoría de canales y stress-test
