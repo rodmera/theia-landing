@@ -51,6 +51,14 @@ while read -r _local_ref _local_sha remote_ref _remote_sha; do
             fi
         fi
 
+        # 3. Dependencias de tests declaradas en tests/requirements.txt (<0.1s)
+        if [ -f "tests/check_test_deps.py" ]; then
+            if ! "$PY_EXEC" tests/check_test_deps.py; then
+                echo "❌ [PRE-PUSH GATE ERROR] Hay imports en tests/ sin declarar en tests/requirements.txt. Bloqueando push." >&2
+                exit 1
+            fi
+        fi
+
         echo "✅ [PRE-PUSH GATE] Validaciones locales aprobadas. Procediendo con push a main." >&2
     fi
 done
