@@ -31,7 +31,7 @@ def test_auditoria_contactabilidad_content_and_pillars():
 
     # Titular y conceptos clave
     assert "pack despegue: diagnóstico de contactabilidad y análisis de mercado público" in visible
-    assert "valor a cotizar según alcance" in visible
+    assert "$50.000" in visible
     assert "100% abonable" in visible
 
     # Componente 1: Auditoría de canales y stress-test

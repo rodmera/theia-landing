@@ -4,6 +4,14 @@
 
 ---
 
+## Diagnóstico de Entrada: Pack Despegue ($50.000 CLP + IVA)
+- **Nombre:** Pack Despegue: Contactabilidad & Mercado Público
+- **Precio:** $50.000 CLP + IVA (pago único, 100% abonable a la mensualidad al contratar TheIA).
+- **Alcance:** Auditoría de tu canal en vivo y análisis de 1 requerimiento de Mercado Público (Compra Ágil) con entrega en 72 horas hábiles.
+- **Detalle:** https://theia.cl/auditoria-contactabilidad
+
+---
+
 ## Suscripción Mensual por Negocio
 - **Precio:** Desde $250.000 CLP + IVA al mes, con CRM incluido.
 - **Usuarios / Asientos:** Ilimitados ($0 CLP por persona o vendedor adicional).

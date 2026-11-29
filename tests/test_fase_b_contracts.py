@@ -21,15 +21,19 @@ PRICE_SURFACES = (
 def test_fase_b_unified_pricing_no_conflicting_tiers():
     for fname in PRICE_SURFACES:
         raw = (ROOT / fname).read_text(encoding="utf-8")
-        for forbidden in ("$79.000", "$150.000", "$49.000", "$50.000", "$450.000", "500 conversaciones", "750 conversaciones", "Plan Asistente", "Plan Pro", "Plan Empresa"):
+        for forbidden in ("$9.000", "$79.000", "$150.000", "$49.000", "$450.000", "500 conversaciones", "750 conversaciones", "Plan Asistente", "Plan Pro", "Plan Empresa"):
             assert forbidden not in raw, f"{fname} todavía contiene tarifa/plan contradictorio: {forbidden}"
 
     precios = (ROOT / "precios.html").read_text(encoding="utf-8")
+    assert "$50.000" in precios
+    assert "100% abonable" in precios.lower()
     assert "desde $250.000" in precios.lower()
     assert "crm incluido" in precios.lower()
     assert "30% y un 50%" not in precios
 
     aud = (ROOT / "auditoria-contactabilidad.html").read_text(encoding="utf-8")
+    assert "$50.000" in aud
+    assert "100% abonable" in aud.lower()
     assert "en 15 min" not in aud
     assert "30 min" in aud
 

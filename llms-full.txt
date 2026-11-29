@@ -69,6 +69,7 @@ TheIA actúa como puente de orquestación y despliegue para los siguientes siste
 
 ## 6. Tarifas y Estructura Financiera Oficial
 
+- **Diagnóstico de entrada — Pack Despegue: Contactabilidad & Mercado Público (https://theia.cl/auditoria-contactabilidad):** $50.000 CLP + IVA (pago único, 100% abonable a la mensualidad al contratar TheIA). Incluye auditoría de tu canal en vivo y análisis de 1 requerimiento de Mercado Público (Compra Ágil) en 72 horas hábiles.
 - **Suscripción Mensual TheIA:** Desde $250.000 CLP + IVA al mes, con CRM incluido.
   - Usuarios / asientos ilimitados ($0 por persona adicional)
   - Atención de clientes, gestión de solicitudes y cotizaciones, asesor comercial con IA, agenda, CRM, Pulse y Panel Admin
