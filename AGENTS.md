@@ -87,7 +87,7 @@ consistencia comercial ($250.000, demo 30 min) y sticky WhatsApp.
 
 GitHub Pages publica automáticamente desde la rama `main`. El archivo `CNAME` contiene `theia.cl` para el dominio personalizado. No se requiere ningún paso adicional — hacer push a `main` es suficiente para desplegar.
 
-Después del workflow, comprobar que `https://theia.cl/terminos.html` responda HTTP 200. Esta página es HTML estático: los enlaces, el canonical y el sitemap deben usar **`/terminos.html`**, no `/terminos` (esa ruta devuelve 404).
+Después del workflow, comprobar que `https://theia.cl/terminos.html` responda HTTP 200. GitHub Pages sirve el mismo archivo `terminos.html` con HTTP 200 tanto en `/terminos` como en `/terminos.html`, por lo que un 301 de origen no es viable en GitHub Pages (`_redirects` no se aplica). Para evitar duplicidad de canónica en Google Search Console, todos los enlaces internos/footer, el `rel="canonical"` de `terminos.html` y `sitemap.xml` deben usar siempre **`/terminos.html`** (nunca `/terminos`).
 
 ## Transparencia de precios de canal
 
