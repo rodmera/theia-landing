@@ -12,8 +12,10 @@ COTIZ_HTML = ROOT / "cotizaciones-agendamiento.html"
 
 def test_home_features_solicitudes_and_asesor_comercial_cards():
     html = INDEX_HTML.read_text(encoding="utf-8")
-    assert "Gestión de solicitudes y cotizaciones" in html
-    assert "Asesor comercial con IA" in html
+    assert "Cotiza más rápido sin perder correos" in html
+    assert "Convierte más consultas en cotizaciones" in html
+    assert "Ver cómo cotizar más rápido" in html
+    assert "Cotiza con TheIA" in html
     assert 'href="/cotizaciones-agendamiento"' in html
     assert "Valora Design" not in html
 
@@ -22,7 +24,8 @@ def test_cotizaciones_agendamiento_explains_both_services_and_human_review():
     html = COTIZ_HTML.read_text(encoding="utf-8")
     low = html.lower()
     for term in (
-        "gestión inteligente de solicitudes y cotizaciones",
+        "cotiza más rápido y no pierdas consultas",
+        "cotizaciones listas para revisar, sin perder correos",
         "asesor comercial con ia",
         "correo",
         "adjunt",
@@ -39,6 +42,8 @@ def test_cotizaciones_agendamiento_explains_both_services_and_human_review():
     ):
         assert term in low, f"Falta '{term}' en cotizaciones-agendamiento.html"
     assert "valora design" not in low
+    assert "gestión inteligente" not in low
+    assert "asesora mejor" not in low
     # Sin cifras inventadas de clientes (ej. "+100 clientes", "500 empresas")
     assert not re.search(r"\b\d+\+?\s*(clientes|empresas|pymes)\s+(activos|conf[ií]an|usan)\b", low)
 

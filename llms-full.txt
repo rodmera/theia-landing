@@ -27,8 +27,8 @@ A diferencia de los chatbots tradicionales de flujos fijos ("presione 1, presion
 
 Cada área comercial cuenta con un agente preconfigurado con reglas y herramientas dedicadas:
 
-- **Gestión de Solicitudes y Cotizaciones (https://theia.cl/cotizaciones-agendamiento):** Lee consultas que llegan por correo electrónico y por el sitio web, interpreta qué pide cada cliente, revisa adjuntos (planos, fotos, medidas), ordena la información y deja listo un borrador de respuesta o cotización para revisión humana antes de enviarlo.
-- **Asesor Comercial con IA (https://theia.cl/cotizaciones-agendamiento):** Conversa con potenciales clientes en español chileno, entiende su necesidad, orienta sobre productos y alternativas disponibles, responde dudas y recopila los datos para cotizar.
+- **Cotiza más rápido sin perder correos (https://theia.cl/cotizaciones-agendamiento):** Convierte solicitudes que llegan por correo electrónico y por el sitio web en borradores ordenados de respuesta o cotización: revisa adjuntos (planos, fotos, medidas), ordena los datos y deja el borrador listo para revisión humana antes de enviarlo.
+- **Convierte más consultas en cotizaciones — Asesor Comercial con IA (https://theia.cl/cotizaciones-agendamiento):** Conversa con cada interesado en español chileno, orienta sobre productos y alternativas según catálogo, responde dudas y recopila los datos necesarios para cotizar.
 - **Agente de Atención al Cliente:** Atiende 24/7 en lenguaje natural (español chileno), comprende intención real sin árboles ciegos y responde consultas frecuentes, horarios y ubicaciones.
 - **Agente de Cotización & Ventas:** Calcula precios exactos según catálogo, respeta promociones y reglas comerciales, y sugiere alternativas afines si un ítem no calza.
 - **Agente de Agendamiento & Citas:** Sincroniza disponibilidad con Google Calendar y agendas digitales, agenda visitas o reuniones, y confirma o reprograma turnos.
@@ -106,7 +106,7 @@ TheIA aplica enmascaramiento automático de datos sensibles (PII Masking), garan
 - [Precios y Planes](https://theia.cl/precios)
 - [Precios en Formato Markdown para Agentes](https://theia.cl/pricing.md)
 - [Atención al Cliente](https://theia.cl/atencion-cliente)
-- [Gestión de Solicitudes, Cotizaciones y Asesor Comercial con IA](https://theia.cl/cotizaciones-agendamiento)
+- [Cotiza más rápido y sin perder consultas por correo o web](https://theia.cl/cotizaciones-agendamiento)
 - [Funciones del Producto](https://theia.cl/funciones)
 - [Panel de Control Web](https://theia.cl/panel)
 - [TheIA Pulse (Copiloto WhatsApp)](https://theia.cl/pulse)
