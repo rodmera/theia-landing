@@ -100,8 +100,8 @@ def test_agentes_especialistas_section_present_and_clean():
     assert "Agente de Agendamiento &amp; Reservas" in content or "Agente de Agendamiento & Reservas" in content
     assert "Agente de Cotización &amp; Ventas" in content or "Agente de Cotización & Ventas" in content
     assert "Agente de Seguimiento &amp; CRM" in content or "Agente de Seguimiento & CRM" in content
-    assert "Agente para Salud &amp; Bienestar" in content or "Agente para Salud & Bienestar" in content
-    assert "Agente para Servicios Técnicos" in content
+    assert "Gestión de solicitudes y cotizaciones" in content
+    assert "Asesor comercial con IA" in content
 
     # Verificación de exclusión de clínica dental
     assert "Clínica Dental" not in content
