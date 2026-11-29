@@ -48,13 +48,13 @@
   <meta property="og:locale" content="es_CL" />
   <meta property="og:title" content="Contactabilidad de Pacientes y Confirmación de Citas para Salud Pública | TheIA" />
   <meta property="og:description" content="Recordatorios por WhatsApp con respaldo automático SMS, confirmación en un toque y contingencia masiva de agendas. Operativo en 48 horas para Hospitales y CESFAMs de Chile." />
-  <meta property="og:image" content="https://theia.cl/logo.png" />
+  <meta property="og:image" content="https://theia.cl/og-image.png" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Contactabilidad de Pacientes para Salud Pública | TheIA" />
   <meta name="twitter:description" content="Recordatorios por WhatsApp con respaldo automático SMS, confirmación en un toque y contingencia masiva de agendas." />
-  <meta name="twitter:image" content="https://theia.cl/logo.png" />
+  <meta name="twitter:image" content="https://theia.cl/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,7 +81,7 @@
       --rose: #e0667e;
       --text: #ffffff;
       --text-sub: rgba(255, 255, 255, 0.7);
-      --text-muted: rgba(255, 255, 255, 0.4);
+      --text-muted: rgba(255, 255, 255, 0.62);
       --green: #34c77b;
     }
 
@@ -456,6 +456,8 @@
     @media (max-width: 560px) {
       .credenciales-grid { grid-template-columns: 1fr; }
     }
+
+    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
   </style>
 
   <link rel="stylesheet" href="/site-nav.css">
@@ -465,6 +467,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
   <!-- Header / Navigation -->
   <nav class="site-header" data-site-nav data-site-nav-page="salud-publica" data-site-nav-source="salud-publica-nav" aria-label="Navegación principal">
     <a href="/" class="logo">
@@ -637,6 +640,8 @@
         <a href="/crm" class="site-nav__link">CRM</a>
         <a href="/panel" class="site-nav__link">Panel de Control</a>
         <a href="/orquestacion" class="site-nav__link">Arquitectura B2B</a>
+        <a href="/mercado-publico" class="site-nav__link">Radar Mercado Público</a>
+        <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
 
         <div class="site-nav__mobile-section-label">Precios</div>
         <a href="/precios" class="site-nav__link">Planes y Precios</a>
@@ -668,7 +673,7 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero">
+  <section id="main-content" class="hero">
     <div class="container">
       <div class="dash-badge reveal">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-3"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>
@@ -676,31 +681,10 @@
       </div>
       <h1 class="reveal">Contactabilidad de Pacientes y Confirmación de Citas para <span class="gold">Salud Pública.</span></h1>
       <p class="lead reveal">Recordatorios por WhatsApp con respaldo automático SMS, confirmación en un toque y contingencia masiva de agendas. Operativo en 48 horas para Hospitales y CESFAMs de Chile.</p>
-      
+
       <div class="cta-btns reveal">
         <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold" onclick="theiaTrackCTA('demo','salud-publica-hero')">Coordinar reunión técnica →</a>
         <a href="https://wa.me/12063858350?text=Hola%2C%20me%20interesa%20evaluar%20TheIA%20para%20Salud%20P%C3%BAblica" target="_blank" rel="noopener" class="btn btn-ghost" onclick="theiaTrackCTA('whatsapp','salud-publica-hero')">Consultar por WhatsApp</a>
-                <a href="/salud-publica" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Salud Pública &amp; Hospitales</div>
-              <div class="site-nav__card-desc">WhatsApp + SMS para hospitales y CESFAMs</div>
-            </div>
-          </a>
-          <a href="/mercado-publico" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Radar Mercado Público</div>
-              <div class="site-nav__card-desc">Licitaciones diarias y Compras Ágiles</div>
-            </div>
-          </a>
-                  <a href="/auditoria-contactabilidad" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Pack Despegue ($50k + IVA)</div>
-              <div class="site-nav__card-desc">Auditoría de canales y Mercado Público</div>
-            </div>
-          </a>
         </div>
     </div>
   </section>
@@ -958,7 +942,7 @@
     <div class="container">
       <h2 class="section-title reveal">¿Quieres evaluar la contactabilidad en <span class="gold">tu establecimiento?</span></h2>
       <p class="section-sub reveal">Coordina una sesión técnica de 30 minutos o solicita la cotización para Compra Ágil.</p>
-      
+
       <div class="cta-btns reveal">
         <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold btn-large" onclick="theiaTrackCTA('demo','salud-publica-cta')">Coordinar reunión técnica →</a>
         <a href="https://wa.me/12063858350?text=Hola%2C%20me%20interesa%20evaluar%20TheIA%20para%20Salud%20P%C3%BAblica" target="_blank" rel="noopener" class="btn btn-whatsapp" onclick="theiaTrackCTA('whatsapp','salud-publica-cta')">

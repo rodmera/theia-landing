@@ -10,6 +10,7 @@ Basado en las mejores prácticas de la industria:
 import collections
 from pathlib import Path
 import re
+from bs4 import BeautifulSoup
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent

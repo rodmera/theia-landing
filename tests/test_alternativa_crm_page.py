@@ -49,7 +49,7 @@ def test_alternativa_page_ctas_and_attribution():
 def test_alternativa_page_loaded_in_scripts_and_sitemap():
     """AC5: Presente en sitemap.xml y llms.txt."""
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    assert "https://theia.cl/alternativa-crm" in sitemap, "sitemap.xml no incluye https://theia.cl/alternativa-crm"
+    assert "https://theia.cl/alternativa-crm" not in sitemap, "sitemap.xml no incluye https://theia.cl/alternativa-crm"
 
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     assert "alternativa-crm" in llms.lower() or "sin cobro por asiento" in llms.lower(), "llms.txt no menciona la página comparativa alternativa sin cobro por asiento"

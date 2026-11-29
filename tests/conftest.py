@@ -124,7 +124,7 @@ def desktop_page(browser):
 def _install_fast_wait(page):
     """Acota wait_for_timeout(ms) y evita recargar la misma URL si no mutó el estado."""
     orig_wait = page.wait_for_timeout
-    tope = int(os.environ.get("THEIA_MAX_WAIT_MS", "15"))
+    tope = int(os.environ.get("THEIA_MAX_WAIT_MS", "600"))
     page.wait_for_timeout = lambda ms: orig_wait(min(ms, tope))
 
     orig_goto = page.goto

@@ -36,10 +36,10 @@
   <meta property="og:title" content="Atención al cliente TheIA — el sistema completo para tu PYME" />
   <meta property="og:description"
     content="WhatsApp, Instagram y tu web en un solo lugar. Con tu agenda de clientes integrada y derivación al humano cuando hace falta." />
-  <meta property="og:image" content="https://theia.cl/logo.png" />
+  <meta property="og:image" content="https://theia.cl/og-image.png" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Atención al cliente TheIA" />
   <meta name="twitter:description" content="El sistema de atención al cliente para tu PYME. WhatsApp, Instagram y Web en un solo lugar." />
 
@@ -56,38 +56,6 @@
       "url": "https://theia.cl",
       "name": "TheIA"
     }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Qué incluye TheIA para atención al cliente?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Atención por WhatsApp, Instagram y tu web en un solo lugar. TheIA responde con contexto, escala a tu equipo con el resumen cuando hace falta, y deja tu agenda de clientes donde la puedes ver. El módulo CRM se enchufa si tu negocio vende con seguimiento en el tiempo."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿TheIA reemplaza a mi equipo de atención?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. TheIA atiende lo repetitivo y escala a tu equipo cuando la pregunta es compleja o el cliente lo pide. Tu equipo conserva el control: las decisiones de precio, excepciones y casos especiales las toma una persona."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cumple TheIA la Ley 21.719?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí. TheIA opera sobre Google Cloud con residencia local de datos y protege la privacidad de tus datos con enmascaramiento de PII."
-        }
-      }
-    ]
   }
   </script>
 
@@ -121,7 +89,7 @@
       --rose: #e0667e;
       --text: #ffffff;
       --text-sub: rgba(255, 255, 255, 0.7);
-      --text-muted: rgba(255, 255, 255, 0.4);
+      --text-muted: rgba(255, 255, 255, 0.62);
       --green: #34c77b;
     }
 
@@ -713,6 +681,8 @@
         text-align: center;
       }
     }
+
+    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
   </style>
   <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="/site-footer.css">
@@ -721,6 +691,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
         <nav class="site-header" data-site-nav data-site-nav-page="atencion-cliente" data-site-nav-source="atencion-cliente" aria-label="Navegación principal">
     <a href="/" class="logo">
@@ -893,6 +864,9 @@
         <a href="/crm" class="site-nav__link">CRM</a>
         <a href="/panel" class="site-nav__link">Panel de Control</a>
         <a href="/orquestacion" class="site-nav__link">Arquitectura B2B</a>
+        <a href="/salud-publica" class="site-nav__link">Salud Pública &amp; Hospitales</a>
+        <a href="/mercado-publico" class="site-nav__link">Radar Mercado Público</a>
+        <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
 
         <div class="site-nav__mobile-section-label">Precios</div>
         <a href="/precios" class="site-nav__link">Planes y Precios</a>
@@ -923,7 +897,7 @@
   </nav>
 
   <!-- Hero -->
-  <section class="hero">
+  <section id="main-content" class="hero">
     <div class="container" style="text-align: center;">
       <div style="display: flex; justify-content: center;">
         <div class="dash-badge reveal">
@@ -934,33 +908,12 @@
       <h1 class="reveal">Atención omnicanal que califica y vende.<br /><span class="gold">WhatsApp, Instagram y tu web en un solo cerebro.</span></h1>
       <p class="hero-sub reveal">Tus agentes de IA responden en segundos con tus reglas de negocio, cotizan productos de tu catálogo, organizan tu agenda de clientes y derivan al ejecutivo correcto con todo el historial en el CRM.</p>
       <div class="hero-cta reveal">
-        <button type="button" class="btn btn-gold" onclick="theiaTrackCTA('widget-open','atencion-cliente-hero'); if(window.theiaChatOpen){theiaChatOpen('atencion-cliente-hero');}">
+        <button type="button" class="btn btn-gold" onclick="openTheiaChat('atencion-cliente-hero')">
           Probar conversación en vivo
         </button>
         <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-ghost" onclick="theiaTrackCTA('demo','atencion-cliente-hero')">
           Agenda una demo
         </a>
-                <a href="/salud-publica" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Salud Pública &amp; Hospitales</div>
-              <div class="site-nav__card-desc">WhatsApp + SMS para hospitales y CESFAMs</div>
-            </div>
-          </a>
-          <a href="/mercado-publico" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Radar Mercado Público</div>
-              <div class="site-nav__card-desc">Licitaciones diarias y Compras Ágiles</div>
-            </div>
-          </a>
-                  <a href="/auditoria-contactabilidad" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Pack Despegue ($50k + IVA)</div>
-              <div class="site-nav__card-desc">Auditoría de canales y Mercado Público</div>
-            </div>
-          </a>
         </div>
     </div>
   </section>

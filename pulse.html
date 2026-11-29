@@ -36,16 +36,16 @@
   <meta property="og:title" content="TheIA Pulse — Tu negocio en el bolsillo vía WhatsApp" />
   <meta property="og:description"
     content="Pulse es tu copiloto personal como dueño de negocio. Resúmenes diarios, gestión de agenda, alertas y recordatorios — todo desde WhatsApp." />
-  <meta property="og:image" content="https://theia.cl/logo.png" />
+  <meta property="og:image" content="https://theia.cl/og-image.png" />
   <meta property="og:image:width" content="500" />
   <meta property="og:image:height" content="500" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TheIA Pulse — Tu negocio en el bolsillo vía WhatsApp" />
   <meta name="twitter:description"
     content="Copiloto IA para dueños de negocio vía WhatsApp. Resúmenes, agenda, alertas y recordatorios." />
-  <meta name="twitter:image" content="https://theia.cl/logo.png" />
+  <meta name="twitter:image" content="https://theia.cl/og-image.png" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -94,7 +94,7 @@
       --rose: #e0667e;
       --text: #ffffff;
       --text-sub: rgba(255, 255, 255, 0.7);
-      --text-muted: rgba(255, 255, 255, 0.4);
+      --text-muted: rgba(255, 255, 255, 0.62);
       --green: #34c77b;
     }
 
@@ -763,6 +763,8 @@
         display: none;
       }
     }
+
+    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
   </style>
   <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="/site-footer.css">
@@ -771,6 +773,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
         <nav class="site-header" data-site-nav data-site-nav-page="pulse" data-site-nav-source="pulse" aria-label="Navegación principal">
     <a href="/" class="logo">
@@ -943,6 +946,9 @@
         <a href="/crm" class="site-nav__link">CRM</a>
         <a href="/panel" class="site-nav__link">Panel de Control</a>
         <a href="/orquestacion" class="site-nav__link">Arquitectura B2B</a>
+        <a href="/salud-publica" class="site-nav__link">Salud Pública &amp; Hospitales</a>
+        <a href="/mercado-publico" class="site-nav__link">Radar Mercado Público</a>
+        <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
 
         <div class="site-nav__mobile-section-label">Precios</div>
         <a href="/precios" class="site-nav__link">Planes y Precios</a>
@@ -973,13 +979,13 @@
   </nav>
 
   <!-- Hero -->
-  <section class="pulse-hero">
+  <section id="main-content" class="pulse-hero">
     <div class="container">
       <div class="dash-badge reveal"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
           style="margin-right: 4px; vertical-align: middle;">
           <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-        </svg> ✨ Copiloto Ejecutivo en WhatsApp</div>
+        </svg> Copiloto Ejecutivo en WhatsApp</div>
       <h1 class="reveal">La salud de tus ventas y clientes.<br /><span class="gold">Directo en tu WhatsApp personal.</span></h1>
       <p class="reveal">TheIA Pulse te envía briefings matutinos a las 08:00, alertas en tiempo real de leads calientes y resúmenes de cierre a las 19:00 sin entrar a dashboards complejos ni perseguir a tu equipo.</p>
     </div>
@@ -993,7 +999,7 @@
           <!-- Evento 1: Briefing Matutino -->
           <div class="pulse-event-card pulse-event-card--morning">
             <div class="pulse-event-header">
-              <span class="pulse-event-tag" style="color: var(--gold-light);">☀️ Briefing Matutino</span>
+              <span class="pulse-event-tag" style="color: var(--gold-light);">Resumen Matutino</span>
               <span class="pulse-event-time">08:00 AM</span>
             </div>
             <div class="pulse-event-title">Prioridades y Citas del Día</div>
@@ -1007,8 +1013,8 @@
           <!-- Evento 2: Alerta en Tiempo Real -->
           <div class="pulse-event-card pulse-event-card--alert">
             <div class="pulse-event-header">
-              <span class="pulse-event-tag" style="color: var(--gold-light);">⚡ Alerta en Tiempo Real</span>
-              <span class="pulse-event-time">14:35 PM</span>
+              <span class="pulse-event-tag" style="color: var(--gold-light);">Alerta en Tiempo Real</span>
+              <span class="pulse-event-time">14:35</span>
             </div>
             <div class="pulse-event-title">Lead Prioritario Solicitó Cotización</div>
             <div class="pulse-event-body">
@@ -1019,8 +1025,8 @@
           <!-- Evento 3: Resumen de Cierre -->
           <div class="pulse-event-card pulse-event-card--evening">
             <div class="pulse-event-header">
-              <span class="pulse-event-tag" style="color: var(--text-sub);">🌙 Resumen de Cierre</span>
-              <span class="pulse-event-time">19:00 PM</span>
+              <span class="pulse-event-tag" style="color: var(--text-sub);">Resumen de Cierre</span>
+              <span class="pulse-event-time">19:00</span>
             </div>
             <div class="pulse-event-title">Cierre de Jornada &amp; Compromisos</div>
             <div class="pulse-event-body">
@@ -1084,27 +1090,6 @@
           <a href="https://wa.me/12063858350" target="_blank" rel="noopener" class="btn btn-whatsapp" onclick="theiaTrackCTA('whatsapp','pulse')">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.363 0-4.55-.82-6.274-2.191l-.438-.364-3.2 1.073 1.073-3.2-.364-.438A9.955 9.955 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
             Escríbenos por WhatsApp
-          </a>
-                  <a href="/salud-publica" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Salud Pública &amp; Hospitales</div>
-              <div class="site-nav__card-desc">WhatsApp + SMS para hospitales y CESFAMs</div>
-            </div>
-          </a>
-          <a href="/mercado-publico" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Radar Mercado Público</div>
-              <div class="site-nav__card-desc">Licitaciones diarias y Compras Ágiles</div>
-            </div>
-          </a>
-                  <a href="/auditoria-contactabilidad" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Pack Despegue ($50k + IVA)</div>
-              <div class="site-nav__card-desc">Auditoría de canales y Mercado Público</div>
-            </div>
           </a>
         </div>
       </div>

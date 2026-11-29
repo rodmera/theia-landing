@@ -20,8 +20,8 @@ def test_ac1_hero_growth_framing_copy_and_hierarchy():
     content = INDEX_HTML.read_text(encoding="utf-8")
 
     # 1. Titular principal
-    assert "Multiplica la capacidad de tu negocio" in content, "Falta titular principal en hero"
-    assert "con agentes de IA llave en mano" in content, "Falta bajada en titular"
+    assert "Atiende, cotiza y agenda a tus clientes" in content, "Falta titular principal en hero"
+    assert "sin perder consultas ni cambiar tu rutina" in content, "Falta bajada en titular"
 
     # 2. Bajada comercial clara
     assert "catálogos reales" in content, "Falta catálogos en bajada"
@@ -39,17 +39,13 @@ def test_ac1_hero_growth_framing_copy_and_hierarchy():
 
 
 def test_ac2_and_ac3_acompanamiento_local_and_speed_to_lead():
-    """HU-WEB-028 AC2, AC3: Sección de acompañamiento experto e impacto de velocidad de respuesta."""
+    """Verifica propuesta visible de puesta en marcha asistida y respuesta 24/7 en home (sin sección oculta)."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    # AC3: Mensaje explícito de acompañamiento asistido
-    assert "No te dejamos solo con una herramienta" in content, "Falta titular de acompañamiento experto"
     assert "Puesta en Marcha Asistida" in content, "Falta mención a puesta en marcha asistida"
-    assert "Acompañamiento Continuo" in content, "Falta tarjeta de acompañamiento continuo"
-
-    # AC2: Propuesta Speed-to-Lead
-    assert "Velocidad de Respuesta" in content, "Falta tarjeta de velocidad de respuesta"
-    assert "menos de 60 segundos" in content, "Falta beneficio cuantitativo de respuesta <60s"
+    assert "agentes-especialistas" in content
+    assert "24/7" in content, "Falta mención a atención 24/7"
+    assert "acompanamiento-section" not in content, "La sección oculta muerta debe permanecer eliminada"
 
 
 def test_ac4_bento_stats_metrics():

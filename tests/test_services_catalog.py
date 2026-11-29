@@ -31,7 +31,7 @@ def test_servicios_has_three_axes_and_nine_services():
     # 2. Diez servicios especializados
     ten_services = [
         "Orquestación Multi-Agente",
-        "Agent Harness",
+        "arquitectura de agentes",
         "Vigilancia Efímera",
         "Revisión Adversarial",
         "Conectores Zero-Prompt",

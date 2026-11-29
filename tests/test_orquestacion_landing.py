@@ -92,8 +92,8 @@ def test_orquestacion_interactive_evaluator_in_browser(mobile_page):
     mobile_page.locator("#step-5 .eval-option").first.click()
     mobile_page.wait_for_timeout(300)
 
-    # Debe mostrar resultado de Riesgo Crítico (0 pts)
+    # Debe mostrar resultado de Riesgo Alto (0 pts)
     assert mobile_page.is_visible("#step-result")
     score_text = mobile_page.locator("#result-score").inner_text()
     assert "0 / 100" in score_text
-    assert "Riesgo Crítico" in mobile_page.locator("#result-title").inner_text()
+    assert "Riesgo Alto" in mobile_page.locator("#result-title").inner_text()

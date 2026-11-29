@@ -15,7 +15,7 @@ def test_home_features_solicitudes_and_asesor_comercial_cards():
     assert "Cotiza más rápido sin perder correos" in html
     assert "Convierte más consultas en cotizaciones" in html
     assert "Ver cómo cotizar más rápido" in html
-    assert "Cotiza con TheIA" in html
+    assert "Ver cómo funciona el asesor" in html
     assert 'href="/cotizaciones-agendamiento"' in html
     assert "Valora Design" not in html
 

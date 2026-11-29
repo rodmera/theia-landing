@@ -87,20 +87,13 @@
       var chatBox = document.getElementById("theia-widget-box");
       var tooltip = document.getElementById("theia-widget-tooltip");
       var waFloat = document.getElementById("theia-wa-float");
-      var isMobile = window.innerWidth <= 768;
 
-      if (isMobile) {
-        if (stickyWa) stickyWa.style.setProperty("bottom", bh + "px", "important");
-        if (chatBtn) chatBtn.style.setProperty("bottom", (bh + 20) + "px", "important");
-        if (chatBox) chatBox.style.setProperty("bottom", (bh + 86) + "px", "important");
-        if (tooltip) tooltip.style.setProperty("bottom", (bh + 88) + "px", "important");
-        if (waFloat) waFloat.style.setProperty("bottom", (bh + 20) + "px", "important");
-      } else {
-        if (chatBtn) chatBtn.style.setProperty("bottom", (bh + 24) + "px", "important");
-        if (chatBox) chatBox.style.setProperty("bottom", (bh + 90) + "px", "important");
-        if (tooltip) tooltip.style.setProperty("bottom", (bh + 32) + "px", "important");
-        if (waFloat) waFloat.style.setProperty("bottom", (bh + 24) + "px", "important");
-      }
+      var shift = "translateY(-" + bh + "px)";
+      if (stickyWa) stickyWa.style.setProperty("transform", shift, "important");
+      if (chatBtn) chatBtn.style.setProperty("transform", shift, "important");
+      if (chatBox) chatBox.style.setProperty("transform", shift, "important");
+      if (tooltip) tooltip.style.setProperty("transform", shift, "important");
+      if (waFloat) waFloat.style.setProperty("transform", shift, "important");
       return !!chatBtn;
     }
     // Widget externo puede cargar después — reintentar
@@ -117,11 +110,11 @@
       var chatBox = document.getElementById("theia-widget-box");
       var tooltip = document.getElementById("theia-widget-tooltip");
       var waFloat = document.getElementById("theia-wa-float");
-      if (stickyWa) stickyWa.style.removeProperty("bottom");
-      if (chatBtn) chatBtn.style.removeProperty("bottom");
-      if (chatBox) chatBox.style.removeProperty("bottom");
-      if (tooltip) tooltip.style.removeProperty("bottom");
-      if (waFloat) waFloat.style.removeProperty("bottom");
+      if (stickyWa) stickyWa.style.removeProperty("transform");
+      if (chatBtn) chatBtn.style.removeProperty("transform");
+      if (chatBox) chatBox.style.removeProperty("transform");
+      if (tooltip) tooltip.style.removeProperty("transform");
+      if (waFloat) waFloat.style.removeProperty("transform");
     }
 
     document.getElementById("theia-cc-accept").addEventListener("click", function () {

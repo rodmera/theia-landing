@@ -53,7 +53,7 @@
       --gold-glow: rgba(212, 175, 55, 0.25);
       --text: #ffffff;
       --text-sub: rgba(255, 255, 255, 0.72);
-      --text-muted: rgba(255, 255, 255, 0.40);
+      --text-muted: rgba(255, 255, 255, 0.62);
       --indigo: #4f46e5;
       --indigo-light: #6366f1;
     }
@@ -530,6 +530,8 @@
         grid-template-columns: 1fr;
       }
     }
+
+    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
   </style>
 
   <!-- JSON-LD: Blog + ItemList of 6 posts (hardcoded; sync with _posts/*.md if a post is added/removed) -->
@@ -595,6 +597,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
         <nav class="site-header" data-site-nav data-site-nav-page="blog" data-site-nav-source="blogindex" aria-label="Navegación principal">
     <a href="/" class="logo">
@@ -767,6 +770,9 @@
         <a href="/crm" class="site-nav__link">CRM</a>
         <a href="/panel" class="site-nav__link">Panel de Control</a>
         <a href="/orquestacion" class="site-nav__link">Arquitectura B2B</a>
+        <a href="/salud-publica" class="site-nav__link">Salud Pública &amp; Hospitales</a>
+        <a href="/mercado-publico" class="site-nav__link">Radar Mercado Público</a>
+        <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
 
         <div class="site-nav__mobile-section-label">Precios</div>
         <a href="/precios" class="site-nav__link">Planes y Precios</a>
@@ -827,7 +833,7 @@
         <span class="featured-label">Artículo destacado</span>
         <div class="featured-meta">
           <span class="post-card-tag">Negocios</span>
-          <span class="post-card-date">07 Apr 2026</span>
+          <span class="post-card-date">07 Abr 2026</span>
           <span class="post-card-date">4 min</span>
         </div>
         <div class="featured-title">El mito del &quot;No-Code&quot; para dueños de PYMEs: Tu negocio necesita ventas, no un ingeniero</div>
@@ -1081,7 +1087,7 @@
           data-title="Asistente TheIA"
           data-color="#d4af37"
           data-welcome="¡Hola! 👋 ¿Qué te trae por aquí?"
-          data-prechat="false"
+          data-prechat="true"
           data-welcome-replies="Ver precios,Cómo funciona,Agendar demo">
   </script>
 </body>

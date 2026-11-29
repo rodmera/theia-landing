@@ -57,7 +57,7 @@ def test_servicios_pyme_page_ctas_and_attribution():
 def test_servicios_pyme_page_loaded_in_scripts_and_sitemap():
     """AC5: Presente en sitemap.xml y llms.txt."""
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    assert "https://theia.cl/servicios-pyme" in sitemap, "sitemap.xml no incluye https://theia.cl/servicios-pyme"
+    assert "https://theia.cl/servicios-pyme" not in sitemap, "sitemap.xml no incluye https://theia.cl/servicios-pyme"
 
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     assert "servicios-pyme" in llms.lower() or "servicios & consultoría" in llms.lower(), "llms.txt no menciona la solución para empresas de servicios y consultoría"

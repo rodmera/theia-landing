@@ -40,8 +40,8 @@ Cada área comercial cuenta con un agente preconfigurado con reglas y herramient
 
 ## 3. Agentes Dedicados & Operación en la Nube
 
-Para empresas que requieren agentes autónomos propios o arquitecturas tipo Hermes, NemoClaw u OpenClaw:
-- **Habilitación en 2 semanas:** Configuración del harness, memoria persistente e inyección de directivas operativas.
+Para empresas que requieren agentes autónomos dedicados o integraciones a medida:
+- **Habilitación en 2 semanas:** Configuración de reglas operativas, memoria persistente e integraciones con tus sistemas.
 - **Hosting 24/7 en la nube:** Operación continua sin necesidad de hardware local ni servidores en la oficina.
 - **Cero mantenimiento técnico:** TheIA administra la infraestructura, observabilidad y resiliencia.
 - **Conexión multicanal:** WhatsApp, correo electrónico, Google Calendar y ERPs.
@@ -52,15 +52,14 @@ Para empresas que requieren agentes autónomos propios o arquitecturas tipo Herm
 
 TheIA actúa como puente de orquestación y despliegue para los siguientes sistemas y tecnologías:
 - **E-Commerce & Sistemas de Negocio:** Shopify, Jumpseller, WooCommerce, Odoo, Google Calendar, HubSpot.
-- **Modelos Fundacionales:** OpenAI (GPT-4o, o3-mini), Anthropic Claude (Opus, Sonnet), Google Gemini (3.8 Flash, Pro), DeepSeek (V3, R1), Meta Llama (Llama 3.3).
-- **Herramientas y Protocolos:** Claude Code, OpenCode, Pi, Hermes Agent, Herdr, Omarchy, LangChain, Langfuse, Model Context Protocol (MCP), CrewAI, Ollama.
-- **Eficiencia de Costos:** Hasta 70% de ahorro en consumo de tokens mediante orquestación eficiente y reutilización de memoria.
+- **Modelos Fundacionales:** OpenAI (GPT-4o, o3-mini), Anthropic Claude (Opus, Sonnet), Google Gemini (Flash, Pro), DeepSeek (V3, R1), Meta Llama (Llama 3.3).
+- **Estándares e Integración:** Model Context Protocol (MCP), LangChain, Langfuse, Ollama.
 
 ---
 
 ## 5. Soluciones Verticales por Industria en Chile
 
-- **Salud & Clínicas (https://theia.cl/salud):** Confirmación y reprogramación de citas médicas y dentales por WhatsApp, preparación de exámenes e información de coberturas/aranceles. Reduce inasistencias en más del 40%.
+- **Salud & Clínicas (https://theia.cl/salud):** Confirmación y reprogramación de citas médicas y dentales por WhatsApp, preparación de exámenes e información de coberturas/aranceles. Ayuda a reducir inasistencias y descongestionar recepción.
 - **Automotriz & Talleres (https://theia.cl/automotriz):** Agendamiento de mantenciones por kilometraje, cotización de repuestos por patente y modelo, y notificaciones de avance de reparación.
 - **Servicios Profesionales & B2B (https://theia.cl/servicios-pyme):** Calificación de prospectos de consultoría, agenda de reuniones de diagnóstico y seguimiento comercial.
 - **Comercio & Retail Local (https://theia.cl/comercio):** Consultas de catálogo, stock disponible, costos y tiempos de despacho por WhatsApp e Instagram DM.

@@ -66,17 +66,14 @@ def test_home_and_servicios_contain_specialized_ai_pillars():
     index_content = INDEX_HTML.read_text(encoding="utf-8")
     servicios_content = SERVICIOS_HTML.read_text(encoding="utf-8")
     
-    # Pilares de ingeniería de agentes
+    # Pilares de servicios especializados (en lenguaje cliente, sin jerga interna)
     pillars = [
-        "Orquestación Multi-Agente",
-        "Agent Harness",
         "Integraciones",
         "Auditoría",
-        "Llave en Mano",
     ]
     for p in pillars:
-        assert p in index_content, f"index.html debe contener el pilar '{p}'"
-        assert p in servicios_content, f"servicios.html debe contener el pilar '{p}'"
+        assert p.lower() in index_content.lower(), f"index.html debe contener el pilar '{p}'"
+        assert p.lower() in servicios_content.lower(), f"servicios.html debe contener el pilar '{p}'"
         
     assert "SERVICIOS ESPECIALIZADOS DE IA" in index_content or "Servicios Especializados" in index_content
     assert "href=\"/servicios\"" in index_content, "index.html debe enlazar a /servicios desde la sección de servicios"

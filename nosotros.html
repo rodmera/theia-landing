@@ -96,7 +96,7 @@
       --rose: #e0667e;
       --text: #ffffff;
       --text-sub: rgba(255, 255, 255, 0.7);
-      --text-muted: rgba(255, 255, 255, 0.4);
+      --text-muted: rgba(255, 255, 255, 0.62);
       --green: #34c77b;
     }
 
@@ -454,6 +454,8 @@
       .exp-item { flex-direction: column; align-items: flex-start; }
       .footer-bottom { flex-direction: column; }
     }
+
+    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
   </style>
   <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="/site-footer.css">
@@ -462,6 +464,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
         <nav class="site-header" data-site-nav data-site-nav-page="nosotros" data-site-nav-source="nosotros" aria-label="Navegación principal">
     <a href="/" class="logo">
@@ -634,6 +637,9 @@
         <a href="/crm" class="site-nav__link">CRM</a>
         <a href="/panel" class="site-nav__link">Panel de Control</a>
         <a href="/orquestacion" class="site-nav__link">Arquitectura B2B</a>
+        <a href="/salud-publica" class="site-nav__link">Salud Pública &amp; Hospitales</a>
+        <a href="/mercado-publico" class="site-nav__link">Radar Mercado Público</a>
+        <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
 
         <div class="site-nav__mobile-section-label">Precios</div>
         <a href="/precios" class="site-nav__link">Planes y Precios</a>
@@ -663,7 +669,7 @@
     </div>
   </nav>
 
-  <section class="about-hero">
+  <section id="main-content" class="about-hero">
     <div class="container">
       <div class="reveal" style="text-align:center; margin-bottom: 2.5rem;">
         <div class="dash-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Quiénes Somos</div>
@@ -727,7 +733,7 @@
             <p style="color:var(--text-sub); font-size:0.92rem; line-height:1.6; margin:0; text-align:center;">Servidores cloud de alta disponibilidad y baja latencia en Chile para asegurar estabilidad y continuidad operacional.</p>
           </div>
         </div>
-        
+
         <div class="glass-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:2.25rem 1.75rem; backdrop-filter:blur(10px); text-align:center; display:flex; flex-direction:column; align-items:center;">
           <div class="theia-card__visual" style="margin-bottom:1.25rem; display:flex; justify-content:center; align-items:center;">
             <div class="piece-icon-wrap">

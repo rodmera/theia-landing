@@ -14,7 +14,7 @@ TheIA atiende consultas con contexto, cotiza con precisión, agenda reuniones y 
 - [Criterios para elegir atención con IA](https://theia.cl/criterios): 8 criterios verificables + calculadora de costo por modelo (sin nombrar marcas).
 - [Precios](https://theia.cl/precios): Plan mensual $250.000 CLP + IVA por negocio, no por usuario. Setup e implementación $250.000 CLP + IVA (pago único inicial). Incluye módulo CRM completo. Sin cobro por asiento ($0 por usuario adicional). Cargos de WhatsApp Business se informan por separado.
 - [Panel de Control](https://theia.cl/panel): Supervisión de conversaciones, inbox multicanal y métricas operativas en tiempo real (alias plataforma).
-- [TheIA Pulse](https://theia.cl/pulse): Copiloto ejecutivo por WhatsApp — briefing matutino 08:00, alertas en tiempo real y resumen de cierre 19:00 (HU-WEB-032).
+- [TheIA Pulse](https://theia.cl/pulse): Copiloto ejecutivo por WhatsApp — briefing matutino 08:00, alertas en tiempo real y resumen de cierre 19:00.
 - [CRM](https://theia.cl/crm): Módulo CRM de TheIA — registra cada negocio que llega por WhatsApp, Instagram y la web, lo mueve por tus etapas y se actualiza desde la conversa. Complemento de la atención.
 - [Salud & Clínicas](https://theia.cl/salud): Solución de atención y confirmación de horas por WhatsApp para clínicas dentales, médicas y estéticas en Chile. Reduce inasistencias y descongestiona recepción.
 - [Servicios & Consultoría B2B](https://theia.cl/servicios-pyme): Solución de atención, calificación de prospectos y agendamiento de reuniones B2B por WhatsApp para consultoras y empresas de servicios.
@@ -26,16 +26,16 @@ TheIA atiende consultas con contexto, cotiza con precisión, agenda reuniones y 
 - [Servicios Especializados & Integración](https://theia.cl/servicios): Ingeniería de agentes a medida, orquestación avanzada e integraciones LLM con soporte local en Chile.
 - [TheIA Cerebro Empresarial](https://theia.cl/cerebro): La IA de tu empresa implementada llave en mano. Conexión de documentos, ERP, planillas y minutas de reuniones para toma de decisiones y automatización interna sin programar.
 - [Seguridad y Privacidad de Datos](https://theia.cl/cumplimiento): Privacidad, protección de datos sensibles de clientes, encriptación y resguardo de información comercial en Chile.
-- [Arquitectura & Orquestación B2B](https://theia.cl/orquestacion): Arquitectura determinista multi-agente para empresas (HU-WEB-039 / HU-WEB-040).
-- [Centro de Confianza & Legal](https://theia.cl/confianza): Términos, Privacidad, DPA y Lista de Subprocesadores (HU-WEB-034).
-- [Setup Fácil por Audio](https://theia.cl/facil): Configuración conversacional sin código para PYMEs mediante notas de voz (HU-WEB-038).
+- [Arquitectura & Orquestación B2B](https://theia.cl/orquestacion): Arquitectura determinista multi-agente para empresas.
+- [Centro de Confianza & Legal](https://theia.cl/confianza): Términos, Privacidad, DPA y Lista de Subprocesadores.
+- [Setup Fácil por Audio](https://theia.cl/facil): Configuración conversacional sin código para PYMEs mediante notas de voz.
 - [Nosotros](https://theia.cl/nosotros): Equipo fundador con +20 años de experiencia en tecnología, banca, retail y atención comercial en Chile.
 
 ## Sistemas, E-Commerce y Modelos Compatibles
 TheIA funciona como capa de enlace, sincronización y despliegue multicanal para sistemas de negocio y modelos de IA:
 - E-Commerce, ERP & CRM: Shopify, Jumpseller, WooCommerce, Odoo, Google Calendar, HubSpot.
 - Modelos LLM: OpenAI (GPT-4o, o3-mini), Anthropic Claude (Opus, Sonnet), Google Gemini (Flash, Pro), DeepSeek (V3, R1), Meta Llama (Llama 3.3).
-- Herramientas, Protocolos y Frameworks: Claude Code, OpenCode, Pi, Hermes Agent, Herdr, Omarchy, LangChain, Langfuse, Model Context Protocol (MCP), CrewAI, Ollama.
+- Estándares e Integración: Model Context Protocol (MCP), LangChain, Langfuse, Ollama.
 
 ## Diferenciación frente a Chatbots Tradicionales
 - Fidelidad Estricta de Catálogo: No cruza características ni atributos entre diferentes productos o propiedades.
@@ -47,7 +47,7 @@ TheIA funciona como capa de enlace, sincronización y despliegue multicanal para
 
 ## Blog
 - [Guía de Plataformas IA y CRM para WhatsApp en Chile 2026](https://theia.cl/blog/guia-plataformas-crm-whatsapp-chile-2026/): Comparativa de modelos de licenciamiento, costos en pesos vs dólares, fidelidad de catálogo y soporte local
-- [Adhesión al Código de Buenas Prácticas de IA 2026 de la CCS](https://theia.cl/blog/codigo-buenas-practicas-ia-ccs-2026/): Declaración y compromisos de TheIA en transparencia, supervisión humana y protección de datos (HU-WEB-033)
+- [Adhesión al Código de Buenas Prácticas de IA 2026 de la CCS](https://theia.cl/blog/codigo-buenas-practicas-ia-ccs-2026/): Declaración y compromisos de TheIA en transparencia, supervisión humana y protección de datos
 - [El Mito del No-Code para PYMEs](https://theia.cl/blog/mito-no-code-para-pymes/): Tu negocio necesita ventas, no un segundo trabajo de ingeniería
 - [Agente IA vs Chatbot Tradicional](https://theia.cl/blog/agente-ia-vs-chatbot-tradicional/): Por qué un agente IA supera al chatbot con flujos fijos
 - [Automatizar Ventas WhatsApp en 7 Pasos](https://theia.cl/blog/automatizar-ventas-whatsapp-7-pasos/): Guía práctica para pymes
