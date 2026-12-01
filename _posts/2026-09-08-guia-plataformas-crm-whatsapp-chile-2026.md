@@ -58,7 +58,7 @@ Plataformas de automatización visual de mensajería nacidas en el ecosistema de
 El enfoque desarrollado por **TheIA** responde a una necesidad no resuelta por los modelos anteriores: brindar a la PYME y empresa mediana una solución completa, predecible y que no requiera personal técnico.
 
 * **Fortalezas principales:**
-  * **Tarifa plana en moneda local:** Plan único de **$250.000 CLP + IVA / mes** (hasta 500 conversaciones multicanal) con **$0 por asiento adicional**, permitiendo que todo el equipo comercial acceda al CRM y al panel sin sobrecostos.
+  * **Tarifa clara en moneda local:** Suscripción **desde $250.000 CLP + IVA/mes**, **CRM incluido** y **$0 por asiento adicional**, permitiendo que todo el equipo comercial acceda al panel sin sobrecostos.
   * **Fidelidad estricta de catálogo (Closed-World):** El agente responde exclusivamente con la información real de tu empresa (web, fichas PDF, inventario y catálogo), eliminando el riesgo de que invente precios, promociones o características de productos.
   * **Silencio automático ante intervención humana:** En cuanto un vendedor o asesor interviene en el chat, el agente entra en modo silencioso al instante, evitando conversaciones cruzadas.
   * **Puesta en marcha asistida y llave en mano:** No entregamos una consola vacía para que la configures solo; nos encargamos de ingerir tus fichas comerciales en Word, PDF o planillas y entregar el agente 100% operativo.
@@ -72,7 +72,7 @@ El enfoque desarrollado por **TheIA** responde a una necesidad no resuelta por l
 
 | Criterio | CRM Tradicional (Kommo) | Automatización Corporativa (Vambe) | Constructores No-Code (ManyChat) | Agente Especialista (TheIA) |
 |---|---|---|---|---|
-| **Modelo de cobro** | Por usuario / asiento mensual | Suscripción USD + excedentes variables | Por número de contactos guardados | **Tarifa plana por negocio ($0 por asiento)** |
+| **Modelo de cobro** | Por usuario / asiento mensual | Suscripción USD + excedentes variables | Por número de contactos guardados | **Suscripción por negocio ($0 por asiento)** |
 | **Moneda de pago** | Dólares / Tarjeta extranjera | Dólares / Tarjeta extranjera | Dólares / Tarjeta extranjera | **Pesos Chilenos (CLP) con factura local** |
 | **Tipo de automatización** | Árboles rígidos y botones | IA conversacional corporativa | Flujos visuales de palabras clave | **IA contextual con fidelidad estricta de catálogo** |
 | **Intervención humana** | Manual en el chat | Asignación según flujo | Manual en el chat | **Silencio automático al entrar asesor humano** |
