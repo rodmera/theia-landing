@@ -61,12 +61,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
     rel="stylesheet" />
-
-  <link rel="stylesheet" href="tokens-minimal.css" />
-  <link rel="stylesheet" href="site-nav.css" />
-  <link rel="stylesheet" href="paper-nav.css" />
-  <link rel="stylesheet" href="site-footer.css" />
-
+  <link rel="stylesheet" href="/tokens-minimal.css" />
+  <link rel="stylesheet" href="/site-nav.css" />
+  <link rel="stylesheet" href="/site-footer.css" />
   <style>
     :root {
       --bg: #fbf9f5;
@@ -459,6 +456,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/paper-theme.css" />
 </head>
 
 <body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
@@ -466,7 +464,7 @@
 
   <nav class="site-header site-header--minimal site-header--paper" aria-label="Navegación principal">
     <a href="/" class="logo" aria-label="TheIA inicio">
-      <img src="/logo.png" alt="TheIA" width="48" height="48" />
+      <img src="/logo-dark.png" alt="TheIA" width="48" height="48" />
     </a>
 
     <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-menu">
@@ -484,8 +482,7 @@
         <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
       </div>
 
-      <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="site-nav__demo"
-        onclick="if(typeof theiaTrackCTA==='function')theiaTrackCTA('demo','nav')">Agenda una demo</a>
+      <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="site-nav__demo" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-nav','nav');}">Agenda una demo</a>
     </div>
   </nav>
 
@@ -646,9 +643,9 @@
     <div class="footer-inner">
       <div class="footer-col footer-col--brand">
         <a href="/" class="logo" aria-label="TheIA inicio">
-          <img src="logo.png" alt="TheIA" width="140" height="48" />
+          <img src="/logo-dark.png" alt="TheIA" width="48" height="48" />
         </a>
-        <p>Configuración, integración y control del gasto en inteligencia artificial para empresas y particulares en Chile.</p>
+        <p>Configuramos, integramos y ordenamos el gasto en inteligencia artificial para empresas e independientes en Chile.</p>
       </div>
 
       <div class="footer-col">
@@ -666,19 +663,18 @@
         <h4>Contacto</h4>
         <div class="footer-links-group">
           <a href="mailto:hola@theia.cl">hola@theia.cl</a>
-          <a href="https://wa.me/12063858350" target="_blank" rel="noopener"
-            onclick="if(typeof theiaTrackCTA==='function')theiaTrackCTA('whatsapp','footer')">WhatsApp +1 (206) 385-8350</a>
-          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener">@theiacl_</a>
+          <a href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('wa-footer','footer');}">WhatsApp +1 (206) 385-8350</a>
+          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener">Instagram @theiacl_</a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div class="footer-copy">THEIA SERVICIOS TECNOLÓGICOS SpA · © 2026 Todos los derechos reservados.</div>
+      <p class="footer-copy">© 2026 THEIA SERVICIOS TECNOLÓGICOS SpA. Santiago, Chile.</p>
       <div class="footer-legal-links">
-        <a href="/privacidad">Política de Privacidad</a>
-        <a href="/terminos.html">Términos de Servicio</a>
-        <a href="/confianza">Confianza &amp; DPA</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos.html">Términos</a>
+        <a href="/confianza">Confianza</a>
       </div>
     </div>
   </footer>
