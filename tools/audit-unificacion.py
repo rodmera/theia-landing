@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Auditor determinista de unificación v3 para las 35 páginas de theia.cl.
+
+Comprueba para cada HTML (33 raíz + blog/index.html + _layouts/post.html):
+1. Hojas de estilo compartidas (tokens-minimal.css, site-nav.css, site-footer.css, paper-theme.css).
+2. Mismo bloque nav (.site-header--minimal.site-header--paper) y footer (.site-footer--minimal.site-footer--paper).
+3. Logo correcto sobre fondo papel (/logo-dark.png en nav y footer; sin /logo.png blanco en nav/footer).
+4. Sin LinkedIn en footer y con /terminos.html con extensión.
+5. Sin enlaces internos rotos (href="/...").
+6. Presencia de canonical y cc-init.js (en páginas HTML completas).
+"""
+from __future__ import annotations
+
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TARGET_PAGES = sorted(
+    [p for p in ROOT.glob("*.html")]
+    + [ROOT / "blog/index.html", ROOT / "_layouts/post.html"]
+)
+
+REQUIRED_CSS = ("tokens-minimal.css", "site-nav.css", "site-footer.css", "paper-theme.css")
+
+
+def _internal_link_exists(href: str) -> bool:
+    clean = href.split("#", 1)[0].split("?", 1)[0]
+    if not clean or clean == "/" or clean.startswith("/blog/"):
+        return True
+    rel = clean.lstrip("/")
+    if (ROOT / rel).exists():
+        return True
+    if not rel.endswith(".html") and (ROOT / f"{rel}.html").exists():
+        return True
+    if (ROOT / rel / "index.html").exists():
+        return True
+    return False
+
+
+def audit_page(page: pathlib.Path) -> list[str]:
+    errs: list[str] = []
+    rel = page.relative_to(ROOT).as_posix()
+    html = page.read_text(encoding="utf-8")
+
+    # 1. Hojas de estilo compartidas
+    for css in REQUIRED_CSS:
+        if css not in html:
+            errs.append(f"{rel}: falta hoja compartida {css}")
+    if "paper-theme.css" in html:
+        pos_paper = html.rfind("paper-theme.css")
+        pos_head_end = html.lower().find("</head>")
+        if pos_head_end != -1 and pos_paper > pos_head_end:
+            errs.append(f"{rel}: paper-theme.css fuera de <head>")
+
+    # 2. Body theme-paper + widget único
+    if "theme-paper" not in html:
+        errs.append(f"{rel}: falta class='theme-paper' en <body>")
+    if 'data-no-wa-float="1"' not in html:
+        errs.append(f"{rel}: falta data-no-wa-float='1' en <body>")
+
+    # 3. Nav unificado y logo oscuro
+    m_nav = re.search(r"<nav\b[^>]*>.*?</nav>", html, re.DOTALL | re.IGNORECASE)
+    if not m_nav:
+        errs.append(f"{rel}: falta <nav>")
+    else:
+        nav_html = m_nav.group(0)
+        if "site-header--minimal" not in nav_html or "site-header--paper" not in nav_html:
+            errs.append(f"{rel}: <nav> no usa variante site-header--minimal site-header--paper")
+        if "/logo-dark.png" not in nav_html:
+            errs.append(f"{rel}: <nav> no usa /logo-dark.png sobre fondo papel")
+        if 'src="/logo.png"' in nav_html or 'src="logo.png"' in nav_html:
+            errs.append(f"{rel}: <nav> conserva logo.png blanco sobre fondo papel")
+
+    # 4. Footer unificado, logo oscuro, sin LinkedIn, con /terminos.html
+    m_foot = re.search(r"<footer\b[^>]*>.*?</footer>", html, re.DOTALL | re.IGNORECASE)
+    if not m_foot:
+        errs.append(f"{rel}: falta <footer>")
+    else:
+        foot_html = m_foot.group(0)
+        if "site-footer--minimal" not in foot_html or "site-footer--paper" not in foot_html:
+            errs.append(f"{rel}: <footer> no usa variante site-footer--minimal site-footer--paper")
+        if "/logo-dark.png" not in foot_html:
+            errs.append(f"{rel}: <footer> no usa /logo-dark.png sobre fondo papel")
+        if 'src="/logo.png"' in foot_html or 'src="logo.png"' in foot_html:
+            errs.append(f"{rel}: <footer> conserva logo.png blanco sobre fondo papel")
+        if "linkedin" in foot_html.lower():
+            errs.append(f"{rel}: <footer> contiene mención/enlace a LinkedIn")
+        if "/terminos.html" not in foot_html:
+            errs.append(f"{rel}: <footer> no enlaza a /terminos.html")
+
+    # 5. Enlaces internos rotos (excluyendo liquid tags {{ ... }})
+    for href in re.findall(r'href="(/[^"]*)"', html):
+        if "{{" in href or "{%" in href:
+            continue
+        if not _internal_link_exists(href):
+            errs.append(f"{rel}: enlace interno roto '{href}'")
+
+    # 6. Canonical y cc-init.js
+    if 'rel="canonical"' not in html:
+        errs.append(f"{rel}: falta rel='canonical'")
+    if "cc-init.js" not in html:
+        errs.append(f"{rel}: falta cc-init.js")
+
+    return errs
+
+
+def main() -> int:
+    if not (ROOT / "logo-dark.png").is_file():
+        print("ERROR: falta logo-dark.png en raíz del repo", file=sys.stderr)
+        return 1
+    all_errors: list[str] = []
+    for p in TARGET_PAGES:
+        all_errors.extend(audit_page(p))
+    if all_errors:
+        print(f"AUDIT-UNIFICACION: FALLÓ ({len(all_errors)} hallazgos en {len(TARGET_PAGES)} páginas):")
+        for e in all_errors:
+            print("  -", e)
+        return 1
+    print(f"AUDIT-UNIFICACION: OK ({len(TARGET_PAGES)}/{len(TARGET_PAGES)} páginas unificadas, 0 errores).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

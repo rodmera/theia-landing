@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Sincroniza navbar, footer, capa CSS unificada y atributos v3 en las 35 páginas de theia.cl.
+
+Una sola fuente de verdad:
+- _includes/nav-minimal.html
+- _includes/footer-minimal.html
+- tokens-minimal.css, site-nav.css, site-footer.css, paper-theme.css
+
+Idempotente: volver a ejecutarlo no produce diff.
+"""
+from __future__ import annotations
+
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+NAV_HTML = (ROOT / "_includes/nav-minimal.html").read_text(encoding="utf-8").strip()
+FOOTER_HTML = (ROOT / "_includes/footer-minimal.html").read_text(encoding="utf-8").strip()
+
+TARGET_PAGES = sorted(
+    [p for p in ROOT.glob("*.html")]
+    + [ROOT / "blog/index.html", ROOT / "_layouts/post.html"]
+)
+
+SHARED_LINKS = [
+    '<link rel="stylesheet" href="/tokens-minimal.css" />',
+    '<link rel="stylesheet" href="/site-nav.css" />',
+    '<link rel="stylesheet" href="/site-footer.css" />',
+]
+PAPER_LINK = '<link rel="stylesheet" href="/paper-theme.css" />'
+
+SHARED_LINK_RX = re.compile(
+    r'^[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme)\.css"[^>]*/?>[ \t]*\r?\n?',
+    re.MULTILINE | re.IGNORECASE,
+)
+
+
+def _nav_for_page(page: pathlib.Path) -> str:
+    rel = page.relative_to(ROOT).as_posix()
+    nav = NAV_HTML
+    route_map = {
+        "servicios.html": "/servicios",
+        "precios.html": "/precios",
+        "nosotros.html": "/nosotros",
+    }
+    active = route_map.get(rel)
+    if active:
+        nav = nav.replace(
+            f'href="{active}" class="site-nav__link"',
+            f'href="{active}" class="site-nav__link" aria-current="page"',
+            1,
+        )
+    return nav
+
+
+def _sync_head(html: str) -> str:
+    m_head = re.search(r"(<head\b[^>]*>)(.*?)(</head>)", html, re.DOTALL | re.IGNORECASE)
+    if not m_head:
+        return html
+    head_open, head_inner, head_close = m_head.group(1), m_head.group(2), m_head.group(3)
+    # Limpiar links duplicados de hojas compartidas y re-inyectarlas en orden canónico
+    cleaned = SHARED_LINK_RX.sub("", head_inner)
+    if "cc-init.js" not in cleaned:
+        cleaned = '  <script src="/cc-init.js"></script>\n' + cleaned.lstrip("\n")
+    # Insertar tokens-minimal, site-nav y site-footer antes del primer <style> o antes de </head>
+    base_block = "  " + "\n  ".join(SHARED_LINKS) + "\n"
+    m_style = re.search(r"[ \t]*<style\b", cleaned, re.IGNORECASE)
+    if m_style:
+        before = cleaned[:m_style.start()].rstrip() + "\n"
+        cleaned = before + base_block + cleaned[m_style.start():]
+    else:
+        cleaned = cleaned.rstrip() + "\n" + base_block
+    # paper-theme.css SIEMPRE al final de <head> para gobernar sobre cualquier <style> inline
+    cleaned = cleaned.rstrip() + "\n  " + PAPER_LINK + "\n"
+    return html[:m_head.start()] + head_open + cleaned + head_close + html[m_head.end():]
+
+
+def _sync_body_tag(html: str) -> str:
+    def _repl(m: re.Match) -> str:
+        attrs = m.group(1) or ""
+        if "theme-paper" not in attrs:
+            if re.search(r'class="([^"]*)"', attrs):
+                attrs = re.sub(r'class="([^"]*)"', r'class="\1 theme-paper"', attrs, count=1)
+            else:
+                attrs = attrs + ' class="theme-paper"'
+        if 'data-no-wa-float=' not in attrs:
+            attrs += ' data-no-wa-float="1"'
+        if 'data-minimal-widget=' not in attrs:
+            attrs += ' data-minimal-widget="1"'
+        return f"<body{attrs}>"
+    return re.sub(r"<body([^>]*)>", _repl, html, count=1, flags=re.IGNORECASE)
+
+
+def _sync_nav(html: str, page: pathlib.Path) -> str:
+    nav_block = _nav_for_page(page)
+    # Reemplazar el primer <nav ...>...</nav> del encabezado si existe
+    m_nav = re.search(r"<nav\b[^>]*>.*?</nav>", html, re.DOTALL | re.IGNORECASE)
+    if m_nav and m_nav.start() < (html.lower().find("<main") if "<main" in html.lower() else len(html)):
+        return html[:m_nav.start()] + nav_block + html[m_nav.end():]
+    # Si no hay <nav> (ej. plataforma.html), inyectar tras skip-link o tras <body...>
+    m_skip = re.search(r'<a\b[^>]*class="skip-link"[^>]*>.*?</a>', html, re.DOTALL | re.IGNORECASE)
+    if m_skip:
+        return html[:m_skip.end()] + "\n\n" + nav_block + html[m_skip.end():]
+    m_body = re.search(r"<body[^>]*>", html, re.IGNORECASE)
+    if m_body:
+        return html[:m_body.end()] + "\n" + nav_block + "\n" + html[m_body.end():]
+    return html
+
+
+def _sync_footer(html: str) -> str:
+    m_foot = re.search(r"<footer\b[^>]*>.*?</footer>", html, re.DOTALL | re.IGNORECASE)
+    if m_foot:
+        return html[:m_foot.start()] + FOOTER_HTML + html[m_foot.end():]
+    # Inyectar antes de los scripts finales o de </body>
+    m_main_end = re.search(r"</main>", html, re.IGNORECASE)
+    if m_main_end:
+        return html[:m_main_end.end()] + "\n\n" + FOOTER_HTML + html[m_main_end.end():]
+    m_body_end = re.search(r"</body>", html, re.IGNORECASE)
+    if m_body_end:
+        return html[:m_body_end.start()] + "\n" + FOOTER_HTML + "\n" + html[m_body_end.start():]
+    return html
+
+
+def _cleanup_legacy_widgets_and_scripts(html: str) -> str:
+    # Eliminar botón flotante WhatsApp inline (en v3 se usa 1 solo widget flotante: WebChat)
+    html = re.sub(
+        r'\s*<a\b[^>]*id=["\']theia-wa-float["\'][^>]*>.*?</a>',
+        "",
+        html,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    # Asegurar site-nav.js presente antes de </body>
+    if "site-nav.js" not in html:
+        html = re.sub(r"</body>", '  <script src="/site-nav.js"></script>\n</body>', html, count=1, flags=re.IGNORECASE)
+    # Quitar emojis crudos en data-welcome del WebChat
+    html = re.sub(r'data-welcome="[^"]*👋[^"]*"', 'data-welcome="Hola, ¿en qué te ayudamos hoy?"', html)
+    # Reemplazar logo.png blanco en body (fuera de JSON-LD/meta/link) si aparece en marcas sobre papel
+    return html
+
+
+def _fix_hardcoded_white_text_in_style(html: str) -> str:
+    """Convierte `color: #ffffff` / `color: #fff` en `<style>` inline a `var(--text)`
+    excepto cuando está junto a un fondo oscuro explícito (#0f172a, #0A66C2, #15803d, #25D366)."""
+    def _clean_style(m: re.Match) -> str:
+        s_open, css, s_close = m.group(1), m.group(2), m.group(3)
+        out_lines = []
+        for line in css.splitlines():
+            low = line.lower()
+            if re.search(r"\bcolor\s*:\s*(?:#fff\b|#ffffff\b|white\b)", low):
+                if not any(bg in low for bg in ("background", "#0f172a", "#0a66c2", "#15803d", "#25d366", "green")):
+                    line = re.sub(
+                        r"\bcolor\s*:\s*(?:#fff\b|#ffffff\b|white\b)(\s*!important)?",
+                        "color: var(--text)",
+                        line,
+                        flags=re.IGNORECASE,
+                    )
+            out_lines.append(line)
+        return s_open + "\n".join(out_lines) + s_close
+    return re.sub(r"(<style\b[^>]*>)(.*?)(</style>)", _clean_style, html, flags=re.DOTALL | re.IGNORECASE)
+
+
+def sync_all() -> list[str]:
+    updated = []
+    for page in TARGET_PAGES:
+        orig = page.read_text(encoding="utf-8")
+        html = _sync_head(orig)
+        html = _sync_body_tag(html)
+        html = _sync_nav(html, page)
+        html = _sync_footer(html)
+        html = _cleanup_legacy_widgets_and_scripts(html)
+        html = _fix_hardcoded_white_text_in_style(html)
+        if html != orig:
+            page.write_text(html, encoding="utf-8")
+            updated.append(page.relative_to(ROOT).as_posix())
+    return updated
+
+
+if __name__ == "__main__":
+    changed = sync_all()
+    print(f"sync-layout: {len(TARGET_PAGES)} páginas revisadas, {len(changed)} actualizadas.")
+    for c in changed:
+        print("  -", c)

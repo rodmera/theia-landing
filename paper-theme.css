@@ -1,0 +1,328 @@
+/* paper-theme.css — Capa unificada v3 (papel cálido editorial + banda oscura opcional)
+   Cargada al final de <head> en las 35 páginas (33 raíz + blog/index.html + _layouts/post.html)
+   para garantizar tokens, tipografía, navbar, footer, botones, tarjetas y contraste WCAG AA idénticos. */
+
+:root,
+body.theme-paper {
+  --bg: #fbf9f5;
+  --bg2: #f3efe6;
+  --bg3: #ebe4d7;
+  --paper: #fbf9f5;
+  --paper-alt: #f3efe6;
+  --ink: #0f172a;
+  --ink-sub: #334155;
+  --ink-muted: #57534e;
+  --text: #0f172a;
+  --text-sub: #334155;
+  --text-muted: #57534e;
+  --gold: #855e00;
+  --gold-ink: #855e00;
+  --gold-light: #0f172a;
+  --gold-glow: rgba(133, 94, 0, 0.14);
+  --indigo: #0f172a;
+  --indigo-light: #334155;
+  --glass: #ffffff;
+  --glass-hover: #f3efe6;
+  --glass-border: #d6cfc2;
+  --glass-border-gold: rgba(133, 94, 0, 0.35);
+  --hairline: #d6cfc2;
+  --rule: #d6cfc2;
+  --rule-dark: rgba(251, 249, 245, 0.18);
+  --dark-text: #fbf9f5;
+  --dark-muted: #94a3b8;
+  --green: #15803d;
+  --green-bright: #25D366;
+}
+
+html,
+body.theme-paper {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+/* Eliminar capas decorativas legacy (orbs, mallas, ruido, gradientes morados/azules) */
+body.theme-paper::before,
+body.theme-paper::after,
+body.theme-paper canvas#neural-bg,
+body.theme-paper .hero-bg,
+body.theme-paper .hero-glow,
+body.theme-paper .bg-glow,
+body.theme-paper .orb {
+  display: none !important;
+}
+
+/* Navbar unificado papel cálido */
+nav.site-header.site-header--minimal.site-header--paper {
+  padding: 0.5rem 1.15rem !important;
+  background: var(--paper) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--rule) !important;
+  box-shadow: none !important;
+}
+
+nav.site-header.site-header--minimal.site-header--paper .logo img {
+  height: 44px !important;
+  width: auto !important;
+}
+
+nav.site-header.site-header--minimal.site-header--paper .menu-toggle span {
+  background: var(--ink) !important;
+}
+
+.site-nav.site-nav--minimal.site-nav--paper .site-nav__link {
+  color: var(--ink) !important;
+  font-weight: 500;
+}
+
+.site-nav.site-nav--minimal.site-nav--paper .site-nav__link:hover,
+.site-nav.site-nav--minimal.site-nav--paper .site-nav__link[aria-current="page"] {
+  color: var(--gold-ink) !important;
+}
+
+.site-nav.site-nav--minimal.site-nav--paper .site-nav__demo {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.site-nav.site-nav--minimal.site-nav--paper .site-nav__demo:hover {
+  background: #1e293b !important;
+}
+
+@media (min-width: 961px) {
+  nav.site-header.site-header--minimal.site-header--paper {
+    padding: 0.7rem 2rem !important;
+  }
+
+  nav.site-header.site-header--minimal.site-header--paper .logo img {
+    height: 48px !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-cta.site-nav.site-nav--minimal.site-nav--paper {
+    background: var(--paper) !important;
+    border-left: 1px solid var(--rule) !important;
+  }
+
+  .site-nav.site-nav--minimal.site-nav--paper > .site-nav__link {
+    display: inline-flex !important;
+  }
+}
+
+/* Footer unificado papel cálido */
+footer.site-footer.site-footer--minimal.site-footer--paper {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-top: 1px solid var(--rule) !important;
+  padding: 2rem 1.25rem 3rem !important;
+}
+
+footer.site-footer--paper .footer-inner {
+  max-width: var(--container-max, 1080px);
+  gap: 1.25rem;
+}
+
+footer.site-footer--paper .footer-col--brand .logo img {
+  height: 48px !important;
+  width: auto !important;
+}
+
+footer.site-footer--paper .footer-col--brand p,
+footer.site-footer--paper .footer-copy {
+  color: var(--ink-muted) !important;
+}
+
+footer.site-footer--paper .footer-col h4 {
+  color: var(--ink) !important;
+}
+
+footer.site-footer--paper .footer-col a,
+footer.site-footer--paper .footer-legal-links a {
+  color: var(--ink-sub) !important;
+  min-height: 36px;
+}
+
+footer.site-footer--paper .footer-col a:hover,
+footer.site-footer--paper .footer-legal-links a:hover {
+  color: var(--gold-ink) !important;
+}
+
+footer.site-footer--paper .footer-bottom {
+  border-top: 1px solid var(--rule) !important;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+/* Normalización editorial de botones y superficies en subpáginas */
+body.theme-paper .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+body.theme-paper main#main-content:has(> .tag),
+body.theme-paper main#main-content:has(> h1) {
+  padding-top: 5.5rem !important;
+}
+
+body.theme-paper .btn-gold,
+body.theme-paper .btn.gold,
+body.theme-paper .btn-primary,
+body.theme-paper .cta-btn {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--ink) !important;
+  box-shadow: none !important;
+}
+
+body.theme-paper .btn-gold:hover,
+body.theme-paper .btn.gold:hover,
+body.theme-paper .btn-primary:hover,
+body.theme-paper .cta-btn:hover {
+  background: #1e293b !important;
+  color: var(--paper) !important;
+}
+
+body.theme-paper .btn-ghost,
+body.theme-paper .btn.ghost,
+body.theme-paper .btn-outline,
+body.theme-paper .btn-secondary {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule) !important;
+  box-shadow: none !important;
+}
+
+body.theme-paper .btn-ghost:hover,
+body.theme-paper .btn-outline:hover,
+body.theme-paper .btn-secondary:hover {
+  background: var(--paper-alt) !important;
+  border-color: var(--ink) !important;
+}
+
+body.theme-paper .btn-whatsapp {
+  background: #15803d !important;
+  color: #ffffff !important;
+  border: 1px solid #15803d !important;
+  box-shadow: none !important;
+}
+
+body.theme-paper .theia-card,
+body.theme-paper .piece-card,
+body.theme-paper .card,
+body.theme-paper .glass-card,
+body.theme-paper .pricing-card,
+body.theme-paper .plan-card,
+body.theme-paper .faq-card,
+body.theme-paper .feature-card,
+body.theme-paper .case-card,
+body.theme-paper .blog-card,
+body.theme-paper .post-card,
+body.theme-paper .calc-card,
+body.theme-paper .mockup-card,
+body.theme-paper .panel-preview,
+body.theme-paper .legal-box,
+body.theme-paper .callout {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-paper .piece-icon-wrap {
+  background: var(--paper-alt) !important;
+  border: 1px solid var(--rule) !important;
+  color: var(--gold-ink) !important;
+}
+
+/* Asegurar legibilidad de títulos, párrafos, listas, tablas e inputs en páginas legacy */
+body.theme-paper main h1,
+body.theme-paper main h2,
+body.theme-paper main h3,
+body.theme-paper main h4,
+body.theme-paper article h1,
+body.theme-paper article h2,
+body.theme-paper article h3,
+body.theme-paper section:not(.home-section--dark) h1,
+body.theme-paper section:not(.home-section--dark) h2,
+body.theme-paper section:not(.home-section--dark) h3 {
+  color: var(--ink);
+}
+
+body.theme-paper table {
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+body.theme-paper th {
+  background: var(--paper-alt) !important;
+  color: var(--ink) !important;
+  border-color: var(--rule) !important;
+}
+
+body.theme-paper td {
+  border-color: var(--rule) !important;
+  color: var(--ink-sub);
+}
+
+body.theme-paper input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+body.theme-paper select,
+body.theme-paper textarea {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule) !important;
+}
+
+/* Preservar explícitamente la banda oscura de contraste (#precios en home) */
+body.theme-paper .home-section--dark {
+  background: #0f172a !important;
+  color: #fbf9f5 !important;
+}
+
+body.theme-paper .home-section--dark h2,
+body.theme-paper .home-section--dark h3,
+body.theme-paper .home-section--dark .price-stat__num,
+body.theme-paper .home-section--dark .price-piece__unit {
+  color: #fbf9f5 !important;
+}
+
+body.theme-paper .home-section--dark .eyebrow-label,
+body.theme-paper .home-section--dark .price-piece__tag,
+body.theme-paper .home-section--dark .price-piece__figure {
+  color: #d4af37 !important;
+}
+
+body.theme-paper .home-section--dark .link-editorial,
+body.theme-paper .home-section--dark .pricing-channel-note a {
+  color: #ebca73 !important;
+}
+
+body.theme-paper .home-section--dark .btn-gold {
+  background: #d4af37 !important;
+  color: #0f172a !important;
+  border-color: #d4af37 !important;
+}
+
+/* Clearance mínimo bajo navbar fijo en todas las subpáginas */
+body.theme-paper main {
+  padding-top: 0;
+}
+
+body.theme-paper .cta-final,
+body.theme-paper .cta-section,
+body.theme-paper .final-cta {
+  background: var(--paper-alt) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+}
+
+body.theme-paper .whatsapp-float-btn,
+body.theme-paper #theia-wa-float {
+  display: none !important;
+}
