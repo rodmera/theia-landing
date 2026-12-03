@@ -824,7 +824,7 @@ def test_homologacion_de_navbar_y_logo(mobile_page, path):
         return links.map(a => a.innerText.trim());
     }""")
 
-    assert logo_height in ["44px", "48px"], (
+    assert logo_height in ["52px", "56px"], (
         f"{path} tiene la altura del logo fuera de norma (altura: {logo_height})"
     )
     for item in ["Servicios", "Precios", "Nosotros", "Agenda una demo"]:

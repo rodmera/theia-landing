@@ -115,8 +115,8 @@ async def capture_all() -> list[dict]:
                         const bg = getComputedStyle(document.body).backgroundColor;
                         const navLogo = document.querySelector('nav img');
                         const footLogo = document.querySelector('footer img');
-                        const navOk = !!(navLogo && navLogo.complete && navLogo.naturalWidth > 0 && navLogo.getAttribute('src').includes('logo-tight.png'));
-                        const footOk = !!(footLogo && footLogo.complete && footLogo.naturalWidth > 0 && footLogo.getAttribute('src').includes('logo-tight.png'));
+                        const navOk = !!(navLogo && navLogo.complete && navLogo.naturalWidth > 0 && navLogo.getAttribute('src').includes('logo-nav.png'));
+                        const footOk = !!(footLogo && footLogo.complete && footLogo.naturalWidth > 0 && footLogo.getAttribute('src').includes('logo-nav.png'));
                         return { overflow: sw - iw, bg, navOk, footOk };
                     }""")
                     if diag["overflow"] > 1 or not diag["navOk"] or not diag["footOk"] or diag["bg"] != "rgb(251, 249, 245)":

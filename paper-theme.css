@@ -60,9 +60,9 @@ body.theme-paper .orb {
   display: none !important;
 }
 
-/* Navbar unificado oscuro sólido (var(--chrome-bg)) con logo recortado /logo-tight.png */
+/* Navbar unificado oscuro sólido (var(--chrome-bg)) con /logo-nav.png (28px margen transparente) */
 nav.site-header.site-header--minimal.site-header--paper {
-  padding: 0.625rem 1.15rem !important;
+  padding: 6px 1.15rem !important;
   background: var(--chrome-bg) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -71,8 +71,9 @@ nav.site-header.site-header--minimal.site-header--paper {
 }
 
 nav.site-header.site-header--minimal.site-header--paper .logo img {
-  height: 44px !important;
+  height: 52px !important;
   width: auto !important;
+  margin-left: -4px !important;
   filter: none !important;
 }
 
@@ -113,12 +114,13 @@ nav.site-header.site-header--minimal.site-header--paper .menu-toggle:focus-visib
 
 @media (min-width: 961px) {
   nav.site-header.site-header--minimal.site-header--paper {
-    padding: 0.6875rem 2rem !important;
+    padding: 6px 2rem !important;
   }
 
   nav.site-header.site-header--minimal.site-header--paper .logo img {
-    height: 48px !important;
+    height: 56px !important;
     width: auto !important;
+    margin-left: -5px !important;
   }
 }
 
@@ -147,8 +149,9 @@ footer.site-footer--paper .footer-inner {
 }
 
 footer.site-footer--paper .footer-col--brand .logo img {
-  height: 60px !important;
+  height: 72px !important;
   width: auto !important;
+  margin-left: -6px !important;
   filter: none !important;
 }
 

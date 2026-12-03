@@ -53,7 +53,7 @@ def test_minimal_pages_have_3_column_footer_without_linkedin():
         content = html_file.read_text(encoding="utf-8")
         assert "site-footer--minimal" in content, f"{html_file.name} debe usar .site-footer--minimal"
         assert "site-footer--paper" in content, f"{html_file.name} debe usar .site-footer--paper"
-        assert "/logo-tight.png" in content, f"{html_file.name} debe usar /logo-tight.png"
+        assert "/logo-nav.png" in content, f"{html_file.name} debe usar /logo-nav.png"
         foot_start = content.rfind("<footer")
         assert foot_start != -1, f"{html_file.name} sin <footer>"
         foot_html = content[foot_start:]

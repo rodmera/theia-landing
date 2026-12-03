@@ -53,7 +53,7 @@ def test_all_pages_use_absolute_paths_and_canonical_markup(page_path):
     assert "<summary" not in nav_html
     assert "site-nav__trigger" not in nav_html, f"{file.name} no debe tener triggers de dropdown"
     assert "site-nav__popover" not in nav_html, f"{file.name} no debe tener megamenú"
-    assert "/logo-tight.png" in nav_html, f"{file.name} debe usar /logo-tight.png en navbar"
+    assert "/logo-nav.png" in nav_html, f"{file.name} debe usar /logo-nav.png en navbar"
     assert "site-nav__mobile-links" in nav_html, f"{file.name} debe tener enlaces móviles"
     assert "site-nav__demo" in nav_html, f"{file.name} debe tener botón .site-nav__demo"
 
