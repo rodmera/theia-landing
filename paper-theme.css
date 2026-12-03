@@ -32,6 +32,11 @@ body.theme-paper {
   --rule-dark: rgba(251, 249, 245, 0.18);
   --dark-text: #fbf9f5;
   --dark-muted: #94a3b8;
+  --chrome-bg: #0f172a;
+  --chrome-text: #f8fafc;
+  --chrome-sub: #cbd5e1;
+  --chrome-gold: #d4af37;
+  --chrome-gold-hover: #e5c158;
   --green: #15803d;
   --green-bright: #25D366;
 }
@@ -55,10 +60,10 @@ body.theme-paper .orb {
   display: none !important;
 }
 
-/* Navbar unificado oscuro sólido (#0f172a) con logo original /logo.png */
+/* Navbar unificado oscuro sólido (var(--chrome-bg)) con logo original /logo.png */
 nav.site-header.site-header--minimal.site-header--paper {
   padding: 0.5rem 1.15rem !important;
-  background: #0f172a !important;
+  background: var(--chrome-bg) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid var(--rule-dark) !important;
@@ -72,38 +77,38 @@ nav.site-header.site-header--minimal.site-header--paper .logo img {
 }
 
 nav.site-header.site-header--minimal.site-header--paper .menu-toggle span {
-  background: #f8fafc !important;
+  background: var(--chrome-text) !important;
 }
 
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__link {
-  color: #f8fafc !important;
+  color: var(--chrome-text) !important;
   font-weight: 500;
 }
 
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__link:hover,
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__link[aria-current="page"] {
-  color: #d4af37 !important;
+  color: var(--chrome-gold) !important;
 }
 
 nav.site-header.site-header--minimal.site-header--paper .logo:focus-visible,
 nav.site-header.site-header--minimal.site-header--paper .menu-toggle:focus-visible,
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__link:focus-visible,
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__demo:focus-visible {
-  outline: 2px solid #d4af37 !important;
+  outline: 2px solid var(--chrome-gold) !important;
   outline-offset: 2px;
 }
 
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__demo {
-  background: #d4af37 !important;
-  color: #0f172a !important;
+  background: var(--chrome-gold) !important;
+  color: var(--chrome-bg) !important;
   font-weight: 700 !important;
   border-radius: 8px !important;
   box-shadow: none !important;
 }
 
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__demo:hover {
-  background: #e5c158 !important;
-  color: #0f172a !important;
+  background: var(--chrome-gold-hover) !important;
+  color: var(--chrome-bg) !important;
 }
 
 @media (min-width: 961px) {
@@ -118,7 +123,7 @@ nav.site-header.site-header--minimal.site-header--paper .menu-toggle:focus-visib
 
 @media (max-width: 960px) {
   .nav-cta.site-nav.site-nav--minimal.site-nav--paper {
-    background: #0f172a !important;
+    background: var(--chrome-bg) !important;
     border-left: 1px solid var(--rule-dark) !important;
   }
 
@@ -127,10 +132,10 @@ nav.site-header.site-header--minimal.site-header--paper .menu-toggle:focus-visib
   }
 }
 
-/* Footer unificado oscuro sólido (#0f172a) con logo original /logo.png */
+/* Footer unificado oscuro sólido (var(--chrome-bg)) con logo original /logo.png */
 footer.site-footer.site-footer--minimal.site-footer--paper {
-  background: #0f172a !important;
-  color: #f8fafc !important;
+  background: var(--chrome-bg) !important;
+  color: var(--chrome-text) !important;
   border-top: 1px solid var(--rule-dark) !important;
   padding: 2rem 1.25rem 3rem !important;
 }
@@ -148,28 +153,28 @@ footer.site-footer--paper .footer-col--brand .logo img {
 
 footer.site-footer--paper .footer-col--brand p,
 footer.site-footer--paper .footer-copy {
-  color: #cbd5e1 !important;
+  color: var(--chrome-sub) !important;
 }
 
 footer.site-footer--paper .footer-col h4 {
-  color: #f8fafc !important;
+  color: var(--chrome-text) !important;
 }
 
 footer.site-footer--paper .footer-col a,
 footer.site-footer--paper .footer-legal-links a {
-  color: #cbd5e1 !important;
+  color: var(--chrome-sub) !important;
   min-height: 36px;
 }
 
 footer.site-footer--paper .footer-col a:hover,
 footer.site-footer--paper .footer-legal-links a:hover {
-  color: #d4af37 !important;
+  color: var(--chrome-gold) !important;
 }
 
 footer.site-footer--paper .logo:focus-visible,
 footer.site-footer--paper .footer-col a:focus-visible,
 footer.site-footer--paper .footer-legal-links a:focus-visible {
-  outline: 2px solid #d4af37 !important;
+  outline: 2px solid var(--chrome-gold) !important;
   outline-offset: 2px;
 }
 

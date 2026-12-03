@@ -3,7 +3,7 @@
 Verifica:
 1. 3 enlaces directos: Servicios (/servicios), Precios (/precios), Nosotros (/nosotros) + CTA único Agenda una demo.
 2. Carga de /site-nav.css y /site-nav.js en las 35 páginas.
-3. Markup minimalista papel cálido (.site-header--minimal.site-header--paper, /logo.png).
+3. Markup minimalista oscuro (#0f172a) (.site-header--minimal.site-header--paper, /logo.png).
 4. QA con Playwright en desktop y mobile drawer.
 """
 from pathlib import Path

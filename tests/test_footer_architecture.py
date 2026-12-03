@@ -48,7 +48,7 @@ def test_all_pages_link_site_footer_css():
 
 
 def test_minimal_pages_have_3_column_footer_without_linkedin():
-    """Las 35 páginas usan footer minimalista papel cálido: 3 columnas, /logo.png, sin LinkedIn, con /privacidad, /terminos.html y /confianza."""
+    """Las 35 páginas usan footer minimalista oscuro (#0f172a): 3 columnas, /logo.png, sin LinkedIn, con /privacidad, /terminos.html y /confianza."""
     for html_file in HTML_FILES_WITH_FOOTER:
         content = html_file.read_text(encoding="utf-8")
         assert "site-footer--minimal" in content, f"{html_file.name} debe usar .site-footer--minimal"

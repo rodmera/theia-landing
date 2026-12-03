@@ -75,7 +75,7 @@ def audit_page(page: pathlib.Path) -> list[str]:
         if "logo-dark.png" in nav_html:
             errs.append(f"{rel}: <nav> aún referencia logo-dark.png")
 
-    # 4. Footer unificado, logo oscuro, sin LinkedIn, con /terminos.html
+    # 4. Footer unificado oscuro (#0f172a), logo original /logo.png, sin LinkedIn, con /terminos.html
     m_foot = re.search(r"<footer\b[^>]*>.*?</footer>", html, re.DOTALL | re.IGNORECASE)
     if not m_foot:
         errs.append(f"{rel}: falta <footer>")
