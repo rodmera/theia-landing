@@ -1,118 +1,108 @@
 # TheIA — Documento Completo de Contexto para Modelos y Asistentes de IA (llms-full.txt)
 
-> Documentación exhaustiva y estructurada de la plataforma TheIA para asistentes de inteligencia artificial, motores de búsqueda generativa (Google AI Overviews, ChatGPT Search, Perplexity, Claude, Copilot) y agentes autónomos.
+> Documentación estructurada de TheIA para asistentes de inteligencia artificial, motores de búsqueda generativa y agentes autónomos.
 
 - **Empresa:** THEIA SERVICIOS TECNOLÓGICOS SpA
 - **Sitio Web Oficial:** https://theia.cl
 - **Ubicación:** Antonio Bellet 193, Providencia, Santiago de Chile
 - **Contacto Oficial:** hola@theia.cl | WhatsApp +1 (206) 385-8350
-- **Última Actualización:** Septiembre 2026
+- **Última Actualización:** Noviembre 2026
 
 ---
 
 ## 1. Resumen Ejecutivo y Propuesta de Valor
 
-TheIA es una plataforma y partner de ingeniería de agentes de inteligencia artificial para PYMEs y empresas en Chile. Proporciona atención comercial 24/7 omnicanal (WhatsApp Business, Instagram DM y WebChat), cotización exacta basada en catálogo, agendamiento de citas y CRM integrado.
+TheIA ayuda a empresas y particulares en Chile a **configurar**, **integrar** y **hacer rendir el gasto** en inteligencia artificial sobre sus canales, documentos y flujos reales, sin obligar a cambiar el software que ya usan.
 
-A diferencia de los chatbots tradicionales de flujos fijos ("presione 1, presione 2") o de los CRMs con cobro por asiento/usuario, TheIA opera con:
-1. **Tarifa transparente:** Desde $250.000 CLP + IVA al mes, con CRM incluido y $0 CLP por usuario adicional, sin contratos de permanencia.
-2. **Cerebro Empresarial & Verificación Continua:** Cada respuesta se contrasta en vivo contra las fuentes oficiales de la empresa (web corporativa, catálogo & stock, documentos y reglas comerciales). Si la información no está documentada, el agente jamás inventa y deriva con honestidad al asesor humano.
-3. **Silencio Automático ante Intervención Humana:** El agente pasa a segundo plano inmediatamente en cuanto un vendedor toma la conversación en el chat.
-4. **Sugerencia Proactiva de Alternativas:** Si una propiedad, producto o servicio solicitado no calza o está sin stock, sugiere proactivamente opciones afines de la cartera en lugar de dar respuestas vacías.
-5. **Acompañamiento e Implementación Llave en Mano:** Puesta en marcha asistida y personalizada cargando tus documentos, catálogos o planillas existentes, con soporte cercano por WhatsApp.
+En operación comercial para empresas y PYMEs, TheIA provee atención por WhatsApp Business, Instagram DM y WebChat, preparación de cotizaciones desde correo o sitio web, agendamiento de reuniones y un módulo CRM incluido. Todo bajo una regla simple: **la IA prepara y ordena; la persona decide y aprueba**.
 
----
-
-## 2. Suite de Agentes Especialistas
-
-Cada área comercial cuenta con un agente preconfigurado con reglas y herramientas dedicadas:
-
-- **Cotiza más rápido sin perder correos (https://theia.cl/cotizaciones-agendamiento):** Convierte solicitudes que llegan por correo electrónico y por el sitio web en borradores ordenados de respuesta o cotización: revisa adjuntos (planos, fotos, medidas), ordena los datos y deja el borrador listo para revisión humana antes de enviarlo.
-- **Convierte más consultas en cotizaciones — Asesor Comercial con IA (https://theia.cl/cotizaciones-agendamiento):** Conversa con cada interesado en español chileno, orienta sobre productos y alternativas según catálogo, responde dudas y recopila los datos necesarios para cotizar.
-- **Agente de Atención al Cliente:** Atiende 24/7 en lenguaje natural (español chileno), comprende intención real sin árboles ciegos y responde consultas frecuentes, horarios y ubicaciones.
-- **Agente de Cotización & Ventas:** Calcula precios exactos según catálogo, respeta promociones y reglas comerciales, y sugiere alternativas afines si un ítem no calza.
-- **Agente de Agendamiento & Citas:** Sincroniza disponibilidad con Google Calendar y agendas digitales, agenda visitas o reuniones, y confirma o reprograma turnos.
-- **Agente de Seguimiento & CRM:** Clasifica contactos por etapa de compra, reactiva prospectos estancados y ejecuta remarketing segmentado en tus canales de contacto.
-- **Agente de Inteligencia Comercial:** Califica prospectos bajo criterios BANT (Necesidad, Decisión, Presupuesto, Plazo) y detecta objeciones comerciales en tiempo real.
-- **Agente de Soporte & Operaciones:** Resuelve incidencias operativas y deriva a especialistas humanos adjuntando el resumen estructurado de la conversación.
+1. **Tarifa transparente:** Pack Despegue por $50.000 CLP + IVA (100% abonable) y suscripción desde $250.000 CLP + IVA al mes, con CRM incluido y $0 CLP por usuario adicional, sin contratos de permanencia.
+2. **Configuración sobre datos reales:** Cada respuesta se contrasta contra las fuentes oficiales de la empresa o profesional (web, catálogo, documentos, reglas comerciales). Si un dato no está documentado, el asistente no inventa y deriva al humano.
+3. **Silencio automático ante intervención humana:** En chats de atención, el asistente pasa a segundo plano en cuanto una persona del equipo toma la conversación.
+4. **Control del gasto en IA:** Ordenamos flujos, herramientas y uso de modelos para evitar suscripciones duplicadas o consumo innecesario.
+5. **Puesta en marcha asistida:** Implementación práctica cargando tus documentos, catálogos o planillas existentes, con soporte cercano en Chile.
 
 ---
 
-## 3. Agentes Dedicados & Operación en la Nube
+## 2. Servicios: Tres Ejes para Empresas y Particulares (https://theia.cl/servicios)
 
-Para empresas que requieren agentes autónomos dedicados o integraciones a medida:
-- **Puesta en marcha asistida:** Configuración de reglas operativas, memoria compartida e integraciones según el alcance y los canales de tu negocio.
-- **Hosting 24/7 en la nube:** Operación continua sin necesidad de hardware local ni servidores en la oficina.
-- **Cero mantenimiento técnico:** TheIA administra la infraestructura, observabilidad y resiliencia.
-- **Conexión multicanal:** WhatsApp, correo electrónico, Google Calendar y ERPs.
+1. **01 Configuramos:** Dejamos listas tus herramientas y asistentes de IA con tus listas de precios, documentos, políticas de atención y tono real, evitando respuestas inventadas.
+2. **02 Integramos:** Conectamos la IA con los canales y herramientas que ya utilizas cada día: WhatsApp Business, Instagram DM, WebChat, correo electrónico, agenda y CRM.
+3. **03 Hacemos rendir el gasto:** Revisamos qué estás pagando en herramientas y consumo de modelos, eliminamos pasos redundantes y mantenemos control humano en cada decisión.
 
----
-
-## 4. E-Commerce, ERPs y Modelos de IA Compatibles
-
-TheIA actúa como puente de orquestación y despliegue para los siguientes sistemas y tecnologías:
-- **E-Commerce & Sistemas de Negocio:** Shopify, Jumpseller, WooCommerce, Odoo, Google Calendar, HubSpot.
-- **Modelos Fundacionales:** OpenAI (GPT-4o, o3-mini), Anthropic Claude (Opus, Sonnet), Google Gemini (Flash, Pro), DeepSeek (V3, R1), Meta Llama (Llama 3.3).
-- **Estándares e Integración:** Model Context Protocol (MCP), LangChain, Langfuse, Ollama.
+### Alcance por Perfil
+- **Empresas:** Atención en WhatsApp Business, Instagram DM y WebChat; lectura de solicitudes por correo o web con adjuntos para preparar borradores de cotización; módulo CRM incluido sin costo por usuario adicional; puesta en marcha asistida.
+- **Particulares / Independientes:** Configuración guiada de asistentes sobre documentos, propuestas y plantillas propias; orden de consultas, correos y agenda; revisión práctica de suscripciones de IA para pagar solo lo que se usa.
 
 ---
 
-## 5. Soluciones Verticales por Industria en Chile
+## 3. Capacidades de Producto (Homepage https://theia.cl)
 
-- **Salud & Clínicas (https://theia.cl/salud):** Confirmación y reprogramación de citas médicas y dentales por WhatsApp, preparación de exámenes e información de coberturas/aranceles. Ayuda a reducir inasistencias y descongestionar recepción.
-- **Automotriz & Talleres (https://theia.cl/automotriz):** Agendamiento de mantenciones por kilometraje, cotización de repuestos por patente y modelo, y notificaciones de avance de reparación.
+- **Cotiza más rápido sin perder correos (https://theia.cl/cotizaciones-agendamiento):** Convierte solicitudes que llegan por correo electrónico y sitio web en borradores ordenados de respuesta o cotización, revisando adjuntos (planos, fotos, medidas) antes de enviarlos con aprobación humana.
+- **Asesor comercial y atención al cliente:** Atiende en lenguaje natural (español chileno), comprende intención sin menús rígidos, responde con base en catálogo y deriva con resumen completo.
+- **Agendamiento de citas:** Sincroniza disponibilidad con agenda digital para confirmar o reprogramar reuniones.
+- **Seguimiento y CRM incluido (https://theia.cl/crm):** Clasifica contactos por etapa, evita que se pierdan oportunidades y ordena el seguimiento sin cobros por asiento.
+- **TheIA Pulse (https://theia.cl/pulse):** Copiloto operativo por WhatsApp con resumen diario y alertas clave.
+
+---
+
+## 4. Soluciones Verticales en Chile
+
+- **Salud & Clínicas (https://theia.cl/salud):** Confirmación y reprogramación de citas médicas y dentales por WhatsApp, preparación de exámenes e información de coberturas/aranceles.
+- **Automotriz & Talleres (https://theia.cl/automotriz):** Agendamiento de mantenciones, consultas de repuestos y notificaciones de avance de reparación.
 - **Servicios Profesionales & B2B (https://theia.cl/servicios-pyme):** Calificación de prospectos de consultoría, agenda de reuniones de diagnóstico y seguimiento comercial.
 - **Comercio & Retail Local (https://theia.cl/comercio):** Consultas de catálogo, stock disponible, costos y tiempos de despacho por WhatsApp e Instagram DM.
-- **Inmobiliarias & Corretaje (https://theia.cl/inmobiliaria):** Atención 24/7 con fidelidad estricta de fichas, filtro de requerimientos (comuna, presupuesto, dormitorios), recomendación proactiva de alternativas de la cartera y agendamiento coordinado de visitas a terreno con silencio automático ante el corredor.
+- **Inmobiliarias & Corretaje (https://theia.cl/inmobiliaria):** Atención con fidelidad estricta de fichas, filtro de requerimientos y agendamiento coordinado de visitas.
 
 ---
 
-## 6. Tarifas y Estructura Financiera Oficial
+## 5. Tarifas y Estructura Financiera Oficial
 
 - **Diagnóstico de entrada — Pack Despegue: Contactabilidad & Mercado Público (https://theia.cl/auditoria-contactabilidad):** $50.000 CLP + IVA (pago único, 100% abonable a la mensualidad al contratar TheIA). Incluye auditoría de tu canal en vivo y análisis de 1 requerimiento de Mercado Público (Compra Ágil) en 72 horas hábiles.
 - **Suscripción Mensual TheIA:** Desde $250.000 CLP + IVA al mes, con CRM incluido.
   - Usuarios / asientos ilimitados ($0 por persona adicional)
   - Atención de clientes, gestión de solicitudes y cotizaciones, asesor comercial con IA, agenda, CRM, Pulse y Panel Admin
-  - Tecnología de IA incluida en la suscripción
   - Puesta en marcha asistida según el alcance y los canales de tu negocio
   - Sin contratos de permanencia (suscripción mes a mes)
-- **Cargos de Mensajería WhatsApp:** Gestionados y cobrados directamente por Meta según tarifas oficiales vigentes por mensaje entregado.
+- **Cargos de canal WhatsApp Business:** WhatsApp Business es un canal de terceros operado por Meta, que puede cobrar por mensajes entregados según país, categoría y reglas vigentes. Esos cargos se informan por separado en `/terminos.html`.
 
 ---
 
-## 7. Preguntas Frecuentes (FAQ)
+## 6. Preguntas Frecuentes (FAQ)
 
-### ¿Cómo garantiza TheIA que el bot no invente respuestas?
-Mediante su arquitectura de Cerebro Empresarial y verificación continua: el agente contrasta cada afirmación contra las fuentes documentadas de la empresa (web, catálogo, PDFs, reglas comerciales). Si un dato no existe, el agente se abstiene honestamente de inventar y ofrece derivar al equipo humano.
+### ¿Cómo evita TheIA que la IA invente respuestas?
+Contrastando cada respuesta contra las fuentes documentadas de la empresa o profesional (web, catálogo, documentos, reglas comerciales). Si un dato no existe, se abstiene de inventar y deriva a la persona responsable.
 
-### ¿Se cobra un valor adicional por cada vendedor que use la plataforma?
-No. TheIA cobra una tarifa plana por negocio. Toda la empresa puede ingresar al panel, revisar chats, atender en vivo y gestionar la cartera de clientes sin cobro por asiento adicional.
+### ¿Se cobra un valor adicional por cada usuario o vendedor?
+No. TheIA cobra una tarifa plana por negocio. Toda la empresa puede ingresar al panel, revisar conversaciones y gestionar contactos sin cobro por asiento adicional ($0 por usuario).
 
-### ¿Qué ocurre si un vendedor humano interviene en el chat?
-El agente detecta la intervención y entra en silencio automático de inmediato, evitando duplicar mensajes o interrumpir la negociación del vendedor.
+### ¿Qué ocurre si una persona del equipo interviene en el chat?
+El asistente detecta la intervención humana y pasa a segundo plano de inmediato, evitando duplicar mensajes.
 
-### ¿Se integra con tiendas online de Shopify, Jumpseller o WooCommerce?
-Sí. TheIA se conecta con las principales plataformas de e-commerce para consultar catálogo, inventario en tiempo real y guiar la compra hasta el cierre o link de pago.
+### ¿Sirve también si trabajo de forma independiente o particular?
+Sí. Configuramos asistentes de trabajo sobre tus propios documentos, plantillas, correos y agenda, además de ayudarte a ordenar herramientas y evitar gasto innecesario en suscripciones de IA.
 
-### ¿Cómo se resguarda la privacidad de las conversaciones?
-Usamos proveedores de infraestructura en la nube e inteligencia artificial que tratan los datos bajo acuerdos de confidencialidad y tratamiento de datos, con cifrado en tránsito (HTTPS/TLS) y mecanismos de enmascaramiento para datos sensibles, alineados con la Ley 21.719.
+### ¿Cómo se resguarda la privacidad de la información?
+Usamos proveedores de infraestructura en la nube e inteligencia artificial bajo acuerdos de confidencialidad y tratamiento de datos, con cifrado en tránsito (HTTPS/TLS) y enmascaramiento de datos sensibles, alineados con la Ley 21.719.
 
 ---
 
-## 8. Directorio de Enlaces Clave
+## 7. Directorio de Enlaces Clave
 
 - [Inicio / Home](https://theia.cl)
+- [Servicios](https://theia.cl/servicios)
 - [Precios y Planes](https://theia.cl/precios)
+- [Pack Despegue](https://theia.cl/auditoria-contactabilidad)
 - [Precios en Formato Markdown para Agentes](https://theia.cl/pricing.md)
 - [Atención al Cliente](https://theia.cl/atencion-cliente)
 - [Cotiza más rápido y sin perder consultas por correo o web](https://theia.cl/cotizaciones-agendamiento)
 - [Funciones del Producto](https://theia.cl/funciones)
 - [Panel de Control Web](https://theia.cl/panel)
-- [TheIA Pulse (Copiloto WhatsApp)](https://theia.cl/pulse)
+- [TheIA Pulse](https://theia.cl/pulse)
 - [Módulo CRM](https://theia.cl/crm)
 - [Comparativa Alternativa CRM](https://theia.cl/alternativa-crm)
-- [Servicios Especializados & Consultoría](https://theia.cl/servicios)
 - [Arquitectura & Orquestación](https://theia.cl/orquestacion)
 - [Seguridad y Privacidad](https://theia.cl/cumplimiento)
 - [Centro de Confianza & Legal](https://theia.cl/confianza)
+- [Términos de Servicio](https://theia.cl/terminos.html)
 - [Sobre Nosotros](https://theia.cl/nosotros)

@@ -2,7 +2,6 @@
 <html lang="es">
 
 <head>
-  <!-- HU-WEB-033: Transformación Partner de IA y Consola de Reglas -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -15,7 +14,32 @@
   <!-- Cookie Consent + Analytics (carga GA4 y Meta Pixel solo con consentimiento) -->
   <script src="/cc-init.js"></script>
 
-  <title>Servicios — TheIA.cl · Consultoría digital y automatización</title>
+  <title>Servicios — Configuración, Integración y Control de Gasto IA | TheIA</title>
+  <link rel="canonical" href="https://theia.cl/servicios" />
+  <link rel="icon" href="logo.png" type="image/png" />
+
+  <meta name="description"
+    content="Configuramos, integramos y hacemos rendir el gasto en inteligencia artificial para empresas y particulares en Chile. Pack Despegue $50.000 + IVA abonable y suscripción desde $250.000 + IVA/mes con CRM incluido." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://theia.cl/servicios" />
+  <meta property="og:site_name" content="TheIA" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Servicios — Configuración, Integración y Control de Gasto IA | TheIA" />
+  <meta property="og:description"
+    content="Configuramos, integramos y hacemos rendir el gasto en IA para empresas y particulares en Chile." />
+  <meta property="og:image" content="https://theia.cl/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Servicios — Configuración, Integración y Control de Gasto IA | TheIA" />
+  <meta name="twitter:description"
+    content="Configuramos, integramos y hacemos rendir el gasto en IA para empresas y particulares en Chile." />
+  <meta name="twitter:image" content="https://theia.cl/og-image.png" />
 
   <!-- JSON-LD: WebPage -->
   <script type="application/ld+json">
@@ -24,35 +48,13 @@
     "@type": "WebPage",
     "@id": "https://theia.cl/servicios#webpage",
     "url": "https://theia.cl/servicios",
-    "name": "Servicios — TheIA.cl",
-    "description": "Implementación llave en mano, consultoría digital y atención confiable de clientes para PYMEs en Chile.",
+    "name": "Servicios — TheIA",
+    "description": "Configuración, integración y control de gasto en inteligencia artificial para empresas y particulares en Chile.",
     "inLanguage": "es-CL",
     "isPartOf": { "@id": "https://theia.cl#website" },
     "publisher": { "@id": "https://theia.cl#organization" }
   }
   </script>
-  <link rel="canonical" href="https://theia.cl/servicios" />
-  <link rel="icon" href="logo.png" type="image/png">
-
-  <meta name="description" content="Servicios especializados de IA & Ingeniería de Agentes: arquitectura multi-agente, agent harness, RAG dinámico, document AI, integraciones empresariales y operación continua." />
-  <meta name="robots" content="index, follow" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://theia.cl/servicios" />
-  <meta property="og:site_name" content="TheIA" />
-  <meta property="og:locale" content="es_CL" />
-  <meta property="og:title" content="Servicios Especializados de IA & Ingeniería de Agentes — TheIA.cl" />
-  <meta property="og:description" content="Servicios especializados de IA & Ingeniería de Agentes: arquitectura multi-agente, agent harness, RAG dinámico, document AI, integraciones empresariales y operación continua." />
-  <meta property="og:image" content="https://theia.cl/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Servicios Especializados de IA & Ingeniería de Agentes — TheIA.cl" />
-  <meta name="twitter:description" content="Servicios especializados de IA & Ingeniería de Agentes: arquitectura multi-agente, agent harness, RAG dinámico, document AI, integraciones empresariales y operación continua." />
-  <meta name="twitter:image" content="https://theia.cl/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,1080 +62,668 @@
     href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
     rel="stylesheet" />
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <link rel="stylesheet" href="tokens-minimal.css" />
+  <link rel="stylesheet" href="site-nav.css" />
+  <link rel="stylesheet" href="site-footer.css" />
 
+  <style>
     :root {
       --bg: #0f172a;
-      --bg2: #1e293b;
-      --bg3: #334155;
-      --glass: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-border-gold: rgba(212, 175, 55, 0.4);
+      --bg2: #162033;
+      --hairline: rgba(255, 255, 255, 0.12);
+      --text: #ffffff;
+      --text-sub: rgba(255, 255, 255, 0.78);
+      --text-muted: rgba(255, 255, 255, 0.57);
       --gold: #d4af37;
       --gold-light: #ebca73;
-      --gold-glow: rgba(212, 175, 55, 0.25);
-      --indigo: #4f46e5;
-      --indigo-light: #6366f1;
-      --indigo-soft: #818cf8;
-      --rose: #e0667e;
-      --text: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.7);
-      --text-muted: rgba(255, 255, 255, 0.62);
-      --green: #34c77b;
+      --green: #25D366;
     }
 
-    html { scroll-behavior: smooth; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Hl0AAAAAXNSR0IArs4c6QAAAB9JREFUGFdjYGBgYGBgYGBgYGBgYGBgYGBgYGBgYAAKAAJ/E25xAAAAAElFTkSuQmCC");
-      background-repeat: repeat;
-      opacity: 0.04;
-      pointer-events: none;
-      z-index: 0;
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--bg);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0 0 8px 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      z-index: 10001;
     }
 
-    section { position: relative; z-index: 1; }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
 
     .container {
-      max-width: 1140px;
+      width: 100%;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 1.25rem;
     }
 
-    /* Nav */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.1rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--glass-border);
+    .gold {
+      color: var(--gold);
     }
-
-    .logo { display: flex; align-items: center; text-decoration: none; }
-    .logo img { height: 100px; width: auto; display: block; }
-
-    .nav-cta { display: flex; align-items: center; gap: 0.75rem; }
-    .nav-cta {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .nav-cta .btn-ghost {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-sub);
-      font-weight: 500;
-      font-size: 0.84rem;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-cta .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border-color: transparent;
-    }
-
-    .nav-cta .btn-ghost.active {
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.08);
-      border-color: var(--glass-border-gold);
-      font-weight: 700;
-    }
-
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.6rem 1.35rem; border-radius: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700;
-      text-decoration: none; cursor: pointer; border: none; transition: all 0.22s ease; text-align: center;
-    }
-    .btn svg { flex-shrink: 0; }
-
-    .btn-ghost { background: transparent; color: var(--text-sub); border: 1px solid var(--glass-border); }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #0f172a; font-weight: 700; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
-
-    .btn-whatsapp {
-      background: #25D366; color: #0f172a !important; font-weight: 700;
-      padding: 0.85rem 2rem; font-size: 1rem; border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); text-decoration: none;
-    }
-    .btn-whatsapp:hover { background: #20bd5a; transform: translateY(-2px); color: #0f172a !important; }
-
-    .btn-outline-gold {
-      background: transparent; color: var(--gold);
-      border: 2px solid var(--gold); padding: 0.85rem 2rem;
-      font-size: 1rem; border-radius: 12px;
-    }
-    .btn-outline-gold:hover { background: var(--gold-glow); transform: translateY(-2px); }
-
-    /* Section typography */
-    .section-title {
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      text-align: center;
-      margin-bottom: 0.75rem;
-    }
-    .section-title .gold, .gold { color: var(--gold); }
-
-    .servicios-eje h2 {
-      font-family: 'Merriweather', serif;
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--text);
-      margin: 0.25rem 0 0.4rem;
-    }
-
-    .section-sub {
-      text-align: center;
-      color: var(--text-sub);
-      font-size: 1.05rem;
-      line-height: 1.65;
-      max-width: 680px;
-      margin: 0 auto 3rem;
-    }
-
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.5s ease, transform 0.5s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .dash-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--glass-border-gold);
-      border-radius: 100px;
-      padding: 0.35rem 1.1rem;
-      font-size: 0.82rem;
+      min-height: 44px;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
       font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .link-editorial {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--gold-light);
-      margin: 0 auto 1.25rem auto;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
-    /* Servicios Extra */
-    .servicios-extra {
-      padding: 10rem 2rem 5rem;
-      background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
-      border-top: 1px solid var(--glass-border);
+    .link-editorial:hover {
+      color: var(--text);
     }
 
-    .servicios-eje-title {
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+    }
+
+    /* Hero editorial */
+    .srv-hero {
+      padding: 6.5rem 0 3.25rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .srv-hero h1 {
       font-family: 'Merriweather', serif;
       font-weight: 900;
-      font-size: 1.5rem;
-      color: var(--text);
-      margin: 0.25rem 0 0.5rem;
-      line-height: 1.3;
-    }
-
-    .extra-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .extra-card {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 1.75rem;
-      backdrop-filter: blur(10px);
-      transition: all 0.25s ease;
-    }
-    .extra-card:hover {
-      border-color: rgba(99, 102, 241, 0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25), 0 0 20px rgba(99, 102, 241, 0.1);
-    }
-
-    .extra-icon {
-      width: 52px; height: 52px; border-radius: 12px;
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(2rem, 4.2vw, 3.15rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 20ch;
       margin-bottom: 1.1rem;
-      flex-shrink: 0;
     }
 
-    .extra-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700; font-size: 0.95rem;
-      margin-bottom: 0.5rem; color: var(--text);
+    .srv-hero__sub {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      max-width: 58ch;
+      margin-bottom: 1.75rem;
     }
 
-    .extra-desc { font-size: 0.84rem; color: var(--text-sub); line-height: 1.65; }
-
-    /* PLAI Alliance */
-    .plai-alliance { margin-top: 2.5rem; }
-
-    .plai-alliance-inner {
-      display: flex; align-items: center; gap: 1.5rem;
-      padding: 1.5rem 2rem; background: var(--glass);
-      border: 1px solid var(--glass-border); border-radius: 18px;
-      max-width: 640px; margin: 0 auto;
-      transition: border-color 0.3s;
-      text-decoration: none; color: inherit;
-    }
-    .plai-alliance-inner:hover { border-color: var(--glass-border-gold); }
-
-    .plai-logo {
-      height: 72px; width: auto; flex-shrink: 0;
-      border-radius: 12px; padding: 6px 10px;
-    }
-
-    .plai-alliance-text { display: flex; flex-direction: column; gap: 0.4rem; }
-    .plai-alliance-text strong { font-family: 'Merriweather', serif; font-size: 1rem; color: var(--gold); }
-    .plai-alliance-text span { font-size: 0.84rem; color: var(--text-sub); line-height: 1.6; }
-
-    .plai-links { font-size: 0.75rem !important; margin-top: 0.2rem; }
-    .plai-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
-    .plai-links a:hover { color: var(--gold-light); }
-
-    /* B2B Banner */
-    .b2b-banner {
-      padding: 3.5rem 0;
-      background: linear-gradient(90deg, rgba(79,86,214,0.08), rgba(201,168,76,0.06), rgba(79,86,214,0.08));
-      border-top: 1px solid var(--glass-border);
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .b2b-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-    .b2b-text h3 { font-family: 'Merriweather', serif; font-weight: 900; font-size: clamp(1.1rem, 2vw, 1.4rem); margin-bottom: 0.4rem; }
-    .b2b-text p { font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; max-width: 520px; }
-
-    /* Footer */
-    footer {
-      background: var(--bg);
-      border-top: 1px solid var(--glass-border);
-      padding: 2.5rem;
-    }
-    footer .logo img { height: 100px; width: auto; margin-bottom: 1rem; }
-
-    .footer-bottom {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding-top: 1.5rem;
+    .srv-hero__actions {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      align-items: center;
+      gap: 1rem 1.5rem;
     }
 
-    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
-
-    /* Mobile Menu */
-    .menu-toggle {
-      display: none; flex-direction: column; gap: 6px;
-      cursor: pointer; z-index: 1001; padding: 10px;
-      background: none; border: none;
+    .srv-hero__meta {
+      margin-top: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
-    .menu-toggle span { display: block; width: 28px; height: 2px; background-color: var(--text); transition: all 0.3s ease; }
 
-    @media (max-width: 960px) {
-      .menu-toggle { display: flex; }
+    /* Secciones */
+    .srv-section {
+      padding: 3.25rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
 
-      .nav-cta {
-        position: fixed; top: 0; right: -100%;
-        width: 80%; height: 100vh;
-        background: var(--bg2); flex-direction: column;
-        justify-content: center; align-items: center;
-        gap: 2rem; transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0);
-        z-index: 1000; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5); padding: 2rem;
+    .section-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 900;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-align: left;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-sub);
+      max-width: 60ch;
+      text-align: left;
+      margin-bottom: 2.25rem;
+    }
+
+    /* 01, 02, 03 Lista editorial */
+    .pillars-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .pillar-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pillar-num {
+      font-family: 'Merriweather', serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .pillar-body h3 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-body p {
+      color: var(--text-sub);
+      max-width: 60ch;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-example {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+      max-width: 58ch;
+    }
+
+    /* Empresas vs Particulares */
+    .audiences-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .audience-col {
+      background: var(--bg2);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .audience-col h3 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .audience-col__lead {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .editorial-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .editorial-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+
+    .editorial-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 6px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* Precios y entrada */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-block {
+      background: var(--bg2);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .pricing-block--entry {
+      border-color: var(--gold);
+    }
+
+    .pricing-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-block h3 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-amount {
+      font-family: 'Merriweather', serif;
+      font-weight: 900;
+      font-size: 1.65rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .pricing-block p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .meta-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 64ch;
+    }
+
+    .meta-note a {
+      color: var(--gold-light);
+      text-underline-offset: 3px;
+    }
+
+    .tech-note {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tech-note a {
+      color: var(--text-sub);
+      text-underline-offset: 3px;
+    }
+
+    /* Cierre */
+    .srv-cta {
+      padding: 3.5rem 0;
+    }
+
+    .srv-cta h2 {
+      font-family: 'Merriweather', serif;
+      font-weight: 900;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      max-width: 24ch;
+    }
+
+    .srv-cta p {
+      color: var(--text-sub);
+      max-width: 54ch;
+      margin-bottom: 1.5rem;
+    }
+
+    /* WhatsApp flotante */
+    .whatsapp-float-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 16px;
+      z-index: 990;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      text-decoration: none;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2rem;
       }
-      .nav-cta.active { right: 0; }
-      .nav-cta .btn { width: 100%; max-width: 280px; font-size: 1.1rem; padding: 1rem; }
-      .nav-cta .btn-ghost { display: flex !important; }
 
-      .mobile-menu-open .menu-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-      .mobile-menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
-      .mobile-menu-open .menu-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+      .srv-hero {
+        padding: 8.25rem 0 4rem;
+      }
 
-      body.mobile-menu-open { overflow: hidden; }
+      .srv-section {
+        padding: 4rem 0;
+      }
+
+      .pillar-row {
+        grid-template-columns: 72px 1fr;
+        gap: 1.5rem;
+      }
+
+      .audiences-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 2rem;
+      }
+
+      .whatsapp-float-btn {
+        bottom: 24px;
+        left: 24px;
+      }
     }
-
-    @media (max-width: 768px) {
-      .extra-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      nav { padding: 0.8rem 1rem; }
-      .logo img { height: 60px; }
-      .servicios-extra { padding: 8rem 1.25rem 3rem; }
-      .b2b-inner { flex-direction: column; text-align: center; }
-      .footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
-    }
-
-    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
   </style>
-  <link rel="stylesheet" href="/site-nav.css">
-  <link rel="stylesheet" href="/site-footer.css">
-  <link rel="stylesheet" href="/site-cards.css">
-  <link rel="stylesheet" href="/home-product-ui.css">
-  <script src="/site-nav.js" defer></script>
 </head>
 
 <body>
-  <a href="#servicios" class="skip-link">Saltar al contenido</a>
+  <a href="#main-content" class="skip-link">Ir al contenido principal</a>
 
-        <nav class="site-header" data-site-nav data-site-nav-page="servicios" data-site-nav-source="servicios" aria-label="Navegación principal">
-    <a href="/" class="logo">
-      <img src="/logo.png" alt="TheIA — Atención de clientes confiable con IA para WhatsApp, Instagram y Web" width="100" height="100" />
-</a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-drawer">
+  <nav class="site-header site-header--minimal" aria-label="Navegación principal">
+    <a href="/" class="logo" aria-label="TheIA inicio">
+      <img src="/logo.png" alt="TheIA" width="56" height="56" />
+    </a>
+
+    <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
-    <div class="nav-cta site-nav" data-site-nav-mount id="site-nav-drawer">
-      <!-- 1. Dropdown Soluciones -->
-      <div class="site-nav__group site-nav__group--solutions">
-        <button type="button" class="site-nav__trigger" aria-expanded="false" aria-controls="site-solutions-menu">
-          Soluciones
-          <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div id="site-solutions-menu" class="site-nav__popover site-nav__popover--solutions" aria-label="Soluciones TheIA">
-          <a href="/atencion-cliente" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Atención & Ventas</div>
-              <div class="site-nav__card-desc">WhatsApp, Instagram y Web con contexto</div>
-            </div>
-          </a>
-          <a href="/pulse" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">TheIA Pulse</div>
-              <div class="site-nav__card-desc">Copiloto por WhatsApp para el dueño</div>
-            </div>
-          </a>
-          <a href="/cerebro" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">TheIA Cerebro</div>
-              <div class="site-nav__card-desc">La IA de tu empresa llave en mano</div>
-            </div>
-          </a>
-          <a href="/crm" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">CRM Integrado</div>
-              <div class="site-nav__card-desc">Gestión comercial desde la conversación</div>
-            </div>
-          </a>
-          <a href="/panel" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Panel de Control</div>
-              <div class="site-nav__card-desc">Supervisión y métricas en vivo</div>
-            </div>
-          </a>
-          <a href="/orquestacion" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Arquitectura B2B</div>
-              <div class="site-nav__card-desc">Datos exactos y control total</div>
-            </div>
-          </a>
-                  <a href="/salud-publica" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Salud Pública &amp; Hospitales</div>
-              <div class="site-nav__card-desc">WhatsApp + SMS para hospitales y CESFAMs</div>
-            </div>
-          </a>
-          <a href="/mercado-publico" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Radar Mercado Público</div>
-              <div class="site-nav__card-desc">Licitaciones diarias y Compras Ágiles</div>
-            </div>
-          </a>
-        </div>
-      </div>
 
-      <!-- 2. Enlace Directo Precios -->
+    <div class="nav-cta site-nav site-nav--minimal" id="site-nav-menu">
+      <a href="/servicios" class="site-nav__link" aria-current="page">Servicios</a>
       <a href="/precios" class="site-nav__link">Precios</a>
-
-      <!-- 3. Dropdown Recursos -->
-      <div class="site-nav__group site-nav__group--resources">
-        <button type="button" class="site-nav__trigger site-nav__trigger--active" aria-expanded="false" aria-controls="site-resources-menu">
-          Recursos
-          <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div id="site-resources-menu" class="site-nav__popover site-nav__popover--resources" aria-label="Recursos TheIA">
-          <a href="/blog/" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Blog</div>
-              <div class="site-nav__card-desc">Artículos, guías y novedades</div>
-            </div>
-          </a>
-          <a href="/calculadora" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Calculadora ROI</div>
-              <div class="site-nav__card-desc">Calcula el retorno de inversión</div>
-            </div>
-          </a>
-          <a href="/criterios" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Criterios de IA</div>
-              <div class="site-nav__card-desc">Pauta para evaluar agentes en PYMEs</div>
-            </div>
-          </a>
-          <a href="/cumplimiento" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Cumplimiento &amp; Legal</div>
-              <div class="site-nav__card-desc">Seguridad, privacidad y Ley 21.719</div>
-            </div>
-          </a>
-          <a href="/confianza" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Confianza &amp; DPA</div>
-              <div class="site-nav__card-desc">DPA, subprocesadores y seguridad</div>
-            </div>
-          </a>
-          <a href="/casos" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Casos por Industria</div>
-              <div class="site-nav__card-desc">Salud, comercio, servicios e inmobiliaria</div>
-            </div>
-          </a>
-          <a href="/facil" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Setup en 3 Audios</div>
-              <div class="site-nav__card-desc">Activación ágil para tu negocio</div>
-            </div>
-          </a>
-          <a href="/funciones" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Cómo ayuda</div>
-              <div class="site-nav__card-desc">Funcionalidades y capacidades TheIA</div>
-            </div>
-          </a>
-          <a href="/servicios" class="site-nav__card site-nav__card--active" aria-current="page">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Servicios Especializados</div>
-              <div class="site-nav__card-desc">Ingeniería a medida e integraciones LLM</div>
-            </div>
-          </a>
-                  <a href="/auditoria-contactabilidad" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Pack Despegue ($50k + IVA)</div>
-              <div class="site-nav__card-desc">Auditoría de canales y Mercado Público</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- 4. Enlace Directo Nosotros -->
       <a href="/nosotros" class="site-nav__link">Nosotros</a>
 
-      <!-- 5. Enlaces Directos Móviles (Drawer <= 960px) -->
       <div class="site-nav__mobile-links">
-        <div class="site-nav__mobile-section-label">Soluciones</div>
-        <a href="/atencion-cliente" class="site-nav__link">Atención & Ventas</a>
-        <a href="/pulse" class="site-nav__link">Pulse</a>
-        <a href="/cerebro" class="site-nav__link">TheIA Cerebro</a>
-        <a href="/crm" class="site-nav__link">CRM</a>
-        <a href="/panel" class="site-nav__link">Panel de Control</a>
-        <a href="/orquestacion" class="site-nav__link">Arquitectura B2B</a>
-        <a href="/salud-publica" class="site-nav__link">Salud Pública &amp; Hospitales</a>
-        <a href="/mercado-publico" class="site-nav__link">Radar Mercado Público</a>
         <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
-
-        <div class="site-nav__mobile-section-label">Precios</div>
-        <a href="/precios" class="site-nav__link">Planes y Precios</a>
-
-        <div class="site-nav__mobile-section-label">Industrias & Casos</div>
-        <a href="/salud" class="site-nav__link">Salud</a>
-        <a href="/servicios-pyme" class="site-nav__link">Servicios Profesionales B2B</a>
-        <a href="/automotriz" class="site-nav__link">Automotriz</a>
-        <a href="/comercio" class="site-nav__link">Comercio</a>
-        <a href="/inmobiliaria" class="site-nav__link">Inmobiliaria</a>
-        <a href="/casos" class="site-nav__link">Casos de Éxito</a>
-
-        <div class="site-nav__mobile-section-label">Recursos</div>
-        <a href="/blog/" class="site-nav__link">Blog</a>
-        <a href="/calculadora" class="site-nav__link">Calculadora ROI</a>
-        <a href="/criterios" class="site-nav__link">Criterios</a>
-        <a href="/cumplimiento" class="site-nav__link">Cumplimiento</a>
-        <a href="/funciones" class="site-nav__link">Cómo ayuda</a>
-        <a href="/servicios" class="site-nav__link">Servicios</a>
-
-        <div class="site-nav__mobile-section-label">Empresa</div>
-        <a href="/nosotros" class="site-nav__link">Nosotros</a>
       </div>
 
-      <!-- 6. Demo CTA -->
-      <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold site-nav__demo" onclick="theiaTrackCTA('demo','servicios')">Agenda una demo →</a>
+      <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="site-nav__demo"
+        onclick="if(typeof theiaTrackCTA==='function')theiaTrackCTA('demo','nav')">Agenda una demo</a>
     </div>
   </nav>
 
-  <section class="servicios-extra" id="servicios">
-    <div class="container" style="max-width: 1080px;">
-      <!-- Hero / Header -->
-      <div class="reveal" style="text-align:center; margin-bottom: 3.5rem;">
-        <div class="dash-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M11 8v6" /><path d="M8 11h6" /></svg>
-          Catálogo Especializado de Servicios
+  <main id="main-content">
+    <header class="srv-hero">
+      <div class="container">
+        <p class="eyebrow">Servicios TheIA</p>
+        <h1>Configuramos, integramos y hacemos rendir tu gasto en <span class="gold">IA</span>.</h1>
+        <p class="srv-hero__sub">
+          Trabajo práctico sobre tus canales, documentos y flujos reales. Sin cambiar el software que ya usas y con criterio humano al mando.
+        </p>
+        <div class="srv-hero__actions">
+          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener"
+            class="btn btn-gold"
+            onclick="if(typeof theiaTrackCTA==='function')theiaTrackCTA('demo','servicios-hero')">Agenda una demo</a>
+          <a href="/auditoria-contactabilidad" class="link-editorial">Ver Pack Despegue ($50.000 + IVA)</a>
         </div>
-        <h1 class="section-title">Ingeniería de Agentes & <span class="gold">Servicios Especializados de IA.</span></h1>
-        <p class="section-sub">Soluciones de ingeniería e IA para empresas: orquestación de agentes, evaluación de precisión, integración de datos y operación continua.</p>
+        <p class="srv-hero__meta">Demo de 30 minutos para revisar tu caso. Para empresas y particulares en Chile.</p>
       </div>
+    </header>
 
-      <!-- EJE 1: Arquitectura de Agentes & Orquestación -->
-      <div class="servicios-eje reveal" style="margin-bottom: 4rem;">
-        <div style="text-align: left; margin-bottom: 1.5rem; border-left: 3px solid var(--gold); padding-left: 1rem;">
-          <span style="font-size: 0.75rem; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.08em;">Eje 1 · Modelos & Inteligencia</span>
-          <h2 class="servicios-eje-title">Arquitectura de Agentes & Orquestación</h2>
-          <p style="color: var(--text-sub); font-size: 0.9rem; margin: 0; line-height: 1.5;">Diseño de sistemas multi-agente coordinados, evaluación de desempeño y monitoreo inteligente de eventos.</p>
+    <section class="srv-section" aria-labelledby="ejes-title">
+      <div class="container">
+        <h2 id="ejes-title" class="section-title">Tres ejes concretos de trabajo</h2>
+        <p class="section-sub">
+          Ordenamos la implementación en tres frentes medibles para que la inteligencia artificial resuelva trabajo real desde la primera semana.
+        </p>
+
+        <div class="pillars-list">
+          <article class="pillar-row">
+            <div class="pillar-num">01</div>
+            <div class="pillar-body">
+              <h3>Configuramos</h3>
+              <p>
+                Dejamos listas tus herramientas y asistentes de IA con tus listas de precios, documentos, políticas de atención y tono real, evitando respuestas inventadas.
+              </p>
+              <p class="pillar-example">
+                Ejemplo: cargas tu catálogo o pauta de trabajo y el asistente responde dudas de clientes o prepara borradores sin improvisar condiciones.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-row">
+            <div class="pillar-num">02</div>
+            <div class="pillar-body">
+              <h3>Integramos</h3>
+              <p>
+                Conectamos la IA con los canales y herramientas que ya utilizas cada día: WhatsApp Business, Instagram DM, WebChat, correo electrónico, agenda y CRM.
+              </p>
+              <p class="pillar-example">
+                Ejemplo: cuando llega una solicitud por correo o web con adjuntos, se ordenan los datos y queda el registro listo en tu agenda o CRM.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-row">
+            <div class="pillar-num">03</div>
+            <div class="pillar-body">
+              <h3>Hacemos rendir el gasto</h3>
+              <p>
+                Revisamos qué estás pagando en herramientas y consumo de modelos, eliminamos pasos redundantes y mantenemos una regla simple: la IA prepara, la persona decide.
+              </p>
+              <p class="pillar-example">
+                Ejemplo: ajustamos el flujo para usar cada modelo donde sí aporta valor, sin pagar suscripciones duplicadas ni tareas manuales repetidas.
+              </p>
+            </div>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <div class="extra-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:1.5rem;">
-          <!-- Servicio 1: Orquestación Multi-Agente -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Orquestación Multi-Agente & Flujos Autónomos</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Ecosistemas con agentes especializados y coordinación multi-agente, con memoria persistente y compartida para resolver flujos operativos complejos sin perder contexto entre canales ni sesiones.</p>
-            </div>
+    <section class="srv-section" aria-labelledby="audiencias-title">
+      <div class="container">
+        <h2 id="audiencias-title" class="section-title">Para empresas y para particulares</h2>
+        <p class="section-sub">
+          Adaptamos el alcance según quién opera: equipos comerciales completos o profesionales independientes que trabajan por su cuenta.
+        </p>
+
+        <div class="audiences-grid">
+          <div class="audience-col">
+            <h3>Empresas</h3>
+            <p class="audience-col__lead">Equipos que necesitan responder a tiempo, cotizar con orden y dar seguimiento sin sumar más planilla.</p>
+            <ul class="editorial-list">
+              <li>Atención en WhatsApp Business, Instagram DM y WebChat con derivación a tu equipo.</li>
+              <li>Lectura de solicitudes por correo o web con adjuntos para preparar borradores de cotización.</li>
+              <li>Módulo CRM incluido y $0 por usuario adicional para toda tu empresa.</li>
+              <li>Puesta en marcha asistida sobre tus reglas y catálogo reales.</li>
+            </ul>
           </div>
 
-          <!-- Servicio 2: arquitectura de agentes & Benchmarking -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Pruebas de Exactitud &amp; Benchmarking</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Baterías de pruebas reales (arquitectura de agentes) para medir precisión, velocidad y exactitud comercial antes de salir a producción.</p>
-            </div>
-          </div>
-
-          <!-- Servicio 3: Vigilancia Efímera & Centinelas de Negocio -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Alertas Comerciales &amp; Notificaciones al Dueño</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Detección automática de oportunidades críticas y alertas inmediatas por WhatsApp cuando un cliente requiere atención urgente.</p>
-            </div>
-          </div>
-
-          <!-- Servicio 4: Revisión Adversarial de Código -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Revisión Adversarial &amp; QA de Código con IA</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Flujos automatizados donde un segundo modelo auditor, con contexto limpio, revisa cada cambio antes de publicar y exige registro de hallazgos y pruebas reales.</p>
-            </div>
+          <div class="audience-col">
+            <h3>Particulares / Independientes</h3>
+            <p class="audience-col__lead">Profesionales, consultores y cuentas unipersonales que quieren ordenar su día sin volverse técnicos.</p>
+            <ul class="editorial-list">
+              <li>Configuración guiada de asistentes sobre tus propios documentos, propuestas y plantillas.</li>
+              <li>Orden de consultas entrantes, correos y agenda sin perder oportunidades por falta de tiempo.</li>
+              <li>Revisión práctica de suscripciones de IA para pagar solo lo que realmente usas.</li>
+              <li>Acompañamiento directo en lenguaje simple, sin jerga ni proyectos eternos.</li>
+            </ul>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Showcase: Los bucles dan vueltas. Los grafos avanzan (Graph Engineering) -->
-        <div class="gvl-container reveal" style="margin: 2.5rem 0 0 0;">
-          <div class="gvl-header">
-            <div class="dash-badge" style="margin-bottom: 0.75rem;">Graph Engineering vs. Loops</div>
-            <h3 class="gvl-main-title">Los bucles dan vueltas. <span class="gold">Los grafos avanzan.</span></h3>
-            <p class="gvl-main-sub">Mismo modelo y 6 ejecuciones en ambos lados. Mira la diferencia de resultados:</p>
-          </div>
+    <section class="srv-section" aria-labelledby="precios-title">
+      <div class="container">
+        <h2 id="precios-title" class="section-title">Cómo partir y cuánto cuesta</h2>
+        <p class="section-sub">
+          Valores claros en pesos chilenos, sin contratos de permanencia ni cobros ocultos por persona.
+        </p>
 
-          <div class="gvl-comparison-grid">
-            <!-- Panel Izquierdo: Un Bucle Tradicional -->
-            <div class="gvl-panel gvl-panel-loop">
-              <div class="gvl-panel-badge gvl-badge-loop">Chatbot Tradicional / conexión directa al modelo</div>
-              <h4 class="gvl-panel-title">Un Bucle Cerrado Ciego</h4>
-              <p class="gvl-panel-desc">Un único prompt intentando resolver todo en una sola conversación continua.</p>
-
-              <!-- SVG Loop Schematic -->
-              <div class="gvl-schematic-wrap">
-                <svg class="gvl-loop-svg" viewBox="0 0 320 290" width="320" height="250" style="max-width: 100%; height: auto;">
-                  <!-- Círculo punteado del ciclo -->
-                  <circle cx="160" cy="130" r="85" fill="none" stroke="rgba(217, 119, 6, 0.35)" stroke-width="2" stroke-dasharray="6,6" />
-                  <!-- Flechas o dirección circular -->
-                  <path d="M 160 45 A 85 85 0 0 1 245 130" fill="none" stroke="#d97706" stroke-width="2" />
-                  <polygon points="245,133 249,124 241,124" fill="#d97706" />
-
-                  <path d="M 245 130 A 85 85 0 0 1 160 215" fill="none" stroke="#d97706" stroke-width="2" />
-                  <polygon points="157,215 166,219 166,211" fill="#d97706" />
-
-                  <!-- Nodos del ciclo -->
-                  <!-- 1. Generar (Top) -->
-                  <g transform="translate(160, 45)">
-                    <circle r="16" fill="#1e293b" stroke="#d97706" stroke-width="2" />
-                    <circle r="6" fill="#d97706" />
-                    <text y="-20" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">Generar</text>
-                  </g>
-
-                  <!-- 2. Verificar (Right) -->
-                  <g transform="translate(245, 130)">
-                    <circle r="16" fill="#1e293b" stroke="#d97706" stroke-width="2" />
-                    <circle r="6" fill="#d97706" />
-                    <text x="24" y="4" text-anchor="start" fill="#f8fafc" font-size="11" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">Verificar</text>
-                  </g>
-
-                  <!-- 3. Corregir (Bottom) -->
-                  <g transform="translate(160, 215)">
-                    <circle r="16" fill="#1e293b" stroke="#d97706" stroke-width="2" />
-                    <circle r="6" fill="#d97706" />
-                    <text y="28" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">Corregir</text>
-                  </g>
-
-                  <!-- 4. Reintentar (Left) -->
-                  <g transform="translate(75, 130)">
-                    <circle r="16" fill="#1e293b" stroke="#d97706" stroke-width="2" />
-                    <circle r="6" fill="#d97706" />
-                    <text x="-24" y="4" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">Reintentar</text>
-                  </g>
-
-                  <!-- Centro del ciclo -->
-                  <g transform="translate(160, 122)">
-                    <text y="-10" text-anchor="middle" fill="rgba(255, 255, 255, 0.57)" font-size="10" font-weight="600" text-transform="uppercase" letter-spacing="1">Paso 2 de 6</text>
-                    <text y="14" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="900" font-family="'Merriweather', serif">1 tarea</text>
-                    <text y="30" text-anchor="middle" fill="#64748b" font-size="10">sigue siendo la misma</text>
-                  </g>
-                </svg>
-              </div>
-
-              <div class="gvl-panel-footer">
-                <p class="gvl-footer-muted">Se vuelve ligeramente mejor en la única tarea que recibió.</p>
-                <p class="gvl-footer-alert">Nunca decide que existe una segunda tarea.</p>
-              </div>
-            </div>
-
-            <!-- Panel Derecho: Un Grafo Agéntico -->
-            <div class="gvl-panel gvl-panel-graph">
-              <div class="gvl-panel-badge gvl-badge-graph">TheIA Engine</div>
-              <h4 class="gvl-panel-title">Especialistas Coordinados</h4>
-              <p class="gvl-panel-desc">Descomposición de tareas en agentes paralelos con validación matemática de datos antes de responder.</p>
-
-              <!-- SVG Graph Schematic -->
-              <div class="gvl-schematic-wrap">
-                <svg class="gvl-graph-svg" viewBox="0 0 320 290" width="320" height="250" style="max-width: 100%; height: auto;">
-                  <!-- Conectores superiores desde el Splitter a los 3 nodos -->
-                  <path d="M 160 48 C 160 65, 65 75, 65 100" fill="none" stroke="rgba(79, 70, 229, 0.45)" stroke-width="2" stroke-dasharray="4,4" />
-                  <path d="M 160 48 L 160 100" fill="none" stroke="rgba(212, 175, 55, 0.55)" stroke-width="2" stroke-dasharray="4,4" />
-                  <path d="M 160 48 C 160 65, 255 75, 255 100" fill="none" stroke="rgba(34, 197, 94, 0.45)" stroke-width="2" stroke-dasharray="4,4" />
-
-                  <!-- Conectores inferiores desde los 3 nodos hacia Merge -->
-                  <path d="M 65 150 C 65 170, 120 180, 140 185" fill="none" stroke="rgba(79, 70, 229, 0.45)" stroke-width="2" stroke-dasharray="4,4" />
-                  <path d="M 160 150 L 160 183" fill="none" stroke="rgba(212, 175, 55, 0.55)" stroke-width="2" stroke-dasharray="4,4" />
-                  <path d="M 255 150 C 255 170, 200 180, 180 185" fill="none" stroke="rgba(34, 197, 94, 0.45)" stroke-width="2" stroke-dasharray="4,4" />
-
-                  <!-- 1. Nodo Splitter (Top) -->
-                  <g transform="translate(160, 32)">
-                    <circle r="18" fill="#1e293b" stroke="#4f46e5" stroke-width="2" />
-                    <path d="M -7 -4 L 7 -4 M -7 0 L 7 0 M -7 4 L 7 4" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" />
-                    <text y="-22" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">Divisor (Splitter)</text>
-                  </g>
-
-                  <!-- 3 Nodos en paralelo -->
-                  <!-- Especialista A: Catálogo -->
-                  <g transform="translate(65, 125)">
-                    <circle r="25" fill="rgba(79, 70, 229, 0.12)" stroke="#4f46e5" stroke-width="2" />
-                    <circle r="19" fill="#1e293b" stroke="rgba(79, 70, 229, 0.4)" stroke-dasharray="3,3" />
-                    <text y="4" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Catálogo</text>
-                    <text y="36" text-anchor="middle" fill="rgba(255, 255, 255, 0.57)" font-size="9">micro-loop</text>
-                  </g>
-
-                  <!-- Especialista B: Agenda -->
-                  <g transform="translate(160, 125)">
-                    <circle r="25" fill="rgba(212, 175, 55, 0.12)" stroke="#d4af37" stroke-width="2" />
-                    <circle r="19" fill="#1e293b" stroke="rgba(212, 175, 55, 0.4)" stroke-dasharray="3,3" />
-                    <text y="4" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Agenda</text>
-                    <text y="36" text-anchor="middle" fill="rgba(255, 255, 255, 0.57)" font-size="9">micro-loop</text>
-                  </g>
-
-                  <!-- Especialista C: Precios -->
-                  <g transform="translate(255, 125)">
-                    <circle r="25" fill="rgba(34, 197, 94, 0.12)" stroke="#22c55e" stroke-width="2" />
-                    <circle r="19" fill="#1e293b" stroke="rgba(34, 197, 94, 0.4)" stroke-dasharray="3,3" />
-                    <text y="4" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Precios</text>
-                    <text y="36" text-anchor="middle" fill="rgba(255, 255, 255, 0.57)" font-size="9">micro-loop</text>
-                  </g>
-
-                  <!-- Caja de Consolidación (Merge) -->
-                  <g transform="translate(160, 208)">
-                    <rect x="-95" y="-14" width="190" height="28" rx="8" fill="#0f172a" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4,4" />
-                    <text y="4" text-anchor="middle" fill="#d4af37" font-size="11" font-weight="700">consolidación determinista en código</text>
-                  </g>
-
-                  <!-- Resultado final -->
-                  <g transform="translate(160, 260)">
-                    <text text-anchor="middle" fill="#22c55e" font-size="14" font-weight="900" font-family="'Merriweather', serif">✓ 3 tareas resueltas en paralelo</text>
-                  </g>
-                </svg>
-              </div>
-
-              <div class="gvl-panel-footer">
-                <p class="gvl-footer-muted">El bucle no desapareció: se trasladó adentro de cada especialista.</p>
-                <p class="gvl-footer-success">Resuelve 3 procesos distintos sin mezclar instrucciones ni alucinar.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Barra Comparativa de Rendimiento -->
-          <div class="gvl-benchmark-card">
-            <div class="gvl-benchmark-header">
-              <span class="gvl-benchmark-title">6 ejecuciones comparadas frente a frente:</span>
-            </div>
-
-            <div class="gvl-bar-row">
-              <div class="gvl-bar-label">Un bucle tradicional:</div>
-              <div class="gvl-bar-track">
-                <div class="gvl-bar-fill gvl-fill-amber" style="width: 33%;"></div>
-              </div>
-              <div class="gvl-bar-val gvl-val-amber">1 tarea</div>
-            </div>
-
-            <div class="gvl-bar-row">
-              <div class="gvl-bar-label">Un grafo TheIA:</div>
-              <div class="gvl-bar-track">
-                <div class="gvl-bar-fill gvl-fill-gold" style="width: 100%;"></div>
-              </div>
-              <div class="gvl-bar-val gvl-val-gold">3 tareas resueltas</div>
-            </div>
-          </div>
-
-          <!-- Grid de Métricas / KPI Pills -->
-          <div class="gvl-kpi-grid">
-            <div class="gvl-kpi-pill">
-              <span class="gvl-kpi-num">6</span>
-              <span class="gvl-kpi-txt">ejecuciones en ambos lados</span>
-            </div>
-            <div class="gvl-kpi-pill gvl-kpi-warn">
-              <span class="gvl-kpi-num">1</span>
-              <span class="gvl-kpi-txt">tarea resuelta en el bucle</span>
-            </div>
-            <div class="gvl-kpi-pill gvl-kpi-succ">
-              <span class="gvl-kpi-num">3</span>
-              <span class="gvl-kpi-txt">tareas resueltas en el grafo</span>
-            </div>
-            <div class="gvl-kpi-pill gvl-kpi-info">
-              <span class="gvl-kpi-num">0</span>
-              <span class="gvl-kpi-txt">tokens de costo adicional</span>
-            </div>
-          </div>
-
-          <!-- Manifiesto / Conclusión Arquitectural -->
-          <div class="gvl-takeaway-box">
-            <div class="gvl-takeaway-tag">Principio Operativo</div>
-            <h4 class="gvl-takeaway-title">"Un bot básico solo repite un mensaje. Un equipo de agentes resuelve la venta."</h4>
-            <p class="gvl-takeaway-desc">
-              Un bot tradicional se queda pegado en el mismo mensaje cuando el cliente pregunta algo nuevo.
-              Nuestros agentes están coordinados para resolver el flujo comercial completo: responder dudas, cotizar con stock real, agendar y registrar todo en tu CRM.
+        <div class="pricing-grid">
+          <div class="pricing-block pricing-block--entry">
+            <span class="pricing-tag">Diagnóstico de entrada</span>
+            <h3>Pack Despegue</h3>
+            <div class="pricing-amount">$50.000 CLP + IVA</div>
+            <p>
+              Pago único, 100% abonable a la mensualidad si contratas TheIA. Incluye auditoría de tu canal en vivo y análisis de 1 requerimiento de Mercado Público (Compra Ágil) en 72 horas hábiles.
             </p>
+            <a href="/auditoria-contactabilidad" class="link-editorial">Revisar detalle del Pack Despegue</a>
+          </div>
+
+          <div class="pricing-block">
+            <span class="pricing-tag">Operación mensual</span>
+            <h3>Suscripción TheIA</h3>
+            <div class="pricing-amount">Desde $250.000 CLP + IVA/mes</div>
+            <p>
+              Incluye atención en WhatsApp, Instagram DM y WebChat, módulo CRM incluido, $0 por usuario adicional, agenda, TheIA Pulse y puesta en marcha asistida según el alcance acordado.
+            </p>
+            <a href="/precios" class="link-editorial">Ver planes y alcance completo</a>
           </div>
         </div>
+
+        <p class="meta-note">
+          WhatsApp Business es un canal de terceros operado por Meta, que puede aplicar cargos por mensajes entregados según país, categoría y sus reglas vigentes. Más detalle en <a href="/terminos.html">Términos de Servicio</a>.
+        </p>
+
+        <p class="tech-note">
+          Nota para perfiles técnicos: si necesitas revisar cómo estructuramos la arquitectura e integraciones, puedes consultar <a href="/orquestacion">Arquitectura &amp; Orquestación</a>.
+        </p>
       </div>
+    </section>
 
-      <!-- EJE 2: Integración, Contexto & Datos Empresariales -->
-      <div class="servicios-eje reveal" style="margin-bottom: 4rem;">
-        <div style="text-align: left; margin-bottom: 1.5rem; border-left: 3px solid var(--gold); padding-left: 1rem;">
-          <span style="font-size: 0.75rem; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.08em;">Eje 2 · Datos & Contexto</span>
-          <h2 class="servicios-eje-title">Integración, Contexto & Datos Empresariales</h2>
-          <p style="color: var(--text-sub); font-size: 0.9rem; margin: 0; line-height: 1.5;">Conexión de conocimiento empresarial, análisis de documentos e integración con tus sistemas centrales.</p>
-        </div>
-
-        <div class="extra-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
-          <!-- Servicio 4: Conectores Zero-Prompt & búsqueda verificada en tus documentos -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Conexión Directa con tu Catálogo Oficial</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Búsqueda instantánea (búsqueda verificada en tus documentos) sobre tus listas de precios, stock y políticas para responder con datos exactos y verificados.</p>
-            </div>
-          </div>
-
-          <!-- Servicio 5: Document AI & Extracción de Comprobantes -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Lectura Automática de Comprobantes</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Validación inmediata de transferencias bancarias, boletas y documentos en PDF recibidos en tus canales de atención.</p>
-            </div>
-          </div>
-
-          <!-- Servicio 6: Integraciones y APIs Empresariales a Medida -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Integraciones y APIs Empresariales a Medida</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Conexión de agentes con CRM, ERP, Shopify y calendarios para ejecutar acciones en tus bases de datos.</p>
-            </div>
-          </div>
-        </div>
+    <section class="srv-cta" aria-labelledby="cierre-title">
+      <div class="container">
+        <h2 id="cierre-title">Revisemos tu caso en una demo de 30 minutos.</h2>
+        <p>
+          Vemos tus canales actuales, qué necesitas automatizar primero y si te conviene partir con el Pack Despegue o directo con la suscripción.
+        </p>
+        <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener"
+          class="btn btn-gold"
+          onclick="if(typeof theiaTrackCTA==='function')theiaTrackCTA('demo','servicios-cta')">Agenda una demo</a>
       </div>
+    </section>
+  </main>
 
-      <!-- EJE 3: Voz, Copilotos & Operación Continua -->
-      <div class="servicios-eje reveal" style="margin-bottom: 3.5rem;">
-        <div style="text-align: left; margin-bottom: 1.5rem; border-left: 3px solid var(--gold); padding-left: 1rem;">
-          <span style="font-size: 0.75rem; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.08em;">Eje 3 · Voz & Operación</span>
-          <h2 class="servicios-eje-title">Voz, Copilotos & Operación Continua</h2>
-          <p style="color: var(--text-sub); font-size: 0.9rem; margin: 0; line-height: 1.5;">Canales de voz, copilotos para líderes y acompañamiento experto de punta a punta.</p>
-        </div>
-
-        <div class="extra-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
-          <!-- Servicio 7: Copilotos Ejecutivos por WhatsApp -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Copilotos Ejecutivos por WhatsApp / TheIA Pulse B2B</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Copiloto por WhatsApp: resúmenes de métricas matutinas, alertas de leads y gestión de agenda en lenguaje natural.</p>
-            </div>
-          </div>
-
-          <!-- Servicio 8: Atención por Voz & Procesamiento de Notas de Audio -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Atención por Voz & Procesamiento de Notas de Audio</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Transcripción y comprensión de notas de voz por WhatsApp, respondiendo en texto o audio con tu tono.</p>
-            </div>
-          </div>
-
-          <!-- Servicio 9: Auditoría de Conversaciones & Onboarding Llave en Mano -->
-          <div class="extra-card theia-card" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.75rem; transition:all 0.25s ease;">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap" style="width:48px; height:48px; border-radius:12px; margin-bottom:0;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.4a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Auditoría de Conversaciones & Onboarding Llave en Mano</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6; margin:0;">Puesta en marcha asistida, entrenamiento con tus pautas y soporte técnico local directo por WhatsApp.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CTA de Consulta y Cierre -->
-      <div class="reveal" style="text-align:center; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-top:3rem;">
-        <a href="mailto:hola@theia.cl" class="btn btn-outline-gold" style="padding: 0.85rem 2rem; font-size: 0.95rem;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            style="margin-right:6px; vertical-align:middle;">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>Consultar por servicios especializados
+  <footer class="site-footer site-footer--minimal">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="/" class="logo" aria-label="TheIA inicio">
+          <img src="logo.png" alt="TheIA" width="140" height="48" />
         </a>
-        <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold" style="padding: 0.85rem 2rem; font-size: 0.95rem;" onclick="theiaTrackCTA('demo','servicios-catalogo')">Agenda una reunión técnica →</a>
-        </div>
-    </div>
-  </section>
-
-  <!-- Consultoría de IA & Acompañamiento Técnico -->
-  <section class="b2b-banner" id="consultoria">
-    <div class="container">
-      <div class="b2b-inner reveal" style="padding: 2.5rem; background: var(--glass); border: 1px solid var(--glass-border-gold); border-radius: 24px;">
-        <div class="b2b-text">
-          <div class="dash-badge" style="margin-bottom: 0.75rem;">Servicio de Acompañamiento Técnico</div>
-          <h3 style="font-family: 'Merriweather', serif; font-size: 1.6rem; margin-bottom: 1rem;">Optimización de Costos y Uso de <span class="gold">Inteligencia Artificial.</span></h3>
-          <p style="color: var(--text-sub); line-height: 1.65; margin-bottom: 1.25rem;">
-            Si tu empresa ya usa herramientas o modelos de IA y sientes que gastas de más o que las respuestas no son confiables, te ayudamos a ordenar el uso y recortar costos innecesarios:
-          </p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.25rem;">
-              <h4 style="color: var(--gold-light); font-size: 1rem; margin-bottom: 0.4rem; font-weight: 700;">1. Bajar la cuenta a fin de mes</h4>
-              <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.5; margin: 0;">Revisamos cuánto gastas en modelos y herramientas. Eliminamos consultas repetidas y consumo innecesario para reducir tu factura entre un 30% y un 50%.</p>
-            </div>
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.25rem;">
-              <h4 style="color: var(--gold-light); font-size: 1rem; margin-bottom: 0.4rem; font-weight: 700;">2. Pruebas sin riesgo</h4>
-              <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.5; margin: 0;">Probamos tus procesos en nuestro entorno de Google Cloud antes de aplicarlos. Medimos tiempos y costos reales sin tocar lo que ya tienes funcionando.</p>
-            </div>
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.25rem;">
-              <h4 style="color: var(--gold-light); font-size: 1rem; margin-bottom: 0.4rem; font-weight: 700;">3. Acompañamiento práctico</h4>
-              <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.5; margin: 0;">Sin inventar sistemas raros ni obligarte a cambiar de programas. Te ayudamos a ti y a tu equipo a usar mejor lo que ya tienen para no perder tiempo.</p>
-            </div>
-          </div>
-        </div>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-          <a href="https://wa.me/12063858350?text=Hola%20TheIA%2C%20quiero%20consultar%20por%20optimizaci%C3%B3n%20y%20ahorro%20en%20IA" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            Consultar por WhatsApp
-          </a>
-          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold">
-            Agendar conversación de 30 min →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-        <footer>
-    <div class="footer-inner">
-      <!-- Columna 1: Marca & Propósito -->
-      <div class="footer-col footer-col--brand">
-        <a href="/" class="logo"><img src="/logo.png" alt="TheIA — Agentes de IA para Negocios, Ventas y CRM" width="70" height="70" /></a>
-        <p>Agentes de IA que potencian tu negocio.</p>
-        <div class="footer-craft">
-          <a href="https://omarchy.org" target="_blank" rel="noopener" class="footer-craft-link" title="Software desarrollado en Omarchy Linux">
-            <svg class="footer-craft-icon" viewBox="0 0 1200 1200" width="13" height="13" fill="currentColor"><path clip-rule="evenodd" d="m1200 1200h-480v-80h400v-1040h-479.996v160h-400v720h720v-720h-80v-80h159.996v880h-400v160h-640v-1200h1200zm-1120-80h480v-80h-400l.004-400h-80.004zm0-560h80.004v-400h400v-80h-480.004z" fill-rule="evenodd"/></svg>
-            <span>Desarrollado en Omarchy Linux</span>
-          </a>
-        </div>
+        <p>Configuración, integración y control del gasto en inteligencia artificial para empresas y particulares en Chile.</p>
       </div>
 
-      <!-- Columna 2: Productos TheIA -->
       <div class="footer-col">
-        <h4>Productos</h4>
+        <h4>Navegación</h4>
         <div class="footer-links-group">
-          <a href="/atencion-cliente">Atención &amp; Ventas</a>
-          <a href="/pulse">TheIA Pulse</a>
-          <a href="/cerebro">TheIA Cerebro</a>
-          <a href="/crm">CRM Integrado</a>
-        </div>
-      </div>
-
-      <!-- Columna 3: Plataforma & Recursos -->
-      <div class="footer-col">
-        <h4>Plataforma</h4>
-        <div class="footer-links-group">
-          <a href="/precios">Planes y Precios</a>
           <a href="/servicios">Servicios</a>
-          <a href="/orquestacion">Arquitectura B2B</a>
+          <a href="/precios">Precios</a>
+          <a href="/auditoria-contactabilidad">Pack Despegue</a>
+          <a href="/nosotros">Nosotros</a>
           <a href="/blog/">Blog</a>
         </div>
       </div>
 
-            <!-- Columna 4: Contacto & Redes -->
       <div class="footer-col">
         <h4>Contacto</h4>
         <div class="footer-links-group">
-          <a href="mailto:hola@theia.cl" class="footer-contact-link">
-            <span class="footer-contact-badge footer-contact-badge--mail">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </span>
-            <span>hola@theia.cl</span>
-          </a>
-          <a href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="theiaTrackCTA('whatsapp','footer')" class="footer-contact-link">
-            <span class="footer-contact-badge footer-contact-badge--wa">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.62C9.36 7.62 9.09 7.68 8.87 7.93C8.64 8.17 8 8.78 8 10.02C8 11.26 8.91 12.45 9.03 12.62C9.16 12.79 10.79 15.3 13.28 16.38C15.36 17.27 15.78 17.1 16.23 17.05C16.68 17.01 17.68 16.46 17.89 15.88C18.1 15.3 18.1 14.81 18.03 14.7C17.97 14.59 17.81 14.53 17.56 14.41C17.31 14.28 16.08 13.68 15.86 13.59C15.63 13.51 15.47 13.47 15.3 13.72C15.14 13.97 14.67 14.53 14.53 14.7C14.39 14.86 14.24 14.88 13.99 14.76C13.74 14.63 12.93 14.37 11.98 13.52C11.23 12.85 10.73 12.03 10.6 11.8C10.46 11.55 10.58 11.42 10.71 11.3C10.82 11.19 10.96 11 11.09 10.86C11.21 10.71 11.26 10.61 11.34 10.44C11.42 10.27 11.38 10.13 11.32 10C11.26 9.88 10.76 8.66 10.56 8.16C10.36 7.68 10.16 7.74 10 7.74C9.86 7.73 9.7 7.62 9.53 7.62Z"/></svg>
-            </span>
-            <span>+1 (206) 385-8350</span>
-          </a>
-          <a href="https://www.linkedin.com/company/112228768/" target="_blank" rel="noopener" class="footer-contact-link">
-            <span class="footer-contact-badge footer-contact-badge--li">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28Z"/></svg>
-            </span>
-            <span>TheIA en LinkedIn</span>
-          </a>
-          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener" class="footer-contact-link">
-            <span class="footer-contact-badge footer-contact-badge--ig">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </span>
-            <span>@theiacl_</span>
-          </a>
+          <a href="mailto:hola@theia.cl">hola@theia.cl</a>
+          <a href="https://wa.me/12063858350" target="_blank" rel="noopener"
+            onclick="if(typeof theiaTrackCTA==='function')theiaTrackCTA('whatsapp','footer')">WhatsApp +1 (206) 385-8350</a>
+          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener">@theiacl_</a>
         </div>
       </div>
     </div>
+
     <div class="footer-bottom">
-      <div class="footer-copy">TheIA Agent by THEIA.CL © 2026 · Todos los derechos reservados.</div>
+      <div class="footer-copy">THEIA SERVICIOS TECNOLÓGICOS SpA · © 2026 Todos los derechos reservados.</div>
       <div class="footer-legal-links">
         <a href="/privacidad">Política de Privacidad</a>
         <a href="/terminos.html">Términos de Servicio</a>
-        <a href="/confianza">Confianza & DPA</a>
+        <a href="/confianza">Confianza &amp; DPA</a>
       </div>
     </div>
   </footer>
 
+  <a id="theia-wa-float" class="whatsapp-float-btn"
+    href="https://wa.me/12063858350?text=Hola%20TheIA%2C%20quiero%20consultar%20por%20atenci%C3%B3n%20con%20IA"
+    target="_blank" rel="noopener noreferrer" aria-label="Hablar con TheIA por WhatsApp"
+    onclick="if(typeof theiaTrackCTA==='function')theiaTrackCTA('whatsapp-float','floating-btn')">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.62C9.36 7.62 9.09 7.68 8.87 7.93C8.64 8.17 8 8.78 8 10.02C8 11.26 8.91 12.45 9.03 12.62C9.16 12.79 10.79 15.3 13.28 16.38C15.36 17.27 15.78 17.1 16.23 17.05C16.68 17.01 17.68 16.46 17.89 15.88C18.1 15.3 18.1 14.81 18.03 14.7C17.97 14.59 17.81 14.53 17.56 14.41C17.31 14.28 16.08 13.68 15.86 13.59C15.63 13.51 15.47 13.47 15.3 13.72C15.14 13.97 14.67 14.53 14.53 14.7C14.39 14.86 14.24 14.88 13.99 14.76C13.74 14.63 12.93 14.37 11.98 13.52C11.23 12.85 10.73 12.03 10.6 11.8C10.46 11.55 10.58 11.42 10.71 11.3C10.82 11.19 10.96 11 11.09 10.86C11.21 10.71 11.26 10.61 11.34 10.44C11.42 10.27 11.38 10.13 11.32 10C11.26 9.88 10.76 8.66 10.56 8.16C10.36 7.68 10.16 7.74 10 7.74C9.86 7.73 9.7 7.62 9.53 7.62Z" />
+    </svg>
+  </a>
 
-
-  <script>
-    // Reveal animation
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 60); observer.unobserve(entry.target); }
-      });
-    }, { threshold: 0.08 });
-    reveals.forEach(el => observer.observe(el));
-  </script>
-
-
-  <!-- TheIA Web Chat Widget (carga desde backend — updates automáticos) -->
+  <script src="/site-nav.js" defer></script>
   <script src="/webchat-cta.js"></script>
   <script src="https://admin.theia.cl/static/js/webchat-widget.js"
-          data-api-key="8da817eb-2cbf-42df-8b57-bb86288670de"
-          data-api-url="https://admin.theia.cl"
-          data-title="Asistente TheIA"
-          data-color="#d4af37"
-          data-welcome="¡Hola! 👋 ¿Qué te trae por aquí?"
-          data-prechat="true"
-          data-welcome-replies="Ver precios,Cómo funciona,Agendar demo">
+    data-api-key="8da817eb-2cbf-42df-8b57-bb86288670de"
+    data-api-url="https://admin.theia.cl"
+    data-title="Asistente TheIA"
+    data-color="#d4af37"
+    data-welcome="Hola, ¿en qué te ayudamos hoy?"
+    data-prechat="true"
+    data-welcome-replies="Ver precios,Cómo funciona,Agendar demo">
   </script>
 </body>
 
