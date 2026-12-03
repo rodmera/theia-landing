@@ -60,9 +60,9 @@ body.theme-paper .orb {
   display: none !important;
 }
 
-/* Navbar unificado oscuro sólido (var(--chrome-bg)) con logo original /logo.png */
+/* Navbar unificado oscuro sólido (var(--chrome-bg)) con logo recortado /logo-tight.png */
 nav.site-header.site-header--minimal.site-header--paper {
-  padding: 0.5rem 1.15rem !important;
+  padding: 0.625rem 1.15rem !important;
   background: var(--chrome-bg) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -113,11 +113,12 @@ nav.site-header.site-header--minimal.site-header--paper .menu-toggle:focus-visib
 
 @media (min-width: 961px) {
   nav.site-header.site-header--minimal.site-header--paper {
-    padding: 0.7rem 2rem !important;
+    padding: 0.6875rem 2rem !important;
   }
 
   nav.site-header.site-header--minimal.site-header--paper .logo img {
     height: 48px !important;
+    width: auto !important;
   }
 }
 
@@ -146,7 +147,7 @@ footer.site-footer--paper .footer-inner {
 }
 
 footer.site-footer--paper .footer-col--brand .logo img {
-  height: 48px !important;
+  height: 60px !important;
   width: auto !important;
   filter: none !important;
 }

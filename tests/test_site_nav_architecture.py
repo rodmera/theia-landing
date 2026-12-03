@@ -52,7 +52,7 @@ def test_surface_loads_assets_and_has_nav_contract(page_path):
     assert "site-header--minimal" in content and "site-header--paper" in content, (
         f"{file.name} debe usar .site-header--minimal.site-header--paper"
     )
-    assert "/logo.png" in content, f"{file.name} debe usar /logo.png"
+    assert "/logo-tight.png" in content, f"{file.name} debe usar /logo-tight.png"
 
 
 def test_desktop_minimal_nav_links(desktop_page):
