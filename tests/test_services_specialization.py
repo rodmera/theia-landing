@@ -1,11 +1,10 @@
-"""Pruebas de la jerarquía de producto + servicios especializados y nuevo orden de navegación (TASK-202608192325).
+"""Pruebas de la jerarquía de producto + servicios especializados y orden del navbar minimalista v3.
 
 Verifica:
-1. Orden exacto del navbar en desktop:
-   1. Soluciones -> 2. Servicios -> 3. Industrias -> 4. Cómo ayuda -> 5. Precios -> 6. Recursos -> 7. Nosotros -> 8. Agenda una demo
-2. En dropdown Industrias, el enlace a /servicios-pyme lleva el texto exacto 'Servicios Profesionales B2B'.
-3. Hero tag en index.html equilibrado para producto + servicios especializados.
-4. Nueva sección estelar de Servicios Especializados de IA & Ingeniería de Agentes en index.html y servicios.html con los 5 pilares clave.
+1. Orden exacto del navbar minimalista en las 35 páginas:
+   Servicios (/servicios) -> Precios (/precios) -> Nosotros (/nosotros) -> Agenda una demo
+2. Pilares minimalistas en index.html y servicios.html (Configuramos, Integramos, Hacemos rendir el gasto).
+3. Verificación en navegador desktop de los 3 enlaces directos en orden.
 """
 from pathlib import Path
 import re
@@ -17,8 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = ROOT / "index.html"
 SERVICIOS_HTML = ROOT / "servicios.html"
 
-MINIMAL_NAV_PAGES = {"/", "/servicios.html"}
-NAV_SURFACES = [p for p in PAGES if p != "/plataforma.html" and p not in MINIMAL_NAV_PAGES] + ["_layouts/post.html"]
+NAV_SURFACES = [p for p in PAGES if p != "/plataforma.html"] + ["_layouts/post.html"]
 
 
 def get_html_file(path_str):
@@ -33,33 +31,27 @@ def get_html_file(path_str):
 
 @pytest.mark.parametrize("page_path", NAV_SURFACES)
 def test_navbar_exact_order_and_b2b_label(page_path):
-    """Verifica que el navbar tenga el orden simplificado y 'Servicios Profesionales B2B' en enlaces móviles."""
+    """Verifica que el navbar minimalista tenga el orden Servicios -> Precios -> Nosotros -> Demo."""
     file = get_html_file(page_path)
     content = file.read_text(encoding="utf-8")
-    
-    # 1. Enlaces móviles / recursos contienen 'Servicios Profesionales B2B'
-    assert 'Servicios Profesionales B2B' in content, f"{file.name} debe contener la etiqueta 'Servicios Profesionales B2B'"
-    
-    # 2. Orden simplificado de navegación en desktop:
-    # Soluciones -> Precios -> Recursos -> Nosotros
-    pos_soluciones = content.find('site-nav__group--solutions')
-    pos_precios = content.find('href="/precios"')
-    pos_recursos = content.find('site-nav__group--resources')
-    pos_nosotros = content.find('href="/nosotros"')
-    
-    assert pos_soluciones != -1, f"Falta Soluciones en {file.name}"
-    assert pos_precios != -1, f"Falta Precios en {file.name}"
-    assert pos_recursos != -1, f"Falta Recursos en {file.name}"
-    assert pos_nosotros != -1, f"Falta Nosotros en {file.name}"
-    
-    assert pos_soluciones < pos_precios < pos_recursos < pos_nosotros, (
-        f"En {file.name}, el orden de navegación debe ser exactamente: "
-        f"Soluciones -> Precios -> Recursos -> Nosotros."
+
+    nav_match = re.search(r"<nav[^>]*>(.*?)</nav>", content, re.DOTALL)
+    assert nav_match, f"Falta <nav> en {file.name}"
+    nav_html = nav_match.group(1)
+
+    pos_servicios = nav_html.find('href="/servicios"')
+    pos_precios = nav_html.find('href="/precios"')
+    pos_nosotros = nav_html.find('href="/nosotros"')
+    pos_demo = nav_html.find("site-nav__demo")
+
+    assert pos_servicios != -1, f"Falta /servicios en {file.name}"
+    assert pos_precios != -1, f"Falta /precios en {file.name}"
+    assert pos_nosotros != -1, f"Falta /nosotros en {file.name}"
+    assert pos_demo != -1, f"Falta .site-nav__demo en {file.name}"
+
+    assert pos_servicios < pos_precios < pos_nosotros < pos_demo, (
+        f"En {file.name}, el orden debe ser Servicios -> Precios -> Nosotros -> Demo"
     )
-    
-    # 3. Servicios y Funciones están disponibles como recursos / enlaces
-    assert 'href="/servicios"' in content, f"Falta enlace a /servicios en {file.name}"
-    assert 'href="/funciones"' in content, f"Falta enlace a /funciones en {file.name}"
 
 
 def test_home_and_servicios_contain_specialized_ai_pillars():
@@ -75,20 +67,11 @@ def test_home_and_servicios_contain_specialized_ai_pillars():
 
 
 def test_desktop_navbar_order_in_browser(desktop_page):
-    """Verifica en desktop que la barra superior legacy renderice en la secuencia visual simplificada."""
+    """Verifica en desktop que la barra superior renderice Servicios, Precios, Nosotros en orden."""
     desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
-    desktop_page.wait_for_timeout(200)
-    
-    # 2da posición es el enlace directo 'Precios'
-    second_nav_item = desktop_page.locator(".site-nav > a, .site-nav > .site-nav__group").nth(1)
-    assert second_nav_item.inner_text().strip() == "Precios"
-    assert second_nav_item.get_attribute("href") == "/precios"
-    
-    # Hover en Recursos muestra Servicios Especializados
-    rec_trigger = desktop_page.locator(".site-nav__trigger:has-text('Recursos')").first
-    rec_trigger.hover()
     desktop_page.wait_for_timeout(150)
-    
-    rec_popover = desktop_page.locator("#site-resources-menu")
-    assert rec_popover.locator("a[href='/servicios']").is_visible()
-    assert rec_popover.locator("a[href='/casos']").is_visible()
+
+    links = desktop_page.locator(".site-nav > .site-nav__link")
+    assert links.count() == 3
+    texts = [links.nth(i).inner_text().strip() for i in range(3)]
+    assert texts == ["Servicios", "Precios", "Nosotros"], f"Orden inesperado en navbar: {texts}"

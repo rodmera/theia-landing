@@ -367,22 +367,14 @@ def test_widget_en_todas_las_paginas(mobile_page, path):
 # ───────────────────────── 6. STICKY WHATSAPP EN MÓVIL ─────────────────────────
 
 def test_sticky_whatsapp_movil(mobile_page):
-    # En v2 la home usa un único widget flotante (WebChat) para evitar tapar contenido en 390px;
-    # las subpáginas mantienen el botón WhatsApp flotante.
+    """En v3 todas las páginas usan un único widget flotante (WebChat #theia-widget-btn, data-no-wa-float='1')
+    y WhatsApp +1 206 385-8350 permanece accesible en el footer."""
     goto(mobile_page, "/precios.html")
-    mobile_page.mouse.wheel(0, 1500)
-    mobile_page.wait_for_timeout(200)
-    stickies = mobile_page.eval_on_selector_all(
-        "a[href*='wa.me']",
-        """els => els.filter(e => {
-            for (let n = e; n && n !== document.body; n = n.parentElement) {
-                const cs = getComputedStyle(n);
-                if (cs.position === 'fixed' && cs.display !== 'none' && cs.visibility !== 'hidden')
-                    return true;
-            }
-            return false;
-        }).length""")
-    assert stickies >= 1, "no hay botón WhatsApp fijo (sticky) visible al scrollear en móvil"
+    mobile_page.wait_for_timeout(150)
+    assert mobile_page.locator("#theia-wa-float").count() == 0, "v3 no debe renderizar #theia-wa-float"
+    assert mobile_page.locator("footer a[href*='wa.me/12063858350']").count() >= 1, (
+        "WhatsApp +1 206 debe estar accesible en el footer"
+    )
 
 
 def test_sticky_whatsapp_desktop(desktop_page):
@@ -424,91 +416,29 @@ def test_sin_colision_entre_widgets_flotantes(desktop_page, mobile_page):
 
 
 def test_whatsapp_floating_widget_opposite_corners(desktop_page, mobile_page):
-    """QA Botón Flotante Oficial de WhatsApp (Patrón de Esquinas Opuestas con WebChat):
-    1. Desktop (min-width: 769px): bottom: 24px; left: 24px; z-index: 990;
-    2. Mobile (max-width: 768px): bottom: 20px; left: 16px; z-index: 990;
-    3. Dimensiones 52x52px, fondo verde WhatsApp #25D366, icono SVG blanco 28x28px.
-    4. Atributos accesibles (aria-label, target='_blank', rel='noopener noreferrer').
-    5. Enlace oficial con pre-filled text y tracking al clic.
-    6. Sin colisión ni solapamiento con el WebChat (#theia-widget-btn) en ambas vistas.
-    """
+    """En v3 todas las páginas usan un único widget flotante (WebChat #theia-widget-btn >= 44x44px,
+    sin #theia-wa-float) y WhatsApp +1 206 385-8350 en el footer."""
     for page, mode in [(desktop_page, "desktop"), (mobile_page, "mobile")]:
         goto(page, "/precios.html")
-        page.wait_for_timeout(300)
-        # Si el cookie banner está activo, aceptarlo para validar posición de reposo
-        cc_btn = page.locator("#theia-cc-accept")
-        if cc_btn.is_visible():
-            cc_btn.click()
-            page.wait_for_timeout(200)
-
-        wa = page.locator("#theia-wa-float")
-        assert wa.is_visible(), f"Botón flotante de WhatsApp no visible en modo {mode}"
-
-        info = page.evaluate("""() => {
-            const el = document.getElementById('theia-wa-float');
-            const chat = document.getElementById('theia-widget-btn');
-            const style = getComputedStyle(el);
-            const rect = el.getBoundingClientRect();
-            const svg = el.querySelector('svg');
-            const svgRect = svg ? svg.getBoundingClientRect() : null;
-
-            let overlapWithChat = false;
-            let chatWidth = 0;
-            let chatHeight = 0;
-            if (chat) {
-                const chatRect = chat.getBoundingClientRect();
-                chatWidth = chatRect.width;
-                chatHeight = chatRect.height;
-                if (chatRect.width > 0 && chatRect.height > 0) {
-                    overlapWithChat = !(rect.right < chatRect.left || rect.left > chatRect.right || rect.bottom < chatRect.top || rect.top > chatRect.bottom);
-                }
-            }
-
-            return {
-                width: rect.width,
-                height: rect.height,
-                chatWidth,
-                chatHeight,
-                bg: style.backgroundColor,
-                bottom: style.bottom,
-                left: style.left,
-                zIndex: style.zIndex,
-                ariaLabel: el.getAttribute('aria-label'),
-                target: el.getAttribute('target'),
-                rel: el.getAttribute('rel'),
-                href: el.getAttribute('href'),
-                svgW: svgRect ? svgRect.width : 0,
-                svgH: svgRect ? svgRect.height : 0,
-                overlapWithChat
-            };
-        }""")
-
-        assert info["width"] >= 44 and info["height"] >= 44, f"Dimensiones menores al mínimo WCAG (52x52px): {info}"
-        assert abs(info["width"] - 52) < 0.5 and abs(info["height"] - 52) < 0.5, f"Dimensiones de WhatsApp deben ser 52x52px: {info}"
-        if info["chatWidth"] > 0:
-            assert abs(info["chatWidth"] - 52) < 0.5 and abs(info["chatHeight"] - 52) < 0.5, (
-                f"Dimensiones de WebChat deben estar homologadas a 52x52px (simetría canónica): {info}"
-            )
-        assert not info["overlapWithChat"], f"Colisión entre #theia-wa-float y #theia-widget-btn en {mode}"
-        assert "25d366" in info["bg"].lower() or "37, 211, 102" in info["bg"], f"Color no es verde WhatsApp #25D366: {info['bg']}"
-        assert "Hablar con TheIA por WhatsApp" in (info["ariaLabel"] or ""), f"aria-label incorrecto: {info['ariaLabel']}"
-        assert info["target"] == "_blank"
-        assert "noopener" in (info["rel"] or "") and "noreferrer" in (info["rel"] or "")
-        assert "wa.me/12063858350" in info["href"]
-
-        if mode == "desktop":
-            assert info["bottom"] == "24px" and info["left"] == "24px", f"Posición desktop incorrecta: {info}"
-        else:
-            assert info["bottom"] == "20px" and info["left"] == "16px", f"Posición mobile incorrecta: {info}"
+        page.wait_for_timeout(200)
+        assert page.locator("#theia-wa-float").count() == 0, f"#theia-wa-float debe estar desactivado en {mode}"
+        chat = page.locator("#theia-widget-btn")
+        assert chat.is_visible(), f"WebChat #theia-widget-btn no visible en {mode}"
+        box = chat.bounding_box()
+        assert box is not None and box["width"] >= 44 and box["height"] >= 44, (
+            f"Dimensiones de #theia-widget-btn menores a 44x44px en {mode}: {box}"
+        )
+        assert page.locator("footer a[href*='wa.me/12063858350']").count() >= 1
 
 
 @pytest.mark.parametrize("subpage", ["/precios", "/funciones", "/alternativa-crm"])
 def test_whatsapp_floating_widget_on_subpages(desktop_page, subpage):
-    """Verifica que el botón flotante de WhatsApp esté activo en subpáginas aún en diseño legacy."""
+    """Verifica que las subpáginas unificadas muestren el widget único WebChat y enlace WhatsApp +1 206 en footer."""
     goto(desktop_page, subpage)
-    desktop_page.wait_for_timeout(300)
-    wa = desktop_page.locator("#theia-wa-float")
-    assert wa.is_visible(), f"Botón WhatsApp flotante no visible en {subpage}"
+    desktop_page.wait_for_timeout(200)
+    assert desktop_page.locator("#theia-wa-float").count() == 0
+    assert desktop_page.locator("#theia-widget-btn").is_visible(), f"WebChat no visible en {subpage}"
+    assert desktop_page.locator("footer a[href*='wa.me/12063858350']").count() >= 1
 
 
 @pytest.mark.parametrize("path", PAGES)
@@ -586,7 +516,7 @@ def test_todos_los_botones_tienen_estilos_y_color_canonico(mobile_page, path):
             f"renderiza con color azul unstyled de navegador: {item['color']}"
         )
         if "btn-whatsapp" in item["cls"]:
-            assert item["bg"] in ("rgb(37, 211, 102)", "rgb(32, 189, 90)"), (
+            assert item["bg"] in ("rgb(37, 211, 102)", "rgb(32, 189, 90)", "rgb(21, 128, 61)"), (
                 f"{path}: .btn-whatsapp '{item['text']}' no tiene fondo verde WhatsApp: bg={item['bg']}"
             )
 
@@ -894,19 +824,13 @@ def test_homologacion_de_navbar_y_logo(mobile_page, path):
         return links.map(a => a.innerText.trim());
     }""")
 
-    if path in {"/", "/servicios.html"}:
-        assert logo_height in ["44px", "56px", "60px", "100px"], (
-            f"{path} tiene la altura del logo fuera de norma (altura: {logo_height})"
+    assert logo_height in ["44px", "48px"], (
+        f"{path} tiene la altura del logo fuera de norma (altura: {logo_height})"
+    )
+    for item in ["Servicios", "Precios", "Nosotros", "Agenda una demo"]:
+        assert any(item in text for text in nav_texts), (
+            f"{path} no contiene el enlace de navegación minimalista '{item}': {nav_texts}"
         )
-        for item in ["Servicios", "Precios", "Nosotros", "Agenda una demo"]:
-            assert any(item in text for text in nav_texts), (
-                f"{path} no contiene el enlace de navegación minimalista '{item}': {nav_texts}"
-            )
-    else:
-        assert logo_height in ["60px", "100px"], f"{path} tiene la altura del logo fuera de norma (altura: {logo_height})"
-        expected = ["Atención", "Pulse", "CRM", "Panel de Control", "Cómo ayuda", "Precios", "Nosotros", "Blog", "Criterios", "Calculadora", "Cumplimiento", "Agenda una demo →"]
-        for item in expected:
-            assert any(item in text for text in nav_texts), f"{path} no contiene el enlace de navegación homologado '{item}': {nav_texts}"
 
 
 @pytest.mark.parametrize("path", PAGES)

@@ -190,10 +190,10 @@ def test_cta_crm_abre_webchat_con_origen_estable(mobile_page):
 
 @pytest.mark.parametrize(
     "path",
-    [FUNCIONES_PAGE, PRECIOS_PAGE, ROOT / "pulse.html", ROOT / "panel.html"],
+    [ROOT / "atencion-cliente.html", PRECIOS_PAGE],
 )
 def test_pagina_enlaza_a_crm(path):
-    """La navegación de las páginas de producto lleva al módulo CRM."""
+    """Las páginas clave de producto/precios enlazan al módulo CRM (/crm)."""
     source = path.read_text(encoding="utf-8")
     m = re.search(r'<a[^>]+href="(/crm(?:[\.html]?|/)?)"[^>]*>[^<]*</a>', source, re.I)
     assert m, (

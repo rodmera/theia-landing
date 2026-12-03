@@ -94,6 +94,6 @@ def test_auditoria_contactabilidad_sitemap_and_nav():
     )
 
     source = AUDITORIA_PAGE.read_text(encoding="utf-8")
-    assert 'data-site-nav-page="auditoria-contactabilidad"' in source
+    assert "site-header--minimal" in source and "site-header--paper" in source
     assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in source
     assert "https://wa.me/12063858350" in source

@@ -101,8 +101,8 @@ def test_t5_mobile_click_nosotros_navigates_and_closes_drawer(mobile_page):
     mobile_page.wait_for_timeout(300)
 
     # Clic en el enlace visible a Nosotros
-    nosotros_link = mobile_page.locator(".site-nav__mobile-links a[href='/nosotros']")
-    assert nosotros_link.is_visible(), "El enlace categorizado a Nosotros debe ser visible en el drawer móvil"
+    nosotros_link = mobile_page.locator(".site-nav a[href='/nosotros']").first
+    assert nosotros_link.is_visible(), "El enlace a Nosotros debe ser visible en el drawer móvil"
     nosotros_link.click()
 
     mobile_page.wait_for_url(lambda u: "/nosotros" in u or "/nosotros.html" in u, timeout=5000)

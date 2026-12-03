@@ -75,13 +75,12 @@ def test_salud_publica_ctas_and_nav():
         "salud-publica.html debe enlazar a la reunión técnica en Google Calendar"
     )
     assert "https://wa.me/12063858350" in source, "salud-publica.html debe enlazar a WhatsApp oficial"
-    assert 'data-site-nav-page="salud-publica"' in source, "salud-publica.html debe tener data-site-nav-page"
+    assert "site-header--minimal" in source and "site-header--paper" in source, (
+        "salud-publica.html debe usar el navbar minimalista unificado"
+    )
 
 
 def test_salud_publica_linked_in_sitemap_and_nav():
-    """AC1: Enlazado desde sitemap.xml y precios.html."""
+    """AC1: Enlazado desde sitemap.xml."""
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://theia.cl/salud-publica" in sitemap, "sitemap.xml debe incluir https://theia.cl/salud-publica"
-
-    precios_html = (ROOT / "precios.html").read_text(encoding="utf-8")
-    assert 'href="/salud-publica"' in precios_html, "precios.html debe enlazar a /salud-publica"

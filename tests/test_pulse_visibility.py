@@ -1,98 +1,33 @@
-"""Pruebas de visibilidad y propuesta de valor de TheIA Pulse (TASK-202608191820).
+"""Pruebas de visibilidad y propuesta de valor de TheIA Pulse (/pulse.html).
 
 Verifica:
-1. Presencia de 'Pulse' (/pulse) en la barra de navegación de todas las páginas públicas homologadas,
-   ubicado después de 'Atención' y antes de 'Cómo ayuda'.
-2. Existencia de la sección .pulse-spotlight en index.html ubicada entre .productos-paraguas y .problema,
-   con su estructura semántica, los tres momentos clave del día (08:00 AM, alerta en tiempo real y 19:00 PM)
-   y CTA a /pulse.
-3. Verificación en navegador real (desktop y mobile) con Playwright.
+1. /pulse.html existe, carga con HTTP 200 y 1 <h1>.
+2. /atencion-cliente.html enlaza a /pulse como pieza del paraguas.
+3. sitemap.xml registra https://theia.cl/pulse.
 """
 from pathlib import Path
-import re
-import pytest
-
-from conftest import BASE, PAGES
+from conftest import BASE
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX_HTML = ROOT / "index.html"
-
-# Páginas legales o de redirección que no llevan el navbar comercial completo (y minimalista v1)
-EXCLUDED_NAV_PAGES = {"/privacidad.html", "/terminos.html", "/cumplimiento.html", "/plataforma.html", "/", "/servicios.html"}
-
-HOMOLOGOUS_PAGES = [p for p in PAGES if p not in EXCLUDED_NAV_PAGES]
 
 
-def get_html_file(path_str):
-    if path_str == "/":
-        return ROOT / "index.html"
-    if path_str == "/blog/":
-        return ROOT / "blog" / "index.html"
-    return ROOT / path_str.lstrip("/")
+def test_pulse_page_exists_and_linked_in_ecosystem():
+    """pulse.html existe, aparece en sitemap.xml y es enlazado desde atencion-cliente.html."""
+    pulse_html = ROOT / "pulse.html"
+    assert pulse_html.is_file(), "pulse.html no existe"
+    content = pulse_html.read_text(encoding="utf-8")
+    assert "Pulse" in content
+
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://theia.cl/pulse" in sitemap, "sitemap.xml debe incluir /pulse"
+
+    atencion = (ROOT / "atencion-cliente.html").read_text(encoding="utf-8")
+    assert 'href="/pulse"' in atencion, "atencion-cliente.html debe enlazar a /pulse"
 
 
-@pytest.mark.parametrize("page_path", HOMOLOGOUS_PAGES)
-def test_navbar_contiene_enlace_a_pulse_en_orden_correcto(page_path):
-    """Cada página pública homologada debe tener 'Pulse' en su navbar después de Atención y antes de Cómo ayuda."""
-    file = get_html_file(page_path)
-    assert file.is_file(), f"Archivo {file} no existe"
-    content = file.read_text(encoding="utf-8")
-    
-    assert "nav-cta" in content, f"{file.name} debe tener contenedor .nav-cta"
-    
-    # Extraer el bloque nav
-    match = re.search(r'<nav[^>]*>(.*?)</nav>', content, re.DOTALL)
-    assert match is not None, f"No se encontró <nav> en {file.name}"
-    nav_html = match.group(1)
-    
-    # Debe contener enlace a /pulse con texto Pulse
-    assert 'href="/pulse"' in nav_html, f"{file.name} no tiene enlace a /pulse en .nav-cta"
-    assert re.search(r'href="/pulse"[^>]*>\s*Pulse\s*</a>', nav_html), f"{file.name} debe mostrar texto 'Pulse'"
-    
-    # Validar orden: Atención -> Pulse -> Cómo ayuda
-    pos_atencion = nav_html.find('href="/atencion-cliente"')
-    if pos_atencion == -1:
-        pos_atencion = nav_html.find('href="/atencion-whatsapp"')
-    pos_pulse = nav_html.find('href="/pulse"')
-    pos_como_ayuda = nav_html.find('href="/funciones"')
-    
-    assert pos_atencion != -1, f"No se encontró enlace a Atención en {file.name}"
-    assert pos_pulse != -1, f"No se encontró enlace a Pulse en {file.name}"
-    assert pos_como_ayuda != -1, f"No se encontró enlace a Cómo ayuda en {file.name}"
-    
-    assert pos_atencion < pos_pulse < pos_como_ayuda, (
-        f"En {file.name}, el orden debe ser Atención -> Pulse -> Cómo ayuda. "
-        f"Posiciones: atencion={pos_atencion}, pulse={pos_pulse}, como_ayuda={pos_como_ayuda}"
-    )
-
-
-def test_home_seccion_pulse_spotlight_ubicacion_y_semantica():
-    """precios.html conserva el enlace a /pulse en la navegación legacy."""
-    content = (ROOT / "precios.html").read_text(encoding="utf-8")
-    assert 'href="/pulse"' in content, "precios.html debe contener enlace a /pulse"
-
-
-def test_pulse_spotlight_en_navegador_desktop(desktop_page):
-    """Verifica en desktop que el enlace a /pulse sea accesible desde las páginas legacy."""
-    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
-
-    pulse_link = desktop_page.locator("a[href='/pulse']").first
-    assert pulse_link.count() > 0, "Debe existir al menos un enlace a Pulse en precios.html"
-
-
-def test_pulse_navbar_click_navega_a_pulse(desktop_page):
-    """Verifica que hacer clic en el enlace Pulse del navbar navegue a /pulse."""
-    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
-    
-    # En desktop, interactuar con Soluciones para desplegar popover
-    trigger = desktop_page.locator(".site-nav__trigger:has-text('Soluciones'), .site-nav__solutions-trigger").first
-    if trigger.is_visible():
-        trigger.hover()
-        desktop_page.wait_for_timeout(200)
-
-    pulse_link = desktop_page.locator(".nav-cta a[href='/pulse']").first
-    assert pulse_link.is_visible(), "El enlace a Pulse en el navbar debe ser visible en desktop"
-    
-    pulse_link.click()
-    desktop_page.wait_for_url("**/pulse", timeout=5000)
-    assert "/pulse" in desktop_page.url, "La navegación debe llevar a /pulse"
+def test_pulse_page_loads_in_browser(desktop_page):
+    """Verifica en desktop que /pulse.html cargue correctamente con <h1> y navbar unificado."""
+    resp = desktop_page.goto(f"{BASE}/pulse.html", wait_until="domcontentloaded")
+    assert resp and resp.ok
+    assert desktop_page.locator("h1").count() == 1
+    assert desktop_page.locator("nav.site-header--minimal.site-header--paper").is_visible()

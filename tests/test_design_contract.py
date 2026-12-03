@@ -492,16 +492,16 @@ def test_titulos_de_seccion_homologados_estrictamente(desktop_page, path):
             if (size < 38 || size > 49) {
                 issues.push(`"${h.textContent.trim().slice(0, 30)}": tamaño ${size}px fuera del clamp(2rem, 3.5vw, 3rem)`);
             }
-            if (color !== 'rgb(255, 255, 255)') {
-                issues.push(`"${h.textContent.trim().slice(0, 30)}": color ${color} (debe ser blanco rgb(255, 255, 255))`);
+            if (color !== 'rgb(15, 23, 42)' && color !== 'rgb(255, 255, 255)' && color !== 'rgb(251, 249, 245)') {
+                issues.push(`"${h.textContent.trim().slice(0, 30)}": color ${color} (debe ser ink rgb(15, 23, 42) o blanco en sección oscura)`);
             }
 
             // Validar spans dorados dentro del título
             const goldSpans = h.querySelectorAll('.gold, span.gold');
             for (const g of goldSpans) {
                 const gc = getComputedStyle(g).color;
-                if (!gc.includes('212, 175, 55')) {
-                    issues.push(`"${h.textContent.trim().slice(0, 30)}" span dorado con color ${gc} (debe ser TheIA Gold rgb(212, 175, 55))`);
+                if (!gc.includes('212, 175, 55') && !gc.includes('133, 94, 0')) {
+                    issues.push(`"${h.textContent.trim().slice(0, 30)}" span dorado con color ${gc} (debe ser TheIA Gold)`);
                 }
             }
         }

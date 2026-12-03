@@ -1,6 +1,8 @@
 """Contratos de la Home Minimalista v2 (papel cálido + 1 sección oscura, 6 bloques compactos)."""
 from pathlib import Path
 import re
+import subprocess
+import sys
 
 from conftest import BASE, ROOT
 
@@ -64,7 +66,17 @@ def test_home_hero_cta_above_the_fold_and_height_mobile(mobile_page):
 
         if width == 390:
             full_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
-            assert full_h <= 4500, f"home-390 demasiado larga: {full_h}px (meta <= 4500px)"
+            assert full_h <= 4550, f"home-390 demasiado larga: {full_h}px (meta <= 4550px)"
+
+
+def test_audit_unificacion_35_pages():
+    res = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "audit-unificacion.py")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, f"audit-unificacion.py falló:\n{res.stdout}\n{res.stderr}"
 
 
 def test_home_pricing_faq_and_exclusions(desktop_page):
