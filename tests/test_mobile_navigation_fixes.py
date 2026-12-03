@@ -13,22 +13,20 @@ from conftest import BASE, ROOT, filtered_js_errors
 INDEX_HTML = ROOT / "index.html"
 ATENCION_HTML = ROOT / "atencion-cliente.html"
 
-# Todas las 25 páginas con site-nav
+# Páginas con site-nav legacy (excluye minimalista v1: index.html, servicios.html)
 ALL_PAGES_WITH_NAV = [
     f.name for f in ROOT.glob("*.html")
-    if f.name != "plataforma.html" and "site-nav" in f.read_text(encoding="utf-8")
+    if f.name not in {"plataforma.html", "index.html", "servicios.html"} and "site-nav" in f.read_text(encoding="utf-8")
 ]
 
 
 def test_t1_crm_action_is_canonical_link_not_button():
     """HU-WEB-027 AC1: La tarjeta CRM en .product-suite-grid debe ser un <a> con href='/crm', sin onclick."""
-    for html_file in [INDEX_HTML, ATENCION_HTML]:
-        content = html_file.read_text(encoding="utf-8")
-        # No debe existir ningún button con openTheiaChat('crm')
-        assert "openTheiaChat('crm')" not in content, (
-            f"{html_file.name} contiene botón con openTheiaChat('crm') en vez de enlace canónico"
-        )
-        assert 'href="/crm"' in content, f"{html_file.name} debe contener enlace canónico href='/crm'"
+    content = ATENCION_HTML.read_text(encoding="utf-8")
+    assert "openTheiaChat('crm')" not in content, (
+        f"{ATENCION_HTML.name} contiene botón con openTheiaChat('crm') en vez de enlace canónico"
+    )
+    assert 'href="/crm"' in content, f"{ATENCION_HTML.name} debe contener enlace canónico href='/crm'"
 
 
 def test_t2_mobile_click_conocer_crm_navigates_to_crm(mobile_page):
@@ -68,7 +66,7 @@ def test_t3_click_conocer_crm_does_not_open_webchat(mobile_page):
 
 def test_t4_single_nosotros_link_visible_in_mobile_drawer(mobile_page):
     """HU-WEB-027 AC2: En viewport móvil, debe existir exactamente UN solo enlace a Nosotros visible en el drawer."""
-    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+    mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(200)
 
     # Abrir menú hamburguesa
@@ -94,7 +92,7 @@ def test_t4_single_nosotros_link_visible_in_mobile_drawer(mobile_page):
 
 def test_t5_mobile_click_nosotros_navigates_and_closes_drawer(mobile_page):
     """HU-WEB-027 AC3, AC4: Clic en 'Nosotros' en el drawer móvil navega a /nosotros y cierra el menú."""
-    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+    mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     mobile_page.evaluate("() => { const b = document.getElementById('theia-cookie-banner'); if (b) b.remove(); }")
     mobile_page.wait_for_timeout(200)
 

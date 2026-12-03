@@ -72,8 +72,8 @@ def test_mercado_publico_sitemap_and_nav():
         "sitemap.xml debe incluir https://theia.cl/mercado-publico"
     )
 
-    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
-    assert 'href="/mercado-publico"' in index_html, "index.html debe enlazar a /mercado-publico"
+    precios_html = (ROOT / "precios.html").read_text(encoding="utf-8")
+    assert 'href="/mercado-publico"' in precios_html, "precios.html debe enlazar a /mercado-publico"
 
     source = MERCADO_PUBLICO_PAGE.read_text(encoding="utf-8")
     assert 'data-site-nav-page="mercado-publico"' in source

@@ -21,8 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_NAV_CSS = ROOT / "site-nav.css"
 SITE_NAV_JS = ROOT / "site-nav.js"
 
-# Páginas con navegación homologada (todas menos redirects)
-NAV_SURFACES = [p for p in PAGES if p != "/plataforma.html"] + ["_layouts/post.html"]
+MINIMAL_NAV_PAGES = {"/", "/servicios.html"}
+# Páginas con navegación legacy homologada (todas menos redirects y minimalista v1)
+NAV_SURFACES = [p for p in PAGES if p != "/plataforma.html" and p not in MINIMAL_NAV_PAGES] + ["_layouts/post.html"]
 
 
 def get_html_file(path_str):
@@ -70,7 +71,7 @@ def test_surface_loads_assets_and_has_nav_contract(page_path):
 
 def test_desktop_two_dropdowns_interaction(desktop_page):
     """Verifica en desktop que los 2 dropdowns simplificados (Soluciones, Recursos) funcionen de forma independiente."""
-    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(200)
     
     # 1. Dropdown Soluciones
@@ -109,7 +110,7 @@ def test_desktop_two_dropdowns_interaction(desktop_page):
 
 def test_mobile_drawer_shows_all_destinations_directly(mobile_page):
     """Verifica en móvil que el menú lateral contenga los enlaces de todas las secciones como links directos."""
-    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+    mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(200)
     
     toggle = mobile_page.locator(".menu-toggle")

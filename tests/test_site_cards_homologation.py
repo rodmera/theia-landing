@@ -18,7 +18,6 @@ SITE_CARDS_CSS = ROOT / "site-cards.css"
 
 PAGES_WITH_THEIA_CARDS = [
     "/precios.html",
-    "/servicios.html",
     "/servicios-pyme.html",
     "/criterios.html",
     "/nosotros.html",
@@ -75,7 +74,6 @@ def test_precios_why_theia_cards_structure():
 
 @pytest.mark.parametrize("page_path", [
     "/precios.html",
-    "/servicios.html",
     "/criterios.html",
     "/crm.html",
     "/pulse.html",

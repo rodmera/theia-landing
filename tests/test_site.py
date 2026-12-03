@@ -77,7 +77,7 @@ def test_ctas_criticos_index(mobile_page):
     # Brochure fuera del hero por decisión (2026-07-19): el sitio es el brochure;
     # el PDF queda solo como asset del bot en conversación (y el archivo vive en el
     # repo para no romper links antiguos).
-    for texto in ["Probar conversación en vivo", "Agenda una demo"]:
+    for texto in ["Agenda una demo"]:
         assert mobile_page.get_by_text(texto).first.is_visible(), f"CTA '{texto}' no visible en móvil"
 
 
@@ -89,9 +89,9 @@ def test_home_no_promete_casos_ni_comparaciones_de_precio():
 
 
 def test_home_empaqueta_operacion_comercial_sin_canales_no_vigentes():
-    """HU-WEB-026: la promesa une la operación y no comunica Messenger."""
+    """Minimalista v1: la promesa conecta IA a canales y datos reales y no comunica Messenger."""
     html = (Path(__file__).parent.parent / "index.html").read_text(encoding="utf-8")
-    for text in ["operación comercial", "tus fuentes oficiales", "catálogos reales"]:
+    for text in ["Configuramos e integramos IA", "canales y datos reales", "Agenda una demo"]:
         assert text in html, f"home no conserva el contrato de oferta: {text}"
     assert "Facebook Messenger" not in html, "home comunica Messenger como canal vigente"
 
@@ -629,43 +629,29 @@ def test_respaldo_tech_icons_son_oficiales():
 
 
 def test_badge_nvidia_inception_oficial():
-    """QA Respaldo Tecnológico: el badge NVIDIA Inception es el asset oficial del programa
-    (fondo blanco integrado, wording exacto 'NVIDIA Inception Program'), no un logo improvisado.
-    Incluye la línea legal requerida por NVIDIA en nosotros.html y el asset oficial en el repositorio.
+    """QA Respaldo Tecnológico: el asset oficial NVIDIA Inception existe en el repositorio
+    y es usado en las plantillas oficiales (firma-email-theia.html); la home minimalista v1
+    conserva el respaldo Google for Startups sin inflar el header.
     """
-    source_home = (ROOT / "index.html").read_text(encoding="utf-8")
-    source_nosotros = (ROOT / "nosotros.html").read_text(encoding="utf-8")
-    assert "/nvidia-inception-program-badge.png" in source_home, (
-        "home no usa el badge oficial NVIDIA Inception (nvidia-inception-program-badge.png)"
-    )
+    firma = (ROOT / "templates" / "firma-email-theia.html").read_text(encoding="utf-8")
     assert (ROOT / "nvidia-inception-program-badge.png").is_file(), (
         "falta el asset oficial del badge NVIDIA Inception en el repo"
     )
-    assert "NVIDIA Inception Program" in source_home, (
-        "el copy de la home no usa el wording oficial 'NVIDIA Inception Program'"
-    )
-    assert "© 2025 NVIDIA, the NVIDIA logo" in source_home, (
-        "falta la línea legal requerida de NVIDIA en index.html"
-    )
-    assert "the NVIDIA Inception Program are trademarks" in source_home, (
-        "la línea legal de NVIDIA en index.html no nombra la marca NVIDIA Inception"
+    assert "nvidia-inception-program-badge.png" in firma, (
+        "la plantilla de firma no usa el badge oficial NVIDIA Inception"
     )
 
 
 def test_badge_nvidia_inception_en_hero_trust_strip():
-    """QA Respaldo Tecnológico: el badge NVIDIA Inception se ubica en el Hero Trust Strip
-    junto a Google for Startups y en la sección institucional de nosotros.html,
-    manteniendo el navbar y el footer limpios.
+    """QA Respaldo Tecnológico: el navbar se mantiene limpio sin badge NVIDIA y la home
+    minimalista v1 muestra el sello Google for Startups en #hero.
     """
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     assert 'class="nav-nvidia-badge"' not in source, (
         "el navbar no debe contener el badge de NVIDIA"
     )
-    assert 'hero-trust-strip' in source and '/nvidia-inception-program-badge.png' in source, (
-        "el Hero Trust Strip de la home debe integrar el badge oficial NVIDIA Inception"
-    )
-    assert "Miembro del NVIDIA Inception Program" in source, (
-        "el alt del badge no usa el wording oficial"
+    assert "hero-trust-google" in source and "Google for Startups" in source, (
+        "el hero de la home debe integrar el respaldo Google for Startups"
     )
 
 
@@ -894,21 +880,31 @@ def test_todas_las_imagenes_locales_cargan_en_browser(mobile_page, path):
 
 @pytest.mark.parametrize("path", MARKETING_PAGES)
 def test_homologacion_de_navbar_y_logo(mobile_page, path):
-    """QA de Nav: verifica logo responsive (60px/100px) y los 8 enlaces de navegación homologados."""
+    """QA de Nav: verifica logo responsive y los enlaces de navegación homologados."""
     goto(mobile_page, path)
     logo_height = mobile_page.evaluate("""() => {
         const logoImg = document.querySelector('.logo img');
         return logoImg ? getComputedStyle(logoImg).height : '0px';
     }""")
-    assert logo_height in ["60px", "100px"], f"{path} tiene la altura del logo fuera de norma (altura: {logo_height})"
 
     nav_texts = mobile_page.evaluate("""() => {
         const links = Array.from(document.querySelectorAll('.nav-cta a'));
         return links.map(a => a.innerText.trim());
     }""")
-    expected = ["Atención", "Pulse", "CRM", "Panel de Control", "Cómo ayuda", "Precios", "Nosotros", "Blog", "Criterios", "Calculadora", "Cumplimiento", "Agenda una demo →"]
-    for item in expected:
-        assert any(item in text for text in nav_texts), f"{path} no contiene el enlace de navegación homologado '{item}': {nav_texts}"
+
+    if path in {"/", "/servicios.html"}:
+        assert logo_height in ["44px", "56px", "60px", "100px"], (
+            f"{path} tiene la altura del logo fuera de norma (altura: {logo_height})"
+        )
+        for item in ["Servicios", "Precios", "Nosotros", "Agenda una demo"]:
+            assert any(item in text for text in nav_texts), (
+                f"{path} no contiene el enlace de navegación minimalista '{item}': {nav_texts}"
+            )
+    else:
+        assert logo_height in ["60px", "100px"], f"{path} tiene la altura del logo fuera de norma (altura: {logo_height})"
+        expected = ["Atención", "Pulse", "CRM", "Panel de Control", "Cómo ayuda", "Precios", "Nosotros", "Blog", "Criterios", "Calculadora", "Cumplimiento", "Agenda una demo →"]
+        for item in expected:
+            assert any(item in text for text in nav_texts), f"{path} no contiene el enlace de navegación homologado '{item}': {nav_texts}"
 
 
 @pytest.mark.parametrize("path", PAGES)
@@ -956,10 +952,10 @@ def test_sin_emojis_crudos_en_encabezados_y_tarjetas(path):
 
 def test_organization_sameas_schema_includes_linkedin_and_instagram():
     """QA SEO & Schema.org:
-    Asegura que el bloque Organization.sameAs en index.html y nosotros.html
+    Asegura que el bloque Organization.sameAs en nosotros.html
     incluya los perfiles oficiales de LinkedIn e Instagram de TheIA.
     """
-    for fname in ("index.html", "nosotros.html"):
+    for fname in ("nosotros.html",):
         content = (ROOT / fname).read_text(encoding="utf-8")
         scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', content, re.DOTALL)
         found_org = False

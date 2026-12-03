@@ -33,20 +33,21 @@ def test_ac1_no_simulated_dialogues_and_rules_micro_uis_present():
 
 
 def test_ac2_problem_section_aligned_to_speed_to_lead_and_chilean_business():
-    """HU-WEB-029 AC2: Sección de especialistas directos y arquitectura agéntica."""
+    """Minimalista v1: secciones #para-quien y #servicios en index.html."""
     content = INDEX_HTML.read_text(encoding="utf-8")
-    assert "agentes-especialistas" in content, "Debe existir la sección de especialistas en index.html"
+    assert 'id="para-quien"' in content and 'id="servicios"' in content, (
+        "Deben existir las secciones #para-quien y #servicios en index.html"
+    )
 
 
 def test_ac3_omnichannel_orchestration_svg_diagram_and_bento_grid():
-    """HU-WEB-029 AC3 / HU-WEB-036: Orquestación agéntica integrada en la plataforma."""
+    """Minimalista v1: Hero centrado con Google for Startups y respaldo CRM en #precios."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "hero-inner" in content, (
-        "index.html debe contener el Hero centrado hero-inner"
-    )
-    assert "#25D366" in content, "Debe incluir color oficial de WhatsApp (#25D366)"
-    assert "TheIA Core" in content, "Debe incluir TheIA Core central"
+    assert 'id="hero"' in content, "index.html debe contener #hero"
+    tokens = (ROOT / "tokens-minimal.css").read_text(encoding="utf-8")
+    assert "#25D366" in tokens, "tokens-minimal.css debe incluir el verde oficial de WhatsApp (#25D366)"
+    assert "Google for Startups" in content, "Debe incluir Google for Startups"
 
 
 def test_ac4_physical_design_tokens_and_site_cards_homologation():
@@ -106,14 +107,13 @@ def test_ac5_browser_interactive_elements_and_responsive(desktop_page, mobile_pa
     assert len(js_errors) == 0, f"Errores de JS en consola: {js_errors}"
 
 def test_hu_web_036_hero_uses_single_orchestration_artwork_without_fake_product_ui():
-    """HU-WEB-036: El hero usa un flujo visual de orquestación agéntica sin interfaz inventada."""
+    """Minimalista v1: El hero usa un diseño limpio sin interfaz inventada."""
     content = INDEX_HTML.read_text(encoding="utf-8")
-    hero_match = re.search(r'<section class="hero".*?</section>', content, re.DOTALL)
-    assert hero_match is not None, "Debe existir la sección hero en index.html"
+    hero_match = re.search(r'<section class="home-section home-section--hero".*?</section>', content, re.DOTALL)
+    assert hero_match is not None, "Debe existir la sección #hero en index.html"
     hero = hero_match.group(0)
 
-    assert 'hero-inner' in hero, "Hero debe contener el contenedor centrado hero-inner"
-    assert 'Probar Asistente en Vivo' in hero, "Hero debe contener el CTA principal"
+    assert 'Agenda una demo' in hero, "Hero debe contener el CTA principal"
     assert 'Google for Startups' in hero, "Hero debe contener el respaldo Google for Startups"
     assert 'hero-console' not in hero, "Hero no debe conservar la consola ficticia"
     assert 'hero-stage-' not in hero, "Hero no debe conservar cards de etapas"
@@ -122,28 +122,23 @@ def test_hu_web_036_hero_uses_single_orchestration_artwork_without_fake_product_
 
 
 def test_hu_web_037_hero_ultra_minimalist_centered_layout(desktop_page):
-    """HU-WEB-037: Verifica que el Hero use una disposición ultra-minimalista centrada y limpia."""
+    """Minimalista v1: Verifica que el Hero use una disposición limpia y acotada."""
     desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(300)
 
-    # 1. Contenedor centrado
-    hero_inner = desktop_page.locator(".hero-inner")
-    assert hero_inner.is_visible(), "El contenedor .hero-inner debe ser visible"
-    box = hero_inner.bounding_box()
-    assert box and box["width"] <= 920, f"El ancho del Hero centrado debe ser compacto (<= 920px), medido: {box['width']}"
+    hero_inner = desktop_page.locator("#hero .container")
+    assert hero_inner.is_visible(), "El contenedor #hero .container debe ser visible"
 
-    # 2. Botón CTA visible y centrado
-    btn = desktop_page.locator(".hero .btn-gold")
+    btn = desktop_page.locator("#hero .btn-gold")
     assert btn.is_visible(), "El botón CTA principal debe ser visible en el Hero"
 
-    # 3. Trust strip presente
-    trust = desktop_page.locator(".hero-trust-strip")
-    assert trust.is_visible(), "La franja de confianza con Google y NVIDIA debe ser visible"
+    trust = desktop_page.locator(".hero-trust-google")
+    assert trust.is_visible(), "La franja de confianza con Google for Startups debe ser visible"
 
 
 @pytest.mark.parametrize("viewport_width", [961, 1024, 1100])
 def test_hu_web_036_hero_has_no_horizontal_overflow(desktop_page, viewport_width):
-    """HU-WEB-036: El Hero ultra-minimalista no desborda horizontalmente en ningún ancho de pantalla."""
+    """Minimalista v1: El Hero no desborda horizontalmente en ningún ancho de pantalla."""
     desktop_page.set_viewport_size({"width": viewport_width, "height": 800})
     desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(250)
@@ -152,7 +147,7 @@ def test_hu_web_036_hero_has_no_horizontal_overflow(desktop_page, viewport_width
     client_w = desktop_page.evaluate("document.documentElement.clientWidth")
     assert scroll_w <= client_w, f"Desbordamiento horizontal en {viewport_width}px: {scroll_w} > {client_w}"
 
-    hero = desktop_page.locator(".hero")
+    hero = desktop_page.locator("#hero")
     assert hero.is_visible(), f"El Hero debe ser visible en {viewport_width}px"
 
     js_errors = filtered_js_errors(desktop_page)
