@@ -121,7 +121,7 @@ def audit_page(page: pathlib.Path) -> list[str]:
 
     # 9. Sin colores índigo/morado residuales en diagramas SVG
     for m_svg in re.finditer(r"<svg\b[^>]*>.*?</svg>", html, re.DOTALL | re.IGNORECASE):
-        if re.search(r"79\s*,\s*70\s*,\s*229|4f46e5|6366f1|818cf8|a78bfa", m_svg.group(0), re.IGNORECASE):
+        if re.search(r"79\s*,\s*70\s*,\s*229|4f46e5|6366f1|818cf8|a5b4fc|c7d2fe|a78bfa|7c3aed|8b5cf6|a855f7", m_svg.group(0), re.IGNORECASE):
             errs.append(f"{rel}: SVG contiene color índigo/morado residual")
             break
 
@@ -174,7 +174,7 @@ _JS_EFFECTIVE_CONTRAST = """() => {
         let txt = '';
         for (const n of el.childNodes) { if (n.nodeType === 3) txt += n.textContent; }
         txt = txt.trim();
-        if (txt.length < 2) continue;
+        if (txt.length < 1) continue;
 
         const fgRaw = parseRgba(cs.color);
         const bg = effectiveBg(el);

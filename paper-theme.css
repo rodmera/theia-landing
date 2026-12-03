@@ -453,6 +453,7 @@ body.theme-paper .gvl-panel,
 body.theme-paper .gvl-panel-loop,
 body.theme-paper .gvl-panel-graph,
 body.theme-paper .gvl-kpi-pill,
+body.theme-paper .gvl-takeaway-box,
 body.theme-paper .loop-schematic,
 body.theme-paper .graph-schematic,
 body.theme-paper .panel-preview,
@@ -481,17 +482,27 @@ body.theme-paper .gvl-footer-muted {
   color: var(--ink-sub) !important;
 }
 
-body.theme-paper .gvl-footer-alert {
-  color: #9a3412 !important;
+body.theme-paper .gvl-footer-alert,
+body.theme-paper .gvl-kpi-warn .gvl-kpi-num,
+body.theme-paper .comp-icon-bad {
+  color: #b91c1c !important;
 }
 
-body.theme-paper .gvl-footer-success {
+body.theme-paper .gvl-footer-success,
+body.theme-paper .gvl-kpi-succ .gvl-kpi-num {
   color: #15803d !important;
 }
 
+body.theme-paper .gvl-kpi-num,
+body.theme-paper .gvl-kpi-info .gvl-kpi-num,
+body.theme-paper .gvl-takeaway-title,
 body.theme-paper .gvl-takeaway strong,
 body.theme-paper .gvl-takeaway-box strong {
   color: var(--ink) !important;
+}
+
+body.theme-paper .gvl-takeaway-tag {
+  color: var(--gold-ink) !important;
 }
 
 body.theme-paper .home-section--dark .price-piece {
