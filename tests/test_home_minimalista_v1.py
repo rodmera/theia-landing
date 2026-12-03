@@ -106,3 +106,16 @@ def test_home_minimal_nav_desktop(desktop_page):
     assert links.count() == 3, f"Se esperaban 3 .site-nav__link directos, encontrados {links.count()}"
     for i in range(3):
         assert links.nth(i).is_visible(), f"Enlace {i} de .site-nav__link no visible en desktop"
+
+
+def test_home_minimal_mobile_drawer_exposes_all_links(mobile_page):
+    mobile_page.set_viewport_size({"width": 390, "height": 844})
+    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+    mobile_page.wait_for_timeout(150)
+
+    mobile_page.locator(".menu-toggle").click()
+    mobile_page.wait_for_timeout(150)
+
+    for href in ("/servicios", "/precios", "/nosotros", "/auditoria-contactabilidad"):
+        link = mobile_page.locator(f"#site-nav-menu a[href='{href}']").first
+        assert link.is_visible(), f"Enlace móvil '{href}' no visible al abrir el drawer"

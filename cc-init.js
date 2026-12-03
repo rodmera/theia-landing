@@ -63,7 +63,7 @@
     banner.id = "theia-cookie-banner";
     banner.innerHTML =
       '<div style="max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:nowrap;">' +
-        '<p style="flex:1;min-width:0;margin:0;font-size:0.74rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Cookies de medición. ' +
+        '<p style="flex:1;min-width:0;margin:0;font-size:0.74rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Usamos cookies. ' +
           '<a href="/privacidad" style="color:#ebca73;text-decoration:underline;">Privacidad</a></p>' +
         '<div style="display:flex;gap:0.35rem;flex-shrink:0;">' +
           '<button id="theia-cc-reject" style="background:transparent;color:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.28);padding:0.25rem 0.55rem;min-height:30px;border-radius:8px;font-size:0.75rem;font-weight:500;cursor:pointer;font-family:inherit;">Rechazar</button>' +
