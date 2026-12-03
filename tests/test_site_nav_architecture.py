@@ -3,7 +3,7 @@
 Verifica:
 1. 3 enlaces directos: Servicios (/servicios), Precios (/precios), Nosotros (/nosotros) + CTA único Agenda una demo.
 2. Carga de /site-nav.css y /site-nav.js en las 35 páginas.
-3. Markup minimalista papel cálido (.site-header--minimal.site-header--paper, /logo-dark.png).
+3. Markup minimalista papel cálido (.site-header--minimal.site-header--paper, /logo.png).
 4. QA con Playwright en desktop y mobile drawer.
 """
 from pathlib import Path
@@ -52,7 +52,7 @@ def test_surface_loads_assets_and_has_nav_contract(page_path):
     assert "site-header--minimal" in content and "site-header--paper" in content, (
         f"{file.name} debe usar .site-header--minimal.site-header--paper"
     )
-    assert "/logo-dark.png" in content, f"{file.name} debe usar /logo-dark.png"
+    assert "/logo.png" in content, f"{file.name} debe usar /logo.png"
 
 
 def test_desktop_minimal_nav_links(desktop_page):

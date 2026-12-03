@@ -3,7 +3,7 @@ test_footer_architecture.py — Verificación de Arquitectura y Layout del Foote
 
 Contratos validados:
 1. Existencia y enlace de /site-footer.css en todas las páginas con footer.
-2. Estructura unificada de 3 columnas (.site-footer--minimal.site-footer--paper): Marca (/logo-dark.png), Navegación, Contacto (email + WhatsApp + Instagram, SIN LinkedIn).
+2. Estructura unificada de 3 columnas (.site-footer--minimal.site-footer--paper): Marca (/logo.png), Navegación, Contacto (email + WhatsApp + Instagram, SIN LinkedIn).
 3. Barra inferior (.footer-bottom) con copyright y enlaces legales (/privacidad, /terminos.html, /confianza).
 4. Layout visual en Desktop (1366x768) y Mobile (390x844) sin overflow horizontal.
 5. Secciones redundantes ocultas en index.html.
@@ -48,12 +48,12 @@ def test_all_pages_link_site_footer_css():
 
 
 def test_minimal_pages_have_3_column_footer_without_linkedin():
-    """Las 35 páginas usan footer minimalista papel cálido: 3 columnas, /logo-dark.png, sin LinkedIn, con /privacidad, /terminos.html y /confianza."""
+    """Las 35 páginas usan footer minimalista papel cálido: 3 columnas, /logo.png, sin LinkedIn, con /privacidad, /terminos.html y /confianza."""
     for html_file in HTML_FILES_WITH_FOOTER:
         content = html_file.read_text(encoding="utf-8")
         assert "site-footer--minimal" in content, f"{html_file.name} debe usar .site-footer--minimal"
         assert "site-footer--paper" in content, f"{html_file.name} debe usar .site-footer--paper"
-        assert "/logo-dark.png" in content, f"{html_file.name} debe usar /logo-dark.png"
+        assert "/logo.png" in content, f"{html_file.name} debe usar /logo.png"
         foot_start = content.rfind("<footer")
         assert foot_start != -1, f"{html_file.name} sin <footer>"
         foot_html = content[foot_start:]

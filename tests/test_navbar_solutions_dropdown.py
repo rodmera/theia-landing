@@ -37,7 +37,7 @@ def test_site_nav_css_contains_minimal_rules():
 
 @pytest.mark.parametrize("page_path", ALL_PUBLIC_PAGES)
 def test_all_pages_use_absolute_paths_and_canonical_markup(page_path):
-    """Verifica que cada superficie pública cargue /site-nav.css, /site-nav.js y use navbar minimalista con /logo-dark.png."""
+    """Verifica que cada superficie pública cargue /site-nav.css, /site-nav.js y use navbar minimalista con /logo.png."""
     file = get_html_file(page_path)
     assert file.is_file(), f"Archivo {file} no existe"
     content = file.read_text(encoding="utf-8")
@@ -53,7 +53,7 @@ def test_all_pages_use_absolute_paths_and_canonical_markup(page_path):
     assert "<summary" not in nav_html
     assert "site-nav__trigger" not in nav_html, f"{file.name} no debe tener triggers de dropdown"
     assert "site-nav__popover" not in nav_html, f"{file.name} no debe tener megamenú"
-    assert "/logo-dark.png" in nav_html, f"{file.name} debe usar /logo-dark.png en navbar"
+    assert "/logo.png" in nav_html, f"{file.name} debe usar /logo.png en navbar"
     assert "site-nav__mobile-links" in nav_html, f"{file.name} debe tener enlaces móviles"
     assert "site-nav__demo" in nav_html, f"{file.name} debe tener botón .site-nav__demo"
 

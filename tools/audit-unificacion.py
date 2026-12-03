@@ -4,7 +4,7 @@
 Comprueba para cada HTML (33 raíz + blog/index.html + _layouts/post.html):
 1. Hojas de estilo compartidas (tokens-minimal.css, site-nav.css, site-footer.css, paper-theme.css).
 2. Mismo bloque nav (.site-header--minimal.site-header--paper) y footer (.site-footer--minimal.site-footer--paper).
-3. Logo correcto sobre fondo papel (/logo-dark.png en nav y footer; sin /logo.png blanco en nav/footer).
+3. Logo original (/logo.png) en nav y footer sobre fondo oscuro #0f172a (sin logo-dark.png en HTML).
 4. Sin LinkedIn en footer y con /terminos.html con extensión.
 5. Sin enlaces internos rotos (href="/...").
 6. Presencia de canonical y cc-init.js (en páginas HTML completas).
@@ -70,10 +70,10 @@ def audit_page(page: pathlib.Path) -> list[str]:
         nav_html = m_nav.group(0)
         if "site-header--minimal" not in nav_html or "site-header--paper" not in nav_html:
             errs.append(f"{rel}: <nav> no usa variante site-header--minimal site-header--paper")
-        if "/logo-dark.png" not in nav_html:
-            errs.append(f"{rel}: <nav> no usa /logo-dark.png sobre fondo papel")
-        if 'src="/logo.png"' in nav_html or 'src="logo.png"' in nav_html:
-            errs.append(f"{rel}: <nav> conserva logo.png blanco sobre fondo papel")
+        if 'src="/logo.png"' not in nav_html:
+            errs.append(f"{rel}: <nav> no usa /logo.png original sobre fondo oscuro")
+        if "logo-dark.png" in nav_html:
+            errs.append(f"{rel}: <nav> aún referencia logo-dark.png")
 
     # 4. Footer unificado, logo oscuro, sin LinkedIn, con /terminos.html
     m_foot = re.search(r"<footer\b[^>]*>.*?</footer>", html, re.DOTALL | re.IGNORECASE)
@@ -83,10 +83,10 @@ def audit_page(page: pathlib.Path) -> list[str]:
         foot_html = m_foot.group(0)
         if "site-footer--minimal" not in foot_html or "site-footer--paper" not in foot_html:
             errs.append(f"{rel}: <footer> no usa variante site-footer--minimal site-footer--paper")
-        if "/logo-dark.png" not in foot_html:
-            errs.append(f"{rel}: <footer> no usa /logo-dark.png sobre fondo papel")
-        if 'src="/logo.png"' in foot_html or 'src="logo.png"' in foot_html:
-            errs.append(f"{rel}: <footer> conserva logo.png blanco sobre fondo papel")
+        if 'src="/logo.png"' not in foot_html:
+            errs.append(f"{rel}: <footer> no usa /logo.png original sobre fondo oscuro")
+        if "logo-dark.png" in foot_html:
+            errs.append(f"{rel}: <footer> aún referencia logo-dark.png")
         if "linkedin" in foot_html.lower():
             errs.append(f"{rel}: <footer> contiene mención/enlace a LinkedIn")
         if "/terminos.html" not in foot_html:
@@ -192,6 +192,29 @@ _JS_EFFECTIVE_CONTRAST = """() => {
             }
         }
     }
+
+    // Verificar nav y footer: fondo oscuro sólido #0f172a y contraste del logo original /logo.png
+    const logoWhite = [255, 255, 255, 1];
+    const logoGold = [212, 175, 55, 1];
+    for (const sel of ['nav.site-header', 'footer.site-footer']) {
+        const container = document.querySelector(sel);
+        if (!container) continue;
+        const cbg = effectiveBg(container);
+        const bgStr = `rgb(${Math.round(cbg[0])},${Math.round(cbg[1])},${Math.round(cbg[2])})`;
+        if (Math.round(cbg[0]) !== 15 || Math.round(cbg[1]) !== 23 || Math.round(cbg[2]) !== 42) {
+            fails.push(`${sel} bg=${bgStr} != rgb(15,23,42)`);
+        }
+        const img = container.querySelector('img[src*="/logo.png"]');
+        if (!img || !img.complete || img.naturalWidth === 0) {
+            fails.push(`${sel} logo /logo.png no cargado`);
+        } else {
+            const rw = ratio(logoWhite, cbg);
+            const rg = ratio(logoGold, cbg);
+            if (rw < 4.5 || rg < 4.5) {
+                fails.push(`${sel} logo contraste insuficiente white=${rw.toFixed(2)} gold=${rg.toFixed(2)} bg=${bgStr}`);
+            }
+        }
+    }
     return fails;
 }"""
 
@@ -246,8 +269,8 @@ def audit_contrast_playwright() -> list[str]:
 
 
 def main() -> int:
-    if not (ROOT / "logo-dark.png").is_file():
-        print("ERROR: falta logo-dark.png en raíz del repo", file=sys.stderr)
+    if not (ROOT / "logo.png").is_file():
+        print("ERROR: falta logo.png en raíz del repo", file=sys.stderr)
         return 1
     if len(TARGET_PAGES) < 35:
         print(f"ERROR: se esperaban al menos 35 páginas, encontradas {len(TARGET_PAGES)}", file=sys.stderr)

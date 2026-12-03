@@ -55,44 +55,55 @@ body.theme-paper .orb {
   display: none !important;
 }
 
-/* Navbar unificado papel cálido */
+/* Navbar unificado oscuro sólido (#0f172a) con logo original /logo.png */
 nav.site-header.site-header--minimal.site-header--paper {
   padding: 0.5rem 1.15rem !important;
-  background: var(--paper) !important;
+  background: #0f172a !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-bottom: 1px solid var(--rule) !important;
+  border-bottom: 1px solid var(--rule-dark) !important;
   box-shadow: none !important;
 }
 
 nav.site-header.site-header--minimal.site-header--paper .logo img {
   height: 44px !important;
   width: auto !important;
+  filter: none !important;
 }
 
 nav.site-header.site-header--minimal.site-header--paper .menu-toggle span {
-  background: var(--ink) !important;
+  background: #f8fafc !important;
 }
 
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__link {
-  color: var(--ink) !important;
+  color: #f8fafc !important;
   font-weight: 500;
 }
 
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__link:hover,
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__link[aria-current="page"] {
-  color: var(--gold-ink) !important;
+  color: #d4af37 !important;
+}
+
+nav.site-header.site-header--minimal.site-header--paper .logo:focus-visible,
+nav.site-header.site-header--minimal.site-header--paper .menu-toggle:focus-visible,
+.site-nav.site-nav--minimal.site-nav--paper .site-nav__link:focus-visible,
+.site-nav.site-nav--minimal.site-nav--paper .site-nav__demo:focus-visible {
+  outline: 2px solid #d4af37 !important;
+  outline-offset: 2px;
 }
 
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__demo {
-  background: var(--ink) !important;
-  color: var(--paper) !important;
+  background: #d4af37 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
   border-radius: 8px !important;
   box-shadow: none !important;
 }
 
 .site-nav.site-nav--minimal.site-nav--paper .site-nav__demo:hover {
-  background: #1e293b !important;
+  background: #e5c158 !important;
+  color: #0f172a !important;
 }
 
 @media (min-width: 961px) {
@@ -107,8 +118,8 @@ nav.site-header.site-header--minimal.site-header--paper .menu-toggle span {
 
 @media (max-width: 960px) {
   .nav-cta.site-nav.site-nav--minimal.site-nav--paper {
-    background: var(--paper) !important;
-    border-left: 1px solid var(--rule) !important;
+    background: #0f172a !important;
+    border-left: 1px solid var(--rule-dark) !important;
   }
 
   .site-nav.site-nav--minimal.site-nav--paper > .site-nav__link {
@@ -116,11 +127,11 @@ nav.site-header.site-header--minimal.site-header--paper .menu-toggle span {
   }
 }
 
-/* Footer unificado papel cálido */
+/* Footer unificado oscuro sólido (#0f172a) con logo original /logo.png */
 footer.site-footer.site-footer--minimal.site-footer--paper {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-  border-top: 1px solid var(--rule) !important;
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-top: 1px solid var(--rule-dark) !important;
   padding: 2rem 1.25rem 3rem !important;
 }
 
@@ -132,30 +143,38 @@ footer.site-footer--paper .footer-inner {
 footer.site-footer--paper .footer-col--brand .logo img {
   height: 48px !important;
   width: auto !important;
+  filter: none !important;
 }
 
 footer.site-footer--paper .footer-col--brand p,
 footer.site-footer--paper .footer-copy {
-  color: var(--ink-muted) !important;
+  color: #cbd5e1 !important;
 }
 
 footer.site-footer--paper .footer-col h4 {
-  color: var(--ink) !important;
+  color: #f8fafc !important;
 }
 
 footer.site-footer--paper .footer-col a,
 footer.site-footer--paper .footer-legal-links a {
-  color: var(--ink-sub) !important;
+  color: #cbd5e1 !important;
   min-height: 36px;
 }
 
 footer.site-footer--paper .footer-col a:hover,
 footer.site-footer--paper .footer-legal-links a:hover {
-  color: var(--gold-ink) !important;
+  color: #d4af37 !important;
+}
+
+footer.site-footer--paper .logo:focus-visible,
+footer.site-footer--paper .footer-col a:focus-visible,
+footer.site-footer--paper .footer-legal-links a:focus-visible {
+  outline: 2px solid #d4af37 !important;
+  outline-offset: 2px;
 }
 
 footer.site-footer--paper .footer-bottom {
-  border-top: 1px solid var(--rule) !important;
+  border-top: 1px solid var(--rule-dark) !important;
   margin-top: 1.5rem;
   padding-top: 1rem;
 }
