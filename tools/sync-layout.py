@@ -30,8 +30,8 @@ SHARED_LINKS = [
 PAPER_LINK = '<link rel="stylesheet" href="/paper-theme.css" />'
 
 SHARED_LINK_RX = re.compile(
-    r'^[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme)\.css"[^>]*/?>[ \t]*\r?\n?',
-    re.MULTILINE | re.IGNORECASE,
+    r'[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme)\.css"[^>]*/?>[ \t]*\r?\n?',
+    re.IGNORECASE,
 )
 
 

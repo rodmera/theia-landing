@@ -15,6 +15,8 @@ body.theme-paper {
   --text: #0f172a;
   --text-sub: #334155;
   --text-muted: #57534e;
+  --sub: #334155;
+  --card: #ffffff;
   --gold: #855e00;
   --gold-ink: #855e00;
   --gold-light: #0f172a;
@@ -199,8 +201,10 @@ body.theme-paper .btn-secondary {
 
 body.theme-paper .btn-ghost:hover,
 body.theme-paper .btn-outline:hover,
+body.theme-paper .btn-outline-gold:hover,
 body.theme-paper .btn-secondary:hover {
   background: var(--paper-alt) !important;
+  color: var(--ink) !important;
   border-color: var(--ink) !important;
 }
 

@@ -52,6 +52,9 @@ def audit_page(page: pathlib.Path) -> list[str]:
         pos_head_end = html.lower().find("</head>")
         if pos_head_end != -1 and pos_paper > pos_head_end:
             errs.append(f"{rel}: paper-theme.css fuera de <head>")
+        pos_last_style = html.lower().rfind("</style>", 0, pos_head_end if pos_head_end != -1 else len(html))
+        if pos_last_style != -1 and pos_paper < pos_last_style:
+            errs.append(f"{rel}: paper-theme.css debe cargarse después del último </style>")
 
     # 2. Body theme-paper + widget único
     if "theme-paper" not in html:
@@ -108,6 +111,9 @@ def audit_page(page: pathlib.Path) -> list[str]:
 def main() -> int:
     if not (ROOT / "logo-dark.png").is_file():
         print("ERROR: falta logo-dark.png en raíz del repo", file=sys.stderr)
+        return 1
+    if len(TARGET_PAGES) < 35:
+        print(f"ERROR: se esperaban al menos 35 páginas, encontradas {len(TARGET_PAGES)}", file=sys.stderr)
         return 1
     all_errors: list[str] = []
     for p in TARGET_PAGES:
