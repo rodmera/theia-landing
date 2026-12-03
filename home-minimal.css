@@ -21,7 +21,7 @@ main#main-content {
 
 /* Tipografía editorial */
 .home-h1 {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 900;
   font-size: clamp(1.95rem, 6vw, 3.25rem);
   line-height: 1.12;
@@ -33,7 +33,7 @@ main#main-content {
 }
 
 .home-h2 {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 900;
   font-size: clamp(1.55rem, 3.2vw, 2.3rem);
   line-height: 1.18;
@@ -45,7 +45,7 @@ main#main-content {
 }
 
 .home-lead {
-  font-family: var(--font-body);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text-sub);
@@ -55,7 +55,7 @@ main#main-content {
 }
 
 .home-copy {
-  font-family: var(--font-body);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1rem;
   line-height: 1.65;
   color: var(--text-sub);
@@ -120,7 +120,7 @@ main#main-content {
 }
 
 .audience-col h3 {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 700;
   font-size: 1.2rem;
   color: var(--text);
@@ -172,14 +172,14 @@ main#main-content {
 }
 
 .service-row__num {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--gold);
 }
 
 .service-row__title {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 700;
   font-size: 1.2rem;
   color: var(--text);
@@ -219,7 +219,7 @@ main#main-content {
 }
 
 .step-item__index {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 700;
   font-size: 1rem;
   color: var(--gold);
@@ -227,7 +227,7 @@ main#main-content {
 }
 
 .step-item__title {
-  font-family: var(--font-body);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 700;
   font-size: 1.02rem;
   color: var(--text);
@@ -272,14 +272,14 @@ main#main-content {
 }
 
 .price-piece__title {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--text);
 }
 
 .price-piece__amount {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 900;
   font-size: 1.75rem;
   line-height: 1.2;
@@ -314,7 +314,7 @@ main#main-content {
 }
 
 .control-statement p {
-  font-family: var(--font-heading);
+  font-family: 'Merriweather', Georgia, serif;
   font-weight: 700;
   font-size: 1.1rem;
   line-height: 1.5;
@@ -341,7 +341,7 @@ main#main-content {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  font-family: var(--font-body);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 700;
   font-size: 1rem;
   color: var(--text);
