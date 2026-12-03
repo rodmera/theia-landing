@@ -158,22 +158,41 @@
     <!-- Bloque 1: Hero -->
     <section class="home-section home-section--hero" id="hero" aria-labelledby="hero-title">
       <div class="container">
-        <h1 class="home-h1" id="hero-title">Configuramos e integramos IA sobre tus canales reales</h1>
-        <p class="home-lead">Conectamos WhatsApp, Instagram DM, WebChat y tu agenda para atender, cotizar y derivar consultas con tus propias reglas.</p>
+        <div class="hero-grid">
+          <div>
+            <h1 class="home-h1" id="hero-title">Configuramos e integramos IA sobre tus canales reales</h1>
+            <p class="home-lead">Conectamos WhatsApp, Instagram DM, WebChat y tu agenda para atender, cotizar y derivar consultas con tus propias reglas.</p>
 
-        <div class="hero-actions">
-          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn-ink" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-hero','hero');}">Agenda una demo</a>
-          <a href="/auditoria-contactabilidad" class="hero-pack-link">Pack Despegue: $50.000 CLP + IVA (100% abonable · entrega en 72 horas hábiles)</a>
-        </div>
+            <div class="hero-actions">
+              <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn-ink" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-hero','hero');}">Agenda una demo</a>
+              <a href="/auditoria-contactabilidad" class="hero-pack-link">Pack Despegue: $50.000 CLP + IVA (100% abonable · entrega en 72 horas hábiles)</a>
+            </div>
 
-        <div class="hero-proof hero-trust-google">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.13C3.26 21.3 7.37 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.24a7.19 7.19 0 0 1 0-4.48V6.63H1.29a11.97 11.97 0 0 0 0 10.74l3.99-3.13z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.63l3.99 3.13c.95-2.85 3.6-4.96 6.72-4.96z"/>
-          </svg>
-          <span>Respaldado por <strong>Google for Startups</strong></span>
+            <div class="hero-proof hero-trust-google">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.13C3.26 21.3 7.37 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.24a7.19 7.19 0 0 1 0-4.48V6.63H1.29a11.97 11.97 0 0 0 0 10.74l3.99-3.13z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.63l3.99 3.13c.95-2.85 3.6-4.96 6.72-4.96z"/>
+              </svg>
+              <span>Respaldado por <strong>Google for Startups</strong></span>
+            </div>
+          </div>
+
+          <aside class="hero-aside" aria-label="Datos clave de servicio">
+            <div class="hero-stat">
+              <span class="hero-stat__num">72 h hábiles</span>
+              <span class="hero-stat__desc">Entrega del Pack Despegue: auditoría de 1 canal en vivo y análisis de 1 Compra Ágil.</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num">$0 por usuario</span>
+              <span class="hero-stat__desc">Módulo CRM incluido en la suscripción mensual, sin cobro por asiento adicional.</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num">30 min</span>
+              <span class="hero-stat__desc">Sesión inicial para revisar tus canales, tarifas y reglas antes de configurar.</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -218,7 +237,7 @@
                 <span class="service-row__num">03</span>
                 <div>
                   <h3 class="service-row__title">Hacemos rendir el gasto</h3>
-                  <p class="service-row__desc">Cobro mensual por negocio desde $250.000 CLP + IVA/mes, sin permanencia ni licencias por persona.</p>
+                  <p class="service-row__desc">Revisamos qué suscripciones, modelos y herramientas de IA pagas hoy para consolidarlos y usar solo lo que aporta a tu operación.</p>
                 </div>
               </article>
             </div>

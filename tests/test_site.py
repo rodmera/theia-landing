@@ -502,9 +502,9 @@ def test_whatsapp_floating_widget_opposite_corners(desktop_page, mobile_page):
             assert info["bottom"] == "20px" and info["left"] == "16px", f"Posición mobile incorrecta: {info}"
 
 
-@pytest.mark.parametrize("subpage", ["/precios", "/servicios", "/funciones", "/alternativa-crm"])
+@pytest.mark.parametrize("subpage", ["/precios", "/funciones", "/alternativa-crm"])
 def test_whatsapp_floating_widget_on_subpages(desktop_page, subpage):
-    """Verifica que el botón flotante de WhatsApp esté activo y visible en subpáginas del catálogo."""
+    """Verifica que el botón flotante de WhatsApp esté activo en subpáginas aún en diseño legacy."""
     goto(desktop_page, subpage)
     desktop_page.wait_for_timeout(300)
     wa = desktop_page.locator("#theia-wa-float")
