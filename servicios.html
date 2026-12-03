@@ -64,6 +64,7 @@
 
   <link rel="stylesheet" href="tokens-minimal.css" />
   <link rel="stylesheet" href="site-nav.css" />
+  <link rel="stylesheet" href="paper-nav.css" />
   <link rel="stylesheet" href="site-footer.css" />
 
   <style>
@@ -429,24 +430,6 @@
       margin-bottom: 1.5rem;
     }
 
-    /* WhatsApp flotante */
-    .whatsapp-float-btn {
-      position: fixed;
-      bottom: 20px;
-      left: 16px;
-      z-index: 990;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--green);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
-      text-decoration: none;
-    }
-
     @media (min-width: 768px) {
       .container {
         padding: 0 2rem;
@@ -473,11 +456,6 @@
       .pricing-grid {
         grid-template-columns: 1fr 1.1fr;
         gap: 2rem;
-      }
-
-      .whatsapp-float-btn {
-        bottom: 24px;
-        left: 24px;
       }
     }
   </style>
@@ -666,7 +644,7 @@
 
   <footer class="site-footer site-footer--minimal site-footer--paper">
     <div class="footer-inner">
-      <div class="footer-col footer-brand">
+      <div class="footer-col footer-col--brand">
         <a href="/" class="logo" aria-label="TheIA inicio">
           <img src="logo.png" alt="TheIA" width="140" height="48" />
         </a>

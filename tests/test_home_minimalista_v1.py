@@ -107,6 +107,11 @@ def test_home_minimal_nav_desktop(desktop_page):
     for i in range(3):
         assert links.nth(i).is_visible(), f"Enlace {i} de .site-nav__link no visible en desktop"
 
+    nav_bg = desktop_page.locator("nav.site-header--paper").evaluate("el => getComputedStyle(el).backgroundColor")
+    link_fg = links.first.evaluate("el => getComputedStyle(el).color")
+    assert nav_bg == "rgb(251, 249, 245)", f"Fondo navbar papel inesperado: {nav_bg}"
+    assert link_fg == "rgb(15, 23, 42)", f"Color link navbar papel inesperado: {link_fg}"
+
 
 def test_home_minimal_mobile_drawer_exposes_all_links(mobile_page):
     mobile_page.set_viewport_size({"width": 390, "height": 844})
