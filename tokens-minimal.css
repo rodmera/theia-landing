@@ -11,6 +11,18 @@
   --gold-light: #ebca73;
   --green: #25D366;
 
+  /* Paleta papel cálido v2 (contraste WCAG AA/AAA verificado) */
+  --paper: #fbf9f5;
+  --paper-alt: #f3efe6;
+  --ink: #0f172a;
+  --ink-sub: #334155;
+  --ink-muted: #57534e;
+  --gold-ink: #855e00;
+  --rule: #d6cfc2;
+  --rule-dark: rgba(251, 249, 245, 0.18);
+  --dark-text: #fbf9f5;
+  --dark-muted: #94a3b8;
+
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -47,6 +59,52 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+body.theme-paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-ink:hover {
+  background: #1e293b;
+}
+
+.link-editorial--paper {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold-ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.link-editorial--paper:hover {
+  color: var(--ink);
 }
 
 a {

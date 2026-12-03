@@ -325,3 +325,47 @@ footer {
     align-items: flex-start !important;
   }
 }
+
+/* Variante papel cálido (v2 — .site-footer--paper) */
+.site-footer--paper {
+  background: var(--paper, #fbf9f5);
+  color: var(--ink, #0f172a);
+  border-top: 1px solid var(--rule, #d6cfc2);
+  padding: 1.75rem 1.25rem 2.75rem;
+}
+
+.site-footer--paper .footer-inner {
+  gap: 1.1rem;
+}
+
+.site-footer--paper .footer-col--brand p,
+.site-footer--paper .footer-copy {
+  color: var(--ink-muted, #57534e);
+}
+
+.site-footer--paper .footer-col h4 {
+  color: var(--ink, #0f172a);
+}
+
+.site-footer--paper .footer-col a,
+.site-footer--paper .footer-legal-links a {
+  color: var(--ink-sub, #334155);
+  min-height: 36px;
+}
+
+.site-footer--paper .footer-col a:hover,
+.site-footer--paper .footer-legal-links a:hover {
+  color: var(--gold-ink, #855e00);
+}
+
+.site-footer--paper .footer-bottom {
+  border-top: 1px solid var(--rule, #d6cfc2);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer--paper {
+    padding: 2.75rem 2rem 2rem;
+  }
+}
