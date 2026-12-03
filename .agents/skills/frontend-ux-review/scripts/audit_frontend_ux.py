@@ -735,6 +735,11 @@ class FrontendUXAuditor:
                         file, line_no, "FOOTER-INVALID-COLUMN-COUNT",
                         f"El footer minimalista tiene {len(cols)} columnas .footer-col en vez de 3 (Marca, Navegación, Contacto)."
                     )
+                if "linkedin.com" in footer_html.lower():
+                    self.log_error(
+                        file, line_no, "FOOTER-LINKEDIN-PROHIBIDO",
+                        "El footer minimalista no debe incluir LinkedIn (regla de negocio 2026-12-03)."
+                    )
             else:
                 cols = re.findall(r'<div class=["\']footer-col\b[^"\']*["\']>', footer_html)
                 if len(cols) != 4:
@@ -745,24 +750,24 @@ class FrontendUXAuditor:
 
             # 3. Columna Contacto: 4 enlaces en el footer canónico;
             #    en la variante minimalista basta email + WhatsApp + Instagram y LinkedIn queda prohibido.
-            m_col4 = re.search(r'<h4>Contacto</h4>\s*<div class=["\']footer-links-group["\']>(.*?)</div>', footer_html, re.DOTALL)
-            if m_col4:
+            m_col4 = re.search(
+                r'<h4>Contacto</h4>\s*<div class=["\']footer-links-group["\']>(.*?)</div>\s*</div>',
+                footer_html, re.DOTALL,
+            )
+            is_minimal = "site-footer--minimal" in m_footer.group(0)
+            if not m_col4:
+                self.log_error(
+                    file, line_no, "FOOTER-MISSING-SOCIAL-LINKS",
+                    "El footer no expone la columna Contacto con <h4>Contacto</h4> y .footer-links-group."
+                )
+            else:
                 col4_links = re.findall(r'<a\b', m_col4.group(1))
-                if "site-footer--minimal" in m_footer.group(0):
-                    if col4_links and len(col4_links) < 3:
-                        self.log_error(
-                            file, line_no, "FOOTER-MISSING-SOCIAL-LINKS",
-                            f"Columna Contacto solo tiene {len(col4_links)} enlaces. Debe incluir Email, WhatsApp e Instagram."
-                        )
-                    if "linkedin.com" in m_col4.group(1).lower():
-                        self.log_error(
-                            file, line_no, "FOOTER-LINKEDIN-PROHIBIDO",
-                            "El footer minimalista no debe incluir LinkedIn (regla de negocio 2026-12-03)."
-                        )
-                elif len(col4_links) < 4:
+                minimo = 3 if is_minimal else 4
+                if len(col4_links) < minimo:
+                    esperado = "Email, WhatsApp e Instagram" if is_minimal else "Email, WhatsApp, LinkedIn e Instagram"
                     self.log_error(
                         file, line_no, "FOOTER-MISSING-SOCIAL-LINKS",
-                        f"Columna Contacto solo tiene {len(col4_links)} enlaces. Debe incluir Email, WhatsApp, LinkedIn e Instagram."
+                        f"Columna Contacto solo tiene {len(col4_links)} enlaces. Debe incluir {esperado}."
                     )
 
             # 4. Barra inferior .footer-bottom y enlaces legales canónicos
