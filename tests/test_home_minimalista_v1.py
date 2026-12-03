@@ -1,4 +1,4 @@
-"""Contratos de la Home Minimalista v1 (docs/backlog-minimalista.md)."""
+"""Contratos de la Home Minimalista v2 (papel cálido + 1 sección oscura, 6 bloques compactos)."""
 from pathlib import Path
 import re
 
@@ -24,37 +24,47 @@ EMOJI_RE = re.compile(
 )
 
 
-def test_home_has_8_sections_and_required_ids():
+def test_home_has_6_compact_sections_and_required_ids():
     html = INDEX_HTML.read_text(encoding="utf-8")
     sections = re.findall(r'<section\b[^>]*id="([^"]+)"', html)
     expected = [
         "hero",
-        "para-quien",
-        "servicios",
+        "que-hacemos",
         "como-funciona",
         "precios",
-        "control-humano",
         "faq",
         "cierre",
     ]
-    assert sections == expected, f"Se esperaban 8 secciones {expected}, encontradas {sections}"
-    assert len(re.findall(r"<section\b", html)) == 8
+    assert sections == expected, f"Se esperaban 6 secciones {expected}, encontradas {sections}"
+    assert len(re.findall(r"<section\b", html)) == 6
+    assert html.count("home-section--dark") == 1, "Solo una sección oscura de contraste (#precios)"
 
 
-def test_home_hero_cta_above_the_fold_mobile(mobile_page):
+def test_home_hero_cta_above_the_fold_and_height_mobile(mobile_page):
     for width, height in ((360, 640), (390, 844)):
         mobile_page.set_viewport_size({"width": width, "height": height})
         mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
         mobile_page.wait_for_timeout(150)
 
-        cta = mobile_page.locator("#hero .btn-gold").first
-        assert cta.is_visible(), f"CTA .btn-gold no visible en {width}x{height}"
+        cta = mobile_page.locator("#hero .btn-ink").first
+        assert cta.is_visible(), f"CTA .btn-ink no visible en {width}x{height}"
         box = cta.bounding_box()
         assert box is not None
-        assert box["y"] >= 0, f"CTA .btn-gold fuera por arriba en {width}x{height}: {box}"
+        assert box["y"] >= 0, f"CTA fuera por arriba en {width}x{height}: {box}"
         assert box["y"] + box["height"] <= height, (
-            f"CTA .btn-gold no cabe above-the-fold en {width}x{height}: bottom={box['y'] + box['height']}"
+            f"CTA no cabe above-the-fold en {width}x{height}: bottom={box['y'] + box['height']}"
         )
+
+        banner = mobile_page.locator("#theia-cookie-banner")
+        if banner.is_visible():
+            bbox = banner.bounding_box()
+            assert bbox is not None and bbox["height"] <= 52, f"Banner de cookies muy alto en {width}px: {bbox}"
+
+        assert mobile_page.locator("#theia-wa-float").count() == 0, "Home v2 usa 1 solo widget flotante (sin #theia-wa-float)"
+
+        if width == 390:
+            full_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
+            assert full_h <= 4500, f"home-390 demasiado larga: {full_h}px (meta <= 4500px)"
 
 
 def test_home_pricing_faq_and_exclusions(desktop_page):
@@ -79,8 +89,10 @@ def test_home_pricing_faq_and_exclusions(desktop_page):
     assert "$50.000" in precios_text and "Pack Despegue" in precios_text
     assert "$250.000" in precios_text and "CRM" in precios_text
 
-    faq_items = desktop_page.locator("#faq details.faq-item")
-    assert faq_items.count() == 5, f"Se esperaban 5 <details class='faq-item'>, encontrados {faq_items.count()}"
+    faq = desktop_page.locator("#faq")
+    faq_items = faq.locator("details.faq-item")
+    assert faq_items.count() == 3, f"Se esperaban 3 <details class='faq-item'>, encontrados {faq_items.count()}"
+    assert "Pack Despegue" not in faq.inner_text(), "Pack Despegue solo debe mostrarse en hero y precios, no en FAQ"
 
 
 def test_home_minimal_nav_desktop(desktop_page):

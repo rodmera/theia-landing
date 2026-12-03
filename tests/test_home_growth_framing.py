@@ -19,9 +19,9 @@ def test_ac1_hero_growth_framing_copy_and_hierarchy():
     """Minimalista v1: Hero principal con titular claro, bajada y CTAs."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "Configuramos e integramos IA que ordena tu trabajo" in content, "Falta titular principal en hero"
-    assert "canales y datos reales" in content, "Falta canales y datos reales en bajada"
-    assert "atender, cotizar y agendar" in content, "Falta atender, cotizar y agendar en bajada"
+    assert "Configuramos e integramos IA sobre tus canales reales" in content, "Falta titular principal en hero"
+    assert "canales reales" in content, "Falta canales reales en hero"
+    assert "atender, cotizar y derivar" in content, "Falta atender, cotizar y derivar en bajada"
     assert "CRM" in content, "Falta mención a CRM"
     assert "Agenda una demo" in content, "Falta CTA Agenda una demo"
     assert "Pack Despegue" in content, "Falta enlace a Pack Despegue"
@@ -31,9 +31,9 @@ def test_ac2_and_ac3_acompanamiento_local_and_speed_to_lead():
     """Verifica propuesta visible de puesta en marcha (72 h hábiles) y control humano en home (sin sección oculta)."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "72 h hábiles" in content, "Falta plazo de 72 h hábiles en home"
+    assert "72 horas hábiles" in content or "72 h" in content, "Falta plazo de 72 horas hábiles en home"
     assert 'id="como-funciona"' in content
-    assert 'id="control-humano"' in content
+    assert 'class="closing-criterion"' in content
     assert "acompanamiento-section" not in content, "La sección oculta muerta debe permanecer eliminada"
 
 
@@ -72,7 +72,7 @@ def test_agentes_especialistas_section_present_and_clean():
     """Minimalista v1: Verifica la sección #servicios con los 3 ejes y sin clínicas dentales."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert 'id="servicios"' in content
+    assert 'id="que-hacemos"' in content
     for eje in ("Configuramos", "Integramos", "Hacemos rendir el gasto"):
         assert eje in content
 

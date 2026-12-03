@@ -91,7 +91,7 @@ def test_home_no_promete_casos_ni_comparaciones_de_precio():
 def test_home_empaqueta_operacion_comercial_sin_canales_no_vigentes():
     """Minimalista v1: la promesa conecta IA a canales y datos reales y no comunica Messenger."""
     html = (Path(__file__).parent.parent / "index.html").read_text(encoding="utf-8")
-    for text in ["Configuramos e integramos IA", "canales y datos reales", "Agenda una demo"]:
+    for text in ["Configuramos e integramos IA", "canales reales", "Agenda una demo"]:
         assert text in html, f"home no conserva el contrato de oferta: {text}"
     assert "Facebook Messenger" not in html, "home comunica Messenger como canal vigente"
 
@@ -367,7 +367,9 @@ def test_widget_en_todas_las_paginas(mobile_page, path):
 # ───────────────────────── 6. STICKY WHATSAPP EN MÓVIL ─────────────────────────
 
 def test_sticky_whatsapp_movil(mobile_page):
-    goto(mobile_page, "/")
+    # En v2 la home usa un único widget flotante (WebChat) para evitar tapar contenido en 390px;
+    # las subpáginas mantienen el botón WhatsApp flotante.
+    goto(mobile_page, "/precios.html")
     mobile_page.mouse.wheel(0, 1500)
     mobile_page.wait_for_timeout(200)
     stickies = mobile_page.eval_on_selector_all(
@@ -431,7 +433,7 @@ def test_whatsapp_floating_widget_opposite_corners(desktop_page, mobile_page):
     6. Sin colisión ni solapamiento con el WebChat (#theia-widget-btn) en ambas vistas.
     """
     for page, mode in [(desktop_page, "desktop"), (mobile_page, "mobile")]:
-        goto(page, "/")
+        goto(page, "/precios.html")
         page.wait_for_timeout(300)
         # Si el cookie banner está activo, aceptarlo para validar posición de reposo
         cc_btn = page.locator("#theia-cc-accept")
@@ -516,7 +518,7 @@ def test_webchat_frame_branding_and_contrast(mobile_page, path):
     2. Verifica que las respuestas rápidas (.theia-quick-replies button) no usen texto dorado claro sobre fondo blanco (bajo contraste).
     """
     goto(mobile_page, path)
-    mobile_page.wait_for_function("() => !!document.getElementById('theia-widget-header')", timeout=5000)
+    mobile_page.locator("#theia-widget-header").wait_for(state="attached", timeout=5000)
 
     btn = mobile_page.locator("#theia-widget-btn")
     if btn.is_visible():

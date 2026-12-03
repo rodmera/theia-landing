@@ -194,7 +194,7 @@ def test_hero_de_home_usa_imagen_conceptual_de_orquestacion_sin_interfaz_fictici
     """El hero comunica la propuesta de valor con un diseño minimalista centrado, no una app simulada."""
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     hero = source[source.index('<section class="home-section home-section--hero"'):source.index("</section>", source.index('<section class="home-section home-section--hero"'))]
-    for marker in ("Configuramos e integramos IA que ordena tu trabajo", "Agenda una demo", "Google for Startups"):
+    for marker in ("Configuramos e integramos IA sobre tus canales reales", "Agenda una demo", "Google for Startups"):
         assert marker in hero, f"hero perdió el componente obligatorio: {marker}"
     for stale in ("hero-console", "hero-stage-", "client-header", "client-channels"):
         assert stale not in hero, f"hero conserva interfaz ficticia: {stale}"
@@ -620,27 +620,27 @@ def test_no_demo_cta_mixed_in_footer_navigation():
 
 
 def test_servicios_especializados_single_focused_cta():
-    """#servicios en index.html debe tener un único enlace enfocado a /servicios sin botón dual de demo."""
+    """#que-hacemos en index.html debe tener un único enlace enfocado a /servicios sin botón dual de demo."""
     index_file = ROOT / "index.html"
     content = index_file.read_text(encoding="utf-8")
-    sec_match = re.search(r'<section[^>]*id=["\']servicios["\'][^>]*>(.*?)</section>', content, re.DOTALL)
-    assert sec_match, "No se encontró la sección #servicios en index.html"
+    sec_match = re.search(r'<section[^>]*id=["\']que-hacemos["\'][^>]*>(.*?)</section>', content, re.DOTALL)
+    assert sec_match, "No se encontró la sección #que-hacemos en index.html"
     sec_html = sec_match.group(1)
 
     assert "/servicios" in sec_html, "Debe contener el enlace principal a /servicios"
     assert not re.search(r'Agenda.*demo', sec_html, re.I), (
-        "La sección #servicios no debe tener botón redundante de agendar demo (canibaliza el enlace al catálogo)."
+        "La sección #que-hacemos no debe tener botón redundante de agendar demo (canibaliza el enlace al catálogo)."
     )
 
 
 def test_home_cards_left_aligned_consistency(desktop_page):
-    """En la home minimalista v1, las filas de #servicios deben tener textos alineados a la izquierda y sin secciones ocultas."""
+    """En la home minimalista v2, las filas de #que-hacemos deben tener textos alineados a la izquierda y sin secciones ocultas."""
     desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(300)
 
-    servicios_rows = desktop_page.locator("#servicios .service-row")
+    servicios_rows = desktop_page.locator("#que-hacemos .service-row")
     count = servicios_rows.count()
-    assert count == 3, f"Se esperaban 3 filas .service-row en #servicios, encontradas {count}"
+    assert count == 3, f"Se esperaban 3 filas .service-row en #que-hacemos, encontradas {count}"
 
     for i in range(count):
         row = servicios_rows.nth(i)
@@ -648,8 +648,8 @@ def test_home_cards_left_aligned_consistency(desktop_page):
         p = row.locator("p").first
         h3_align = h3.evaluate("el => window.getComputedStyle(el).textAlign")
         p_align = p.evaluate("el => window.getComputedStyle(el).textAlign")
-        assert h3_align in ["left", "start"], f"Fila {i} de #servicios debe tener h3 text-align: left, computa: {h3_align}"
-        assert p_align in ["left", "start"], f"Fila {i} de #servicios debe tener p text-align: left, computa: {p_align}"
+        assert h3_align in ["left", "start"], f"Fila {i} de #que-hacemos debe tener h3 text-align: left, computa: {h3_align}"
+        assert p_align in ["left", "start"], f"Fila {i} de #que-hacemos debe tener p text-align: left, computa: {p_align}"
 
     acomp_section = desktop_page.locator(".acompanamiento-section")
     triada_section = desktop_page.locator(".triada-productos-section")

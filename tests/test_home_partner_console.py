@@ -33,10 +33,10 @@ def test_ac1_no_simulated_dialogues_and_rules_micro_uis_present():
 
 
 def test_ac2_problem_section_aligned_to_speed_to_lead_and_chilean_business():
-    """Minimalista v1: secciones #para-quien y #servicios en index.html."""
+    """Minimalista v2: sección #que-hacemos (fusión Para quién + Qué hacemos) en index.html."""
     content = INDEX_HTML.read_text(encoding="utf-8")
-    assert 'id="para-quien"' in content and 'id="servicios"' in content, (
-        "Deben existir las secciones #para-quien y #servicios en index.html"
+    assert 'id="que-hacemos"' in content and "Empresas" in content and "Particulares" in content, (
+        "Debe existir la sección #que-hacemos con Empresas y Particulares en index.html"
     )
 
 
@@ -129,7 +129,7 @@ def test_hu_web_037_hero_ultra_minimalist_centered_layout(desktop_page):
     hero_inner = desktop_page.locator("#hero .container")
     assert hero_inner.is_visible(), "El contenedor #hero .container debe ser visible"
 
-    btn = desktop_page.locator("#hero .btn-gold")
+    btn = desktop_page.locator("#hero .btn-ink")
     assert btn.is_visible(), "El botón CTA principal debe ser visible en el Hero"
 
     trust = desktop_page.locator(".hero-trust-google")
