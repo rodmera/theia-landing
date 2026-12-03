@@ -27,11 +27,14 @@ def test_servicios_pyme_page_content_and_pillars():
 
     # Vocabulario específico del sector
     required_keywords = [
-        "servicios", "prospectos", "cotizaciones", "reuniones",
-        "seguimiento", "equipo"
+        "servicios", "consulta", "cotizaciones", "reuniones",
+        "crm", "equipo"
     ]
     missing = [w for w in required_keywords if w not in visible]
     assert not missing, f"servicios-pyme.html no contiene vocabulario operativo clave del sector: {missing}"
+
+    for forbidden in ("100% certeza", "consola de reglas b2b en vivo", "inspector de reglas", "en segundos", "las 24 horas", "cierras ventas"):
+        assert forbidden not in visible, f"servicios-pyme.html conserva frase prohibida: {forbidden}"
 
     # Cero jerga startup
     forbidden_jargon = ["pipeline", "tenant", "lead scoring"]
@@ -42,7 +45,7 @@ def test_servicios_pyme_page_content_and_pillars():
 def test_servicios_pyme_promete_operacion_con_revision_humana():
     """HU-WEB-026: cotiza con reglas y deriva excepciones, no vende autonomía total."""
     source = SERVICIOS_PAGE.read_text(encoding="utf-8").lower()
-    for text in ["operación comercial confiable", "tus reglas", "excepción", "revisión"]:
+    for text in ["atención y agenda comercial para pymes de servicios", "tus reglas", "excepciones", "pasan a tu equipo"]:
         assert text in source, f"servicios-pyme no explica límite comercial: {text}"
     assert "78% de los prospectos" not in source, "permanece un porcentaje sin fuente"
 

@@ -194,7 +194,7 @@ def test_hero_de_home_usa_imagen_conceptual_de_orquestacion_sin_interfaz_fictici
     """El hero comunica la propuesta de valor con un diseño minimalista centrado, no una app simulada."""
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     hero = source[source.index('<section class="home-section home-section--hero"'):source.index("</section>", source.index('<section class="home-section home-section--hero"'))]
-    for marker in ("Configuramos e integramos IA sobre tus canales reales", "Agenda una demo", "Google for Startups"):
+    for marker in ("IA a la medida de tu pyme, sobre tus canales reales", "Agenda una demo", "Google for Startups"):
         assert marker in hero, f"hero perdió el componente obligatorio: {marker}"
     for stale in ("hero-console", "hero-stage-", "client-header", "client-channels"):
         assert stale not in hero, f"hero conserva interfaz ficticia: {stale}"

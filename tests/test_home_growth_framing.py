@@ -19,9 +19,9 @@ def test_ac1_hero_growth_framing_copy_and_hierarchy():
     """Minimalista v1: Hero principal con titular claro, bajada y CTAs."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "Configuramos e integramos IA sobre tus canales reales" in content, "Falta titular principal en hero"
+    assert "IA a la medida de tu pyme, sobre tus canales reales" in content, "Falta titular principal en hero"
     assert "canales reales" in content, "Falta canales reales en hero"
-    assert "atender, cotizar y derivar" in content, "Falta atender, cotizar y derivar en bajada"
+    assert "Atiende, cotiza y pasa a una persona" in content, "Falta promesa de atención, cotización y derivación humana en bajada"
     assert "CRM" in content, "Falta mención a CRM"
     assert "Agenda una demo" in content, "Falta CTA Agenda una demo"
     assert "Pack Despegue" in content, "Falta enlace a Pack Despegue"
