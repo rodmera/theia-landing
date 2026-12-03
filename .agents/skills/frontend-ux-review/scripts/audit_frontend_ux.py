@@ -721,40 +721,37 @@ class FrontendUXAuditor:
             start_pos = m_footer.start()
             line_no = content[:start_pos].count("\n") + 1
 
+            # Variante minimalista v1 (decisión 2026-12-03): 3 columnas, LinkedIn prohibido.
+            m_footer_tag = re.search(r"<footer\b([^>]*)>", content)
+            is_minimal = bool(m_footer_tag and "site-footer--minimal" in m_footer_tag.group(1))
+
             if '<div class="footer-inner">' not in footer_html:
                 self.log_error(
                     file, line_no, "FOOTER-MISSING-INNER",
                     "El <footer> debe contener un contenedor <div class=\"footer-inner\"> para layout canónico."
                 )
-            elif "site-footer--minimal" in m_footer.group(0):
-                # Variante minimalista v1 (decisión 2026-12-03): 3 columnas
-                # (Marca, Navegación, Contacto) y LinkedIn excluido por regla de negocio.
-                cols = re.findall(r'<div class=["\']footer-col\b[^"\']*["\']>', footer_html)
-                if len(cols) != 3:
-                    self.log_error(
-                        file, line_no, "FOOTER-INVALID-COLUMN-COUNT",
-                        f"El footer minimalista tiene {len(cols)} columnas .footer-col en vez de 3 (Marca, Navegación, Contacto)."
-                    )
-                if "linkedin.com" in footer_html.lower():
-                    self.log_error(
-                        file, line_no, "FOOTER-LINKEDIN-PROHIBIDO",
-                        "El footer minimalista no debe incluir LinkedIn (regla de negocio 2026-12-03)."
-                    )
-            else:
-                cols = re.findall(r'<div class=["\']footer-col\b[^"\']*["\']>', footer_html)
-                if len(cols) != 4:
-                    self.log_error(
-                        file, line_no, "FOOTER-INVALID-COLUMN-COUNT",
-                        f"El <footer> tiene {len(cols)} columnas .footer-col en vez de las 4 canónicas (Marca, Productos, Plataforma, Contacto)."
-                    )
+
+            cols = re.findall(r'<div class=["\']footer-col\b[^"\']*["\']>', footer_html)
+            expected_cols = 3 if is_minimal else 4
+            if len(cols) != expected_cols:
+                detalle = "3 (Marca, Navegación, Contacto)" if is_minimal else "4 canónicas (Marca, Productos, Plataforma, Contacto)"
+                self.log_error(
+                    file, line_no, "FOOTER-INVALID-COLUMN-COUNT",
+                    f"El <footer> tiene {len(cols)} columnas .footer-col en vez de {detalle}."
+                )
+
+            if is_minimal and "linkedin.com" in footer_html.lower():
+                self.log_error(
+                    file, line_no, "FOOTER-LINKEDIN-PROHIBIDO",
+                    "El footer minimalista no debe incluir LinkedIn (regla de negocio 2026-12-03)."
+                )
 
             # 3. Columna Contacto: 4 enlaces en el footer canónico;
-            #    en la variante minimalista basta email + WhatsApp + Instagram y LinkedIn queda prohibido.
+            #    en la variante minimalista basta email + WhatsApp + Instagram.
             m_col4 = re.search(
-                r'<h4>Contacto</h4>\s*<div class=["\']footer-links-group["\']>(.*?)</div>\s*</div>',
+                r'<h4>Contacto</h4>\s*<div class=["\']footer-links-group["\']>(.*?)</div>',
                 footer_html, re.DOTALL,
             )
-            is_minimal = "site-footer--minimal" in m_footer.group(0)
             if not m_col4:
                 self.log_error(
                     file, line_no, "FOOTER-MISSING-SOCIAL-LINKS",
