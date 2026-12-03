@@ -105,6 +105,20 @@ def audit_page(page: pathlib.Path) -> list[str]:
     if "cc-init.js" not in html:
         errs.append(f"{rel}: falta cc-init.js")
 
+    # 7. Sin gradientes índigo ni radial-gradient decorativos en <style> inline
+    for m_st in re.finditer(r"<style\b[^>]*>(.*?)</style>", html, re.DOTALL | re.IGNORECASE):
+        css = m_st.group(1)
+        if re.search(r"79\s*,\s*70\s*,\s*229|4f46e5|6366f1|radial-gradient", css, re.IGNORECASE):
+            errs.append(f"{rel}: contiene gradiente índigo o radial-gradient decorativo en <style>")
+            break
+
+    # 8. Hero unificado: sin botón WhatsApp verde como primer CTA principal del hero
+    m_hero = re.search(r'<(?:section|header)\b[^>]*class="[^"]*hero[^"]*"[^>]*>(.*?)</(?:section|header)>', html, re.DOTALL | re.IGNORECASE)
+    if m_hero:
+        first_btn = re.search(r'<(?:a|button)\b[^>]*class="([^"]*btn[^"]*)"', m_hero.group(1), re.IGNORECASE)
+        if first_btn and "btn-whatsapp" in first_btn.group(1).lower():
+            errs.append(f"{rel}: CTA principal del hero usa btn-whatsapp en lugar de botón primario tinta")
+
     return errs
 
 

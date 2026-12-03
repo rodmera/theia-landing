@@ -139,13 +139,26 @@ def _cleanup_legacy_widgets_and_scripts(html: str) -> str:
 
 
 def _fix_hardcoded_white_text_in_style(html: str) -> str:
-    """Convierte `color: #ffffff` / `color: #fff` en `<style>` inline a `var(--text)`
-    excepto cuando está junto a un fondo oscuro explícito (#0f172a, #0A66C2, #15803d, #25D366)."""
+    """Limpia en `<style>` inline:
+    1) `color: #ffffff` / `#fff` sobre fondo claro -> `var(--text)`
+    2) `radial-gradient(...)` y glows índigo (`79, 70, 229`, `#4f46e5`, `#6366f1`) -> fondo plano.
+    """
     def _clean_style(m: re.Match) -> str:
         s_open, css, s_close = m.group(1), m.group(2), m.group(3)
         out_lines = []
         for line in css.splitlines():
             low = line.lower()
+            if "radial-gradient" in low or re.search(r"79\s*,\s*70\s*,\s*229|4f46e5|6366f1", low):
+                if re.search(r"background(?:-image)?\s*:", low):
+                    line = re.sub(
+                        r"background(?:-image)?\s*:[^;]+;",
+                        "background: var(--paper);",
+                        line,
+                        flags=re.IGNORECASE,
+                    )
+                else:
+                    line = re.sub(r"rgba\(\s*79\s*,\s*70\s*,\s*229[^)]*\)", "rgba(15, 23, 42, 0.08)", line, flags=re.I)
+                    line = re.sub(r"#(?:4f46e5|6366f1)", "#0f172a", line, flags=re.I)
             if re.search(r"\bcolor\s*:\s*(?:#fff\b|#ffffff\b|white\b)", low):
                 if not any(bg in low for bg in ("background", "#0f172a", "#0a66c2", "#15803d", "#25d366", "green")):
                     line = re.sub(
@@ -159,6 +172,22 @@ def _fix_hardcoded_white_text_in_style(html: str) -> str:
     return re.sub(r"(<style\b[^>]*>)(.*?)(</style>)", _clean_style, html, flags=re.DOTALL | re.IGNORECASE)
 
 
+def _normalize_hero_primary_cta(html: str, page: pathlib.Path) -> str:
+    """En facil.html, el CTA principal del hero no debe usar btn-whatsapp (verde)."""
+    if page.name == "facil.html":
+        def _fix_hero(m: re.Match) -> str:
+            block = m.group(0)
+            return re.sub(r'\bbtn-whatsapp\b', 'btn-gold', block, count=1)
+        html = re.sub(
+            r'<(?:section|header)\b[^>]*class="[^"]*hero[^"]*"[^>]*>.*?</(?:section|header)>',
+            _fix_hero,
+            html,
+            count=1,
+            flags=re.DOTALL | re.IGNORECASE,
+        )
+    return html
+
+
 def sync_all() -> list[str]:
     updated = []
     for page in TARGET_PAGES:
@@ -169,6 +198,7 @@ def sync_all() -> list[str]:
         html = _sync_footer(html)
         html = _cleanup_legacy_widgets_and_scripts(html)
         html = _fix_hardcoded_white_text_in_style(html)
+        html = _normalize_hero_primary_cta(html, page)
         if html != orig:
             page.write_text(html, encoding="utf-8")
             updated.append(page.relative_to(ROOT).as_posix())

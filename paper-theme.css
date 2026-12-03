@@ -160,6 +160,210 @@ footer.site-footer--paper .footer-bottom {
   padding-top: 1rem;
 }
 
+/* Unificación total de Héroes en las 35 páginas (mismo patrón editorial que index.html) */
+body.theme-paper .hero,
+body.theme-paper .page-hero,
+body.theme-paper .srv-hero,
+body.theme-paper .about-hero,
+body.theme-paper .cerebro-hero,
+body.theme-paper .crm-hero,
+body.theme-paper .facil-hero,
+body.theme-paper .hero-vertical,
+body.theme-paper .migracion-hero,
+body.theme-paper .orq-hero,
+body.theme-paper .pulse-hero,
+body.theme-paper .trust-hero,
+body.theme-paper .calc-section,
+body.theme-paper .blog-hero,
+body.theme-paper .blog-header,
+body.theme-paper .post-header,
+body.theme-paper .legal-header {
+  display: block !important;
+  background: var(--paper) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--rule) !important;
+  text-align: left !important;
+  padding-top: 5.25rem !important;
+  padding-bottom: 2.5rem !important;
+  min-height: auto !important;
+}
+
+body.theme-paper .blog-header {
+  border-bottom: none !important;
+  padding-top: 1rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+body.theme-paper .blog-header h1,
+body.theme-paper .blog-header p,
+body.theme-paper .pricing-header,
+body.theme-paper .pricing-header h1,
+body.theme-paper .pricing-header p,
+body.theme-paper .legal-container h1,
+body.theme-paper .legal-container .subtitle,
+body.theme-paper .legal-updated,
+body.theme-paper .panel-hero,
+body.theme-paper .panel-hero h1,
+body.theme-paper .panel-hero p {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+@media (min-width: 1024px) {
+  body.theme-paper .hero,
+  body.theme-paper .page-hero,
+  body.theme-paper .srv-hero,
+  body.theme-paper .about-hero,
+  body.theme-paper .cerebro-hero,
+  body.theme-paper .crm-hero,
+  body.theme-paper .facil-hero,
+  body.theme-paper .hero-vertical,
+  body.theme-paper .migracion-hero,
+  body.theme-paper .orq-hero,
+  body.theme-paper .pulse-hero,
+  body.theme-paper .trust-hero,
+  body.theme-paper .calc-section,
+  body.theme-paper .blog-hero,
+  body.theme-paper .post-header,
+  body.theme-paper .legal-header {
+    padding-top: 7.5rem !important;
+    padding-bottom: 3.75rem !important;
+  }
+}
+
+body.theme-paper .hero > *,
+body.theme-paper .page-hero > *,
+body.theme-paper .srv-hero > *,
+body.theme-paper .about-hero > *,
+body.theme-paper .cerebro-hero > *,
+body.theme-paper .crm-hero > *,
+body.theme-paper .facil-hero > *,
+body.theme-paper .hero-vertical > *,
+body.theme-paper .migracion-hero > *,
+body.theme-paper .orq-hero > *,
+body.theme-paper .pulse-hero > *,
+body.theme-paper .trust-hero > *,
+body.theme-paper .hero-inner,
+body.theme-paper .hero-content {
+  text-align: left !important;
+  align-items: flex-start !important;
+  max-width: var(--container-max, 1080px);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+body.theme-paper .hero::before,
+body.theme-paper .hero::after,
+body.theme-paper .page-hero::before,
+body.theme-paper .page-hero::after,
+body.theme-paper .srv-hero::before,
+body.theme-paper .about-hero::before,
+body.theme-paper .cerebro-hero::before,
+body.theme-paper .crm-hero::before,
+body.theme-paper .facil-hero::before,
+body.theme-paper .hero-vertical::before,
+body.theme-paper .migracion-hero::before,
+body.theme-paper .orq-hero::before,
+body.theme-paper .pulse-hero::before,
+body.theme-paper .trust-hero::before,
+body.theme-paper .calc-section::before {
+  display: none !important;
+  content: none !important;
+}
+
+body.theme-paper .hero h1,
+body.theme-paper .page-hero h1,
+body.theme-paper .srv-hero h1,
+body.theme-paper .about-hero h1,
+body.theme-paper .cerebro-hero h1,
+body.theme-paper .crm-hero h1,
+body.theme-paper .facil-hero h1,
+body.theme-paper .hero-vertical h1,
+body.theme-paper .migracion-hero h1,
+body.theme-paper .orq-hero h1,
+body.theme-paper .pulse-hero h1,
+body.theme-paper .trust-hero h1,
+body.theme-paper .calc-section h1,
+body.theme-paper main#main-content > h1 {
+  font-family: 'Merriweather', Georgia, serif !important;
+  font-weight: 900 !important;
+  font-size: clamp(1.85rem, 4.5vw, 3rem) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  max-width: 22ch;
+}
+
+body.theme-paper .hero p,
+body.theme-paper .page-hero p,
+body.theme-paper .srv-hero p,
+body.theme-paper .about-hero p,
+body.theme-paper .cerebro-hero p,
+body.theme-paper .crm-hero p,
+body.theme-paper .facil-hero p,
+body.theme-paper .hero-vertical p,
+body.theme-paper .migracion-hero p,
+body.theme-paper .orq-hero p,
+body.theme-paper .pulse-hero p,
+body.theme-paper .trust-hero p,
+body.theme-paper .calc-section > .container > p {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Eyebrow unificado: texto limpio en mayúsculas pequeñas, sin píldora, sin borde, sin ícono */
+body.theme-paper .dash-badge,
+body.theme-paper .hero-badge,
+body.theme-paper .eyebrow,
+body.theme-paper .eyebrow-label,
+body.theme-paper main#main-content > .tag,
+body.theme-paper .hero .tag,
+body.theme-paper .page-hero .tag {
+  display: block !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  margin: 0 0 0.65rem 0 !important;
+  color: var(--gold-ink) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+}
+
+body.theme-paper .dash-badge svg,
+body.theme-paper .dash-badge .badge-dot,
+body.theme-paper .dash-badge .live-dot,
+body.theme-paper .hero-badge svg,
+body.theme-paper .eyebrow svg {
+  display: none !important;
+}
+
+/* Botoneras de hero alineadas a la izquierda */
+body.theme-paper .hero-ctas,
+body.theme-paper .hero-actions,
+body.theme-paper .hero-cta,
+body.theme-paper .crm-hero-ctas,
+body.theme-paper .srv-hero__actions,
+body.theme-paper main#main-content > .actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 0.75rem 1rem !important;
+  margin-left: 0 !important;
+}
+
 /* Normalización editorial de botones y superficies en subpáginas */
 body.theme-paper .reveal {
   opacity: 1 !important;
@@ -220,7 +424,9 @@ body.theme-paper .piece-card,
 body.theme-paper .card,
 body.theme-paper .glass-card,
 body.theme-paper .pricing-card,
+body.theme-paper .pricing-block,
 body.theme-paper .plan-card,
+body.theme-paper .audience-col,
 body.theme-paper .faq-card,
 body.theme-paper .feature-card,
 body.theme-paper .case-card,
@@ -230,13 +436,29 @@ body.theme-paper .calc-card,
 body.theme-paper .mockup-card,
 body.theme-paper .panel-preview,
 body.theme-paper .legal-box,
-body.theme-paper .callout {
+body.theme-paper .callout,
+body.theme-paper .human-box,
+body.theme-paper .trust-pillar-card,
+body.theme-paper .pillar-card,
+body.theme-paper .step-card,
+body.theme-paper .benefit-card,
+body.theme-paper .metric-card,
+body.theme-paper .model-card,
+body.theme-paper .comparison-card,
+body.theme-paper .note {
   background: #ffffff !important;
   color: var(--ink) !important;
   border: 1px solid var(--rule) !important;
+  border-radius: 12px !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+body.theme-paper .home-section--dark .price-piece {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
 }
 
 body.theme-paper .piece-icon-wrap {
