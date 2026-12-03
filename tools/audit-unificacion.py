@@ -119,7 +119,130 @@ def audit_page(page: pathlib.Path) -> list[str]:
         if first_btn and "btn-whatsapp" in first_btn.group(1).lower():
             errs.append(f"{rel}: CTA principal del hero usa btn-whatsapp en lugar de botón primario tinta")
 
+    # 9. Sin colores índigo/morado residuales en diagramas SVG
+    for m_svg in re.finditer(r"<svg\b[^>]*>.*?</svg>", html, re.DOTALL | re.IGNORECASE):
+        if re.search(r"79\s*,\s*70\s*,\s*229|4f46e5|6366f1|818cf8|a78bfa", m_svg.group(0), re.IGNORECASE):
+            errs.append(f"{rel}: SVG contiene color índigo/morado residual")
+            break
+
     return errs
+
+
+_JS_EFFECTIVE_CONTRAST = """() => {
+    function parseRgba(str) {
+        const m = (str || '').match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
+        if (!m) return [0, 0, 0, 0];
+        return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : parseFloat(m[4])];
+    }
+    function blend(fg, bg) {
+        const a = fg[3];
+        return [fg[0] * a + bg[0] * (1 - a), fg[1] * a + bg[1] * (1 - a), fg[2] * a + bg[2] * (1 - a), 1];
+    }
+    function effectiveBg(el) {
+        const chain = [];
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+            const bg = parseRgba(getComputedStyle(cur).backgroundColor);
+            if (bg[3] > 0.001) chain.push(bg);
+            cur = cur.parentElement;
+        }
+        let col = [251, 249, 245, 1];
+        for (let i = chain.length - 1; i >= 0; i--) col = blend(chain[i], col);
+        return col;
+    }
+    function lum(rgb) {
+        const c = rgb.slice(0, 3).map(v => {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
+    function ratio(a, b) {
+        const l1 = lum(a), l2 = lum(b);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    const fails = [];
+    const seen = new Set();
+    const els = document.querySelectorAll('h1,h2,h3,h4,p,a,button,li,span,td,th,summary,b,strong,label');
+    for (const el of els) {
+        if (el.closest('#theia-cookie-banner, #theia-widget-box, #theia-widget-btn, .skip-link, [hidden], script, style, svg')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 2 || rect.height < 2) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.1) continue;
+        let txt = '';
+        for (const n of el.childNodes) { if (n.nodeType === 3) txt += n.textContent; }
+        txt = txt.trim();
+        if (txt.length < 2) continue;
+
+        const fgRaw = parseRgba(cs.color);
+        const bg = effectiveBg(el);
+        const fg = fgRaw[3] < 1 ? blend(fgRaw, bg) : fgRaw;
+        const r = ratio(fg, bg);
+        const fs = parseFloat(cs.fontSize);
+        const fw = parseInt(cs.fontWeight, 10) || 400;
+        const minReq = (fs >= 24 || (fs >= 18.66 && fw >= 700)) ? 3.0 : 4.5;
+        if (r < minReq) {
+            const cls = (el.className || '').toString().slice(0, 35);
+            const key = el.tagName + '.' + cls + ':' + Math.round(r * 10);
+            if (!seen.has(key)) {
+                seen.add(key);
+                fails.push(`${el.tagName.toLowerCase()}.${cls} ratio=${r.toFixed(2)}<${minReq} fg=${cs.color} bg=rgb(${Math.round(bg[0])},${Math.round(bg[1])},${Math.round(bg[2])}) '${txt.slice(0, 32)}'`);
+            }
+        }
+    }
+    return fails;
+}"""
+
+
+def audit_contrast_playwright() -> list[str]:
+    """Evalúa contraste efectivo WCAG AA (4.5:1 normal / 3.0:1 grande) en 390 y 1280 px."""
+    import asyncio
+    import http.server
+    import socketserver
+    import threading
+    from playwright.async_api import async_playwright
+
+    render_pages = sorted([p.name for p in ROOT.glob("*.html") if p.name != "plataforma.html"] + ["blog/index.html"])
+
+    class _Handler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a, **kw):
+            super().__init__(*a, directory=str(ROOT), **kw)
+        def translate_path(self, path):
+            res = super().translate_path(path)
+            p = pathlib.Path(res)
+            if not p.exists() and not res.endswith(".html") and pathlib.Path(res + ".html").exists():
+                return res + ".html"
+            return res
+        def log_message(self, *a):
+            pass
+
+    async def _run() -> list[str]:
+        errs: list[str] = []
+        httpd = socketserver.TCPServer(("127.0.0.1", 0), _Handler)
+        port = httpd.server_address[1]
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            async with async_playwright() as p:
+                browser = await p.chromium.launch()
+                for w, h, tag in ((390, 844, "390"), (1280, 900, "1280")):
+                    ctx = await browser.new_context(viewport={"width": w, "height": h})
+                    await ctx.add_cookies([{"name": "theia_cookie_consent", "value": "rejected", "domain": "127.0.0.1", "path": "/"}])
+                    page = await ctx.new_page()
+                    for rel in render_pages:
+                        await page.goto(f"http://127.0.0.1:{port}/{rel}", wait_until="domcontentloaded", timeout=15000)
+                        await page.wait_for_timeout(80)
+                        fails = await page.evaluate(_JS_EFFECTIVE_CONTRAST)
+                        for f in fails:
+                            errs.append(f"{rel} [{tag}px] contraste: {f}")
+                    await ctx.close()
+                await browser.close()
+        finally:
+            httpd.shutdown()
+        return errs
+
+    return asyncio.run(_run())
 
 
 def main() -> int:
@@ -132,12 +255,15 @@ def main() -> int:
     all_errors: list[str] = []
     for p in TARGET_PAGES:
         all_errors.extend(audit_page(p))
+    if "--contrast" in sys.argv:
+        all_errors.extend(audit_contrast_playwright())
     if all_errors:
         print(f"AUDIT-UNIFICACION: FALLÓ ({len(all_errors)} hallazgos en {len(TARGET_PAGES)} páginas):")
         for e in all_errors:
             print("  -", e)
         return 1
-    print(f"AUDIT-UNIFICACION: OK ({len(TARGET_PAGES)}/{len(TARGET_PAGES)} páginas unificadas, 0 errores).")
+    mode = "estático + contraste Playwright 390/1280" if "--contrast" in sys.argv else "estático"
+    print(f"AUDIT-UNIFICACION: OK ({len(TARGET_PAGES)}/{len(TARGET_PAGES)} páginas unificadas [{mode}], 0 errores).")
     return 0
 
 

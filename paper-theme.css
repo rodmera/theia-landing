@@ -448,6 +448,13 @@ body.theme-paper [class*="-card"]:not(.site-nav__card):not(.site-nav__solution-c
 body.theme-paper .card,
 body.theme-paper .pricing-block,
 body.theme-paper .audience-col,
+body.theme-paper .inm-trust-strip,
+body.theme-paper .gvl-panel,
+body.theme-paper .gvl-panel-loop,
+body.theme-paper .gvl-panel-graph,
+body.theme-paper .gvl-kpi-pill,
+body.theme-paper .loop-schematic,
+body.theme-paper .graph-schematic,
 body.theme-paper .panel-preview,
 body.theme-paper .legal-box,
 body.theme-paper .callout,
@@ -460,6 +467,31 @@ body.theme-paper .note {
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+body.theme-paper .inm-trust-val,
+body.theme-paper .gvl-panel-title {
+  color: var(--ink) !important;
+}
+
+body.theme-paper .inm-trust-lbl,
+body.theme-paper .gvl-panel-desc,
+body.theme-paper .gvl-kpi-txt,
+body.theme-paper .gvl-footer-muted {
+  color: var(--ink-sub) !important;
+}
+
+body.theme-paper .gvl-footer-alert {
+  color: #9a3412 !important;
+}
+
+body.theme-paper .gvl-footer-success {
+  color: #15803d !important;
+}
+
+body.theme-paper .gvl-takeaway strong,
+body.theme-paper .gvl-takeaway-box strong {
+  color: var(--ink) !important;
 }
 
 body.theme-paper .home-section--dark .price-piece {
