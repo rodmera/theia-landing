@@ -174,6 +174,9 @@ body.theme-paper .orq-hero,
 body.theme-paper .pulse-hero,
 body.theme-paper .trust-hero,
 body.theme-paper .calc-section,
+body.theme-paper .pricing,
+body.theme-paper .supervisa,
+body.theme-paper #main-content.container,
 body.theme-paper .blog-hero,
 body.theme-paper .blog-header,
 body.theme-paper .post-header,
@@ -196,15 +199,16 @@ body.theme-paper .blog-header {
 
 body.theme-paper .blog-header h1,
 body.theme-paper .blog-header p,
-body.theme-paper .pricing-header,
-body.theme-paper .pricing-header h1,
-body.theme-paper .pricing-header p,
+body.theme-paper .post-header h1,
+body.theme-paper .pricing h1,
+body.theme-paper .pricing > .container > p,
+body.theme-paper .supervisa h1,
+body.theme-paper .supervisa > .container > p,
+body.theme-paper #main-content.container h1,
+body.theme-paper #main-content.container > p,
 body.theme-paper .legal-container h1,
 body.theme-paper .legal-container .subtitle,
-body.theme-paper .legal-updated,
-body.theme-paper .panel-hero,
-body.theme-paper .panel-hero h1,
-body.theme-paper .panel-hero p {
+body.theme-paper .legal-updated {
   text-align: left !important;
   margin-left: 0 !important;
   margin-right: auto !important;
@@ -224,6 +228,9 @@ body.theme-paper .panel-hero p {
   body.theme-paper .pulse-hero,
   body.theme-paper .trust-hero,
   body.theme-paper .calc-section,
+  body.theme-paper .pricing,
+  body.theme-paper .supervisa,
+  body.theme-paper #main-content.container,
   body.theme-paper .blog-hero,
   body.theme-paper .post-header,
   body.theme-paper .legal-header {
@@ -267,7 +274,10 @@ body.theme-paper .migracion-hero::before,
 body.theme-paper .orq-hero::before,
 body.theme-paper .pulse-hero::before,
 body.theme-paper .trust-hero::before,
-body.theme-paper .calc-section::before {
+body.theme-paper .calc-section::before,
+body.theme-paper .cta-final::before,
+body.theme-paper .cta-section::before,
+body.theme-paper .final-cta::before {
   display: none !important;
   content: none !important;
 }
@@ -285,6 +295,11 @@ body.theme-paper .orq-hero h1,
 body.theme-paper .pulse-hero h1,
 body.theme-paper .trust-hero h1,
 body.theme-paper .calc-section h1,
+body.theme-paper .pricing h1,
+body.theme-paper .supervisa h1,
+body.theme-paper #main-content.container h1,
+body.theme-paper .blog-header h1,
+body.theme-paper .post-header h1,
 body.theme-paper main#main-content > h1 {
   font-family: 'Merriweather', Georgia, serif !important;
   font-weight: 900 !important;
@@ -349,12 +364,21 @@ body.theme-paper .eyebrow svg {
   display: none !important;
 }
 
-/* Botoneras de hero alineadas a la izquierda */
+/* Botoneras y wrappers flex de hero/eyebrow alineados a la izquierda */
 body.theme-paper .hero-ctas,
 body.theme-paper .hero-actions,
 body.theme-paper .hero-cta,
 body.theme-paper .crm-hero-ctas,
 body.theme-paper .srv-hero__actions,
+body.theme-paper .hero .cta-btns,
+body.theme-paper .hero-vertical .cta-btns,
+body.theme-paper .page-hero .cta-btns,
+body.theme-paper .hero div:has(> .dash-badge),
+body.theme-paper .supervisa div:has(> .dash-badge),
+body.theme-paper #main-content.container div:has(> .dash-badge),
+body.theme-paper .facil-hero div:has(> .btn),
+body.theme-paper .trust-hero div:has(> .btn),
+body.theme-paper .orq-hero div:has(> .btn),
 body.theme-paper main#main-content > .actions {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -362,6 +386,7 @@ body.theme-paper main#main-content > .actions {
   align-items: center !important;
   gap: 0.75rem 1rem !important;
   margin-left: 0 !important;
+  text-align: left !important;
 }
 
 /* Normalización editorial de botones y superficies en subpáginas */
@@ -419,32 +444,14 @@ body.theme-paper .btn-whatsapp {
   box-shadow: none !important;
 }
 
-body.theme-paper .theia-card,
-body.theme-paper .piece-card,
+body.theme-paper [class*="-card"]:not(.site-nav__card):not(.site-nav__solution-card),
 body.theme-paper .card,
-body.theme-paper .glass-card,
-body.theme-paper .pricing-card,
 body.theme-paper .pricing-block,
-body.theme-paper .plan-card,
 body.theme-paper .audience-col,
-body.theme-paper .faq-card,
-body.theme-paper .feature-card,
-body.theme-paper .case-card,
-body.theme-paper .blog-card,
-body.theme-paper .post-card,
-body.theme-paper .calc-card,
-body.theme-paper .mockup-card,
 body.theme-paper .panel-preview,
 body.theme-paper .legal-box,
 body.theme-paper .callout,
 body.theme-paper .human-box,
-body.theme-paper .trust-pillar-card,
-body.theme-paper .pillar-card,
-body.theme-paper .step-card,
-body.theme-paper .benefit-card,
-body.theme-paper .metric-card,
-body.theme-paper .model-card,
-body.theme-paper .comparison-card,
 body.theme-paper .note {
   background: #ffffff !important;
   color: var(--ink) !important;
@@ -457,7 +464,6 @@ body.theme-paper .note {
 
 body.theme-paper .home-section--dark .price-piece {
   background: transparent !important;
-  border: none !important;
   border-radius: 0 !important;
 }
 
