@@ -158,23 +158,6 @@
         });
       });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && navCta.classList.contains('active')) {
-          navCta.classList.remove('active');
-          document.body.classList.remove('mobile-menu-open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-          menuToggle.focus();
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        if (navCta.classList.contains('active') && !navCta.contains(e.target) && !menuToggle.contains(e.target)) {
-          navCta.classList.remove('active');
-          document.body.classList.remove('mobile-menu-open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-
       window.addEventListener('resize', () => {
         if (window.innerWidth > 960 && navCta.classList.contains('active')) {
           navCta.classList.remove('active');

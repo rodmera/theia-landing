@@ -114,7 +114,7 @@ def test_navbar_structure_and_active_state(page_path):
 
 def test_navbar_visual_desktop_styles(desktop_page):
     """Verifica en navegador desktop que los enlaces de navegación sean texto limpio sin bordes."""
-    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(200)
     
     # En desktop simplificado, los enlaces visibles directos son 2 secciones (Precios, Nosotros)
@@ -162,7 +162,7 @@ def test_navbar_active_item_highlight_in_inner_page(desktop_page):
 
 def test_navbar_mobile_menu_open_and_close(mobile_page):
     """En móvil, el botón de menú despliega la navegación sin bordes de botón."""
-    mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(200)
     
     toggle = mobile_page.locator(".menu-toggle")

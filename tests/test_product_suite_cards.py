@@ -24,9 +24,10 @@ def test_product_suite_css_file_exists():
 
 
 def test_pages_link_product_suite_css():
-    """atencion-cliente.html debe enlazar product-suite.css."""
-    content = ATENCION_HTML.read_text(encoding="utf-8")
-    assert "product-suite.css" in content, f"{ATENCION_HTML.name} no enlaza product-suite.css"
+    """index.html y atencion-cliente.html deben enlazar product-suite.css."""
+    for html_file in [INDEX_HTML, ATENCION_HTML]:
+        content = html_file.read_text(encoding="utf-8")
+        assert "product-suite.css" in content, f"{html_file.name} no enlaza product-suite.css"
 
 
 def test_product_suite_css_contains_semantic_contract():

@@ -16,24 +16,35 @@ INDEX_HTML = ROOT / "index.html"
 
 
 def test_ac1_hero_growth_framing_copy_and_hierarchy():
-    """Minimalista v1: Hero principal con titular claro, bajada y CTAs."""
+    """HU-WEB-028 AC1: Hero principal con titular de crecimiento y micro-copy de valor."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "Configuramos e integramos IA sobre tus canales reales" in content, "Falta titular principal en hero"
-    assert "canales reales" in content, "Falta canales reales en hero"
-    assert "atender, cotizar y derivar" in content, "Falta atender, cotizar y derivar en bajada"
-    assert "CRM" in content, "Falta mención a CRM"
-    assert "Agenda una demo" in content, "Falta CTA Agenda una demo"
-    assert "Pack Despegue" in content, "Falta enlace a Pack Despegue"
+    # 1. Titular principal
+    assert "Atiende, cotiza y agenda a tus clientes" in content, "Falta titular principal en hero"
+    assert "sin perder consultas ni cambiar tu rutina" in content, "Falta bajada en titular"
+
+    # 2. Bajada comercial clara
+    assert "catálogos reales" in content, "Falta catálogos en bajada"
+    assert "agenda" in content, "Falta agendamiento en bajada"
+    assert "aprobación" in content, "Falta aprobación en bajada"
+
+    # 3. Micro-copy de valor
+    assert "Implementación llave en mano" in content or "Puesta en marcha asistida" in content or "Puesta en Marcha Asistida" in content, "Falta micro-copy de puesta en marcha"
+    assert "Sin costo por usuario" in content, "Falta micro-copy de costo por usuario"
+    assert "Conectado a tu CRM" in content, "Falta micro-copy de CRM"
+
+    # 4. CTAs principales
+    assert "Probar Asistente en Vivo" in content, "Falta CTA primario Probar Asistente en Vivo"
+    assert "Agendar Demo guiada" in content or "Agenda una demo" in content, "Falta CTA secundario de demo"
 
 
 def test_ac2_and_ac3_acompanamiento_local_and_speed_to_lead():
-    """Verifica propuesta visible de puesta en marcha (72 h hábiles) y control humano en home (sin sección oculta)."""
+    """Verifica propuesta visible de puesta en marcha asistida y respuesta 24/7 en home (sin sección oculta)."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "72 horas hábiles" in content or "72 h" in content, "Falta plazo de 72 horas hábiles en home"
-    assert 'id="como-funciona"' in content
-    assert 'class="closing-criterion"' in content
+    assert "Puesta en Marcha Asistida" in content, "Falta mención a puesta en marcha asistida"
+    assert "agentes-especialistas" in content
+    assert "24/7" in content, "Falta mención a atención 24/7"
     assert "acompanamiento-section" not in content, "La sección oculta muerta debe permanecer eliminada"
 
 
@@ -44,16 +55,23 @@ def test_ac4_bento_stats_metrics():
 
 
 def test_ac5_design_system_trust_strip_and_logos(desktop_page):
-    """Minimalista v1: Preserva el sello Google for Startups y el logo visible."""
+    """HU-WEB-028 AC5: Preserva el trust strip de Google/NVIDIA a 44px y el logo a 100px."""
     desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(200)
 
+    # Logo a 100px
     logo = desktop_page.locator(".logo img").first
     assert logo.is_visible()
 
-    trust_strip = desktop_page.locator(".hero-trust-google")
+    # Trust strip con Google for Startups y NVIDIA Inception
+    trust_strip = desktop_page.locator(".hero-trust-strip")
     assert trust_strip.is_visible()
     assert "Google for Startups" in trust_strip.inner_text()
+
+    nvidia_badge = trust_strip.locator("img[src='/nvidia-inception-program-badge.png']")
+    assert nvidia_badge.is_visible()
+    height = nvidia_badge.evaluate("el => el.offsetHeight")
+    assert height == 54, f"Badge NVIDIA debe tener 54px de altura, tiene {height}px"
 
 
 def test_ac6_no_horizontal_overflow_mobile(mobile_page):
@@ -69,12 +87,17 @@ def test_ac6_no_horizontal_overflow_mobile(mobile_page):
 
 
 def test_agentes_especialistas_section_present_and_clean():
-    """Minimalista v1: Verifica la sección #servicios con los 3 ejes y sin clínicas dentales."""
+    """Verifica que la sección de Agentes Especialistas exista con los 6 agentes y sin clínicas dentales."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert 'id="que-hacemos"' in content
-    for eje in ("Configuramos", "Integramos", "Hacemos rendir el gasto"):
-        assert eje in content
+    assert 'id="agentes-especialistas"' in content
+    assert "Agentes Especialistas" in content
+    assert "Agente de Atención al Cliente" in content
+    assert "Agente de Agendamiento &amp; Reservas" in content or "Agente de Agendamiento & Reservas" in content
+    assert "Agente de Cotización &amp; Ventas" in content or "Agente de Cotización & Ventas" in content
+    assert "Agente de Seguimiento &amp; CRM" in content or "Agente de Seguimiento & CRM" in content
+    assert "Cotiza más rápido sin perder correos" in content
+    assert "Convierte más consultas en cotizaciones" in content
 
     # Verificación de exclusión de clínica dental
     assert "Clínica Dental" not in content

@@ -79,9 +79,9 @@ def test_salud_publica_ctas_and_nav():
 
 
 def test_salud_publica_linked_in_sitemap_and_nav():
-    """AC1: Enlazado desde sitemap.xml y precios.html."""
+    """AC1: Enlazado desde sitemap.xml e index.html."""
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://theia.cl/salud-publica" in sitemap, "sitemap.xml debe incluir https://theia.cl/salud-publica"
 
-    precios_html = (ROOT / "precios.html").read_text(encoding="utf-8")
-    assert 'href="/salud-publica"' in precios_html, "precios.html debe enlazar a /salud-publica"
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'href="/salud-publica"' in index_html, "index.html debe enlazar a /salud-publica"

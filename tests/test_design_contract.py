@@ -134,8 +134,8 @@ def test_ctas_crm_usan_openTheiaChat():
         if stale in source_crm:
             findings.append(f"crm.html aún tiene la forma inline {stale!r}")
 
-    # atencion-cliente.html usa enlace canónico a /crm (HU-WEB-027 AC1)
-    for filename in ("atencion-cliente.html",):
+    # index.html y atencion-cliente.html usan enlace canónico a /crm (HU-WEB-027 AC1)
+    for filename in ("index.html", "atencion-cliente.html"):
         source = (ROOT / filename).read_text(encoding="utf-8")
         if 'href="/crm"' not in source:
             findings.append(f"{filename} debe contener enlace canónico href='/crm'")
@@ -191,28 +191,28 @@ def test_no_promesa_de_futuro_en_copy_visible():
 
 
 def test_hero_de_home_usa_imagen_conceptual_de_orquestacion_sin_interfaz_ficticia():
-    """El hero comunica la propuesta de valor con un diseño minimalista centrado, no una app simulada."""
+    """El hero comunica la propuesta de valor con un diseño ultra-minimalista centrado, no una app simulada."""
     source = (ROOT / "index.html").read_text(encoding="utf-8")
-    hero = source[source.index('<section class="home-section home-section--hero"'):source.index("</section>", source.index('<section class="home-section home-section--hero"'))]
-    for marker in ("Configuramos e integramos IA sobre tus canales reales", "Agenda una demo", "Google for Startups"):
+    hero = source[source.index('<section class="hero"'):source.index("</section>", source.index('<section class="hero"'))]
+    for marker in ("hero-inner", "Atiende, cotiza y agenda a tus clientes", "Probar Asistente en Vivo", "Google for Startups"):
         assert marker in hero, f"hero perdió el componente obligatorio: {marker}"
     for stale in ("hero-console", "hero-stage-", "client-header", "client-channels"):
         assert stale not in hero, f"hero conserva interfaz ficticia: {stale}"
 
 
 def test_hero_orquestacion_respeta_la_composicion_desktop_y_mobile(desktop_page, mobile_page):
-    """El hero minimalista se muestra en desktop y se renderiza responsivamente en teléfono sin desbordes."""
+    """El hero ultra-minimalista se centra en desktop y se renderiza responsivamente en teléfono sin desbordes."""
     desktop_page.goto(BASE, wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(300)
-    heading = desktop_page.locator("#hero h1").bounding_box()
-    btns = desktop_page.locator("#hero .hero-actions").bounding_box()
+    heading = desktop_page.locator(".hero h1").bounding_box()
+    btns = desktop_page.locator(".hero-btns").bounding_box()
     assert heading and btns, "hero sin título o botones en desktop"
     assert btns["y"] > heading["y"], "botones deben ubicarse debajo del título"
 
     mobile_page.goto(BASE, wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(300)
-    mob_heading = mobile_page.locator("#hero h1").bounding_box()
-    mob_btns = mobile_page.locator("#hero .hero-actions").bounding_box()
+    mob_heading = mobile_page.locator(".hero h1").bounding_box()
+    mob_btns = mobile_page.locator(".hero-btns").bounding_box()
     assert mob_heading and mob_btns, "hero sin elementos en móvil"
     assert mob_btns["y"] > mob_heading["y"], "botones deben ubicarse debajo del título en móvil"
     scroll_w = mobile_page.evaluate("document.documentElement.scrollWidth")
@@ -280,7 +280,7 @@ SUBTITULO_SELECTORES = (
 )
 # Páginas legales (subtítulo de fecha, diseño propio) y blog Jekyll (otra
 # estructura): el contrato de subtítulo de hero aplica a las de marketing.
-SUBTITULO_EXCLUIDAS = {"/privacidad.html", "/terminos.html", "/blog/", "/", "/servicios.html"}
+SUBTITULO_EXCLUIDAS = {"/privacidad.html", "/terminos.html", "/blog/"}
 
 
 def _subtitulo_hero(mobile_page, path):
@@ -620,41 +620,43 @@ def test_no_demo_cta_mixed_in_footer_navigation():
 
 
 def test_servicios_especializados_single_focused_cta():
-    """#que-hacemos en index.html debe tener un único enlace enfocado a /servicios sin botón dual de demo."""
+    """#servicios-especializados en index.html debe tener un único CTA enfocado a /servicios sin botón dual de demo."""
     index_file = ROOT / "index.html"
     content = index_file.read_text(encoding="utf-8")
-    sec_match = re.search(r'<section[^>]*id=["\']que-hacemos["\'][^>]*>(.*?)</section>', content, re.DOTALL)
-    assert sec_match, "No se encontró la sección #que-hacemos en index.html"
+    sec_match = re.search(r'<section[^>]*id=["\']servicios-especializados["\'][^>]*>(.*?)</section>', content, re.DOTALL)
+    assert sec_match, "No se encontró la sección #servicios-especializados en index.html"
     sec_html = sec_match.group(1)
-
+    
     assert "/servicios" in sec_html, "Debe contener el enlace principal a /servicios"
     assert not re.search(r'Agenda.*demo', sec_html, re.I), (
-        "La sección #que-hacemos no debe tener botón redundante de agendar demo (canibaliza el enlace al catálogo)."
+        "La sección #servicios-especializados no debe tener botón redundante de agendar demo (canibaliza el enlace al catálogo)."
     )
 
 
 def test_home_cards_left_aligned_consistency(desktop_page):
-    """En la home minimalista v2, las filas de #que-hacemos deben tener textos alineados a la izquierda y sin secciones ocultas."""
+    """En la home, las tarjetas de contenido de servicios-especializados y acompañamiento deben tener textos e iconos alineados a la izquierda."""
     desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(300)
-
-    servicios_rows = desktop_page.locator("#que-hacemos .service-row")
-    count = servicios_rows.count()
-    assert count == 3, f"Se esperaban 3 filas .service-row en #que-hacemos, encontradas {count}"
-
+    
+    # 1. Servicios especializados
+    servicios_cards = desktop_page.locator("#servicios-especializados .theia-card")
+    count = servicios_cards.count()
+    assert count >= 3, f"Se esperaban al menos 3 tarjetas en servicios-especializados, encontradas {count}"
+    
     for i in range(count):
-        row = servicios_rows.nth(i)
-        h3 = row.locator("h3").first
-        p = row.locator("p").first
+        card = servicios_cards.nth(i)
+        h3 = card.locator("h3").first
+        p = card.locator("p").first
         h3_align = h3.evaluate("el => window.getComputedStyle(el).textAlign")
         p_align = p.evaluate("el => window.getComputedStyle(el).textAlign")
-        assert h3_align in ["left", "start"], f"Fila {i} de #que-hacemos debe tener h3 text-align: left, computa: {h3_align}"
-        assert p_align in ["left", "start"], f"Fila {i} de #que-hacemos debe tener p text-align: left, computa: {p_align}"
-
+        assert h3_align in ["left", "start"], f"Tarjeta {i} de servicios-especializados debe tener h3 text-align: left, computa: {h3_align}"
+        assert p_align in ["left", "start"], f"Tarjeta {i} de servicios-especializados debe tener p text-align: left, computa: {p_align}"
+    
+    # 2. Secciones redundantes ocultas en home
     acomp_section = desktop_page.locator(".acompanamiento-section")
     triada_section = desktop_page.locator(".triada-productos-section")
-    assert acomp_section.count() == 0 or not acomp_section.is_visible()
-    assert triada_section.count() == 0 or not triada_section.is_visible()
+    assert not acomp_section.is_visible(), ".acompanamiento-section debe estar oculta visualmente (display: none)"
+    assert not triada_section.is_visible(), ".triada-productos-section debe estar oculta visualmente (display: none)"
 
 
 def test_theia_card_system_enforced_in_home_and_subpages(desktop_page):

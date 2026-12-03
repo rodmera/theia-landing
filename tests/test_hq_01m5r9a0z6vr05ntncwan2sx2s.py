@@ -6,10 +6,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_commercial_pages_show_models_without_internal_dev_tooling():
     idx = (ROOT / "index.html").read_text(encoding="utf-8")
-    for model_name in ("OpenAI", "LangChain", "Ollama", "DeepSeek"):
-        assert model_name not in idx, f"Franja de modelos retirada en minimalista v1: {model_name}"
-    for internal_tool in ("<span>Hermes Agent</span>", "<span>Herdr</span>", "<span>Pi</span>", "<span>OpenCode</span>", "<span>Claude Code</span>", "Herdr", "OpenClaw"):
+    for public_item in ("DeepSeek", "Meta Llama", "LangChain", "MCP", "Ollama"):
+        assert public_item in idx, f"Falta {public_item} en index.html"
+    for internal_tool in ("<span>Hermes Agent</span>", "<span>Herdr</span>", "<span>Pi</span>", "<span>OpenCode</span>", "<span>Claude Code</span>"):
         assert internal_tool not in idx, f"Tooling interno expuesto en index.html: {internal_tool}"
+    assert "memoria compartida" in idx.lower()
 
     orq = (ROOT / "orquestacion.html").read_text(encoding="utf-8")
     assert "Herdr" not in orq

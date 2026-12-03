@@ -17,8 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = ROOT / "index.html"
 SERVICIOS_HTML = ROOT / "servicios.html"
 
-MINIMAL_NAV_PAGES = {"/", "/servicios.html"}
-NAV_SURFACES = [p for p in PAGES if p != "/plataforma.html" and p not in MINIMAL_NAV_PAGES] + ["_layouts/post.html"]
+NAV_SURFACES = [p for p in PAGES if p != "/plataforma.html"] + ["_layouts/post.html"]
 
 
 def get_html_file(path_str):
@@ -63,20 +62,26 @@ def test_navbar_exact_order_and_b2b_label(page_path):
 
 
 def test_home_and_servicios_contain_specialized_ai_pillars():
-    """index.html y servicios.html deben presentar los 3 ejes minimalistas (Configuramos, Integramos, Hacemos rendir el gasto)."""
+    """index.html y servicios.html deben presentar los pilares de servicios especializados de IA."""
     index_content = INDEX_HTML.read_text(encoding="utf-8")
     servicios_content = SERVICIOS_HTML.read_text(encoding="utf-8")
-
-    for pillar in ("Configuramos", "Integramos", "Hacemos rendir el gasto"):
-        assert pillar in index_content, f"index.html debe contener el pilar '{pillar}'"
-        assert pillar in servicios_content, f"servicios.html debe contener el pilar '{pillar}'"
-
-    assert 'href="/servicios"' in index_content, "index.html debe enlazar a /servicios"
+    
+    # Pilares de servicios especializados (en lenguaje cliente, sin jerga interna)
+    pillars = [
+        "Integraciones",
+        "Auditoría",
+    ]
+    for p in pillars:
+        assert p.lower() in index_content.lower(), f"index.html debe contener el pilar '{p}'"
+        assert p.lower() in servicios_content.lower(), f"servicios.html debe contener el pilar '{p}'"
+        
+    assert "SERVICIOS ESPECIALIZADOS DE IA" in index_content or "Servicios Especializados" in index_content
+    assert "href=\"/servicios\"" in index_content, "index.html debe enlazar a /servicios desde la sección de servicios"
 
 
 def test_desktop_navbar_order_in_browser(desktop_page):
-    """Verifica en desktop que la barra superior legacy renderice en la secuencia visual simplificada."""
-    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+    """Verifica en desktop que la barra superior renderice en la secuencia visual simplificada."""
+    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(200)
     
     # 2da posición es el enlace directo 'Precios'

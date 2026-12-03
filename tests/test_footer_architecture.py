@@ -15,17 +15,11 @@ from conftest import BASE, ROOT
 SITE_FOOTER_CSS = ROOT / "site-footer.css"
 
 EXCLUDED_NON_MARKETING = {"404.html", "plataforma.html", "privacidad.html", "terminos.html", "cumplimiento.html"}
-MINIMAL_FOOTER_PAGES = {"index.html", "servicios.html"}
 
 HTML_FILES_WITH_FOOTER = sorted([
     f for f in ROOT.glob("*.html")
-    if not f.name.startswith("google")
-    and f.name not in EXCLUDED_NON_MARKETING
-    and f.name not in MINIMAL_FOOTER_PAGES
-    and "<footer" in f.read_text(encoding="utf-8")
+    if not f.name.startswith("google") and f.name not in EXCLUDED_NON_MARKETING and "<footer" in f.read_text(encoding="utf-8")
 ])
-
-HTML_FILES_WITH_MINIMAL_FOOTER = sorted([ROOT / name for name in MINIMAL_FOOTER_PAGES])
 
 
 def test_site_footer_css_exists_and_has_rules():
@@ -50,7 +44,7 @@ def test_site_footer_css_exists_and_has_rules():
 
 def test_all_pages_link_site_footer_css():
     """Cada página con footer debe enlazar /site-footer.css en su <head>."""
-    for html_file in HTML_FILES_WITH_FOOTER + HTML_FILES_WITH_MINIMAL_FOOTER:
+    for html_file in HTML_FILES_WITH_FOOTER:
         content = html_file.read_text(encoding="utf-8")
         assert 'href="/site-footer.css"' in content or 'site-footer.css' in content, (
             f"{html_file.name} debe enlazar /site-footer.css"
@@ -58,8 +52,8 @@ def test_all_pages_link_site_footer_css():
 
 
 def test_all_pages_have_canonical_4_column_footer_structure():
-    """Las páginas con footer legacy deben tener la estructura canónica de 4 columnas y footer-bottom."""
-    assert len(HTML_FILES_WITH_FOOTER) >= 22, "Debe haber al menos 22 páginas públicas con footer canónico"
+    """Todas las páginas deben tener la estructura canónica de 4 columnas y footer-bottom."""
+    assert len(HTML_FILES_WITH_FOOTER) >= 24, "Debe haber al menos 24 páginas públicas con footer canónico"
     for html_file in HTML_FILES_WITH_FOOTER:
         content = html_file.read_text(encoding="utf-8")
         assert "<footer>" in content, f"{html_file.name} debe contener <footer>"
@@ -80,36 +74,9 @@ def test_all_pages_have_canonical_4_column_footer_structure():
         assert "@theiacl_" in content or "instagram.com" in content, f"{html_file.name} debe enlazar Instagram en Contacto"
 
 
-def test_minimal_pages_have_3_column_footer_without_linkedin():
-    """index.html y servicios.html usan footer minimalista: 3 columnas, sin LinkedIn, con /privacidad, /terminos.html y /confianza."""
-    for html_file in HTML_FILES_WITH_MINIMAL_FOOTER:
-        content = html_file.read_text(encoding="utf-8")
-        assert "site-footer--minimal" in content, f"{html_file.name} debe usar .site-footer--minimal"
-        assert "linkedin" not in content.lower(), f"{html_file.name} no debe contener LinkedIn en footer"
-        assert "/privacidad" in content, f"{html_file.name} debe enlazar /privacidad"
-        assert "/terminos.html" in content, f"{html_file.name} debe enlazar /terminos.html"
-        assert "/confianza" in content, f"{html_file.name} debe enlazar /confianza"
-        assert content.count('class="footer-col') == 3, f"{html_file.name} debe tener 3 .footer-col"
-
-
-def test_footer_minimal_layout_playwright(desktop_page, mobile_page):
-    """Verifica el footer minimalista de 3 columnas en desktop y sin overflow en mobile para / y /servicios.html."""
-    for path in ("/", "/servicios.html"):
-        desktop_page.goto(f"{BASE}{path}", wait_until="domcontentloaded")
-        footer = desktop_page.locator("footer.site-footer--minimal")
-        assert footer.is_visible(), f"Footer minimalista no visible en {path}"
-        cols = footer.locator(".footer-col")
-        assert cols.count() == 3, f"Se esperaban 3 columnas en {path}, encontradas {cols.count()}"
-
-        mobile_page.goto(f"{BASE}{path}", wait_until="domcontentloaded")
-        scroll_w = mobile_page.evaluate("document.documentElement.scrollWidth")
-        inner_w = mobile_page.evaluate("window.innerWidth")
-        assert scroll_w <= inner_w + 1, f"Overflow horizontal en {path}: {scroll_w} > {inner_w}"
-
-
 def test_footer_desktop_layout_playwright(desktop_page):
-    """En Desktop (1366x768), el footer legacy debe renderizarse en grid de 4 columnas sin overflow."""
-    desktop_page.goto(f"{BASE}/precios.html")
+    """En Desktop (1366x768), el footer debe renderizarse en grid de 4 columnas sin overflow."""
+    desktop_page.goto(f"{BASE}/")
     desktop_page.wait_for_selector("footer")
     
     footer = desktop_page.locator("footer")
@@ -133,8 +100,8 @@ def test_footer_desktop_layout_playwright(desktop_page):
 
 
 def test_footer_mobile_layout_playwright(mobile_page):
-    """En Mobile (390x844), el footer legacy debe adaptarse a 1 columna sin overflow horizontal."""
-    mobile_page.goto(f"{BASE}/precios.html")
+    """En Mobile (390x844), el footer debe adaptarse a 1 columna sin overflow horizontal."""
+    mobile_page.goto(f"{BASE}/")
     mobile_page.wait_for_selector("footer")
     
     footer = mobile_page.locator("footer")
@@ -188,8 +155,8 @@ def test_condensed_footer_and_hidden_sections_contract(desktop_page, mobile_page
     assert not mobile_page.locator(".acompanamiento-section").is_visible(), ".acompanamiento-section debe estar oculta en mobile"
     assert not mobile_page.locator(".triada-productos-section").is_visible(), ".triada-productos-section debe estar oculta en mobile"
 
-    # 3. Verificación de enlaces del footer en las 27 páginas legacy canónicas
-    assert len(HTML_FILES_WITH_FOOTER) == 27, f"Se esperaban exactamente 27 páginas con footer legacy canónico, encontradas {len(HTML_FILES_WITH_FOOTER)}"
+    # 3. Verificación de enlaces del footer en las 29 páginas canónicas
+    assert len(HTML_FILES_WITH_FOOTER) == 29, f"Se esperaban exactamente 29 páginas con footer canónico, encontradas {len(HTML_FILES_WITH_FOOTER)}"
 
     expected_productos = [
         "/atencion-cliente",

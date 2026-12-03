@@ -55,17 +55,13 @@ def test_site_cards_css_defines_three_roles_and_invariants():
 
 @pytest.mark.parametrize("page_path", NAV_SURFACES)
 def test_all_nav_surfaces_load_shared_modules_with_absolute_paths(page_path):
-    """Las superficies navegables deben cargar site-nav.css y /site-nav.js (y /site-cards.css en legacy)."""
+    """Las 25 superficies navegables deben cargar /site-nav.css, /site-nav.js y /site-cards.css."""
     file = get_html_file(page_path)
     content = file.read_text(encoding="utf-8")
-
-    if page_path in {"/", "/servicios.html"}:
-        assert "site-nav.css" in content, f"{file.name} debe enlazar site-nav.css"
-        assert 'src="/site-nav.js"' in content, f"{file.name} debe enlazar /site-nav.js"
-    else:
-        assert 'href="/site-nav.css"' in content, f"{file.name} debe enlazar /site-nav.css"
-        assert 'href="/site-cards.css"' in content, f"{file.name} debe enlazar /site-cards.css"
-        assert 'src="/site-nav.js"' in content, f"{file.name} debe enlazar /site-nav.js"
+    
+    assert 'href="/site-nav.css"' in content, f"{file.name} debe enlazar /site-nav.css"
+    assert 'href="/site-cards.css"' in content, f"{file.name} debe enlazar /site-cards.css"
+    assert 'src="/site-nav.js"' in content, f"{file.name} debe enlazar /site-nav.js"
 
 
 def test_plataforma_redirect_exception():
@@ -75,7 +71,7 @@ def test_plataforma_redirect_exception():
     assert 'href="/panel"' in content
 
 
-@pytest.mark.parametrize("page_path", ["/precios.html", "/crm.html", "/nosotros.html"])
+@pytest.mark.parametrize("page_path", ["/precios.html", "/servicios.html", "/crm.html", "/nosotros.html"])
 def test_editorial_cards_geometry_in_browser(desktop_page, page_path):
     """Verifica en desktop que las tarjetas editoriales tengan badge de 52x52px y textos centrados."""
     desktop_page.goto(f"{BASE}{page_path}", wait_until="domcontentloaded")

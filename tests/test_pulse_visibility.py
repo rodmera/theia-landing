@@ -17,8 +17,8 @@ from conftest import BASE, PAGES
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = ROOT / "index.html"
 
-# Páginas legales o de redirección que no llevan el navbar comercial completo (y minimalista v1)
-EXCLUDED_NAV_PAGES = {"/privacidad.html", "/terminos.html", "/cumplimiento.html", "/plataforma.html", "/", "/servicios.html"}
+# Páginas legales o de redirección que no llevan el navbar comercial completo
+EXCLUDED_NAV_PAGES = {"/privacidad.html", "/terminos.html", "/cumplimiento.html", "/plataforma.html"}
 
 HOMOLOGOUS_PAGES = [p for p in PAGES if p not in EXCLUDED_NAV_PAGES]
 
@@ -67,22 +67,22 @@ def test_navbar_contiene_enlace_a_pulse_en_orden_correcto(page_path):
 
 
 def test_home_seccion_pulse_spotlight_ubicacion_y_semantica():
-    """precios.html conserva el enlace a /pulse en la navegación legacy."""
-    content = (ROOT / "precios.html").read_text(encoding="utf-8")
-    assert 'href="/pulse"' in content, "precios.html debe contener enlace a /pulse"
+    """index.html delega la presentación profunda de Pulse a su navegación y /pulse."""
+    content = INDEX_HTML.read_text(encoding="utf-8")
+    assert 'href="/pulse"' in content, "index.html debe contener enlace a /pulse"
 
 
 def test_pulse_spotlight_en_navegador_desktop(desktop_page):
-    """Verifica en desktop que el enlace a /pulse sea accesible desde las páginas legacy."""
-    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
-
+    """Verifica en desktop que el enlace a /pulse sea accesible."""
+    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+    
     pulse_link = desktop_page.locator("a[href='/pulse']").first
-    assert pulse_link.count() > 0, "Debe existir al menos un enlace a Pulse en precios.html"
+    assert pulse_link.count() > 0, "Debe existir al menos un enlace a Pulse en index.html"
 
 
 def test_pulse_navbar_click_navega_a_pulse(desktop_page):
     """Verifica que hacer clic en el enlace Pulse del navbar navegue a /pulse."""
-    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     
     # En desktop, interactuar con Soluciones para desplegar popover
     trigger = desktop_page.locator(".site-nav__trigger:has-text('Soluciones'), .site-nav__solutions-trigger").first

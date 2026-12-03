@@ -472,12 +472,12 @@ def test_wording_fold_anchor_diversity():
     badge_match = re.search(r"<(?:div|span)\b[^>]*class=['\"][^'\"]*dash-badge[^'\"]*['\"][^>]*>(.*?)</(?:div|span)>", content_clean, flags=re.S | re.I)
     h2_match = re.search(r"<h2\b[^>]*>(.*?)</h2>", content_clean, flags=re.S | re.I)
 
-    assert h1_match and h2_match, "Elementos clave del Hero no encontrados en index.html"
+    assert h1_match and badge_match and h2_match, "Elementos clave del Hero no encontrados en index.html"
 
     stop_words = SPANISH_STOP_WORDS | {"de", "la", "el", "en", "y", "a", "para", "que", "tu"}
 
     h1_txt = re.sub(r"<[^>]+>", " ", h1_match.group(1)).strip()
-    badge_txt = re.sub(r"<[^>]+>", " ", badge_match.group(1)).strip() if badge_match else ""
+    badge_txt = re.sub(r"<[^>]+>", " ", badge_match.group(1)).strip()
     h2_txt = re.sub(r"<[^>]+>", " ", h2_match.group(1)).strip()
 
     h1_words = [w for w in re.findall(r"\b[a-záéíóúñ]{4,}\b", h1_txt.lower()) if w not in stop_words]

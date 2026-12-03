@@ -10,6 +10,7 @@ def test_frontend_ux_auditor_zero_errors():
 
     repo_dir = Path(__file__).resolve().parent.parent
     auditor = FrontendUXAuditor(repo_dir)
-    auditor.run()
+    success = auditor.run()
 
-    assert len(auditor.errors) == 0, f"FrontendUXAuditor encontró {len(auditor.errors)} errores: {auditor.errors}"
+    assert success is True, f"FrontendUXAuditor encontró {len(auditor.errors)} errores: {auditor.errors}"
+    assert len(auditor.errors) == 0

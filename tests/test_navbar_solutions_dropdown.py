@@ -15,8 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_NAV_CSS = ROOT / "site-nav.css"
 SITE_NAV_JS = ROOT / "site-nav.js"
 
-MINIMAL_NAV_PAGES = {"/", "/servicios.html"}
-ALL_PUBLIC_PAGES = [p for p in PAGES if p != "/plataforma.html" and p not in MINIMAL_NAV_PAGES] + ["_layouts/post.html"]
+ALL_PUBLIC_PAGES = [p for p in PAGES if p != "/plataforma.html"] + ["_layouts/post.html"]
 
 
 def get_html_file(path_str):
@@ -83,7 +82,7 @@ def test_all_pages_use_absolute_paths_and_canonical_markup(page_path):
 
 def test_desktop_dropdown_continuous_mouse_movement_and_navigation(desktop_page):
     """Simula el movimiento continuo del mouse desde el botón hasta la tarjeta sin cortes de hover."""
-    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(200)
     
     trigger = desktop_page.locator(".site-nav__trigger:has-text('Soluciones'), .site-nav__solutions-trigger").first
@@ -145,7 +144,7 @@ def test_desktop_dropdown_inner_page_navigation(desktop_page):
 
 def test_desktop_dropdown_click_to_pin_and_escape(desktop_page):
     """Al hacer clic en el trigger, el popover queda anclado (pinned) aunque el mouse se mueva lejos."""
-    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(200)
     
     trigger = desktop_page.locator(".site-nav__trigger:has-text('Soluciones'), .site-nav__solutions-trigger").first
@@ -171,7 +170,7 @@ def test_desktop_dropdown_click_to_pin_and_escape(desktop_page):
 
 def test_mobile_drawer_open_and_direct_solutions_visible(mobile_page):
     """Verifica en mobile que el popover desktop esté oculto y el drawer exponga las soluciones directas."""
-    mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(200)
     
     # Dropdown de desktop oculto
