@@ -21,7 +21,7 @@
   <link rel="alternate" type="application/atom+xml" title="TheIA Blog" href="https://theia.cl/feed.xml" />
 
   <meta name="description"
-    content="Configuramos, integramos y hacemos rendir tu gasto en inteligencia artificial para empresas y particulares en Chile. Pack Despegue desde $50.000 + IVA y mensualidad desde $250.000 + IVA con CRM incluido." />
+    content="Configuramos, integramos y ordenamos tu gasto en inteligencia artificial para empresas e independientes en Chile. Pack Despegue $50.000 CLP + IVA (100% abonable) y suscripción desde $250.000 CLP + IVA/mes con CRM incluido." />
   <meta name="author" content="TheIA" />
   <meta name="geo.region" content="CL" />
   <meta name="geo.placename" content="Santiago, Chile" />
@@ -31,87 +31,86 @@
   <meta property="og:url" content="https://theia.cl/" />
   <meta property="og:site_name" content="TheIA" />
   <meta property="og:locale" content="es_CL" />
-  <meta property="og:title" content="TheIA | Configuramos e integramos IA para tu negocio" />
+  <meta property="og:title" content="TheIA | Configuramos e integramos IA sobre tus canales reales" />
   <meta property="og:description"
-    content="Configuración, integración a tus canales y control de gasto en IA para empresas y particulares en Chile." />
+    content="Configuración, integración a tus canales y control de gasto en IA para empresas e independientes en Chile." />
   <meta property="og:image" content="https://theia.cl/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TheIA | Configuramos e integramos IA para tu negocio" />
+  <meta name="twitter:title" content="TheIA | Configuramos e integramos IA sobre tus canales reales" />
   <meta name="twitter:description"
-    content="Configuración, integración a tus canales y control de gasto en IA para empresas y particulares en Chile." />
+    content="Configuración, integración a tus canales y control de gasto en IA para empresas e independientes en Chile." />
   <meta name="twitter:image" content="https://theia.cl/og-image.png" />
 
-  <!-- JSON-LD Structured Data -->
+  <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://theia.cl#software",
-        "name": "TheIA",
-        "url": "https://theia.cl/",
-        "description": "Configuración, integración y optimización de gasto en inteligencia artificial para empresas y particulares en Chile.",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "es-CL",
-        "featureList": [
-          "Configuración de flujos de atención y cotización con IA",
-          "Integración con WhatsApp Business, Instagram DM, WebChat y agenda",
-          "Módulo CRM integrado sin costo adicional por usuario",
-          "Optimización y control de gasto en herramientas de IA"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "price": "250000",
-          "priceCurrency": "CLP",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "250000",
-            "priceCurrency": "CLP",
-            "billingIncrement": 1,
-            "unitCode": "MON"
-          }
-        },
-        "provider": { "@id": "https://theia.cl#organization" }
-      },
-      {
         "@type": "Organization",
-        "@id": "https://theia.cl#organization",
+        "@id": "https://theia.cl/#organization",
         "name": "TheIA",
-        "legalName": "THEIA SERVICIOS TECNOLÓGICOS SpA",
-        "url": "https://theia.cl/",
+        "url": "https://theia.cl",
+        "logo": "https://theia.cl/logo.png",
+        "description": "Configuración, integración y control de gasto en inteligencia artificial para empresas e independientes en Chile.",
         "email": "hola@theia.cl",
-        "telephone": "+12063858350",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://theia.cl/logo.png"
+        "areaServed": {
+          "@type": "Country",
+          "name": "Chile"
         },
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Antonio Bellet 193",
-          "addressLocality": "Providencia",
-          "addressRegion": "Región Metropolitana",
-          "postalCode": "7500025",
+          "addressLocality": "Santiago",
           "addressCountry": "CL"
         },
-        "areaServed": { "@type": "Country", "name": "Chile" },
         "sameAs": [
           "https://www.instagram.com/theiacl_/"
         ]
       },
       {
-        "@type": "WebSite",
-        "@id": "https://theia.cl#website",
-        "url": "https://theia.cl/",
+        "@type": "SoftwareApplication",
+        "@id": "https://theia.cl/#software",
         "name": "TheIA",
-        "description": "Configuramos e integramos IA para empresas y particulares en Chile.",
-        "inLanguage": "es-CL",
-        "publisher": { "@id": "https://theia.cl#organization" }
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, WhatsApp Business, Instagram DM",
+        "provider": { "@id": "https://theia.cl/#organization" },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pack Despegue",
+            "price": "50000",
+            "priceCurrency": "CLP",
+            "description": "Pago único 100% abonable a la suscripción. Auditoría de 1 canal en vivo y análisis de 1 Compra Ágil de Mercado Público en 72 horas hábiles.",
+            "url": "https://theia.cl/auditoria-contactabilidad"
+          },
+          {
+            "@type": "Offer",
+            "name": "Suscripción mensual TheIA",
+            "price": "250000",
+            "priceCurrency": "CLP",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "250000",
+              "priceCurrency": "CLP",
+              "unitText": "MONTH",
+              "valueAddedTaxIncluded": false
+            },
+            "description": "Desde $250.000 CLP + IVA/mes con Módulo CRM incluido y $0 por usuario adicional. Sin contrato de permanencia.",
+            "url": "https://theia.cl/precios"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://theia.cl/#website",
+        "url": "https://theia.cl",
+        "name": "TheIA",
+        "publisher": { "@id": "https://theia.cl/#organization" },
+        "inLanguage": "es-CL"
       }
     ]
   }
@@ -128,12 +127,12 @@
   <link rel="stylesheet" href="home-minimal.css" />
 </head>
 
-<body>
+<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
   <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
-  <nav class="site-header site-header--minimal" aria-label="Navegación principal">
+  <nav class="site-header site-header--minimal site-header--paper" aria-label="Navegación principal">
     <a href="/" class="logo">
-      <img src="/logo.png" alt="TheIA" width="56" height="56" />
+      <img src="/logo.png" alt="TheIA" width="48" height="48" />
     </a>
 
     <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-menu">
@@ -142,7 +141,7 @@
       <span></span>
     </button>
 
-    <div class="nav-cta site-nav site-nav--minimal" id="site-nav-menu">
+    <div class="nav-cta site-nav site-nav--minimal site-nav--paper" id="site-nav-menu">
       <a href="/servicios" class="site-nav__link">Servicios</a>
       <a href="/precios" class="site-nav__link">Precios</a>
       <a href="/nosotros" class="site-nav__link">Nosotros</a>
@@ -159,16 +158,16 @@
     <!-- Bloque 1: Hero -->
     <section class="home-section home-section--hero" id="hero" aria-labelledby="hero-title">
       <div class="container">
-        <h1 class="home-h1" id="hero-title">Configuramos e integramos IA que ordena tu trabajo</h1>
-        <p class="home-lead">Conectamos inteligencia artificial a tus canales y datos reales para atender, cotizar y agendar sin cambiar tu forma de trabajar.</p>
+        <h1 class="home-h1" id="hero-title">Configuramos e integramos IA sobre tus canales reales</h1>
+        <p class="home-lead">Conectamos WhatsApp, Instagram DM, WebChat y tu agenda para atender, cotizar y derivar consultas con tus propias reglas.</p>
 
         <div class="hero-actions">
-          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn-gold" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-hero','hero');}">Agenda una demo</a>
-          <a href="/auditoria-contactabilidad" class="hero-pack-link">Pack Despegue ($50.000 CLP + IVA, 100% abonable en 72 h hábiles)</a>
+          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn-ink" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-hero','hero');}">Agenda una demo</a>
+          <a href="/auditoria-contactabilidad" class="hero-pack-link">Pack Despegue: $50.000 CLP + IVA (100% abonable · entrega en 72 horas hábiles)</a>
         </div>
 
-        <div class="hero-trust-google">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <div class="hero-proof hero-trust-google">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.13C3.26 21.3 7.37 24 12 24z"/>
             <path fill="#FBBC05" d="M5.28 14.24a7.19 7.19 0 0 1 0-4.48V6.63H1.29a11.97 11.97 0 0 0 0 10.74l3.99-3.13z"/>
@@ -179,233 +178,206 @@
       </div>
     </section>
 
-    <!-- Bloque 2: Para quién -->
-    <section class="home-section home-section--alt" id="para-quien" aria-labelledby="para-quien-title">
+    <!-- Bloque 2: Para quién + Qué hacemos (asimétrico 4/12 + 8/12) -->
+    <section class="home-section home-section--alt" id="que-hacemos" aria-labelledby="que-hacemos-title">
       <div class="container">
-        <span class="eyebrow-label">Para quién es</span>
-        <h2 class="home-h2" id="para-quien-title">Un mismo criterio práctico para equipos y personas independientes</h2>
+        <span class="eyebrow-label">Alcance</span>
+        <h2 class="home-h2" id="que-hacemos-title">Atención, integración y control de gasto para empresas e independientes</h2>
 
-        <div class="audience-grid">
-          <div class="audience-col">
-            <h3>Empresas</h3>
-            <p>Para equipos que reciben consultas por varios canales y necesitan responder a tiempo sin perder el control del negocio.</p>
-            <ul class="editorial-list">
-              <li>Respuestas con tus precios, horarios y condiciones reales.</li>
-              <li>Cotizaciones y reservas derivadas directo a tu agenda o CRM.</li>
-              <li>Traspaso limpio a una persona del equipo cuando el caso lo requiere.</li>
-            </ul>
+        <div class="scope-layout">
+          <div class="audience-stack">
+            <div class="audience-item">
+              <h3>Empresas</h3>
+              <p>Equipos que responden por varios canales y necesitan trazabilidad sin cobrar por asiento.</p>
+            </div>
+            <div class="audience-item">
+              <h3>Particulares e independientes</h3>
+              <p>Profesionales que filtran consultas, cotizan y agendan horas sin perder la mañana en mensajes repetidos.</p>
+            </div>
           </div>
 
-          <div class="audience-col">
-            <h3>Particulares e independientes</h3>
-            <p>Para profesionales y personas que trabajan por cuenta propia y pierden horas contestando lo mismo cada día.</p>
-            <ul class="editorial-list">
-              <li>Filtro inicial de consultas y agendamiento de horas sin idas y vueltas.</li>
-              <li>Orden de documentos, presupuestos y seguimiento de clientes.</li>
-              <li>Configuración clara de herramientas de IA sin pagar licencias de más.</li>
-            </ul>
+          <div>
+            <div class="services-editorial">
+              <article class="service-row">
+                <span class="service-row__num">01</span>
+                <div>
+                  <h3 class="service-row__title">Configuramos</h3>
+                  <p class="service-row__desc">Cargamos tus tarifas, horarios y límites en WhatsApp, Instagram DM y WebChat. Revisamos tu caso en una demo de 30 minutos.</p>
+                </div>
+              </article>
+
+              <article class="service-row">
+                <span class="service-row__num">02</span>
+                <div>
+                  <h3 class="service-row__title">Integramos</h3>
+                  <p class="service-row__desc">Unimos canales, correo con lectura de adjuntos, agenda y Módulo CRM incluido con $0 por usuario adicional.</p>
+                </div>
+              </article>
+
+              <article class="service-row">
+                <span class="service-row__num">03</span>
+                <div>
+                  <h3 class="service-row__title">Hacemos rendir el gasto</h3>
+                  <p class="service-row__desc">Cobro mensual por negocio desde $250.000 CLP + IVA/mes, sin permanencia ni licencias por persona.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="services-footer-link">
+              <a href="/servicios" class="link-editorial--paper">Ver detalle de servicios</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bloque 3: 3 servicios -->
-    <section class="home-section" id="servicios" aria-labelledby="servicios-title">
-      <div class="container">
-        <span class="eyebrow-label">Qué hacemos</span>
-        <h2 class="home-h2" id="servicios-title">Tres frentes concretos, sin proyectos eternos</h2>
-
-        <div class="services-editorial">
-          <article class="service-row">
-            <span class="service-row__num">01</span>
-            <div>
-              <h3 class="service-row__title">Configuramos</h3>
-              <p class="service-row__desc">Dejamos las herramientas de IA listas con tus reglas, tonos y límites reales para que no improvisen respuestas.</p>
-              <p class="service-row__example">Ejemplo: un formulario y un asistente de WhatsApp que solo cotizan con tu lista vigente de precios.</p>
-            </div>
-          </article>
-
-          <article class="service-row">
-            <span class="service-row__num">02</span>
-            <div>
-              <h3 class="service-row__title">Integramos</h3>
-              <p class="service-row__desc">Conectamos WhatsApp Business, Instagram DM, WebChat, Google Calendar y tu CRM para que la información no quede suelta.</p>
-              <p class="service-row__example">Ejemplo: cada consulta atendida queda registrada con nombre, motivo y hora confirmada en un solo lugar.</p>
-            </div>
-          </article>
-
-          <article class="service-row">
-            <span class="service-row__num">03</span>
-            <div>
-              <h3 class="service-row__title">Hacemos rendir el gasto</h3>
-              <p class="service-row__desc">Revisamos qué suscripciones y modelos estás pagando hoy para usar solo lo que aporta resultado medible.</p>
-              <p class="service-row__example">Ejemplo: reemplazar herramientas duplicadas por un flujo único con costo mensual predecible.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="services-footer-link">
-          <a href="/servicios" class="link-editorial">Ver el detalle de servicios</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloque 4: Cómo funciona -->
-    <section class="home-section home-section--alt" id="como-funciona" aria-labelledby="como-funciona-title">
+    <!-- Bloque 3: Cómo funciona -->
+    <section class="home-section" id="como-funciona" aria-labelledby="como-funciona-title">
       <div class="container">
         <span class="eyebrow-label">Cómo funciona</span>
-        <h2 class="home-h2" id="como-funciona-title">Cuatro pasos desde la revisión hasta la operación diaria</h2>
+        <h2 class="home-h2" id="como-funciona-title">De la revisión inicial a la operación diaria en cuatro pasos</h2>
 
         <ol class="steps-list">
           <li class="step-item">
             <span class="step-item__index">1.</span>
             <div>
-              <h3 class="step-item__title">Diagnóstico de tu caso</h3>
-              <p class="step-item__desc">Revisamos tus canales actuales, tiempos de respuesta y herramientas en una sesión de 30 minutos o con el Pack Despegue.</p>
+              <h3 class="step-item__title">Revisión de 30 minutos</h3>
+              <p class="step-item__desc">Evaluamos tus canales, consultas frecuentes y herramientas actuales.</p>
             </div>
           </li>
 
           <li class="step-item">
             <span class="step-item__index">2.</span>
             <div>
-              <h3 class="step-item__title">Configuración con tus datos reales</h3>
-              <p class="step-item__desc">Cargamos tus tarifas, horarios y criterios reales de atención; nada de respuestas genéricas inventadas.</p>
+              <h3 class="step-item__title">Carga de tarifas y horarios</h3>
+              <p class="step-item__desc">Ingresamos tus precios, condiciones y reglas reales de derivación.</p>
             </div>
           </li>
 
           <li class="step-item">
             <span class="step-item__index">3.</span>
             <div>
-              <h3 class="step-item__title">Prueba con visto bueno humano</h3>
-              <p class="step-item__desc">Validamos conversaciones y flujos contigo antes de abrirlos al público para confirmar que responden como esperas.</p>
+              <h3 class="step-item__title">Validación antes de publicar</h3>
+              <p class="step-item__desc">Pruebas las respuestas y flujos con nosotros antes de abrirlos a clientes.</p>
             </div>
           </li>
 
           <li class="step-item">
             <span class="step-item__index">4.</span>
             <div>
-              <h3 class="step-item__title">Operación y ajuste continuo</h3>
-              <p class="step-item__desc">Queda funcionando en tus canales con monitoreo, ajustes mensuales y acompañamiento directo de nuestro equipo.</p>
+              <h3 class="step-item__title">Operación mensual</h3>
+              <p class="step-item__desc">Monitoreo y ajustes continuos sobre tus canales activos.</p>
             </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Bloque 5: Precios -->
-    <section class="home-section" id="precios" aria-labelledby="precios-title">
+    <!-- Bloque 4: Precios (ÚNICA sección oscura de contraste) -->
+    <section class="home-section home-section--dark" id="precios" aria-labelledby="precios-title">
       <div class="container">
         <span class="eyebrow-label">Precios claros</span>
-        <h2 class="home-h2" id="precios-title">Empieza con una prueba acotada o pasa directo a operación</h2>
+        <h2 class="home-h2" id="precios-title">Precios públicos por negocio, sin cobro por usuario</h2>
 
         <div class="pricing-asymmetric">
           <div class="price-piece">
-            <span class="price-piece__tag">Entrada sin riesgo</span>
+            <span class="price-piece__tag">Puerta de entrada</span>
             <h3 class="price-piece__title">Pack Despegue</h3>
-            <p class="price-piece__amount">$50.000 CLP + IVA</p>
-            <p class="price-piece__meta">Pago único, 100% abonable a tu suscripción.</p>
-            <p class="home-copy">Auditoría de 1 canal en vivo y 1 análisis de Compra Ágil de Mercado Público entregados en 72 horas hábiles.</p>
+            <p class="price-piece__figure">$50.000 <span class="price-piece__unit">CLP + IVA · pago único, 100% abonable</span></p>
+            <p class="home-copy">Auditoría de 1 canal en vivo y análisis de 1 Compra Ágil de Mercado Público.</p>
+            <div class="price-figures-inline">
+              <div>
+                <span class="price-stat__num">72 h</span>
+                <span class="price-stat__label">hábiles de entrega</span>
+              </div>
+              <div>
+                <span class="price-stat__num">100%</span>
+                <span class="price-stat__label">abonable al plan</span>
+              </div>
+            </div>
             <div>
               <a href="/auditoria-contactabilidad" class="link-editorial">Conocer Pack Despegue</a>
             </div>
           </div>
 
-          <div class="price-piece price-piece--featured">
+          <div class="price-piece">
             <span class="price-piece__tag">Operación mensual</span>
             <h3 class="price-piece__title">Suscripción TheIA</h3>
-            <p class="price-piece__amount">Desde $250.000 CLP + IVA/mes</p>
-            <p class="price-piece__meta">Módulo CRM incluido y $0 por usuario adicional. Sin permanencia.</p>
-            <p class="home-copy">Incluye configuración, integración a tus canales, mantenimiento técnico y ajustes continuos según la demanda real.</p>
+            <p class="price-piece__figure">Desde $250.000 <span class="price-piece__unit">CLP + IVA/mes · sin permanencia</span></p>
+            <p class="home-copy">WhatsApp, Instagram DM, WebChat, correo con lectura de adjuntos, agenda, Módulo CRM incluido y acompañamiento operativo.</p>
+            <div class="price-figures-inline">
+              <div>
+                <span class="price-stat__num">$0</span>
+                <span class="price-stat__label">por usuario adicional</span>
+              </div>
+              <div>
+                <span class="price-stat__num">CRM</span>
+                <span class="price-stat__label">incluido en el plan</span>
+              </div>
+            </div>
             <div>
-              <a href="/precios" class="link-editorial">Ver detalle de planes y alcance</a>
+              <a href="/precios" class="link-editorial">Ver detalle de precios y alcance</a>
             </div>
           </div>
         </div>
 
         <p class="pricing-channel-note">
-          WhatsApp Business es un canal de terceros operado por Meta, que puede aplicar cargos por mensajes entregados según país y categoría. Revisa el detalle en <a href="/terminos.html">Términos de Servicio</a>.
+          WhatsApp Business es un canal de terceros operado por Meta, que puede cobrar por mensajes entregados según país y categoría. Revisa el detalle en <a href="/terminos.html">Términos de Servicio</a>.
         </p>
       </div>
     </section>
 
-    <!-- Bloque 6: Prueba y control humano -->
-    <section class="home-section home-section--alt" id="control-humano" aria-labelledby="control-humano-title">
-      <div class="container">
-        <span class="eyebrow-label">Criterio de trabajo</span>
-        <h2 class="home-h2" id="control-humano-title">Verificado sobre datos reales antes de salir a clientes</h2>
-        <p class="home-copy">Cada flujo se prueba con preguntas, precios y horarios reales de tu operación. Cuando una consulta requiere criterio comercial o una excepción, el sistema se detiene y traspasa el historial completo a una persona.</p>
-
-        <div class="control-statement">
-          <p>La IA prepara, ordena y responde lo repetitivo; la persona decide y aprueba lo importante.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloque 7: FAQ corto -->
+    <!-- Bloque 5: FAQ corto (3 preguntas, sin repetir Pack Despegue) -->
     <section class="home-section" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <span class="eyebrow-label">Preguntas frecuentes</span>
-        <h2 class="home-h2" id="faq-title">Lo que conviene aclarar antes de partir</h2>
+        <h2 class="home-h2" id="faq-title">Tres dudas antes de partir</h2>
 
         <div class="faq-list">
           <details class="faq-item">
             <summary>¿Hay contrato de permanencia?</summary>
             <div class="faq-item__body">
-              No. La suscripción es mensual y puedes pausar o terminar el servicio cuando quieras, sin multas ni plazos forzados.
+              No. La suscripción es mensual desde $250.000 CLP + IVA/mes y puedes pausar o terminar cuando quieras.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>¿Se cobra por cada usuario que entra al sistema?</summary>
+            <summary>¿Los mensajes de WhatsApp están incluidos?</summary>
             <div class="faq-item__body">
-              No. El Módulo CRM va incluido en la mensualidad con $0 por usuario adicional para que todo tu equipo trabaje en el mismo lugar.
+              No. WhatsApp Business es operado por Meta, que puede aplicar cargos por mensaje entregado según sus tarifas vigentes; el detalle está en <a href="/terminos.html">Términos de Servicio</a>.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>¿Qué incluye la mensualidad de IA?</summary>
+            <summary>¿Sirve si trabajo como independiente?</summary>
             <div class="faq-item__body">
-              Incluye la configuración inicial, la integración con tus canales y agenda, el Módulo CRM y los ajustes mensuales de operación.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>¿Los mensajes de WhatsApp están incluidos en el valor?</summary>
-            <div class="faq-item__body">
-              WhatsApp Business es un canal operado por Meta, que puede cobrar por mensajes entregados según sus tarifas vigentes. Puedes revisar cómo se tratan esos cargos en <a href="/terminos.html">Términos de Servicio</a>.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>¿Sirve si trabajo como independiente o particular?</summary>
-            <div class="faq-item__body">
-              Sí. Puedes partir con el Pack Despegue de $50.000 CLP + IVA para ordenar tu canal principal o contratar una configuración acotada a tu flujo de trabajo.
+              Sí. Configuramos un flujo acotado a tus canales y agenda con Módulo CRM incluido y $0 por usuario adicional.
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Bloque 8: Cierre -->
+    <!-- Bloque 6: Cierre + frase de criterio humano -->
     <section class="home-section home-section--alt" id="cierre" aria-labelledby="cierre-title">
       <div class="container">
         <div class="closing-block">
           <span class="eyebrow-label">Siguiente paso</span>
-          <h2 class="home-h2" id="cierre-title">Conversamos 30 minutos sobre tu flujo real</h2>
-          <p class="home-copy">Sin presentaciones genéricas: revisamos tus canales, tus datos y te decimos qué conviene automatizar primero.</p>
-          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn-gold" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-final','cierre');}">Agenda una demo</a>
+          <h2 class="home-h2" id="cierre-title">Revisamos tu flujo real en 30 minutos</h2>
+          <p class="closing-criterion">La IA responde y ordena lo repetitivo con tus datos; las excepciones comerciales pasan siempre a una persona.</p>
+          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn-ink" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-final','cierre');}">Agenda una demo</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer--minimal">
+  <footer class="site-footer--minimal site-footer--paper">
     <div class="footer-inner">
       <div class="footer-col footer-col--brand">
         <a href="/" class="logo">
-          <img src="/logo.png" alt="TheIA" width="52" height="52" />
+          <img src="/logo.png" alt="TheIA" width="48" height="48" />
         </a>
-        <p>Configuramos, integramos y hacemos rendir la inteligencia artificial para empresas y particulares en Chile.</p>
+        <p>Configuramos, integramos y ordenamos el gasto en inteligencia artificial para empresas e independientes en Chile.</p>
       </div>
 
       <div class="footer-col">
@@ -415,7 +387,7 @@
           <a href="/precios">Precios</a>
           <a href="/auditoria-contactabilidad">Pack Despegue</a>
           <a href="/nosotros">Nosotros</a>
-          <a href="/blog">Blog</a>
+          <a href="/blog/">Blog</a>
         </div>
       </div>
 
@@ -423,8 +395,8 @@
         <h4>Contacto</h4>
         <div class="footer-links-group">
           <a href="mailto:hola@theia.cl">hola@theia.cl</a>
-          <a href="https://wa.me/12063858350?text=Hola%20TheIA%2C%20quiero%20consultar%20por%20atenci%C3%B3n%20con%20IA" target="_blank" rel="noopener noreferrer">WhatsApp +1 (206) 385-8350</a>
-          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener noreferrer">Instagram @theiacl_</a>
+          <a href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('wa-footer','footer');}">WhatsApp +1 (206) 385-8350</a>
+          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener">Instagram @theiacl_</a>
         </div>
       </div>
     </div>
@@ -439,15 +411,7 @@
     </div>
   </footer>
 
-  <!-- Botón flotante oficial de WhatsApp (esquina inferior izquierda) -->
-  <a id="theia-wa-float" class="whatsapp-float-btn" href="https://wa.me/12063858350?text=Hola%20TheIA%2C%20quiero%20consultar%20por%20atenci%C3%B3n%20con%20IA" target="_blank" rel="noopener noreferrer" aria-label="Hablar con TheIA por WhatsApp" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('whatsapp-float','floating-btn');}">
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true" focusable="false">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.363 0-4.55-.82-6.274-2.191l-.438-.364-3.2 1.073 1.073-3.2-.364-.438A9.955 9.955 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/>
-    </svg>
-  </a>
-
-  <script src="/site-nav.js" defer></script>
+  <script src="/site-nav.js"></script>
   <script src="/webchat-cta.js"></script>
   <script src="https://admin.theia.cl/static/js/webchat-widget.js"
           data-api-key="8da817eb-2cbf-42df-8b57-bb86288670de"
