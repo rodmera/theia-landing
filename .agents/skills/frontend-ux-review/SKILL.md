@@ -74,14 +74,14 @@ Skill obligatorio para todo desarrollo frontend en TheIA. Asegura que cada panta
   ```
   Prohibido omitir `page_header` y colocar títulos en el cuerpo del contenido, pues provoca colisión con el saludo por defecto y duplicidad visual en pantalla.
 
-### Títulos y Subtítulos de Sección Homologados en Landing (Regla Dura 2026-09-04)
-- **Títulos (`.section-title` / H2):**
-  - `font-family: 'Merriweather', serif; font-weight: 900;`
-  - `font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);` (24px móvil / 34px escritorio)
-  - `line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0.75rem; text-align: center; color: var(--text, #ffffff);`
-  - Spans dorados (`span.gold`, `.gold`): `color: var(--gold);` (`#d4af37`, TheIA Gold). PROHIBIDO usar `#ebca73` en títulos.
-- **Subtítulos (`.section-sub`):**
-  - `font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; line-height: 1.65; color: var(--text-sub); max-width: 680px; margin: 0 auto 3rem; text-align: center;`
+### Títulos y Subtítulos de Sección Homologados en Landing (Regla Dura 2026-09-04 · Enmienda v12 `h1 > h2 > h3`)
+- **Escala tipográfica canónica (`h1 > h2 > h3` en todos los viewports, `text-align: left`, `text-wrap: balance`):**
+  - **H1:** `font-family: 'Merriweather', serif; font-weight: 900; font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);` (30px móvil / 48px escritorio)
+  - **H2 (`.section-title`):** `font-family: 'Merriweather', serif; font-weight: 900; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);` (24px móvil / 34px escritorio), `line-height: 1.22; letter-spacing: -0.015em; text-align: left;`
+  - **H3:** `font-family: 'Merriweather', serif; font-weight: 700; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);` (17px móvil / 19.2px escritorio)
+  - Spans dorados (`span.gold`, `.gold`): `color: var(--gold);` (`#d4af37` en oscuro / `#855e00` en papel). PROHIBIDO usar `#ebca73` en títulos.
+- **Subtítulos (`.section-sub` / `.hero-sub`):**
+  - `font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.0625rem` (17px móvil) / `1.125rem` (18px escritorio), `line-height: 1.55; color: var(--text-sub); text-align: left;`
 - **PROHIBICIÓN DE OVERRIDES:**
   - PROHIBIDO introducir selectores compuestos en CSS secundarios (`.specialists-header h2`, `.setup-header h2`) que alteren font-size o font-weight.
   - PROHIBIDO usar `style="font-size:..."` o `style="font-weight:..."` inline en encabezados.

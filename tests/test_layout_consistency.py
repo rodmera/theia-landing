@@ -273,12 +273,14 @@ def test_tap_targets_44(mobile_page, path):
 def test_sin_viudas_en_titulos(mobile_page, desktop_page, path):
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
-        widows = page.evaluate("""() => {
+        widows = page.evaluate(r"""() => {
             const errs = [];
             for (const el of document.querySelectorAll('main h1, main h2, main h3')) {
                 if (el.closest('[hidden]') || getComputedStyle(el).display === 'none') continue;
                 const tw = getComputedStyle(el).textWrap;
-                if (tw === 'balance') continue;
+                if (tw !== 'balance') {
+                    errs.push(`<${el.tagName.toLowerCase()}> sin text-wrap:balance en "${el.textContent.trim().slice(0, 35)}"`);
+                }
                 const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
                 const lines = new Map();
                 let node;
@@ -294,7 +296,8 @@ def test_sin_viudas_en_titulos(mobile_page, desktop_page, path):
                     }
                 }
                 const keys = [...lines.keys()].sort((a, b) => a - b);
-                if (keys.length > 1 && lines.get(keys[keys.length - 1]).length === 1) {
+                const totalWords = el.textContent.trim().split(/\s+/).length;
+                if (keys.length > 1 && totalWords >= 4 && lines.get(keys[keys.length - 1]).length === 1) {
                     errs.push(`<${el.tagName.toLowerCase()}> viuda "${lines.get(keys[keys.length - 1])[0]}" en "${el.textContent.trim().slice(0, 35)}"`);
                 }
             }
