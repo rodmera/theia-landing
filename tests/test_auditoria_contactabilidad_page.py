@@ -15,7 +15,7 @@ def _visible_text(html: str) -> str:
     for tag in ("script", "style"):
         html = re.sub(rf"<{tag}[^>]*>.*?</{tag}>", " ", html, flags=re.DOTALL | re.I)
     html = re.sub(r"<!--.*?-->", " ", html, flags=re.DOTALL)
-    html = re.sub(r"<[^>]+>", " ", html)
+    html = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
     return html
 
 

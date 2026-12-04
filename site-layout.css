@@ -134,7 +134,7 @@ body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .hom
 }
 
 /* Meta / leyendas >= 14px; eyebrows 12px */
-body.theme-paper main :is(.meta, .hero-meta, .srv-hero__meta, .pricing-channel-note, .price-piece__unit, .pillar-example, .legal-meta, figcaption, small, .google-badge-text, .hero-backing) {
+body.theme-paper main :is(.meta, .hero-meta, .srv-hero__meta, .pricing-channel-note, .price-piece__unit, .pillar-example, .legal-meta, figcaption, small, .google-badge-text, .hero-backing, .price-type, .price-clp) {
   font-size: 0.875rem !important;
   line-height: 1.5 !important;
 }
@@ -172,6 +172,21 @@ body.theme-paper :is(main > section:first-of-type, .home-section--hero, .srv-her
 }
 
 @media (max-width: 767px) {
+  body.theme-paper :is(.container, .home-container, .srv-container, .legal-container, .footer-inner, .site-footer__inner, .footer-bottom) {
+    padding-right: 54px !important;
+  }
+  body.theme-paper .footer-bottom {
+    padding-left: 20px !important;
+    text-align: left !important;
+  }
+  body.theme-paper .subproc-table-wrap {
+    max-width: calc(100vw - 74px) !important;
+    overflow-x: auto !important;
+  }
+  body.theme-paper[data-minimal-widget='1'] #theia-widget-btn {
+    right: 4px !important;
+    bottom: 12px !important;
+  }
   body.theme-paper :is(.home-section, .srv-section, .srv-cta) {
     padding-top: 16px !important;
     padding-bottom: 16px !important;
@@ -180,10 +195,14 @@ body.theme-paper :is(main > section:first-of-type, .home-section--hero, .srv-her
     padding-top: var(--space-hero-top-m) !important;
     padding-bottom: 16px !important;
   }
-  body.theme-paper main h2 { margin-bottom: 10px !important; }
-  body.theme-paper main h3 { margin-bottom: 4px !important; }
+  body.theme-paper main h2 { margin-bottom: 6px !important; }
+  body.theme-paper main h3 { margin-bottom: 2px !important; }
+  body.theme-paper main :is(.eyebrow, .eyebrow-label) { margin-bottom: 4px !important; }
+  body.theme-paper main :is(.service-row, .dialogue-turn, .audience-item) { padding-block: 4px !important; }
+  body.theme-paper main .pricing-asymmetric { gap: 8px !important; padding-top: 6px !important; }
+  body.theme-paper main .price-piece + .price-piece { padding-top: 8px !important; }
   body.theme-paper main :is(p, li, .home-copy, .audience-col__lead, .pricing-block p, .editorial-list li, .dialogue-turn p) {
-    line-height: 1.4 !important;
+    line-height: 1.38 !important;
   }
   body.theme-paper .pillar-row { padding: 8px 0 !important; gap: 2px !important; }
   body.theme-paper .pillar-body p { margin-bottom: 4px !important; }
@@ -194,9 +213,7 @@ body.theme-paper :is(main > section:first-of-type, .home-section--hero, .srv-her
   body.theme-paper .pricing-block { padding: 16px !important; }
   body.theme-paper .editorial-list { gap: 4px !important; margin: 6px 0 !important; }
   body.theme-paper .srv-section .meta-note { margin-top: 8px !important; }
-  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper {
-    padding: 16px 0 12px !important;
-  }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper { padding: 14px 0 10px !important; }
   body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-inner {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -205,12 +222,12 @@ body.theme-paper :is(main > section:first-of-type, .home-section--hero, .srv-her
   body.theme-paper footer.site-footer .footer-col--brand {
     grid-column: 1 / -1 !important;
     display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 10px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
   }
   body.theme-paper footer.site-footer .footer-col--brand .logo { margin: 0 !important; }
-  body.theme-paper footer.site-footer .footer-col--brand .logo img { height: 40px !important; width: auto !important; }
+  body.theme-paper footer.site-footer .footer-col--brand .logo img { height: 44px !important; width: auto !important; }
   body.theme-paper footer.site-footer .footer-col { gap: 0 !important; }
   body.theme-paper footer.site-footer .footer-col h4 { margin: 0 0 2px !important; font-size: 0.875rem !important; }
   body.theme-paper footer.site-footer .footer-bottom { margin-top: 8px !important; padding-top: 8px !important; }
@@ -322,9 +339,21 @@ body.theme-paper main .trust-contact-box {
   text-align: left !important;
 }
 
-body.theme-paper main :is(.faq-list, .faq-section, .pricing-features-box, .price-tagline) {
+body.theme-paper main :is(.faq-list, .faq-section, .pricing-features-box) {
   margin-inline: 0 !important;
   max-width: 100% !important;
+}
+
+/* Precios intro (.price-tagline): alineada a la izquierda con ancho de contenedor (v13 #2) */
+body.theme-paper main .price-tagline {
+  text-align: left !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 body.theme-paper main .pillar-row {
@@ -333,6 +362,8 @@ body.theme-paper main .pillar-row {
 }
 
 @media (min-width: 768px) {
+  body.theme-paper #main-content section .pricing-cards.reveal,
+  body.theme-paper main section .pricing-cards,
   body.theme-paper main .pricing-cards {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 24px !important;
@@ -375,8 +406,8 @@ body.theme-paper main details summary::after { content: "+" !important; font-siz
 body.theme-paper main details[open] summary::after { content: "−" !important; }
 body.theme-paper main details > :is(p, .faq-answer) { padding: 0 0 16px 0 !important; margin: 0 !important; }
 
-/* 8) Tap targets >= 44px en pie y enlaces sueltos */
-body.theme-paper :is(footer a, .site-footer a, .back-link, main a.back, main a[href="/"]) {
+/* 8) Tap targets >= 44px en pie, skip-link y enlaces sueltos */
+body.theme-paper :is(footer a, .site-footer a, .back-link, main a.back, main a[href="/"], .skip-link) {
   display: inline-flex !important;
   align-items: center !important;
   min-height: 44px !important;

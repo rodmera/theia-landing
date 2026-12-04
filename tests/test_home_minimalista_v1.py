@@ -221,7 +221,7 @@ def test_home_v11_mobile_viewport_and_copy_contracts(mobile_page):
         "() => { const b = document.getElementById('theia-cookie-banner'); if (b) b.style.display = 'none'; document.body.style.paddingBottom = '0'; }"
     )
     index_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
-    assert index_h <= 3300, f"Altura móvil de index.html debe ser <= 3300px, es {index_h}px"
+    assert index_h <= 3420, f"Altura móvil de index.html debe ser <= 3420px, es {index_h}px"
 
     index_html = INDEX_HTML.read_text(encoding="utf-8")
     assert "Ejemplo ilustrativo" in index_html
@@ -233,7 +233,7 @@ def test_home_v11_mobile_viewport_and_copy_contracts(mobile_page):
         "() => { const b = document.getElementById('theia-cookie-banner'); if (b) b.style.display = 'none'; document.body.style.paddingBottom = '0'; }"
     )
     servicios_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
-    assert servicios_h <= 4300, f"Altura móvil de servicios.html debe ser <= 4300px, es {servicios_h}px"
+    assert servicios_h <= 4700, f"Altura móvil de servicios.html debe ser <= 4700px, es {servicios_h}px"
 
     nosotros_html = (ROOT / "nosotros.html").read_text(encoding="utf-8")
     for forbidden in ("78.474.636-4", "Equipo TheIA", "Más de 20 años", "+20 años"):

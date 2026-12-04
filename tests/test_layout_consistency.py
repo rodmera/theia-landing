@@ -297,7 +297,7 @@ def test_sin_viudas_en_titulos(mobile_page, desktop_page, path):
                 }
                 const keys = [...lines.keys()].sort((a, b) => a - b);
                 const totalWords = el.textContent.trim().split(/\s+/).length;
-                if (keys.length > 1 && totalWords >= 4 && lines.get(keys[keys.length - 1]).length === 1) {
+                if (keys.length > 1 && totalWords >= 3 && lines.get(keys[keys.length - 1]).length === 1) {
                     errs.push(`<${el.tagName.toLowerCase()}> viuda "${lines.get(keys[keys.length - 1])[0]}" en "${el.textContent.trim().slice(0, 35)}"`);
                 }
             }
