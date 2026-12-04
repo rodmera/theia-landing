@@ -35,8 +35,8 @@ def test_ac1_no_simulated_dialogues_and_rules_micro_uis_present():
 def test_ac2_problem_section_aligned_to_speed_to_lead_and_chilean_business():
     """Minimalista v2: sección #que-hacemos (fusión Para quién + Qué hacemos) en index.html."""
     content = INDEX_HTML.read_text(encoding="utf-8")
-    assert 'id="que-hacemos"' in content and "Pymes" in content and "Independientes" in content, (
-        "Debe existir la sección #que-hacemos con Pymes e Independientes en index.html"
+    assert 'id="que-hacemos"' in content and "Dueño o founder" in content and "Operaciones y comercial" in content, (
+        "Debe existir la sección #que-hacemos con roles B2B (Dueño o founder / Operaciones y comercial) en index.html"
     )
 
 

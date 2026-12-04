@@ -23,10 +23,10 @@ def test_orquestacion_contains_4_layers_and_3_services():
     content = ORQUESTACION_HTML.read_text(encoding="utf-8")
 
     assert 'id="capas"' in content
-    assert "Cómo procesamos cada mensaje" in content
-    assert "1. Contexto y reglas" in content
-    assert "2. Consulta a tus herramientas" in content
-    assert "3. Validación y derivación" in content
+    assert "Tres capas de conocimiento operativo" in content
+    assert "1. Cómo se hace el trabajo" in content
+    assert "2. Cómo funciona tu negocio" in content
+    assert "3. Dónde está el dato actual" in content
     assert "Agendar demo de 30 min" in content
 
 
@@ -34,7 +34,7 @@ def test_orquestacion_contains_interactive_evaluator():
     content = ORQUESTACION_HTML.read_text(encoding="utf-8")
     assert 'href="/criterios.html"' in content
     assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in content
-    assert "no improvisa y deriva a una persona" in content
+    assert "una persona de TheIA lo corrige" in content
 
 
 def test_orquestacion_conforms_to_design_system():
@@ -50,7 +50,7 @@ def test_orquestacion_conforms_to_design_system():
 def test_orquestacion_interactive_evaluator_in_browser(mobile_page):
     mobile_page.goto(f"{BASE}/orquestacion.html", wait_until="domcontentloaded")
     assert mobile_page.locator("h1").is_visible()
-    assert mobile_page.is_visible("text=Cómo procesamos cada mensaje")
+    assert mobile_page.is_visible("text=Tres capas de conocimiento operativo")
     scroll_w = mobile_page.evaluate("document.documentElement.scrollWidth")
     client_w = mobile_page.evaluate("document.documentElement.clientWidth")
     assert scroll_w <= client_w

@@ -93,7 +93,7 @@ def test_home_no_promete_casos_ni_comparaciones_de_precio():
 def test_home_empaqueta_operacion_comercial_sin_canales_no_vigentes():
     """Minimalista v1: la promesa conecta IA a canales y datos reales y no comunica Messenger."""
     html = (Path(__file__).parent.parent / "index.html").read_text(encoding="utf-8")
-    for text in ["Configuramos e integramos IA", "canales reales", "Agenda una demo"]:
+    for text in ["IA a la medida de tu pyme", "canales reales", "Agenda una demo"]:
         assert text in html, f"home no conserva el contrato de oferta: {text}"
     assert "Facebook Messenger" not in html, "home comunica Messenger como canal vigente"
 
