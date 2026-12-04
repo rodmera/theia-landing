@@ -25,7 +25,7 @@ body.theme-paper :is(.container, .home-container, .srv-container, .footer-inner,
   box-sizing: border-box !important;
 }
 
-body.theme-paper :is(.container, .home-container, .srv-container) :is(.container, .pricing-cards, .pricing-features-box, .faq-section, .hero-inner) {
+body.theme-paper :is(.container, .home-container, .srv-container) :is(.container, .pricing-cards, .faq-section, .hero-inner) {
   padding-inline: 0 !important;
   max-width: 100% !important;
   margin-inline: 0 !important;
@@ -74,7 +74,12 @@ body.theme-paper :is(.hero-actions, .hero-ctas, .hero-cta, .srv-hero__actions, .
 }
 
 /* 3) Escala tipográfica canónica (enmienda v12: h1 > h2 > h3) */
-body.theme-paper main h1 {
+body.theme-paper main h1,
+body.theme-paper main.legal-container h1,
+body.theme-paper main#main-content.container h1,
+body.theme-paper main h1.section-title,
+body.theme-paper #main-content h1,
+body.theme-paper #main-content h1.section-title {
   font-family: "Merriweather", Georgia, serif !important;
   font-weight: 900 !important;
   font-size: var(--type-h1) !important;
@@ -104,25 +109,26 @@ body.theme-paper main h3 {
   margin: 0 0 8px 0 !important;
 }
 
-/* Cuerpo 16px mínimo en móvil y escritorio */
+/* Cuerpo 16px mínimo en móvil y escritorio; 45ch en Jakarta Sans ≈ 58-72 cpl (<=78) */
 body.theme-paper main :is(p, li, dd, td, .home-copy, .section-sub, .audience-col__lead, .pricing-block p, .editorial-list li, .dialogue-turn p, .closing-criterion, .faq-answer, details p) {
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
   font-size: 1rem !important;
   line-height: 1.6 !important;
   text-wrap: pretty !important;
-  max-width: 66ch;
+  max-width: 45ch !important;
+  margin-inline: 0 !important;
 }
 
 /* Bajada de hero: 17px móvil / 18px escritorio */
-body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .home-section--hero p:not(.eyebrow-label):not(.hero-meta), .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
+body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .home-section--hero p:not(.eyebrow-label):not(.hero-meta), .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
   font-size: 1.0625rem !important;
   line-height: 1.55 !important;
-  max-width: 38em !important;
+  max-width: 34em !important;
   margin: 0 0 24px 0 !important;
 }
 
 @media (min-width: 768px) {
-  body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .home-section--hero p:not(.eyebrow-label):not(.hero-meta), .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
+  body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .home-section--hero p:not(.eyebrow-label):not(.hero-meta), .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
     font-size: 1.125rem !important;
   }
 }
@@ -133,7 +139,7 @@ body.theme-paper main :is(.meta, .hero-meta, .srv-hero__meta, .pricing-channel-n
   line-height: 1.5 !important;
 }
 
-body.theme-paper main :is(.eyebrow, .eyebrow-label, .hero-eyebrow, .tag, .dash-badge, .case-eyebrow) {
+body.theme-paper main :is(.eyebrow, .eyebrow-label, .hero-eyebrow, .tag, .dash-badge, .case-eyebrow, .componente-badge, .alcance-tag, .pricing-tag) {
   font-size: 0.75rem !important;
   line-height: 1.3 !important;
   letter-spacing: 0.08em !important;
@@ -225,9 +231,9 @@ body.theme-paper main :is(.btn, button.btn, .btn-ink, .btn-gold, .btn-primary, .
   line-height: 1 !important;
   letter-spacing: 0 !important;
   border-radius: var(--btn-radius) !important;
-  background: #0f172a !important;
-  color: #fbf9f5 !important;
-  border: 1px solid #0f172a !important;
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--ink) !important;
   box-shadow: none !important;
   text-decoration: none !important;
   cursor: pointer !important;
@@ -250,7 +256,7 @@ body.theme-paper main :is(.link-editorial--paper, a.link-editorial, button.link-
   border: none !important;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
   font-size: 1rem !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   color: #855e00 !important;
   text-decoration: underline !important;
   text-underline-offset: 4px !important;
@@ -293,15 +299,37 @@ body.theme-paper main :is(.theia-card__visual, .piece-icon-wrap, .theia-card__ic
   content: none !important;
 }
 
+body.theme-paper #main-content section .pricing-cards.reveal,
+body.theme-paper main section .pricing-cards,
 body.theme-paper main .pricing-cards {
   display: grid !important;
   grid-template-columns: 1fr !important;
   gap: 20px !important;
   width: 100% !important;
   padding: 0 !important;
-  border: none !important;
+  border: 0 none transparent !important;
+  border-width: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+
+body.theme-paper main .container > div[style*="margin: 0 auto"],
+body.theme-paper main .section-header,
+body.theme-paper main .section-head,
+body.theme-paper main .trust-contact-box {
+  margin-inline: 0 !important;
+  max-width: 100% !important;
+  text-align: left !important;
+}
+
+body.theme-paper main :is(.faq-list, .faq-section, .pricing-features-box, .price-tagline) {
+  margin-inline: 0 !important;
+  max-width: 100% !important;
+}
+
+body.theme-paper main .pillar-row {
+  grid-template-columns: 1fr !important;
+  gap: 4px !important;
 }
 
 @media (min-width: 768px) {
@@ -348,7 +376,7 @@ body.theme-paper main details[open] summary::after { content: "−" !important; 
 body.theme-paper main details > :is(p, .faq-answer) { padding: 0 0 16px 0 !important; margin: 0 !important; }
 
 /* 8) Tap targets >= 44px en pie y enlaces sueltos */
-body.theme-paper :is(footer a, .site-footer a, .back-link) {
+body.theme-paper :is(footer a, .site-footer a, .back-link, main a.back, main a[href="/"]) {
   display: inline-flex !important;
   align-items: center !important;
   min-height: 44px !important;
