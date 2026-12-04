@@ -6,8 +6,8 @@
 :root {
   --layout-max: 1016px;
   --layout-gutter: 20px;
-  --rhythm-m: 56px;
-  --rhythm-d: 96px;
+  --rhythm-m: 48px;
+  --rhythm-d: 80px;
   --space-sec-m: calc(var(--rhythm-m) / 2);
   --space-sec-d: calc(var(--rhythm-d) / 2);
   --space-hero-top-m: 112px;
@@ -107,15 +107,15 @@ body.theme-paper main h3 {
   margin: 0 0 8px 0 !important;
 }
 
-/* Cláusulas legales: ritmo consistente (40px móvil / 56px escritorio) */
+/* Cláusulas legales: ritmo consistente (28px móvil / 48px escritorio) */
 body.theme-paper :is(main.legal-container h2, main#main-content.container > h2, main#main-content .legal-section h2, main#main-content section.legal-section h2) {
-  margin-top: 40px !important;
+  margin-top: 28px !important;
   margin-bottom: 12px !important;
 }
 
 @media (min-width: 768px) {
   body.theme-paper :is(main.legal-container h2, main#main-content.container > h2, main#main-content .legal-section h2, main#main-content section.legal-section h2) {
-    margin-top: 56px !important;
+    margin-top: 48px !important;
   }
 }
 
@@ -253,7 +253,7 @@ body.theme-paper main :is(.theia-card, .glass-card, .card, .price-card, .audienc
   flex-direction: column !important;
   align-items: flex-start !important;
   text-align: left !important;
-  padding: 20px 24px !important;
+  padding: 16px 24px !important;
   border-radius: 10px !important;
   border: 1px solid rgba(15, 23, 42, 0.14) !important;
   background: #f3efe6 !important;
@@ -264,10 +264,29 @@ body.theme-paper main :is(.theia-card, .glass-card, .card, .price-card, .audienc
 }
 
 body.theme-paper main :is(.theia-card, .glass-card, .price-card, .card)::before,
-body.theme-paper main :is(.theia-card__visual, .piece-icon-wrap, .theia-card__icon, .card-icon, .trust-pillar-icon) {
+body.theme-paper main :is(.theia-card__visual, .piece-icon-wrap, .theia-card__icon, .card-icon, .trust-pillar-icon, .trust-icon, .pillar-icon),
+body.theme-paper .trust-pillar-card svg {
   display: none !important;
   content: none !important;
 }
+
+/* Eliminar margen/padding sobrante del último elemento de cada banda para ritmo uniforme */
+body.theme-paper main section :is(.container, .home-container, .srv-container) > :last-child,
+body.theme-paper main .pillar-row:last-child,
+body.theme-paper main .service-row:last-child,
+body.theme-paper main .case-row:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body.theme-paper main :is(.trust-legal-section, .subproc-section) { padding-bottom: 16px !important; }
+body.theme-paper main :is(.trust-contact-section, .cta-final) { padding-top: 16px !important; }
+body.theme-paper main .subproc-section .section-sub { margin-bottom: 16px !important; }
+body.theme-paper main .back-link { margin-top: 24px !important; }
+body.theme-paper main .filter-bar { margin-bottom: 20px !important; }
+body.theme-paper main .featured-post { margin-bottom: 20px !important; }
+body.theme-paper main .post-grid { gap: 16px !important; }
+body.theme-paper main .post-card-body { padding: 16px 20px !important; }
 
 body.theme-paper #main-content section .pricing-cards.reveal,
 body.theme-paper main section .pricing-cards,
@@ -422,7 +441,9 @@ body.theme-paper .site-footer__legal { gap: 4px 16px !important; }
   body.theme-paper :is(.container, .home-container, .srv-container, .legal-container, .footer-inner, .site-footer__inner, .footer-bottom, .blog-container) {
     padding-right: 54px !important;
   }
-  body.theme-paper main :is(.trust-contact-section, .cta-final) { padding-top: 20px !important; }
+  body.theme-paper main :is(.trust-contact-section, .cta-final) { padding-top: 8px !important; }
+  body.theme-paper main .subproc-section { padding-bottom: 8px !important; }
+  body.theme-paper main#main-content.container > h2:first-of-type { margin-top: 20px !important; }
   body.theme-paper main .alcance-card { padding: 16px 24px !important; }
   body.theme-paper .footer-bottom { padding-left: 20px !important; text-align: left !important; }
   body.theme-paper[data-minimal-widget='1'] #theia-widget-btn { right: 4px !important; bottom: 12px !important; }
