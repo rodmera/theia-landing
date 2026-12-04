@@ -248,6 +248,8 @@ def test_v15_posts_renderizados_sin_huecos_ni_tablas_cortadas(mobile_page, deskt
             for slug in slugs:
                 res = _scan(pg, f"/blog/{slug}/", w, h, mob, base_url=base_url)
                 assert not res["bigGaps"], f"post {slug}@{vp_name} bigGaps: {res['bigGaps']}"
+                if mob:
+                    assert res["maxGap"] <= 90, f"post {slug}@{vp_name} maxGap={res['maxGap']}px > 90px (B2)"
                 assert not res["brokenImgs"], f"post {slug}@{vp_name} brokenImgs: {res['brokenImgs']}"
                 assert not res["badTables"], f"post {slug}@{vp_name} badTables: {res['badTables']}"
                 assert res["scrollW"] <= res["clientW"] + 1, f"post {slug}@{vp_name} overflow"
