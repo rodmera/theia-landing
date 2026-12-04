@@ -95,7 +95,7 @@
 
   // Tablas cortadas sin overflow-x:auto
   const badTables = [];
-  for (const tbl of document.querySelectorAll("main table")) {
+  for (const tbl of document.querySelectorAll("main table, article table")) {
     if (hiddenAnc(tbl)) continue;
     const tr = tbl.getBoundingClientRect();
     const wrap = tbl.parentElement;

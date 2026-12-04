@@ -253,3 +253,4 @@ def test_v15_posts_renderizados_sin_huecos_ni_tablas_cortadas(mobile_page, deskt
                 assert res["scrollW"] <= res["clientW"] + 1, f"post {slug}@{vp_name} overflow"
     finally:
         httpd.shutdown()
+        httpd.server_close()
