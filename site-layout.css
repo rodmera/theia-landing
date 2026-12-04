@@ -1,9 +1,41 @@
 /* site-layout.css — Capa canónica UI/UX v15 (TheIA.cl)
  * Se carga ÚLTIMA (después de paper-theme.css) en las 13 páginas activas.
- * Contenedor único 1016px, ritmo vertical 60px móvil / 96px escritorio, escala h1>h2>h3, botones y tap targets.
+ * Contenedor único 1016px, ritmo vertical 48px móvil / 80px escritorio, escala h1>h2>h3, botones y tap targets.
  */
 
+/* ds:tokens:start */
 :root {
+  --ds-color-paper: #fbf9f5;
+  --ds-color-paper-alt: #f3efe6;
+  --ds-color-paper-alt-2: #ebe4d7;
+  --ds-color-card: #ffffff;
+  --ds-color-ink: #0f172a;
+  --ds-color-ink-sub: #334155;
+  --ds-color-ink-muted: #57534e;
+  --ds-color-gold-ink: #855e00;
+  --ds-color-rule: #d6cfc2;
+  --ds-color-card-border: rgba(15, 23, 42, 0.14);
+  --ds-color-rule-dark: rgba(251, 249, 245, 0.18);
+  --ds-color-dark-text: #fbf9f5;
+  --ds-color-dark-muted: #94a3b8;
+  --ds-color-chrome-bg: #0f172a;
+  --ds-color-chrome-text: #f8fafc;
+  --ds-color-chrome-sub: #cbd5e1;
+  --ds-color-chrome-gold: #d4af37;
+  --ds-color-chrome-gold-hover: #e5c158;
+  --ds-color-green: #15803d;
+  --ds-color-green-bright: #25D366;
+  --ds-color-btn-hover: #1e293b;
+  --ds-font-heading: "Merriweather", Georgia, serif;
+  --ds-font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --type-h1: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+  --type-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
+  --type-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --ds-type-body: 1rem;
+  --ds-type-lead-m: 1.0625rem;
+  --ds-type-lead-d: 1.125rem;
+  --ds-type-meta: 0.875rem;
+  --ds-type-eyebrow: 0.75rem;
   --layout-max: 1016px;
   --layout-gutter: 20px;
   --rhythm-m: 48px;
@@ -12,12 +44,19 @@
   --space-sec-d: calc(var(--rhythm-d) / 2);
   --space-hero-top-m: 112px;
   --space-hero-top-d: 136px;
-  --type-h1: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
-  --type-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
-  --type-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
-  --btn-h: 48px;
+  --ds-space-gap-card-m: 16px;
+  --ds-space-gap-card-d: 24px;
+  --ds-space-chat-reserve: 54px;
   --btn-radius: 8px;
+  --ds-radius-card: 10px;
+  --ds-radius-pill: 100px;
+  --ds-radius-circle: 50%;
+  --btn-h: 48px;
+  --ds-size-tap: 44px;
+  --ds-size-chat: 44px;
+  --ds-shadow-none: none;
 }
+/* ds:tokens:end */
 
 /* 1) Contenedor único: 1016px interior (20px móvil / 132px a 1280px) */
 body.theme-paper :is(.container, .home-container, .srv-container, .footer-inner, .site-footer__inner, .site-nav__inner, .hero-inner, .orq-hero-inner, .trust-hero-inner, .blog-container) {
@@ -157,7 +196,7 @@ body.theme-paper main :is(.eyebrow, .eyebrow-label, .hero-eyebrow, .tag, .dash-b
   margin-bottom: 12px !important;
 }
 
-/* 4) Ritmo vertical único: 30px/30px móvil (60px), 48px/48px escritorio (96px). Hero SOLO por clase (nunca :first-of-type). */
+/* 4) Ritmo vertical único: 24px/24px móvil (48px), 40px/40px escritorio (80px). Hero SOLO por clase (nunca :first-of-type). */
 body.theme-paper :is(main > section, .home-section, .srv-section, .srv-cta) {
   padding-top: var(--space-sec-m) !important;
   padding-bottom: var(--space-sec-m) !important;
@@ -206,7 +245,7 @@ body.theme-paper main :is(.btn, button.btn, .btn-ink, .btn-gold, .btn-primary, .
 }
 
 body.theme-paper main :is(.btn, button.btn, .btn-ink, .btn-gold):hover {
-  background: #1e293b !important;
+  background: var(--ds-color-btn-hover) !important;
   color: var(--paper) !important;
   transform: none !important;
 }
@@ -214,14 +253,14 @@ body.theme-paper main :is(.btn, button.btn, .btn-ink, .btn-gold):hover {
 body.theme-paper main :is(.link-editorial--paper, a.link-editorial, button.link-editorial--paper) {
   display: inline-flex !important;
   align-items: center !important;
-  min-height: 44px !important;
+  min-height: var(--ds-size-tap) !important;
   padding: 4px 0 !important;
   background: transparent !important;
   border: none !important;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
   font-size: 1rem !important;
   font-weight: 700 !important;
-  color: #855e00 !important;
+  color: var(--ds-color-gold-ink) !important;
   text-decoration: underline !important;
   text-underline-offset: 4px !important;
   cursor: pointer !important;
@@ -263,9 +302,9 @@ body.theme-paper main :is(.theia-card, .glass-card, .card, .price-card, .audienc
   align-items: flex-start !important;
   text-align: left !important;
   padding: 16px 24px !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
-  background: #f3efe6 !important;
+  border-radius: var(--ds-radius-card) !important;
+  border: 1px solid var(--ds-color-card-border) !important;
+  background: var(--ds-color-paper-alt) !important;
   box-shadow: none !important;
   min-height: 0 !important;
   transform: none !important;
@@ -273,7 +312,7 @@ body.theme-paper main :is(.theia-card, .glass-card, .card, .price-card, .audienc
 }
 
 body.theme-paper main .lean-card {
-  background: #ffffff !important;
+  background: var(--ds-color-card) !important;
 }
 
 body.theme-paper .lean-grid {
@@ -395,7 +434,7 @@ body.theme-paper main .pillar-row {
 /* 7) FAQ unificado con líneas finas y "+" */
 body.theme-paper main :is(details.faq-item, .faq-section details) {
   border: none !important;
-  border-top: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-top: 1px solid var(--ds-color-card-border) !important;
   border-radius: 0 !important;
   background: transparent !important;
   padding: 0 !important;
@@ -404,7 +443,7 @@ body.theme-paper main :is(details.faq-item, .faq-section details) {
 }
 
 body.theme-paper main :is(details.faq-item, .faq-section details):last-of-type {
-  border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-bottom: 1px solid var(--ds-color-card-border) !important;
 }
 
 body.theme-paper main details summary {
@@ -413,18 +452,18 @@ body.theme-paper main details summary {
   align-items: center !important;
   justify-content: space-between !important;
   gap: 16px !important;
-  min-height: 48px !important;
+  min-height: var(--btn-h) !important;
   padding: 12px 0 !important;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
   font-size: 1rem !important;
   font-weight: 700 !important;
-  color: #0f172a !important;
+  color: var(--ds-color-ink) !important;
   cursor: pointer !important;
   text-align: left !important;
 }
 
 body.theme-paper main details summary::-webkit-details-marker { display: none !important; }
-body.theme-paper main details summary::after { content: "+" !important; font-size: 1.25rem !important; font-weight: 400 !important; color: #855e00 !important; flex-shrink: 0 !important; }
+body.theme-paper main details summary::after { content: "+" !important; font-size: 1.25rem !important; font-weight: 400 !important; color: var(--ds-color-gold-ink) !important; flex-shrink: 0 !important; }
 body.theme-paper main details[open] summary::after { content: "−" !important; }
 body.theme-paper main details > :is(p, .faq-answer) { padding: 0 0 16px 0 !important; margin: 0 !important; }
 
@@ -445,9 +484,9 @@ body.theme-paper main details > :is(p, .faq-answer) { padding: 0 0 16px 0 !impor
   }
   body.theme-paper .subproc-table thead { display: none !important; }
   body.theme-paper .subproc-table tr {
-    background: #f3efe6 !important;
-    border: 1px solid rgba(15, 23, 42, 0.14) !important;
-    border-radius: 10px !important;
+    background: var(--ds-color-paper-alt) !important;
+    border: 1px solid var(--ds-color-card-border) !important;
+    border-radius: var(--ds-radius-card) !important;
     padding: 16px 20px !important;
     margin-bottom: 16px !important;
   }
@@ -460,11 +499,11 @@ body.theme-paper main details > :is(p, .faq-answer) { padding: 0 0 16px 0 !impor
   body.theme-paper .subproc-table td::before {
     content: attr(data-label) ": ";
     font-weight: 700;
-    color: #0f172a;
+    color: var(--ds-color-ink);
   }
   body.theme-paper .subproc-table td.subproc-entity {
     font-weight: 700 !important;
-    color: #0f172a !important;
+    color: var(--ds-color-ink) !important;
     padding-bottom: 6px !important;
   }
   body.theme-paper .subproc-table td.subproc-entity::before { content: none !important; }
@@ -474,7 +513,7 @@ body.theme-paper main details > :is(p, .faq-answer) { padding: 0 0 16px 0 !impor
 body.theme-paper :is(footer a, .site-footer a, .back-link, main a.back, main a[href="/"], .skip-link) {
   display: inline-flex !important;
   align-items: center !important;
-  min-height: 44px !important;
+  min-height: var(--ds-size-tap) !important;
   padding-block: 4px !important;
 }
 
@@ -483,7 +522,7 @@ body.theme-paper .site-footer__legal { gap: 4px 16px !important; }
 
 @media (max-width: 767px) {
   body.theme-paper :is(.container, .home-container, .srv-container, .legal-container, .footer-inner, .site-footer__inner, .footer-bottom, .blog-container) {
-    padding-right: 54px !important;
+    padding-right: var(--ds-space-chat-reserve) !important;
   }
   body.theme-paper main .alcance-card { padding: 16px 24px !important; }
   body.theme-paper footer.site-footer .footer-bottom {
