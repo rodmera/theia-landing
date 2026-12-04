@@ -136,3 +136,28 @@ def test_home_minimal_mobile_drawer_exposes_all_links(mobile_page):
     for href in ("/servicios", "/precios", "/nosotros", "/auditoria-contactabilidad"):
         link = mobile_page.locator(f"#site-nav-menu a[href='{href}']").first
         assert link.is_visible(), f"Enlace móvil '{href}' no visible al abrir el drawer"
+
+
+def test_audit_redundancia_and_no_72h_across_site():
+    import subprocess
+    import sys
+
+    res = subprocess.run(
+        [sys.executable, str(ROOT / "tools/audit-redundancia.py"), "--strict-cross"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, f"audit-redundancia falló:\n{res.stdout}\n{res.stderr}"
+
+    res_u = subprocess.run(
+        [sys.executable, str(ROOT / "tools/audit-unificacion.py")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res_u.returncode == 0, f"audit-unificacion falló:\n{res_u.stdout}\n{res_u.stderr}"
+
+    for p in list(ROOT.glob("*.html")) + [ROOT / "blog/index.html", ROOT / "_layouts/post.html", ROOT / "pricing.md", ROOT / "llms.txt", ROOT / "llms-full.txt"]:
+        txt = p.read_text(encoding="utf-8")
+        assert not re.search(r"\b72\s*(?:h|horas)\b", txt, re.I), f"{p.name} conserva mención de plazo 72 h"

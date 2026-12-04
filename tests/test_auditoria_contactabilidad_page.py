@@ -43,8 +43,9 @@ def test_auditoria_contactabilidad_content_and_pillars():
     assert "mercado público" in visible
     assert "admisibilidad" in visible
 
-    # Límites y condiciones
-    assert "72 horas hábiles" in visible
+    # Límites y condiciones (v7: sin promesas de plazo 72 h)
+    assert "72 horas" not in source.lower() and "72 h" not in source.lower()
+    assert "$50.000" in visible and "abonable" in visible
     assert "$250.000" in visible
     assert "30 min" in visible
 

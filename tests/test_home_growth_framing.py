@@ -9,6 +9,7 @@ Verifica:
 - AC6: Cero desbordamiento horizontal en mobile (iPhone 14 / 390px).
 """
 from pathlib import Path
+import re
 import pytest
 from conftest import BASE, ROOT, filtered_js_errors
 
@@ -28,10 +29,11 @@ def test_ac1_hero_growth_framing_copy_and_hierarchy():
 
 
 def test_ac2_and_ac3_acompanamiento_local_and_speed_to_lead():
-    """Verifica propuesta visible de puesta en marcha (72 h hábiles) y control humano en home (sin sección oculta)."""
+    """Verifica propuesta visible de Pack Despegue sin plazos optimistas (72 h) y control humano en home."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "72 horas hábiles" in content or "72 h" in content, "Falta plazo de 72 horas hábiles en home"
+    assert not re.search(r"\b72\s*(?:h|horas)\b", content, re.I), "No debe aparecer plazo 72 h / 72 horas en home"
+    assert "$50.000" in content and "abonable" in content.lower()
     assert 'id="como-funciona"' in content
     assert 'class="closing-criterion"' in content
     assert "acompanamiento-section" not in content, "La sección oculta muerta debe permanecer eliminada"

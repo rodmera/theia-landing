@@ -28,7 +28,7 @@ def test_mercado_publico_content_and_pillars():
 
     # Titular y subtítulo exactos
     assert "radar diario de compras ágiles y licitaciones de mercado público" in visible
-    assert "monitoreamos oportunidades según tu rubro" in visible
+    assert "monitoreamos convocatorias de tu rubro" in visible
     assert "resumen de admisibilidad" in visible
 
     # Pilares operativos

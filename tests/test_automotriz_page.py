@@ -28,7 +28,7 @@ def test_automotriz_page_content_and_pillars():
     # Vocabulario específico del sector
     required_keywords = [
         "taller", "mantenciones", "patente", "kilometraje",
-        "retiro", "crm incluido", "$250.000"
+        "retiro", "panel", "$250.000"
     ]
     missing = [w for w in required_keywords if w not in visible]
     assert not missing, f"automotriz.html no contiene vocabulario operativo clave del sector: {missing}"

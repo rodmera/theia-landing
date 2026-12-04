@@ -30,10 +30,11 @@ def test_salud_publica_page_content_and_pillars():
     required_keywords = [
         "salud pública", "pacientes", "confirmación",
         "whatsapp", "compra ágil", "pack despegue",
-        "72 horas hábiles", "30 minutos"
+        "$50.000", "30 minutos"
     ]
     missing = [w for w in required_keywords if w not in visible]
     assert not missing, f"salud-publica.html no contiene vocabulario operativo clave: {missing}"
+    assert not re.search(r"\b72\s*(?:h|horas)\b", source, re.I), "salud-publica.html no debe contener promesa de 72 h"
 
     # Cero jerga startup o clichés de IA
     forbidden_jargon = [
