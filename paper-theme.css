@@ -537,6 +537,17 @@ body.theme-paper .badge-step {
   color: #fbf9f5 !important;
 }
 
+body.theme-paper .lean-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+body.theme-paper .lean-card {
+  padding: 1.5rem;
+}
+
 body.theme-paper .home-section--dark .price-piece {
   background: transparent !important;
   border-radius: 0 !important;
