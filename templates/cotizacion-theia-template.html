@@ -5,19 +5,21 @@
   <title>{{ titulo }} — {{ cliente }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
+    /* Tokens sincronizados desde docs/design-system/tokens.json (Design System TheIA v2 papel editorial) */
     :root {
-      --bg: #0f172a;
-      --bg2: #1e293b;
-      --gold: #d4af37;
-      --gold-light: #ebca73;
-      --glass: rgba(255, 255, 255, 0.04);
-      --glass-border: rgba(255, 255, 255, 0.10);
-      --glass-border-gold: rgba(212, 175, 55, 0.35);
-      --text: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.80);
-      --text-muted: rgba(255, 255, 255, 0.55);
+      --bg: #fbf9f5;
+      --bg2: #f3efe6;
+      --chrome: #0f172a;
+      --gold: #855e00;
+      --gold-light: #855e00;
+      --glass: #f3efe6;
+      --glass-border: rgba(15, 23, 42, 0.14);
+      --glass-border-gold: #d6cfc2;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #57534e;
     }
 
     @page {
@@ -63,6 +65,9 @@
       width: auto;
       object-fit: contain;
       display: block;
+      background: var(--chrome);
+      padding: 6px 10px;
+      border-radius: 8px;
     }
     .emisor-info {
       text-align: right;
@@ -103,12 +108,12 @@
     }
     .meta-tag {
       font-size: 11px;
-      color: var(--gold-light);
-      font-weight: 600;
-      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold);
+      font-weight: 700;
+      background: var(--bg2);
       padding: 4px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--glass-border-gold);
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
     }
 
     /* CLIENT CARD */
@@ -233,7 +238,7 @@
 
     /* EXCLUSIONS */
     .exclusions-box {
-      background: rgba(15, 23, 42, 0.4);
+      background: var(--bg2);
       border-left: 2px solid var(--gold);
       padding: 8px 12px;
       margin-bottom: 14px;

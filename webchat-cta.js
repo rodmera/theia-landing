@@ -36,6 +36,26 @@ window.openTheiaChat = function openTheiaChat(source) {
     if (headerSpan && headerSpan.innerHTML.indexOf("💬") !== -1) {
       headerSpan.innerHTML = HEADER_SVG + headerSpan.innerHTML.replace("💬", "").trim();
     }
+    cleanPrechatHeading();
+    return true;
+  }
+
+  function cleanPrechatHeading() {
+    var prechat = document.getElementById("theia-prechat");
+    if (!prechat) return false;
+    var p = prechat.querySelector("p");
+    if (p && p.textContent && p.textContent.indexOf("👋") !== -1) {
+      p.textContent = p.textContent.replace(/👋\s*/g, "").trim();
+    }
+    if (!prechat.dataset.theiaPrechatObserved && typeof MutationObserver !== "undefined") {
+      prechat.dataset.theiaPrechatObserved = "1";
+      new MutationObserver(function () {
+        var el = prechat.querySelector("p");
+        if (el && el.textContent && el.textContent.indexOf("👋") !== -1) {
+          el.textContent = el.textContent.replace(/👋\s*/g, "").trim();
+        }
+      }).observe(prechat, { childList: true, subtree: true, characterData: true });
+    }
     return true;
   }
 

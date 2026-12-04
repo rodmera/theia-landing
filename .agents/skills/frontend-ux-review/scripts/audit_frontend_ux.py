@@ -1004,7 +1004,7 @@ class FrontendUXAuditor:
 
             # 3. Assets Canónicos de TheIA
             required_assets = [
-                "logo-tight.png",
+                "logo-nav.png",
                 "google-for-startups-badge.png",
                 "nvidia-inception-program-badge.png",
             ]
