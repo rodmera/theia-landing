@@ -51,6 +51,7 @@ python3 -m venv .venv-test && .venv-test/bin/pip install -r tests/requirements.t
 # serial (diagnóstico, ~2.5 min)
 .venv-test/bin/python -m pytest tests/ -q
 ```
+- **Chequeo de layout:** `python3 tools/check-site-layout.py [--changed]` — huecos, desborde, viudas, tablas, imágenes rotas; spec en `SPEC-aceptacion-web.md`.
 
 Optimización 2026-08-15: fixtures `mobile_page`/`desktop_page` son session-scope (un
 contexto para toda la suite, no uno por test), waits de navegación reducidos
