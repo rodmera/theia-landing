@@ -2,12 +2,12 @@
 title: "El mito del \"No-Code\" para dueños de PYMEs: Tu negocio necesita ventas, no un ingeniero"
 category: Negocios
 reading_time: 4
-image: /screenshots/el-mito-no-code.jpg
+image: /assets/blog/el-mito-no-code.jpg
 author: Equipo TheIA
 excerpt: "Descubre por qué las plataformas 'No-Code' de Inteligencia Artificial pueden ser una trampa de tiempo para las PYMEs. TheIA ofrece una solución llave en mano para vender por WhatsApp sin complicaciones técnicas."
 ---
 
-![El mito del no-code para dueños de pymes](/screenshots/el-mito-no-code.jpg)
+![El mito del no-code para dueños de pymes](/assets/blog/el-mito-no-code.jpg)
 
 Si has buscado formas de integrar Inteligencia Artificial en tu negocio, seguro te cruzaste con la promesa del "No-Code" (sin código). Plataformas como n8n, Make o Voiceflow te venden la idea de que puedes armar tu propio agente de atención al cliente en una tarde, uniendo cajitas de colores en una pantalla.
 
