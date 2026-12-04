@@ -11,16 +11,16 @@ COTIZ_HTML = ROOT / "cotizaciones-agendamiento.html"
 
 
 def test_home_features_solicitudes_and_asesor_comercial_cards():
-    html = INDEX_HTML.read_text(encoding="utf-8")
+    html = INDEX_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
     assert "excepciones pasan a una persona" in html.lower()
     assert "CRM" in html
     assert "Valora Design" not in html
 
 
 def test_cotizaciones_agendamiento_explains_both_services_and_human_review():
-    stub_html = COTIZ_HTML.read_text(encoding="utf-8")
+    stub_html = COTIZ_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
     assert "url=/servicios" in stub_html and "noindex" in stub_html
-    html = (ROOT / "servicios.html").read_text(encoding="utf-8")
+    html = (ROOT / "servicios.html").read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
     low = html.lower()
     for term in (
         "cotiz",
@@ -45,7 +45,7 @@ def test_vertical_pages_remain_alive_and_internal_links_return_200(site_server):
     # Todos los enlaces internos tocados en home y cotizaciones-agendamiento responden 200
     checked = set()
     for src_file in (INDEX_HTML, COTIZ_HTML):
-        html = src_file.read_text(encoding="utf-8")
+        html = src_file.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
         for href in re.findall(r'href="(/[^"#?]*)"', html):
             if href in checked or href.endswith((".css", ".png", ".ico", ".svg", ".xml", ".json", ".webmanifest")):
                 continue

@@ -11,7 +11,7 @@ ORQUESTACION_HTML = ROOT / "orquestacion.html"
 
 def test_orquestacion_html_exists_and_has_valid_metadata():
     assert ORQUESTACION_HTML.is_file(), "orquestacion.html debe existir"
-    content = ORQUESTACION_HTML.read_text(encoding="utf-8")
+    content = ORQUESTACION_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
 
     assert "<title>Cómo opera el asistente de TheIA con los datos de tu empresa</title>" in content
     assert 'canonical" href="https://theia.cl/orquestacion"' in content
@@ -20,7 +20,7 @@ def test_orquestacion_html_exists_and_has_valid_metadata():
 
 
 def test_orquestacion_contains_4_layers_and_3_services():
-    content = ORQUESTACION_HTML.read_text(encoding="utf-8")
+    content = ORQUESTACION_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
 
     assert 'id="capas"' in content
     assert "Tres capas de conocimiento operativo" in content
@@ -31,7 +31,7 @@ def test_orquestacion_contains_4_layers_and_3_services():
 
 
 def test_orquestacion_contains_interactive_evaluator():
-    content = ORQUESTACION_HTML.read_text(encoding="utf-8")
+    content = ORQUESTACION_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
     assert 'href="/criterios.html"' not in content
     assert 'href="/precios"' in content
     assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in content
@@ -39,7 +39,7 @@ def test_orquestacion_contains_interactive_evaluator():
 
 
 def test_orquestacion_conforms_to_design_system():
-    content = ORQUESTACION_HTML.read_text(encoding="utf-8")
+    content = ORQUESTACION_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
     # Tipografías canónicas
     assert "Merriweather" in content
     assert "Plus Jakarta Sans" in content
