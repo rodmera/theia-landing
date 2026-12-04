@@ -447,8 +447,8 @@ def test_webchat_frame_branding_and_contrast(mobile_page, path):
 
 
 def test_webchat_box_no_subpixel_corner_artifacts(mobile_page):
-    """QA WebChat Frame: verifica que el fondo del contenedor #theia-widget-box sea oscuro (#0f172a)
-    y no blanco, evitando píxeles claros o destellos en el border-radius de las esquinas superiores."""
+    """QA WebChat Frame (v2 papel editorial): verifica que #theia-widget-box use fondo papel (#fbf9f5)
+    y no blanco puro sin tematizar (#ffffff)."""
     goto(mobile_page, "/")
     mobile_page.wait_for_timeout(600)
 
