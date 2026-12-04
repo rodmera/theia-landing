@@ -472,4 +472,7 @@ body.theme-paper .site-footer__legal { gap: 4px 16px !important; }
 .price-unit-nowrap { white-space: nowrap !important; }
 body.theme-paper .legal-list { margin: 0 0 16px 20px !important; padding: 0 !important; display: flex; flex-direction: column; gap: 8px; }
 body.theme-paper #theia-widget-btn.theia-scroll-hidden { opacity: 0 !important; pointer-events: none !important; transform: translateY(16px) !important; }
-body.theme-paper .post-table-wrap { overflow-x: auto; max-width: 100%; margin: 20px 0; -webkit-overflow-scrolling: touch; }
+body.theme-paper .post-table-wrap { overflow-x: auto; max-width: 100%; margin: 16px 0; -webkit-overflow-scrolling: touch; }
+body.theme-paper .post-content h2 { margin: 16px 0 10px !important; }
+body.theme-paper .post-content hr { margin: 12px 0 !important; }
+body.theme-paper .post-content :is(blockquote, .callout) { margin: 14px 0 !important; padding: 14px 18px !important; }
