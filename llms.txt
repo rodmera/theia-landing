@@ -11,8 +11,8 @@ TheIA ayuda a empresas y profesionales independientes a ordenar y operar herrami
 - [Cotiza más rápido y sin perder consultas por correo o web](https://theia.cl/cotizaciones-agendamiento): Lee solicitudes por correo y sitio web, revisa adjuntos (planos, fotos, medidas), ordena los datos y deja borradores de cotización listos para revisión humana, junto a un asesor comercial con IA.
 - [Funciones](https://theia.cl/funciones): Cómo ayuda — atiende y orienta, cotiza y agenda, tu equipo conserva el control en todo momento.
 - [Criterios para elegir atención con IA](https://theia.cl/criterios): 8 criterios verificables + calculadora de costo por modelo.
-- [Precios](https://theia.cl/precios): Parte con el Pack Despegue por $50.000 CLP + IVA (100% abonable, diagnóstico de canal y 1 Compra Ágil en 72 horas hábiles) o suscríbete desde $250.000 CLP + IVA al mes, con CRM incluido y $0 por usuario adicional. Cargos de WhatsApp Business se informan por separado en `/terminos.html`.
-- [Pack Despegue: Contactabilidad & Mercado Público](https://theia.cl/auditoria-contactabilidad): Auditoría de canal en vivo y análisis de 1 requerimiento de Compra Ágil en 72 horas hábiles por $50.000 CLP + IVA (100% abonable).
+- [Precios](https://theia.cl/precios): Parte con el Pack Despegue por $50.000 CLP + IVA (100% abonable, diagnóstico de canal y 1 Compra Ágil) o suscríbete desde $250.000 CLP + IVA al mes, con CRM incluido y $0 por usuario adicional. Cargos de WhatsApp Business se informan por separado en `/terminos.html`.
+- [Pack Despegue: Contactabilidad & Mercado Público](https://theia.cl/auditoria-contactabilidad): Auditoría de canal en vivo y análisis de 1 requerimiento de Compra Ágil por $50.000 CLP + IVA (100% abonable).
 - [Panel de Control](https://theia.cl/panel): Supervisión de conversaciones, inbox multicanal y métricas operativas en tiempo real.
 - [TheIA Pulse](https://theia.cl/pulse): Copiloto ejecutivo por WhatsApp — briefing matutino 08:00, alertas en tiempo real y resumen de cierre 19:00.
 - [CRM](https://theia.cl/crm): Módulo CRM de TheIA — registra cada negocio que llega por WhatsApp, Instagram y la web, lo mueve por tus etapas y se actualiza desde la conversación.
@@ -53,7 +53,7 @@ TheIA ayuda a empresas y profesionales independientes a ordenar y operar herrami
 - Compromiso: mensual, cancelas cuando quieras. Sin contratos de permanencia ni cláusulas de amarre.
 - Moneda: CLP, transferencia local.
 - Precios oficiales:
-  - Diagnóstico de entrada (Pack Despegue: Contactabilidad & Mercado Público): $50.000 CLP + IVA (pago único, entrega en 72 horas hábiles, 100% abonable a la mensualidad al contratar TheIA).
+  - Diagnóstico de entrada (Pack Despegue: Contactabilidad & Mercado Público): $50.000 CLP + IVA (pago único, 100% abonable a la mensualidad al contratar TheIA).
   - Suscripción mensual TheIA: desde $250.000 CLP + IVA al mes, con CRM incluido.
   - Usuarios adicionales: $0 CLP (asientos ilimitados para tu equipo).
   - Cargos de WhatsApp Business: operado por Meta, que puede cobrar por mensajes entregados según país, categoría y reglas vigentes; detalle en `/terminos.html`.
