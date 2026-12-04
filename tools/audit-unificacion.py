@@ -128,6 +128,10 @@ def audit_page(page: pathlib.Path) -> list[str]:
             errs.append(f"{rel}: SVG contiene color índigo/morado residual")
             break
 
+    # 10. Prohibición de promesas de plazo '72 h' / '72 horas' (HTML visible, meta y JSON-LD)
+    if re.search(r"\b72\s*(?:h|horas)\b", html, re.IGNORECASE):
+        errs.append(f"{rel}: contiene promesa de plazo '72 h' / '72 horas' (retirada en v7)")
+
     return errs
 
 
