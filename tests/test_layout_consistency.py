@@ -346,8 +346,12 @@ def test_medida_lectura(mobile_page, desktop_page, path):
                         const range = document.createRange();
                         range.setStart(node, m.index);
                         range.setEnd(node, m.index + m[0].length);
-                        const top = Math.round(range.getBoundingClientRect().top / 4) * 4;
-                        lines.set(top, (lines.get(top) || 0) + m[0].length + 1);
+                        const rr = range.getBoundingClientRect();
+                        const pr = p.getBoundingClientRect();
+                        const cols = parseInt(getComputedStyle(p).columnCount, 10) || 1;
+                        const col = cols > 1 && rr.left >= pr.left + pr.width / 2 ? 1 : 0;
+                        const key = `${col}:${Math.round(rr.top / 4) * 4}`;
+                        lines.set(key, (lines.get(key) || 0) + m[0].length + 1);
                     }
                 }
                 const maxLine = Math.max(0, ...[...lines.values()].map(v => v - 1));

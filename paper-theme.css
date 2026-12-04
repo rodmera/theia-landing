@@ -507,7 +507,7 @@ body.theme-paper .btn-whatsapp {
   box-shadow: none !important;
 }
 
-body.theme-paper [class*="-card"]:not(.site-nav__card):not(.site-nav__solution-card),
+body.theme-paper :is(.post-card, .related-card, .theia-card, .glass-card, .price-card, .alcance-card, .componente-card, .trust-pillar-card, .trust-legal-card, .founder-card, .author-card, .featured-post),
 body.theme-paper .card,
 body.theme-paper .pricing-block,
 body.theme-paper .audience-col,
