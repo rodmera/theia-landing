@@ -12,7 +12,7 @@
 
 ## 1. Resumen Ejecutivo y Propuesta de Valor
 
-TheIA ayuda a empresas y particulares en Chile a **configurar**, **integrar** y **hacer rendir el gasto** en inteligencia artificial sobre sus canales, documentos y flujos reales, sin obligar a cambiar el software que ya usan.
+TheIA ayuda a MiPymes en Chile a **configurar**, **integrar** y **hacer rendir el gasto** en inteligencia artificial sobre sus canales, documentos y flujos reales, sin obligar a cambiar el software que ya usan. El asistente aprende cómo opera tu empresa, con tus precios, reglas y excepciones; cuando algo falta o cambió, lo marca y una persona de TheIA lo corrige.
 
 En operación comercial para empresas y PYMEs, TheIA provee atención por WhatsApp Business, Instagram DM y WebChat, preparación de cotizaciones desde correo o sitio web, agendamiento de reuniones y un módulo CRM incluido. Todo bajo una regla simple: **la IA prepara y ordena; la persona decide y aprueba**.
 
@@ -24,7 +24,7 @@ En operación comercial para empresas y PYMEs, TheIA provee atención por WhatsA
 
 ---
 
-## 2. Servicios: Tres Ejes para Empresas y Particulares (https://theia.cl/servicios)
+## 2. Servicios: Tres Ejes para MiPymes (https://theia.cl/servicios)
 
 1. **01 Configuramos:** Dejamos listas tus herramientas y asistentes de IA con tus listas de precios, documentos, políticas de atención y tono real, evitando respuestas inventadas.
 2. **02 Integramos:** Conectamos la IA con los canales y herramientas que ya utilizas cada día: WhatsApp Business, Instagram DM, WebChat, correo electrónico, agenda y CRM.
@@ -32,7 +32,7 @@ En operación comercial para empresas y PYMEs, TheIA provee atención por WhatsA
 
 ### Alcance por Perfil
 - **Empresas:** Atención en WhatsApp Business, Instagram DM y WebChat; lectura de solicitudes por correo o web con adjuntos para preparar borradores de cotización; módulo CRM incluido sin costo por usuario adicional; puesta en marcha asistida.
-- **Particulares / Independientes:** Configuración guiada de asistentes sobre documentos, propuestas y plantillas propias; orden de consultas, correos y agenda; revisión práctica de suscripciones de IA para pagar solo lo que se usa.
+- **Comercial y operaciones:** Atención en WhatsApp Business, Instagram DM y WebChat con derivación al equipo; lectura de solicitudes por correo o web con adjuntos; agenda en Google Calendar y seguimiento en CRM.
 
 ---
 
@@ -79,8 +79,8 @@ No. TheIA cobra una tarifa plana por negocio. Toda la empresa puede ingresar al 
 ### ¿Qué ocurre si una persona del equipo interviene en el chat?
 El asistente detecta la intervención humana y pasa a segundo plano de inmediato, evitando duplicar mensajes.
 
-### ¿Sirve también si trabajo de forma independiente o particular?
-Sí. Configuramos asistentes de trabajo sobre tus propios documentos, plantillas, correos y agenda, además de ayudarte a ordenar herramientas y evitar gasto innecesario en suscripciones de IA.
+### ¿Qué pasa si cambian nuestros precios o reglas?
+Cuando algo falta o cambió en tu operación, el asistente lo marca y una persona de TheIA actualiza la configuración con tus datos vigentes.
 
 ### ¿Cómo se resguarda la privacidad de la información?
 Usamos proveedores de infraestructura en la nube e inteligencia artificial bajo acuerdos de confidencialidad y tratamiento de datos, con cifrado en tránsito (HTTPS/TLS) y enmascaramiento de datos sensibles, alineados con la Ley 21.719.

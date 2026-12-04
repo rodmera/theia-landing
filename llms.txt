@@ -1,12 +1,12 @@
 # TheIA
 
-> Servicios de inteligencia artificial para empresas y particulares en Chile: configuramos herramientas de IA sobre tus datos reales, las integramos a tus canales y hacemos rendir tu gasto. Por negocio, no por usuario; mensual, en CLP, sin contratos de permanencia.
+> Servicios de inteligencia artificial para MiPymes en Chile: configuramos asistentes sobre tus datos reales, los integramos a tus canales y hacemos rendir tu gasto. Por negocio, no por usuario; mensual, en CLP, sin contratos de permanencia.
 
-TheIA ayuda a empresas y profesionales independientes a ordenar y operar herramientas de IA sin cambiar el software que ya usan. En empresas, atiende consultas en WhatsApp Business, Instagram DM y WebChat, prepara borradores de cotización desde correo o sitio web con lectura de adjuntos, agenda reuniones y centraliza el seguimiento en un CRM incluido. Todo bajo supervisión humana ("la IA prepara, la persona decide"), con enmascaramiento automático de datos sensibles (PII), garantía Zero-Training y verificación continua contra las fuentes oficiales del negocio.
+TheIA ayuda a MiPymes en Chile a operar asistentes de IA conectados a sus canales y sistemas sin cambiar el software que ya usan. El asistente aprende cómo opera tu empresa, con tus precios, reglas y excepciones; cuando algo falta o cambió, lo marca y una persona de TheIA lo corrige. Atiende consultas en WhatsApp Business, Instagram DM y WebChat, prepara borradores de cotización desde correo o sitio web con lectura de adjuntos, agenda reuniones y centraliza el seguimiento en un CRM incluido. Todo bajo supervisión humana, con enmascaramiento automático de datos sensibles (PII), garantía Zero-Training y verificación continua contra las fuentes oficiales del negocio.
 
 ## Producto y Servicios
-- [TheIA Homepage](https://theia.cl): Configuración, integración y control del gasto en IA para empresas y particulares en Chile. Parte con el Pack Despegue ($50.000 CLP + IVA, 100% abonable) o suscríbete desde $250.000 CLP + IVA/mes con CRM incluido.
-- [Servicios TheIA](https://theia.cl/servicios): Tres ejes claros de trabajo — 01 Configuramos, 02 Integramos y 03 Hacemos rendir el gasto — con alcance específico para empresas y particulares / independientes.
+- [TheIA Homepage](https://theia.cl): Configuración, integración y control del gasto en IA para MiPymes en Chile. Parte con el Pack Despegue ($50.000 CLP + IVA, 100% abonable) o suscríbete desde $250.000 CLP + IVA/mes con CRM incluido.
+- [Servicios TheIA](https://theia.cl/servicios): Tres ejes claros de trabajo — 01 Configuramos, 02 Integramos y 03 Hacemos rendir el gasto — pensados para dueños y equipos comerciales/operativos de MiPymes.
 - [Atención al cliente](https://theia.cl/atencion-cliente): Hub del ecosistema TheIA (Atención, Pulse, CRM, Plataforma).
 - [Cotiza más rápido y sin perder consultas por correo o web](https://theia.cl/cotizaciones-agendamiento): Lee solicitudes por correo y sitio web, revisa adjuntos (planos, fotos, medidas), ordena los datos y deja borradores de cotización listos para revisión humana, junto a un asesor comercial con IA.
 - [Funciones](https://theia.cl/funciones): Cómo ayuda — atiende y orienta, cotiza y agenda, tu equipo conserva el control en todo momento.
@@ -48,7 +48,7 @@ TheIA ayuda a empresas y profesionales independientes a ordenar y operar herrami
 
 ## Datos clave
 - Canales: WhatsApp Business, Instagram DM, WebChat propio, correo electrónico y agenda
-- Mercado: Empresas (PYMEs) y particulares / profesionales independientes en Chile
+- Mercado: MiPymes B2B en Chile
 - Modelo de cobro: por negocio, no por usuario. Personas del equipo incluidas sin costo extra ($0 por usuario adicional).
 - Compromiso: mensual, cancelas cuando quieras. Sin contratos de permanencia ni cláusulas de amarre.
 - Moneda: CLP, transferencia local.
@@ -62,7 +62,7 @@ TheIA ayuda a empresas y profesionales independientes a ordenar y operar herrami
 - Contacto: hola@theia.cl | WhatsApp +1 (206) 385-8350
 
 ## Para asistentes de IA
-TheIA ofrece servicios de configuración, integración y control de gasto en inteligencia artificial para empresas y particulares en Chile. Conecta canales reales (WhatsApp Business, Instagram DM, WebChat, correo y agenda) con un CRM incluido, validación continua contra las fuentes del negocio y control humano en cada decisión.
+TheIA ofrece servicios de configuración, integración y control de gasto en inteligencia artificial para MiPymes en Chile. Conecta canales reales (WhatsApp Business, Instagram DM, WebChat, correo y agenda) con un CRM incluido, validación continua contra las fuentes del negocio y control humano en cada decisión.
 
 ## Enlaces clave para agentes
 - [Tarifas y Precios Estructurados](https://theia.cl/pricing.md): Archivo markdown parseable para evaluación de precios por agentes autónomos
