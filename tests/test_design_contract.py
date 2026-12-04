@@ -692,10 +692,11 @@ def test_firma_email_theia_design_contract():
     assert "google-for-startups-badge.png" in content, "Firma debe incluir badge Google for Startups"
     assert "nvidia-inception-program-badge.png" in content, "Firma debe incluir badge NVIDIA Inception"
     
-    # 4. Paleta canónica TheIA
-    assert "#d4af37" in content.lower(), "Firma debe incluir TheIA Gold #d4af37"
-    assert "#0f172a" in content.lower(), "Firma debe incluir Slate 900 #0f172a"
-    assert "#0b1320" in content.lower(), "Firma debe incluir Dark Slate #0b1320 para tarjeta oscura"
+    # 4. Paleta canónica TheIA v2 (papel editorial + chip chrome para logo)
+    assert "#fbf9f5" in content.lower(), "Firma debe incluir Paper #fbf9f5"
+    assert "#0f172a" in content.lower(), "Firma debe incluir Ink/Chrome #0f172a"
+    assert "#855e00" in content.lower(), "Firma debe incluir Gold Ink #855e00"
+    assert "#d6cfc2" in content.lower(), "Firma debe incluir Rule #d6cfc2"
 
 
 @pytest.mark.parametrize("path", [p for p in ACTIVE_PAGES if not p.startswith("/blog")])
