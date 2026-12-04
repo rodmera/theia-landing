@@ -139,3 +139,107 @@ def test_ds_v2_agents_md_sin_reglas_obsoletas():
         assert "text-align: center" not in txt, f"{fn} aún contiene 'text-align: center'"
         assert "52px × 52px" not in txt, f"{fn} aún contiene '52px × 52px'"
         assert "modo OSCURO" not in txt, f"{fn} aún contiene 'modo OSCURO'"
+
+
+def test_b1_footer_pack_despegue_una_linea_movil(mobile_page):
+    """B1: 'Pack Despegue' en footer usa nowrap/nbsp, mide 1 línea en 360/390/430 y no causa overflow."""
+    for w, h in ((360, 780), (390, 844), (430, 932)):
+        mobile_page.set_viewport_size({"width": w, "height": h})
+        mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+        mobile_page.evaluate("() => document.fonts.ready")
+        info = mobile_page.evaluate("""() => {
+            const a = document.querySelector('footer a[href="/auditoria-contactabilidad"]');
+            if (!a) return null;
+            const rg = document.createRange();
+            rg.selectNodeContents(a);
+            const ys = [...new Set([...rg.getClientRects()].filter(r => r.width > 2).map(r => Math.round(r.top / 4)))];
+            return {
+                lines: ys.length,
+                hasNbspOrNowrap: a.textContent.includes('\\u00a0') || getComputedStyle(a).whiteSpace === 'nowrap',
+                sw: document.documentElement.scrollWidth,
+                cw: document.documentElement.clientWidth,
+            };
+        }""")
+        assert info is not None
+        assert info["hasNbspOrNowrap"], f"footer Pack Despegue@{w} sin &nbsp; ni white-space:nowrap"
+        assert info["lines"] == 1, f"footer Pack Despegue@{w} se partió en {info['lines']} líneas"
+        assert info["sw"] <= info["cw"] + 1, f"footer@{w} overflow: {info}"
+
+
+def test_b2_precios_nota_whatsapp_sin_viuda_ultima_linea(mobile_page, desktop_page):
+    """B2: en /precios (360/390/430/1280), última línea de la nota WhatsApp tiene >= 3 palabras reales (no 'de Servicio.')."""
+    for pg, w, h in ((mobile_page, 360, 780), (mobile_page, 390, 844), (mobile_page, 430, 932), (desktop_page, 1280, 800)):
+        pg.set_viewport_size({"width": w, "height": h})
+        pg.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+        pg.evaluate("() => document.fonts.ready")
+        info = pg.evaluate(r"""() => {
+            const p = document.querySelector('.pricing-features-box p.price-note');
+            if (!p) return null;
+            const pw = p.getBoundingClientRect().width;
+            const tokens = [];
+            const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = tw.nextNode())) {
+                for (const m of n.textContent.matchAll(/\S+/g)) {
+                    if (!/[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/.test(m[0])) continue;
+                    const rg = document.createRange();
+                    rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+                    const bb = rg.getBoundingClientRect();
+                    if (bb.width > 0) tokens.push({ y: Math.round(bb.top), l: bb.left, r: bb.right, t: m[0] });
+                }
+            }
+            const maxY = Math.max(...tokens.map(x => x.y));
+            const last = tokens.filter(x => Math.abs(x.y - maxY) <= 4);
+            const lastW = Math.max(...last.map(x => x.r)) - Math.min(...last.map(x => x.l));
+            return { words: last.length, text: last.map(x => x.t).join(' '), ratio: Math.round((lastW / pw) * 100) };
+        }""")
+        assert info is not None
+        assert info["words"] >= 3, f"/precios@{w} B2 última línea < 3 palabras: {info}"
+
+
+def test_b3_posts_pre_code_sin_desborde(mobile_page, tmp_path):
+    """B3: en los 8 posts renderizados a 390px, ningún <pre> tiene scrollWidth > clientWidth ni desborda la página."""
+    import http.server, importlib.util, socketserver, threading
+
+    if importlib.util.find_spec("markdown") is None or importlib.util.find_spec("yaml") is None:
+        pytest.skip("Módulo markdown/pyyaml no instalado en este entorno")
+
+    spec = importlib.util.spec_from_file_location("render_posts_preview", ROOT / "tools/render-posts-preview.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    slugs = mod.render_posts(ROOT, tmp_path)
+
+    class OverlayHandler(http.server.SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            clean = path.split("?", 1)[0].lstrip("/")
+            cand = tmp_path / clean
+            if cand.is_dir():
+                cand = cand / "index.html"
+            return str(cand if cand.exists() else ROOT / clean)
+        def log_message(self, *a):
+            pass
+
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), OverlayHandler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        mobile_page.set_viewport_size({"width": 390, "height": 844})
+        for slug in slugs:
+            mobile_page.goto(f"http://127.0.0.1:{port}/blog/{slug}/", wait_until="domcontentloaded")
+            mobile_page.evaluate("() => document.fonts.ready")
+            bad = mobile_page.evaluate("""() => {
+                const errs = [];
+                if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+                    errs.push(`page overflow ${document.documentElement.scrollWidth}>${document.documentElement.clientWidth}`);
+                }
+                document.querySelectorAll('.post-content pre').forEach((pre, i) => {
+                    if (pre.scrollWidth > pre.clientWidth + 1) {
+                        errs.push(`pre[${i}] scrollWidth=${pre.scrollWidth} > clientWidth=${pre.clientWidth}`);
+                    }
+                });
+                return errs;
+            }""")
+            assert not bad, f"post {slug}@390 B3: {bad}"
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
