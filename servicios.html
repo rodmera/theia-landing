@@ -183,7 +183,7 @@
 
     /* Hero editorial */
     .srv-hero {
-      padding: 6.5rem 0 3.25rem;
+      padding: 4.75rem 0 1.5rem;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -219,19 +219,19 @@
 
     /* Secciones */
     .srv-section {
-      padding: 3.25rem 0;
+      padding: 1.4rem 0;
       border-bottom: 1px solid var(--hairline);
     }
 
     .section-title {
       font-family: 'Merriweather', serif;
       font-weight: 900;
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
       line-height: 1.2;
       letter-spacing: -0.02em;
       color: var(--text);
       text-align: left;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.45rem;
     }
 
     .section-sub {
@@ -239,7 +239,7 @@
       color: var(--text-sub);
       max-width: 60ch;
       text-align: left;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.15rem;
     }
 
     /* 01, 02, 03 Lista editorial */
@@ -250,8 +250,8 @@
     .pillar-row {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.75rem;
-      padding: 1.75rem 0;
+      gap: 0.35rem;
+      padding: 0.9rem 0;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -287,14 +287,14 @@
     .audiences-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 1rem;
     }
 
     .audience-col {
       background: var(--bg2);
       border: 1px solid var(--hairline);
       border-radius: 12px;
-      padding: 1.75rem;
+      padding: 1.1rem;
     }
 
     .audience-col h3 {
@@ -337,15 +337,15 @@
     .pricing-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
 
     .pricing-block {
       background: var(--bg2);
       border: 1px solid var(--hairline);
       border-radius: 12px;
-      padding: 1.75rem;
+      padding: 1.1rem;
     }
 
     .pricing-block--entry {
@@ -409,7 +409,7 @@
 
     /* Cierre */
     .srv-cta {
-      padding: 3.5rem 0;
+      padding: 1.5rem 0;
     }
 
     .srv-cta h2 {
@@ -425,6 +425,31 @@
       color: var(--text-sub);
       max-width: 54ch;
       margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 767px) {
+      .srv-hero { padding: 4.5rem 0 1rem !important; }
+      .srv-hero__sub { font-size: 0.92rem; line-height: 1.45; margin-bottom: 0.85rem; }
+      .srv-hero__meta { margin-top: 0.5rem; font-size: 0.82rem; }
+      .srv-section { padding: 1rem 0; }
+      .section-title { font-size: 1.32rem; margin-bottom: 0.25rem; }
+      .section-sub { font-size: 1.05rem; margin-bottom: 0.65rem; line-height: 1.35; }
+      .pillar-row { gap: 0.15rem; padding: 0.45rem 0; }
+      .pillar-num { font-size: 0.95rem; }
+      .pillar-body h3 { font-size: 0.98rem; margin-bottom: 0.15rem; }
+      .pillar-body p { font-size: 0.84rem; line-height: 1.36; margin-bottom: 0.25rem; }
+      .pillar-example { font-size: 0.8rem; line-height: 1.34; }
+      .audiences-grid, .pricing-grid { gap: 0.55rem; }
+      .audience-col, .pricing-block { padding: 0.65rem; }
+      .audience-col h3, .pricing-block h3 { font-size: 0.98rem; margin-bottom: 0.2rem; }
+      .audience-col__lead, .pricing-block p, .editorial-list li { font-size: 0.82rem; line-height: 1.34; }
+      .audience-col__lead { margin-bottom: 0.5rem; }
+      .editorial-list { gap: 0.3rem; }
+      .pricing-amount { font-size: 1.35rem; margin-bottom: 0.35rem; }
+      .meta-note { font-size: 0.8rem; line-height: 1.38; }
+      .srv-cta { padding: 1rem 0; }
+      .srv-cta h2 { font-size: 1.3rem; margin-bottom: 0.35rem; }
+      .srv-cta p { font-size: 0.86rem; margin-bottom: 0.75rem; }
     }
 
     @media (min-width: 768px) {
@@ -490,7 +515,7 @@
     <header class="srv-hero">
       <div class="container">
         <p class="eyebrow">Servicios TheIA</p>
-        <h1>Configuramos, integramos y hacemos rendir tu gasto en <span class="gold">IA</span>.</h1>
+        <h1>Configuramos, integramos y ordenamos tu <span class="gold">IA</span>.</h1>
         <p class="srv-hero__sub">
           IA adaptada a tu pyme: tus precios, tus documentos y tus canales, sin cambiar el software que ya usas y con una persona al mando.
         </p>
