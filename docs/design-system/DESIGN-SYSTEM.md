@@ -9,7 +9,8 @@
 | Superficie | Sistema vigente | Notas |
 |---|---|---|
 | `theia.cl` (11 páginas + `/blog/` + 8 posts) | **v2 Papel Editorial** (este doc) | Papel `#fbf9f5`, eje izquierdo único, sin sombras ni glassmorphism. |
-| WebChat widget, posts RRSS, `theia-diagram`, panel admin, firma, cotizaciones | **v1 Oscuro** (Vault `202608121018`) | Siguen en v1 hasta decisión de Rodrigo (§10). |
+| WebChat `theia.cl` y plantillas RRSS (`theia_photo_post.py`) | **v2 Papel Editorial** (en rama `gbot/ds-v2-webchat-rrss`, pendiente merge) | Migrados a `tokens.json`; `overlay-dark`/`dark` conservados como legado. |
+| `theia-diagram` (loops), panel admin, firma, cotizaciones (`render_propuesta`) | **v1 Oscuro** (Vault `202608121018`) | Siguen en v1 hasta decisión de Rodrigo (§10). |
 
 ## 1. Principios
 
