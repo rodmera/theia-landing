@@ -1,0 +1,615 @@
+/* home-minimal.css — Home editorial minimalista mobile-first v2 (papel cálido + 1 banda oscura) */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max, 1080px);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.home-section {
+  padding: 0.85rem 0;
+  background: var(--paper, #fbf9f5);
+  color: var(--ink, #0f172a);
+  border-bottom: 1px solid var(--rule, #d6cfc2);
+}
+
+.home-section--alt {
+  background: var(--paper-alt, #f3efe6);
+}
+
+/* Única sección oscura de contraste (Precios) */
+.home-section--dark {
+  background: var(--ink, #0f172a);
+  color: var(--dark-text, #fbf9f5);
+  border-bottom: 1px solid var(--rule-dark, rgba(251, 249, 245, 0.18));
+}
+
+/* Bloque 1: Hero compacto (<= 75% del viewport en 390x844, siguiente sección asoma) */
+.home-section--hero {
+  padding-top: 4.65rem;
+  padding-bottom: 1.2rem;
+}
+
+.eyebrow-label {
+  display: block;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-ink, #855e00);
+  margin-bottom: 0.6rem;
+}
+
+.home-section--dark .eyebrow-label {
+  color: var(--gold, #d4af37);
+}
+
+.home-h1 {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.75rem, 5.8vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink, #0f172a);
+  max-width: 18ch;
+  margin-bottom: 0.6rem;
+  text-align: left;
+}
+
+.home-lead {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--ink-sub, #334155);
+  max-width: 54ch;
+  margin-bottom: 0.9rem;
+  text-align: left;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.hero-pack-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--gold-ink, #855e00);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.hero-pack-link:hover {
+  color: var(--ink, #0f172a);
+}
+
+.hero-proof {
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule, #d6cfc2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.84rem;
+  color: var(--ink-muted, #57534e);
+}
+
+.hero-proof strong {
+  color: var(--ink, #0f172a);
+  font-weight: 700;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.hero-aside {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule, #d6cfc2);
+}
+
+.hero-aside .dialogue-turn p {
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Tipografía de sección */
+.home-h2 {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.3rem, 4.4vw, 2.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink, #0f172a);
+  max-width: 28ch;
+  margin-bottom: 0.7rem;
+  text-align: left;
+}
+
+.home-section--dark .home-h2 {
+  color: var(--dark-text, #fbf9f5);
+}
+
+.home-copy {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-sub, #334155);
+  max-width: 58ch;
+  text-align: left;
+}
+
+.home-section--dark .home-copy {
+  color: var(--dark-muted, #94a3b8);
+}
+
+/* Bloque 2: Fusión Para quién + Qué hacemos (asimétrico 4/12 + 8/12 en desktop) */
+.scope-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.audience-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.audience-item {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule, #d6cfc2);
+}
+
+.audience-item h3 {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--ink, #0f172a);
+  margin-bottom: 0.15rem;
+}
+
+.audience-item p {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-sub, #334155);
+}
+
+.services-editorial {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule, #d6cfc2);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule, #d6cfc2);
+  align-items: baseline;
+}
+
+.service-row__num {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--gold-ink, #855e00);
+}
+
+.service-row__title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink, #0f172a);
+  margin-bottom: 0.15rem;
+}
+
+.service-row__desc {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-sub, #334155);
+  max-width: 56ch;
+}
+
+.services-footer-link {
+  margin-top: 0.65rem;
+}
+
+/* Bloque 3: Cómo funciona (4 pasos lineales con regla fina) */
+.steps-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--rule, #d6cfc2);
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.6rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--rule, #d6cfc2);
+  align-items: baseline;
+}
+
+.step-item__index {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--gold-ink, #855e00);
+}
+
+.step-item__title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink, #0f172a);
+  margin-bottom: 0.2rem;
+}
+
+.step-item__desc {
+  font-size: 0.94rem;
+  line-height: 1.52;
+  color: var(--ink-sub, #334155);
+  max-width: 56ch;
+}
+
+/* Bloque 3: Ejemplo ilustrativo de conversación */
+.example-dialogue {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--rule, #d6cfc2);
+  max-width: 68ch;
+}
+
+.dialogue-turn {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule, #d6cfc2);
+}
+
+.dialogue-role {
+  display: block;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-ink, #855e00);
+  margin-bottom: 0.2rem;
+}
+
+.dialogue-turn p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink, #0f172a);
+}
+
+.dialogue-turn--handoff p {
+  color: var(--ink-sub, #334155);
+}
+
+/* Bloque 4: Precios (única banda oscura, números grandes, reglas finas, asimétrico 5/12 + 7/12) */
+.pricing-asymmetric {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  border-top: 1px solid var(--rule-dark, rgba(251, 249, 245, 0.18));
+  padding-top: 0.75rem;
+}
+
+.price-piece {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.price-piece + .price-piece {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule-dark, rgba(251, 249, 245, 0.18));
+}
+
+.price-piece__tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold, #d4af37);
+}
+
+.price-piece__title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--dark-text, #fbf9f5);
+}
+
+.price-piece__figure {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.75rem, 6vw, 2.55rem);
+  line-height: 1.12;
+  color: var(--gold, #d4af37);
+  letter-spacing: -0.02em;
+}
+
+.price-piece__unit {
+  display: block;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--dark-text, #fbf9f5);
+  margin-top: 0.25rem;
+}
+
+.price-figures-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule-dark, rgba(251, 249, 245, 0.18));
+}
+
+.price-stat__num {
+  display: block;
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: var(--dark-text, #fbf9f5);
+  line-height: 1.15;
+}
+
+.price-stat__label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--dark-muted, #94a3b8);
+}
+
+.pricing-channel-note {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-dark, rgba(251, 249, 245, 0.18));
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--dark-muted, #94a3b8);
+  max-width: 66ch;
+}
+
+.pricing-channel-note a {
+  color: var(--gold-light, #ebca73);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Bloque 5: FAQ corto (3 preguntas) */
+.faq-list {
+  border-top: 1px solid var(--rule, #d6cfc2);
+  max-width: 68ch;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--rule, #d6cfc2);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.85rem 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--ink, #0f172a);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--gold-ink, #855e00);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item__body {
+  padding: 0 0 1rem;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink-sub, #334155);
+}
+
+.faq-item__body a {
+  color: var(--gold-ink, #855e00);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Bloque 6: Cierre + frase de criterio humano */
+.closing-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.closing-criterion {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink, #0f172a);
+  border-left: 2px solid var(--gold-ink, #855e00);
+  padding-left: 0.9rem;
+  max-width: 56ch;
+}
+
+/* Compactación móvil (<= 767px) para mantener index.html < 3000px */
+@media (max-width: 767px) {
+  .home-section { padding: 1rem 0; }
+  .home-section--hero { padding-top: 4.45rem; padding-bottom: 1rem; }
+  .eyebrow-label { margin-bottom: 0.25rem; font-size: 0.72rem; }
+  .home-h2 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .home-copy { font-size: 0.85rem; line-height: 1.38; }
+  .scope-layout { gap: 0.65rem; }
+  .audience-stack { gap: 0.45rem; }
+  .audience-item { padding-top: 0.4rem; }
+  .service-row { padding: 0.4rem 0; }
+  .services-footer-link { margin-top: 0.25rem; }
+  .dialogue-turn { padding: 0.35rem 0; }
+  .dialogue-turn p { font-size: 0.85rem; line-height: 1.38; }
+  .pricing-asymmetric { gap: 0.6rem; padding-top: 0.55rem; }
+  .price-piece + .price-piece { padding-top: 0.6rem; }
+  .price-piece__figure { font-size: 1.5rem; }
+  .price-piece__unit { font-size: 0.8rem; margin-top: 0.1rem; }
+  .price-figures-inline { gap: 1rem; margin-top: 0.15rem; padding-top: 0.35rem; }
+  .price-stat__num { font-size: 1.05rem; }
+  .pricing-channel-note { margin-top: 0.55rem; padding-top: 0.5rem; font-size: 0.8rem; line-height: 1.36; }
+  .faq-item summary { min-height: 44px; padding: 0.4rem 0; font-size: 0.88rem; }
+  .closing-block { gap: 0.45rem; }
+  .closing-criterion { font-size: 0.88rem; line-height: 1.38; }
+}
+
+/* Tablet (>= 768px) */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+
+  .home-section {
+    padding: 3.5rem 0;
+  }
+
+  .home-section--hero {
+    padding-top: 6.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .steps-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .pricing-asymmetric {
+    grid-template-columns: 5fr 7fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .price-piece + .price-piece {
+    padding-top: 0;
+    border-top: none;
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--rule-dark, rgba(251, 249, 245, 0.18));
+  }
+}
+
+/* Desktop (>= 1024px): asimetría editorial 7/12 + 5/12 en hero y 4/12 + 8/12 en alcance */
+@media (min-width: 1024px) {
+  .home-section {
+    padding: 4.5rem 0;
+  }
+
+  .home-section--hero {
+    padding-top: 7.75rem;
+    padding-bottom: 4.25rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .hero-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--rule, #d6cfc2);
+  }
+
+  .hero-aside .home-h2 {
+    margin-bottom: 0.75rem !important;
+  }
+
+  .hero-aside .dialogue-turn {
+    padding: 0.55rem 0;
+  }
+
+  .hero-stat {
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--rule, #d6cfc2);
+  }
+
+  .hero-stat:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .hero-stat__num {
+    display: block;
+    font-family: 'Merriweather', Georgia, serif;
+    font-weight: 900;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--ink, #0f172a);
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-stat__desc {
+    display: block;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--ink-sub, #334155);
+  }
+
+  .scope-layout {
+    grid-template-columns: 4fr 8fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .steps-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 1.75rem;
+  }
+
+  .step-item {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    border-bottom: none;
+    padding-top: 1.15rem;
+  }
+}

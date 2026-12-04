@@ -261,3 +261,111 @@ footer {
     justify-content: center;
   }
 }
+
+/* ============================================================================
+   Variante Minimalista (v1 — .site-footer--minimal)
+   3 columnas limpias, sin LinkedIn, barra legal /privacidad, /terminos.html, /confianza
+   ============================================================================ */
+.site-footer--minimal {
+  background: var(--bg, #0f172a);
+  border-top: 1px solid var(--hairline, rgba(255, 255, 255, 0.12));
+  padding: 3rem 1.25rem 5.5rem;
+}
+
+.site-footer--minimal .footer-inner {
+  max-width: var(--container-max, 1080px);
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.site-footer--minimal .footer-col--brand .logo img {
+  height: 52px;
+  width: auto;
+}
+
+.site-footer--minimal .footer-col a,
+.site-footer--minimal .footer-legal-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-footer--minimal .footer-col a:hover {
+  transform: none;
+}
+
+.site-footer--minimal .footer-bottom {
+  max-width: var(--container-max, 1080px);
+  border-top: 1px solid var(--hairline, rgba(255, 255, 255, 0.12));
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer--minimal {
+    padding: 3.5rem 2rem 2.5rem;
+  }
+
+  .site-footer--minimal .footer-inner {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .site-footer--minimal .footer-col--brand {
+    grid-column: auto;
+  }
+
+  .site-footer--minimal .footer-col,
+  .site-footer--minimal .footer-col--brand {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .site-footer--minimal .footer-links-group {
+    align-items: flex-start !important;
+  }
+}
+
+/* Variante papel cálido (v2 — .site-footer--paper) */
+.site-footer--paper {
+  background: var(--paper, #fbf9f5);
+  color: var(--ink, #0f172a);
+  border-top: 1px solid var(--rule, #d6cfc2);
+  padding: 1.75rem 1.25rem 2.75rem;
+}
+
+.site-footer--paper .footer-inner {
+  gap: 1.1rem;
+}
+
+.site-footer--paper .footer-col--brand p,
+.site-footer--paper .footer-copy {
+  color: var(--ink-muted, #57534e);
+}
+
+.site-footer--paper .footer-col h4 {
+  color: var(--ink, #0f172a);
+}
+
+.site-footer--paper .footer-col a,
+.site-footer--paper .footer-legal-links a {
+  color: var(--ink-sub, #334155);
+  min-height: 36px;
+}
+
+.site-footer--paper .footer-col a:hover,
+.site-footer--paper .footer-legal-links a:hover {
+  color: var(--gold-ink, #855e00);
+}
+
+.site-footer--paper .footer-bottom {
+  border-top: 1px solid var(--rule, #d6cfc2);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer--paper {
+    padding: 2.75rem 2rem 2rem;
+  }
+}

@@ -62,25 +62,26 @@
     var banner = document.createElement("div");
     banner.id = "theia-cookie-banner";
     banner.innerHTML =
-      '<div style="max-width:900px;margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">' +
-        '<p style="flex:1;min-width:200px;margin:0;font-size:0.85rem;line-height:1.5;">Este sitio usa cookies de analytics y marketing para mejorar tu experiencia. ' +
-          '<a href="/privacidad" style="color:#ebca73;text-decoration:underline;">Política de privacidad</a></p>' +
-        '<div style="display:flex;gap:0.5rem;flex-shrink:0;">' +
-          '<button id="theia-cc-reject" style="background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.2);padding:0.5rem 1.1rem;border-radius:8px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s;">Rechazar</button>' +
-          '<button id="theia-cc-accept" style="background:linear-gradient(135deg,#d4af37,#ebca73);color:#0f172a;border:none;padding:0.5rem 1.1rem;border-radius:8px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.2s;">Aceptar</button>' +
+      '<div style="max-width:1016px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:0.35rem;flex-wrap:nowrap;">' +
+        '<p style="flex:1;min-width:0;margin:0;font-size:0.875rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Usamos cookies. ' +
+          '<a href="/privacidad" style="color:#ebca73;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;">Privacidad</a></p>' +
+        '<div style="display:flex;gap:0.35rem;flex-shrink:0;">' +
+          '<button id="theia-cc-reject" style="background:transparent;color:rgba(255,255,255,0.88);border:1px solid rgba(255,255,255,0.32);padding:0 10px;min-height:44px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;">Rechazar</button>' +
+          '<button id="theia-cc-accept" style="background:#d4af37;color:#0f172a;border:none;padding:0 10px;min-height:44px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">Aceptar</button>' +
         '</div>' +
       '</div>';
 
     banner.style.cssText =
       "position:fixed;bottom:0;left:0;right:0;z-index:10000;" +
-      "background:rgba(15,23,42,0.97);backdrop-filter:blur(12px);" +
-      "border-top:1px solid rgba(255,255,255,0.12);" +
-      "padding:1rem 1.5rem;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;";
+      "background:#0f172a;" +
+      "border-top:1px solid rgba(255,255,255,0.16);" +
+      "padding:0.4rem 0.75rem;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#ffffff;";
 
     document.body.appendChild(banner);
 
-    // Empujar elementos fijos para que no se tapen con el banner
+    // Empujar elementos fijos y reservar espacio inferior para que el banner no tape contenido
     var bh = banner.offsetHeight;
+    document.body.style.paddingBottom = bh + "px";
     function pushElements() {
       var stickyWa = document.querySelector(".sticky-wa");
       var chatBtn = document.getElementById("theia-widget-btn");
@@ -88,7 +89,7 @@
       var tooltip = document.getElementById("theia-widget-tooltip");
       var waFloat = document.getElementById("theia-wa-float");
 
-      var shift = "translateY(-" + bh + "px)";
+      var shift = "translateY(-" + (bh + 8) + "px)";
       if (stickyWa) stickyWa.style.setProperty("transform", shift, "important");
       if (chatBtn) chatBtn.style.setProperty("transform", shift, "important");
       if (chatBox) chatBox.style.setProperty("transform", shift, "important");
@@ -105,6 +106,7 @@
     }
 
     function restorePositions() {
+      document.body.style.removeProperty("padding-bottom");
       var stickyWa = document.querySelector(".sticky-wa");
       var chatBtn = document.getElementById("theia-widget-btn");
       var chatBox = document.getElementById("theia-widget-box");

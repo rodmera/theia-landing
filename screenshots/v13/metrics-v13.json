@@ -1,0 +1,125 @@
+{
+ "index-m": {
+  "scrollH": 3328,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 2913,
+   "pL": 20,
+   "pTop": 2913
+  },
+  "chatHits": 0
+ },
+ "servicios-m": {
+  "scrollH": 4506,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 4091,
+   "pL": 20,
+   "pTop": 4091
+  },
+  "chatHits": 0
+ },
+ "precios-m": {
+  "scrollH": 2858,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 2444,
+   "pL": 20,
+   "pTop": 2444
+  },
+  "chatHits": 0
+ },
+ "orquestacion-m": {
+  "scrollH": 1611,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 1196,
+   "pL": 20,
+   "pTop": 1196
+  },
+  "chatHits": 0
+ },
+ "casos-m": {
+  "scrollH": 1471,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 1056,
+   "pL": 20,
+   "pTop": 1056
+  },
+  "chatHits": 0
+ },
+ "nosotros-m": {
+  "scrollH": 1155,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 743,
+   "pL": 20,
+   "pTop": 743
+  },
+  "chatHits": 0
+ },
+ "confianza-m": {
+  "scrollH": 4606,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 4192,
+   "pL": 20,
+   "pTop": 4192
+  },
+  "chatHits": 0
+ },
+ "auditoria-contactabilidad-m": {
+  "scrollH": 2246,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 1831,
+   "pL": 20,
+   "pTop": 1831
+  },
+  "chatHits": 0
+ },
+ "inmobiliaria-m": {
+  "scrollH": 1883,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 1468,
+   "pL": 20,
+   "pTop": 1468
+  },
+  "chatHits": 0
+ },
+ "privacidad-m": {
+  "scrollH": 7716,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 7301,
+   "pL": 20,
+   "pTop": 7301
+  },
+  "chatHits": 0
+ },
+ "terminos-m": {
+  "scrollH": 5070,
+  "footerBrand": {
+   "logoL": 20,
+   "logoBot": 4655,
+   "pL": 20,
+   "pTop": 4655
+  },
+  "chatHits": 0
+ },
+ "precios-d": {
+  "h1L": 132,
+  "tgL": 132,
+  "tgTA": "left",
+  "cardTops": [
+   391,
+   391
+  ],
+  "legendFs": [
+   14
+  ],
+  "scrollH": 2137
+ }
+}

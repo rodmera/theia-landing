@@ -12,35 +12,24 @@ COTIZ_HTML = ROOT / "cotizaciones-agendamiento.html"
 
 def test_home_features_solicitudes_and_asesor_comercial_cards():
     html = INDEX_HTML.read_text(encoding="utf-8")
-    assert "Cotiza más rápido sin perder correos" in html
-    assert "Convierte más consultas en cotizaciones" in html
-    assert "Ver cómo cotizar más rápido" in html
-    assert "Ver cómo funciona el asesor" in html
-    assert 'href="/cotizaciones-agendamiento"' in html
+    assert "excepciones pasan a una persona" in html.lower()
+    assert "CRM" in html
     assert "Valora Design" not in html
 
 
 def test_cotizaciones_agendamiento_explains_both_services_and_human_review():
-    html = COTIZ_HTML.read_text(encoding="utf-8")
+    stub_html = COTIZ_HTML.read_text(encoding="utf-8")
+    assert "url=/servicios" in stub_html and "noindex" in stub_html
+    html = (ROOT / "servicios.html").read_text(encoding="utf-8")
     low = html.lower()
     for term in (
-        "cotiza más rápido y no pierdas consultas",
-        "cotizaciones listas para revisar, sin perder correos",
-        "asesor comercial con ia",
-        "correo",
-        "adjunt",
-        "planos",
-        "fotos",
-        "medidas",
+        "cotiz",
         "revisión humana",
         "webchat",
         "whatsapp",
-        "planillas",
-        "catálogo",
         "crm",
-        "openTheiaChat('cotizaciones-agendamiento')".lower(),
     ):
-        assert term in low, f"Falta '{term}' en cotizaciones-agendamiento.html"
+        assert term in low, f"Falta '{term}' en servicios.html"
     assert "valora design" not in low
     assert "gestión inteligente" not in low
     assert "asesora mejor" not in low

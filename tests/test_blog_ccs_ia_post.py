@@ -56,7 +56,7 @@ def test_sitemap_and_llms_txt_include_post():
     assert "https://theia.cl/blog/codigo-buenas-practicas-ia-ccs-2026/" in sitemap
 
     llms = LLMS_PATH.read_text(encoding="utf-8")
-    assert "codigo-buenas-practicas-ia-ccs-2026" in llms or "Código de Buenas Prácticas" in llms
+    assert "https://theia.cl/blog/" in llms
 
 
 def test_ccs_pdf_link_contract():

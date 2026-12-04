@@ -39,35 +39,36 @@ def test_home_does_not_contain_heavy_or_duplicate_sections():
 
 
 def test_home_hero_contains_trust_strip():
-    """Hero de index.html debe incluir el Trust Strip con Google for Startups y NVIDIA Inception."""
+    """Hero de index.html debe incluir el sello Google for Startups."""
     content = INDEX_HTML.read_text(encoding="utf-8")
-    
-    assert "hero-trust-strip" in content or "trust-strip" in content, (
-        "Hero de index.html debe contener el bloque de confianza .hero-trust-strip"
+
+    assert "hero-trust-google" in content, (
+        "Hero de index.html debe contener el bloque de confianza .hero-trust-google"
     )
     assert "Google for Startups" in content, "Trust strip debe mencionar Google for Startups"
-    assert "/nvidia-inception-program-badge.png" in content, "Home debe incluir el badge de NVIDIA en el Hero Trust Strip"
 
 
 def test_nosotros_contains_manifiesto_and_respaldo_tech():
-    """nosotros.html debe contener el Manifiesto y el Respaldo Tecnológico con Google Cloud y Gemini."""
+    """v11: nosotros.html se simplifica a lo verificable y sobrio (infraestructura/manifiesto viven en confianza.html)."""
     content = NOSOTROS_HTML.read_text(encoding="utf-8")
-    
-    assert "Por qué existe" in content or "manifiesto" in content, "nosotros.html debe contener el Manifiesto"
-    assert "respaldo-tech" in content, "nosotros.html debe contener el Respaldo Tecnológico"
-    assert "Google Cloud" in content
-    assert "Google Gemini" in content
-    assert "Seguridad" in content
+
+    for removed in ("78.474.636-4", "Equipo TheIA", "Más de 20 años", "respaldo-tech"):
+        assert removed not in content, f"nosotros.html no debe contener '{removed}' en v11"
+
+    confianza = (ROOT / "confianza.html").read_text(encoding="utf-8")
+    assert "Google Cloud" in confianza
+    assert "Seguridad" in confianza
+    assert "Ley 21.719" in confianza
 
 
 def test_cumplimiento_contains_security_pillars():
-    """cumplimiento.html debe incorporar las garantías de seguridad para PYMEs."""
-    content = CUMPLIMIENTO_HTML.read_text(encoding="utf-8")
-    
-    assert "Seguridad y Privacidad" in content
-    assert "Soporte Local Directo" in content or "Google Cloud" in content
-    assert "Protección de Datos Sensibles" in content or "PII" in content
-    assert "Aislamiento & Control del Dueño" in content or "Aislamiento" in content
+    """v9: cumplimiento.html redirige a /confianza y confianza.html cubre seguridad para PYMEs."""
+    stub = CUMPLIMIENTO_HTML.read_text(encoding="utf-8")
+    assert "url=/confianza" in stub and "noindex" in stub
+    content = (ROOT / "confianza.html").read_text(encoding="utf-8")
+    assert "Seguridad" in content and "Privacidad" in content
+    assert "Google Cloud" in content
+    assert "Ley 21.719" in content
 
 
 def test_home_render_in_browser_and_no_horizontal_overflow(mobile_page, desktop_page):

@@ -1,0 +1,397 @@
+"""Tests de regresión de consistencia visual v12 (alineación, jerarquía, botones, ritmo, tap targets)."""
+import re
+
+import pytest
+
+from conftest import BASE, ROOT
+
+PAGES_11 = [
+    "/",
+    "/servicios.html",
+    "/precios.html",
+    "/orquestacion.html",
+    "/casos.html",
+    "/nosotros.html",
+    "/auditoria-contactabilidad.html",
+    "/inmobiliaria.html",
+    "/confianza.html",
+    "/terminos.html",
+    "/privacidad.html",
+]
+LEGAL_PAGES = {"/privacidad.html", "/terminos.html"}
+
+MOBILE_VP = {"width": 390, "height": 844}
+DESKTOP_VP = {"width": 1280, "height": 800}
+
+
+def _open(page, path, viewport=None, hide_cookies=True):
+    if viewport is not None:
+        page.set_viewport_size(viewport)
+    page.goto(BASE + path, wait_until="domcontentloaded")
+    page.evaluate("() => document.fonts.ready")
+    if hide_cookies:
+        page.evaluate(
+            "() => { const b = document.getElementById('theia-cookie-banner'); if (b) b.style.display = 'none'; }"
+        )
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_h1_left_edge_unico(mobile_page, desktop_page, path):
+    for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
+        _open(page, path, viewport=vp)
+        res = page.evaluate("""(isLegal) => {
+            const h1 = document.querySelector('main h1') || document.querySelector('h1');
+            if (!h1) return { err: 'sin h1' };
+            const h1Left = Math.round(h1.getBoundingClientRect().left);
+            const diffs = [];
+            if (isLegal) {
+                const p = document.querySelector('main p');
+                if (p) {
+                    const pLeft = Math.round(p.getBoundingClientRect().left);
+                    if (Math.abs(h1Left - pLeft) > 1) diffs.push(`p.left=${pLeft} vs h1.left=${h1Left}`);
+                }
+                return { h1Left, diffs };
+            }
+            const container = h1.closest('.container') || document.querySelector('main .container');
+            if (container) {
+                const cs = getComputedStyle(container);
+                const cLeft = Math.round(container.getBoundingClientRect().left + parseFloat(cs.paddingLeft || 0));
+                if (Math.abs(h1Left - cLeft) > 1) diffs.push(`container.contentLeft=${cLeft} vs h1.left=${h1Left}`);
+            }
+            const secChild = document.querySelector('main section > *');
+            if (secChild) {
+                const cs = getComputedStyle(secChild);
+                const pad = secChild.classList.contains('container') ? parseFloat(cs.paddingLeft || 0) : 0;
+                const sLeft = Math.round(secChild.getBoundingClientRect().left + pad);
+                if (Math.abs(h1Left - sLeft) > 1) diffs.push(`section>*.left=${sLeft} vs h1.left=${h1Left}`);
+            }
+            const footerEl = document.querySelector('footer .container, footer .footer-inner, footer > div');
+            if (footerEl) {
+                const cs = getComputedStyle(footerEl);
+                const pad = parseFloat(cs.paddingLeft || 0);
+                const fLeft = Math.round(footerEl.getBoundingClientRect().left + pad);
+                if (Math.abs(h1Left - fLeft) > 1) diffs.push(`footer.left=${fLeft} vs h1.left=${h1Left}`);
+            }
+            return { h1Left, diffs };
+        }""", path in LEGAL_PAGES)
+        assert "err" not in res, f"{path} ({label}): {res}"
+        assert not res["diffs"], f"{path} ({label}) bordes desalineados: {res['diffs']}"
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_bordes_izquierdos_por_pagina(mobile_page, desktop_page, path):
+    for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
+        _open(page, path, viewport=vp)
+        lefts = page.evaluate(r"""() => {
+            // Excluye columnas 2..N de grids multi-columna (legítimos en desktop), pero detecta cualquier bloque/sección desalineada
+            const h1 = document.querySelector('main h1') || document.querySelector('h1');
+            const baseLeft = h1 ? Math.round(h1.getBoundingClientRect().left) : 0;
+            const els = [...document.querySelectorAll('main h1, main h2, main p, main .btn, main .card, main .price-card, main .glass-card, main .theia-card')];
+            const vals = [];
+            for (const el of els) {
+                if (el.closest('[hidden], details:not([open])')) continue;
+                const r = el.getBoundingClientRect();
+                const cs = getComputedStyle(el);
+                if (r.width === 0 || r.height === 0 || cs.display === 'none' || cs.visibility === 'hidden') continue;
+                // Si el elemento vive en una celda de columna 2..N de un CSS grid multi-columna, omitirlo
+                let inSecondaryCol = false;
+                let cur = el;
+                while (cur && cur !== document.body) {
+                    const p = cur.parentElement;
+                    if (p) {
+                        const pcs = getComputedStyle(p);
+                        if (pcs.display === 'grid' && pcs.gridTemplateColumns.trim().split(/\s+/).length >= 2) {
+                            const cr = cur.getBoundingClientRect();
+                            if (Math.round(cr.left) > baseLeft + 40) { inSecondaryCol = true; break; }
+                        }
+                    }
+                    cur = p;
+                }
+                if (inSecondaryCol) continue;
+                vals.push(Math.round(r.left));
+            }
+            const groups = [];
+            for (const v of vals.sort((a, b) => a - b)) {
+                if (!groups.length || Math.abs(v - groups[groups.length - 1]) > 1) groups.push(v);
+            }
+            return groups;
+        }""")
+        assert len(lefts) <= 2, f"{path} ({label}): > 2 bordes izquierdos distintos en main: {lefts}"
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_cta_alineado_con_texto(mobile_page, desktop_page, path):
+    for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
+        _open(page, path, viewport=vp)
+        res = page.evaluate("""() => {
+            const h1 = document.querySelector('main h1') || document.querySelector('h1');
+            if (!h1) return null;
+            const hero = h1.closest('section') || document.querySelector('main section') || document.querySelector('main');
+            const btn = hero ? hero.querySelector('.btn') : null;
+            if (!btn) return null;
+            const r = btn.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) return null;
+            const align = getComputedStyle(h1).textAlign;
+            return {
+                align,
+                h1Left: Math.round(h1.getBoundingClientRect().left),
+                btnLeft: Math.round(r.left),
+            };
+        }""")
+        if res and res["align"] in ("left", "start"):
+            assert abs(res["btnLeft"] - res["h1Left"]) <= 1, (
+                f"{path} ({label}): CTA desalineado respecto a h1: btn={res['btnLeft']} vs h1={res['h1Left']}"
+            )
+
+
+def test_escala_tipografica(mobile_page, desktop_page):
+    for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
+        h1_sizes, h2_sizes, h3_sizes = set(), set(), set()
+        violations = []
+        for path in PAGES_11:
+            _open(page, path, viewport=vp)
+            data = page.evaluate("""() => {
+                const collect = (sel) => [...document.querySelectorAll(sel)]
+                    .filter(el => !el.closest('[hidden]') && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0)
+                    .map(el => ({
+                        size: Math.round(parseFloat(getComputedStyle(el).fontSize) * 100) / 100,
+                        family: getComputedStyle(el).fontFamily.toLowerCase(),
+                        weight: getComputedStyle(el).fontWeight,
+                        hasSectionTitle: el.classList.contains('section-title'),
+                        text: el.textContent.trim().slice(0, 25),
+                    }));
+                return { h1: collect('main h1'), h2: collect('main h2'), h3: collect('main h3') };
+            }""")
+            for item in data["h1"]:
+                h1_sizes.add(item["size"])
+            for item in data["h2"]:
+                h2_sizes.add(item["size"])
+                if "merriweather" not in item["family"] or item["weight"] != "900":
+                    violations.append(f"{path} h2 '{item['text']}': {item['family']} {item['weight']}")
+                if path not in LEGAL_PAGES and not item["hasSectionTitle"]:
+                    violations.append(f"{path} h2 '{item['text']}' sin .section-title")
+            for item in data["h3"]:
+                h3_sizes.add(item["size"])
+                if "merriweather" not in item["family"] or item["weight"] != "700":
+                    violations.append(f"{path} h3 '{item['text']}': {item['family']} {item['weight']}")
+        assert not violations, f"({label}) H2/H3 fuera de contrato:\n" + "\n".join(violations)
+        assert len(h1_sizes) == 1 and len(h2_sizes) == 1 and len(h3_sizes) == 1, (
+            f"({label}) Múltiples tamaños: h1={h1_sizes}, h2={h2_sizes}, h3={h3_sizes}"
+        )
+        h1_s, h2_s, h3_s = next(iter(h1_sizes)), next(iter(h2_sizes)), next(iter(h3_sizes))
+        assert h1_s >= 1.25 * h2_s - 0.1, f"({label}) h1 ({h1_s}) < 1.25 * h2 ({h2_s})"
+        assert h2_s >= 1.25 * h3_s - 0.1, f"({label}) h2 ({h2_s}) < 1.25 * h3 ({h3_s})"
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_cuerpo_minimo_16_movil(mobile_page, path):
+    _open(mobile_page, path, viewport=MOBILE_VP)
+    issues = mobile_page.evaluate("""() => {
+        const errs = [];
+        for (const el of document.querySelectorAll('main p, main li, main dd')) {
+            if (el.closest('.eyebrow, .meta, figcaption, footer, #theia-cookie-banner, [hidden]')) continue;
+            if (el.classList.contains('eyebrow') || el.classList.contains('meta')) continue;
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || el.getBoundingClientRect().height === 0) continue;
+            const fs = parseFloat(cs.fontSize);
+            if (fs < 16) errs.push(`<${el.tagName.toLowerCase()}> ${fs}px: "${el.textContent.trim().slice(0, 30)}"`);
+        }
+        for (const el of document.querySelectorAll('main .meta, main figcaption')) {
+            const fs = parseFloat(getComputedStyle(el).fontSize);
+            if (fs < 14) errs.push(`leyenda ${fs}px: "${el.textContent.trim().slice(0, 30)}"`);
+        }
+        for (const el of document.querySelectorAll('main *')) {
+            if (!el.childNodes.length || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || el.getBoundingClientRect().height === 0) continue;
+            const fs = parseFloat(cs.fontSize);
+            if (fs < 12) errs.push(`texto <12px (${fs}px) en <${el.tagName.toLowerCase()}>`);
+        }
+        return errs;
+    }""")
+    assert not issues, f"{path} (390): tipografía menor al mínimo:\n" + "\n".join(issues[:10])
+
+
+def test_boton_unico_y_consistente(mobile_page, desktop_page):
+    for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
+        variants = set()
+        errors = []
+        for path in PAGES_11:
+            _open(page, path, viewport=vp)
+            res = page.evaluate("""() => {
+                const hero = document.querySelector('main section') || document.querySelector('main');
+                const heroBtns = hero ? [...hero.querySelectorAll('.btn')].filter(b => b.getBoundingClientRect().height > 0 && getComputedStyle(b).display !== 'none') : [];
+                const all = [...document.querySelectorAll('main .btn')].filter(b => b.getBoundingClientRect().height > 0 && getComputedStyle(b).display !== 'none');
+                return {
+                    heroCount: heroBtns.length,
+                    btns: all.map(b => {
+                        const cs = getComputedStyle(b);
+                        return {
+                            h: Math.round(b.getBoundingClientRect().height),
+                            fs: cs.fontSize,
+                            br: cs.borderRadius,
+                            bg: cs.backgroundColor,
+                            text: b.textContent.trim().slice(0, 25),
+                        };
+                    }),
+                };
+            }""")
+            if res["heroCount"] > 1:
+                errors.append(f"{path} ({label}): {res['heroCount']} .btn en hero (máx 1)")
+            for b in res["btns"]:
+                if b["bg"] in ("rgb(239, 239, 239)", "rgba(0, 0, 0, 0)"):
+                    errors.append(f"{path} ({label}): botón sin estilo '{b['text']}' bg={b['bg']}")
+                variants.add((b["h"], b["fs"], b["br"], b["bg"]))
+        assert not errors, "\n".join(errors)
+        assert len(variants) <= 1, f"({label}) Variantes de .btn inconsistentes: {variants}"
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_tap_targets_44(mobile_page, path):
+    _open(mobile_page, path, viewport=MOBILE_VP, hide_cookies=False)
+    issues = mobile_page.evaluate("""() => {
+        const errs = [];
+        for (const el of document.querySelectorAll('nav a, nav button, footer a, footer button, #theia-cookie-banner a, #theia-cookie-banner button, main a, main button, main summary')) {
+            if (el.closest('[hidden], details:not([open]) > *:not(summary)')) continue;
+            const cs = getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0 || cs.display === 'none' || cs.visibility === 'hidden') continue;
+            if (el.tagName === 'A' && el.closest('main p, main li')) {
+                const parentText = el.closest('p, li').textContent.trim();
+                if (parentText.length > el.textContent.trim().length + 5) continue;
+            }
+            if (r.height < 44) {
+                errs.push(`<${el.tagName.toLowerCase()}> h=${Math.round(r.height * 10) / 10}px "${el.textContent.trim().slice(0, 25)}"`);
+            }
+        }
+        return errs;
+    }""")
+    assert not issues, f"{path} (390) tap targets < 44px:\n" + "\n".join(issues[:10])
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_sin_viudas_en_titulos(mobile_page, desktop_page, path):
+    for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
+        _open(page, path, viewport=vp)
+        widows = page.evaluate(r"""() => {
+            const errs = [];
+            for (const el of document.querySelectorAll('main h1, main h2, main h3')) {
+                if (el.closest('[hidden]') || getComputedStyle(el).display === 'none') continue;
+                const tw = getComputedStyle(el).textWrap;
+                if (tw !== 'balance') {
+                    errs.push(`<${el.tagName.toLowerCase()}> sin text-wrap:balance en "${el.textContent.trim().slice(0, 35)}"`);
+                }
+                const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                const lines = new Map();
+                let node;
+                while ((node = walker.nextNode())) {
+                    const text = node.textContent;
+                    for (const m of text.matchAll(/\S+/g)) {
+                        const range = document.createRange();
+                        range.setStart(node, m.index);
+                        range.setEnd(node, m.index + m[0].length);
+                        const top = Math.round(range.getBoundingClientRect().top / 4) * 4;
+                        if (!lines.has(top)) lines.set(top, []);
+                        lines.get(top).push(m[0]);
+                    }
+                }
+                const keys = [...lines.keys()].sort((a, b) => a - b);
+                const totalWords = el.textContent.trim().split(/\s+/).length;
+                if (keys.length > 1 && totalWords >= 3 && lines.get(keys[keys.length - 1]).length === 1) {
+                    errs.push(`<${el.tagName.toLowerCase()}> viuda "${lines.get(keys[keys.length - 1])[0]}" en "${el.textContent.trim().slice(0, 35)}"`);
+                }
+            }
+            return errs;
+        }""")
+        assert not widows, f"{path} ({label}) viudas en títulos:\n" + "\n".join(widows)
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_aire_bajo_nav(mobile_page, desktop_page, path):
+    for page, vp, min_gap, label in (
+        (mobile_page, MOBILE_VP, 40, "390"),
+        (desktop_page, DESKTOP_VP, 64, "1280"),
+    ):
+        _open(page, path, viewport=vp)
+        gap = page.evaluate("""() => {
+            const nav = document.querySelector('nav.site-header--paper, nav, header');
+            const navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+            const candidates = [...document.querySelectorAll('main h1, main .eyebrow, main p')]
+                .filter(el => el.getBoundingClientRect().height > 0 && el.textContent.trim());
+            candidates.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+            if (!candidates.length) return null;
+            return Math.round((candidates[0].getBoundingClientRect().top - navBottom) * 10) / 10;
+        }""")
+        assert gap is not None and gap >= min_gap, f"{path} ({label}): aire bajo nav={gap}px (mínimo {min_gap}px)"
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_medida_lectura(mobile_page, desktop_page, path):
+    for page, vp, max_cpl, label in (
+        (mobile_page, MOBILE_VP, 62, "390"),
+        (desktop_page, DESKTOP_VP, 78, "1280"),
+    ):
+        _open(page, path, viewport=vp)
+        issues = page.evaluate("""(maxCpl) => {
+            const errs = [];
+            for (const p of document.querySelectorAll('main p')) {
+                if (p.closest('[hidden]') || getComputedStyle(p).display === 'none') continue;
+                const txt = p.innerText.trim();
+                if (txt.length <= 120) continue;
+                const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+                const lines = new Map();
+                let node;
+                while ((node = walker.nextNode())) {
+                    for (const m of node.textContent.matchAll(/\\S+/g)) {
+                        const range = document.createRange();
+                        range.setStart(node, m.index);
+                        range.setEnd(node, m.index + m[0].length);
+                        const top = Math.round(range.getBoundingClientRect().top / 4) * 4;
+                        lines.set(top, (lines.get(top) || 0) + m[0].length + 1);
+                    }
+                }
+                const maxLine = Math.max(0, ...[...lines.values()].map(v => v - 1));
+                if (maxLine > maxCpl) errs.push(`${maxLine} cpl > ${maxCpl}: "${txt.slice(0, 35)}"`);
+            }
+            return errs;
+        }""", max_cpl)
+        assert not issues, f"{path} ({label}) medida de lectura excedida:\n" + "\n".join(issues[:8])
+
+
+@pytest.mark.parametrize("path", PAGES_11)
+def test_tarjetas_con_padding(mobile_page, desktop_page, path):
+    for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
+        _open(page, path, viewport=vp)
+        issues = page.evaluate("""() => {
+            const errs = [];
+            const hasBorder = (el) => {
+                const cs = getComputedStyle(el);
+                return ['Top', 'Right', 'Bottom', 'Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none');
+            };
+            const cards = [...document.querySelectorAll('main .card, main .price-card, main .glass-card, main .theia-card, main .pricing-cards, main .pricing-features-box')]
+                .filter(el => el.getBoundingClientRect().height > 0 && getComputedStyle(el).display !== 'none' && hasBorder(el));
+            for (const c of cards) {
+                const cs = getComputedStyle(c);
+                const pads = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'].map(k => parseFloat(cs[k]));
+                if (pads.some(p => p < 16)) {
+                    errs.push(`padding < 16px (${pads.join('/')}) en .${c.className.split(' ').join('.')}`);
+                }
+                const visChildren = [...c.children].filter(ch => ch.getBoundingClientRect().height > 0 && getComputedStyle(ch).display !== 'none');
+                if (visChildren.length && visChildren.every(hasBorder)) {
+                    errs.push(`borde anidado en .${c.className.split(' ').join('.')}`);
+                }
+            }
+            return errs;
+        }""")
+        assert not issues, f"{path} ({label}) tarjetas con padding/bordes inválidos:\n" + "\n".join(issues)
+
+
+def test_fuentes_swap():
+    bad = []
+    for path in PAGES_11:
+        fname = "index.html" if path == "/" else path.lstrip("/")
+        html = (ROOT / fname).read_text(encoding="utf-8")
+        for m in re.finditer(r'<link[^>]+fonts\.googleapis\.com[^>]*>', html, re.I):
+            if "display=optional" in m.group(0):
+                bad.append(fname)
+    assert not bad, f"Páginas con Google Fonts display=optional: {bad}"

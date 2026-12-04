@@ -55,7 +55,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
     rel="stylesheet" />
-
+  <link rel="stylesheet" href="/tokens-minimal.css" />
+  <link rel="stylesheet" href="/site-nav.css" />
+  <link rel="stylesheet" href="/site-footer.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -69,8 +71,8 @@
       --gold: #d4af37;
       --gold-light: #ebca73;
       --gold-glow: rgba(212, 175, 55, 0.25);
-      --indigo: #4f46e5;
-      --indigo-light: #6366f1;
+      --indigo: #0f172a;
+      --indigo-light: #0f172a;
       --indigo-soft: #818cf8;
       --rose: #e0667e;
       --text: #ffffff;
@@ -252,7 +254,7 @@
       width: 52px;
       height: 52px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(79, 70, 229, 0.12));
+      background: var(--paper);
       border: 1px solid var(--glass-border-gold);
       display: flex;
       align-items: center;
@@ -461,506 +463,140 @@
 
     .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
   </style>
-  <link rel="stylesheet" href="/site-nav.css">
-  <link rel="stylesheet" href="/site-footer.css">
   <link rel="stylesheet" href="/site-cards.css">
   <script src="/site-nav.js" defer></script>
+  <link rel="stylesheet" href="/paper-theme.css" />
+  <link rel="stylesheet" href="/site-layout.css" />
 </head>
 
-<body>
-  <a href="#pricing" class="skip-link">Saltar al contenido</a>
+<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
-        <nav class="site-header" data-site-nav data-site-nav-page="precios" data-site-nav-source="precios" aria-label="Navegación principal">
-    <a href="/" class="logo">
-      <img src="/logo.png" alt="TheIA — Atención de clientes confiable con IA para WhatsApp, Instagram y Web" width="100" height="100" />
-</a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-drawer">
+  <nav class="site-header site-header--minimal site-header--paper" aria-label="Navegación principal">
+    <a href="/" class="logo" aria-label="TheIA inicio">
+      <img src="/logo-nav.png" alt="TheIA" width="63" height="56" />
+    </a>
+
+    <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
-    <div class="nav-cta site-nav" data-site-nav-mount id="site-nav-drawer">
-      <!-- 1. Dropdown Soluciones -->
-      <div class="site-nav__group site-nav__group--solutions">
-        <button type="button" class="site-nav__trigger" aria-expanded="false" aria-controls="site-solutions-menu">
-          Soluciones
-          <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div id="site-solutions-menu" class="site-nav__popover site-nav__popover--solutions" aria-label="Soluciones TheIA">
-          <a href="/atencion-cliente" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Atención & Ventas</div>
-              <div class="site-nav__card-desc">WhatsApp, Instagram y Web con contexto</div>
-            </div>
-          </a>
-          <a href="/pulse" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">TheIA Pulse</div>
-              <div class="site-nav__card-desc">Copiloto por WhatsApp para el dueño</div>
-            </div>
-          </a>
-          <a href="/cerebro" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">TheIA Cerebro</div>
-              <div class="site-nav__card-desc">La IA de tu empresa llave en mano</div>
-            </div>
-          </a>
-          <a href="/crm" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">CRM Integrado</div>
-              <div class="site-nav__card-desc">Gestión comercial desde la conversación</div>
-            </div>
-          </a>
-          <a href="/panel" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Panel de Control</div>
-              <div class="site-nav__card-desc">Supervisión y métricas en vivo</div>
-            </div>
-          </a>
-          <a href="/orquestacion" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Arquitectura B2B</div>
-              <div class="site-nav__card-desc">Datos exactos y control total</div>
-            </div>
-          </a>
-                  <a href="/salud-publica" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Salud Pública &amp; Hospitales</div>
-              <div class="site-nav__card-desc">WhatsApp + SMS para hospitales y CESFAMs</div>
-            </div>
-          </a>
-          <a href="/mercado-publico" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Radar Mercado Público</div>
-              <div class="site-nav__card-desc">Licitaciones diarias y Compras Ágiles</div>
-            </div>
-          </a>
-        </div>
-      </div>
 
-      <!-- 2. Enlace Directo Precios -->
-      <a href="/precios" class="site-nav__link site-nav__link--active" aria-current="page">Precios</a>
-
-      <!-- 3. Dropdown Recursos -->
-      <div class="site-nav__group site-nav__group--resources">
-        <button type="button" class="site-nav__trigger" aria-expanded="false" aria-controls="site-resources-menu">
-          Recursos
-          <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div id="site-resources-menu" class="site-nav__popover site-nav__popover--resources" aria-label="Recursos TheIA">
-          <a href="/blog/" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Blog</div>
-              <div class="site-nav__card-desc">Artículos, guías y novedades</div>
-            </div>
-          </a>
-          <a href="/calculadora" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Calculadora ROI</div>
-              <div class="site-nav__card-desc">Calcula el retorno de inversión</div>
-            </div>
-          </a>
-          <a href="/criterios" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Criterios de IA</div>
-              <div class="site-nav__card-desc">Pauta para evaluar agentes en PYMEs</div>
-            </div>
-          </a>
-          <a href="/cumplimiento" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Cumplimiento &amp; Legal</div>
-              <div class="site-nav__card-desc">Seguridad, privacidad y Ley 21.719</div>
-            </div>
-          </a>
-          <a href="/confianza" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Confianza &amp; DPA</div>
-              <div class="site-nav__card-desc">DPA, subprocesadores y seguridad</div>
-            </div>
-          </a>
-          <a href="/casos" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Casos por Industria</div>
-              <div class="site-nav__card-desc">Salud, comercio, servicios e inmobiliaria</div>
-            </div>
-          </a>
-          <a href="/facil" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Setup en 3 Audios</div>
-              <div class="site-nav__card-desc">Activación ágil para tu negocio</div>
-            </div>
-          </a>
-          <a href="/funciones" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Cómo ayuda</div>
-              <div class="site-nav__card-desc">Funcionalidades y capacidades TheIA</div>
-            </div>
-          </a>
-          <a href="/servicios" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Servicios Especializados</div>
-              <div class="site-nav__card-desc">Ingeniería a medida e integraciones LLM</div>
-            </div>
-          </a>
-                  <a href="/auditoria-contactabilidad" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Pack Despegue ($50k + IVA)</div>
-              <div class="site-nav__card-desc">Auditoría de canales y Mercado Público</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- 4. Enlace Directo Nosotros -->
+    <div class="nav-cta site-nav site-nav--minimal site-nav--paper" id="site-nav-menu">
+      <a href="/servicios" class="site-nav__link">Servicios</a>
+      <a href="/precios" class="site-nav__link" aria-current="page">Precios</a>
       <a href="/nosotros" class="site-nav__link">Nosotros</a>
 
-      <!-- 5. Enlaces Directos Móviles (Drawer <= 960px) -->
       <div class="site-nav__mobile-links">
-        <div class="site-nav__mobile-section-label">Soluciones</div>
-        <a href="/atencion-cliente" class="site-nav__link">Atención & Ventas</a>
-        <a href="/pulse" class="site-nav__link">Pulse</a>
-        <a href="/cerebro" class="site-nav__link">TheIA Cerebro</a>
-        <a href="/crm" class="site-nav__link">CRM</a>
-        <a href="/panel" class="site-nav__link">Panel de Control</a>
-        <a href="/orquestacion" class="site-nav__link">Arquitectura B2B</a>
-        <a href="/salud-publica" class="site-nav__link">Salud Pública &amp; Hospitales</a>
-        <a href="/mercado-publico" class="site-nav__link">Radar Mercado Público</a>
         <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
-
-        <div class="site-nav__mobile-section-label">Precios</div>
-        <a href="/precios" class="site-nav__link">Planes y Precios</a>
-
-        <div class="site-nav__mobile-section-label">Industrias & Casos</div>
-        <a href="/salud" class="site-nav__link">Salud</a>
-        <a href="/servicios-pyme" class="site-nav__link">Servicios Profesionales B2B</a>
-        <a href="/automotriz" class="site-nav__link">Automotriz</a>
-        <a href="/comercio" class="site-nav__link">Comercio</a>
-        <a href="/inmobiliaria" class="site-nav__link">Inmobiliaria</a>
-        <a href="/casos" class="site-nav__link">Casos de Éxito</a>
-
-        <div class="site-nav__mobile-section-label">Recursos</div>
-        <a href="/blog/" class="site-nav__link">Blog</a>
-        <a href="/calculadora" class="site-nav__link">Calculadora ROI</a>
-        <a href="/criterios" class="site-nav__link">Criterios</a>
-        <a href="/cumplimiento" class="site-nav__link">Cumplimiento</a>
-        <a href="/funciones" class="site-nav__link">Cómo ayuda</a>
-        <a href="/servicios" class="site-nav__link">Servicios</a>
-
-        <div class="site-nav__mobile-section-label">Empresa</div>
-        <a href="/nosotros" class="site-nav__link">Nosotros</a>
       </div>
 
-      <!-- 6. Demo CTA -->
-      <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold site-nav__demo" onclick="theiaTrackCTA('demo','precios')">Agenda una demo →</a>
+      <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="site-nav__demo" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-nav','nav');}">Agenda una demo</a>
     </div>
   </nav>
+  <main id="main-content">
 
-  <section class="pricing" id="pricing">
+  <section class="pricing">
     <div class="container">
-      <div class="dash-badge reveal"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></svg> Precios y entrada</div>
-      <h1 class="section-title reveal">Empieza con riesgo bajo,<br /><span class="gold">desde $50.000 o directo al mes.</span></h1>
-      <div class="price-tagline reveal">Parte con un diagnóstico práctico por $50.000 + IVA (100% abonable) o contrata la suscripción mensual desde $250.000 + IVA/mes con CRM incluido.</div>
-      <div class="pricing-cards reveal" style="max-width: 940px; margin: 0 auto 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));">
-        <div class="price-card" style="text-align: center;">
-          <div class="price-type">Puerta de entrada · Diagnóstico único abonable</div>
-          <div class="price-amount">$50.000</div>
-          <div class="price-clp">CLP + IVA · 100% abonable al contratar</div>
-          <p class="price-note"><strong>Pack Despegue: Contactabilidad &amp; Mercado Público.</strong> Auditamos tu canal en vivo y analizamos 1 requerimiento de Compra Ágil en 72 horas hábiles. Si contratas TheIA, se descuenta íntegro de tu mensualidad.</p>
-          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
-            <a href="https://wa.me/12063858350?text=Hola%2C%20me%20interesa%20el%20Pack%20Despegue%20de%2050000" target="_blank" rel="noopener" class="btn btn-gold" onclick="theiaTrackCTA('whatsapp','precios-pack')">Empezar por $50.000 →</a>
-            <a href="/auditoria-contactabilidad" class="btn btn-outline-gold">Ver detalle</a>
-          </div>
-        </div>
-        <div class="price-card" style="border-color: var(--gold); box-shadow: 0 8px 30px rgba(212, 175, 55, 0.15); text-align: center;">
-          <div class="price-type" style="color: var(--gold-light);">Suscripción mensual por negocio · CRM incluido</div>
-          <div class="price-amount">desde $250.000</div>
-          <div class="price-clp">CLP/mes + IVA · $0 por usuario adicional</div>
-          <p class="price-note">Atención de clientes, gestión de solicitudes y cotizaciones, asesor comercial con IA, agenda y módulo CRM incluido. El alcance se ajusta a tus canales, fuentes e integraciones.</p>
-          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
-            <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold" onclick="theiaTrackCTA('demo','precios-card')">Agendar demo de 30 min →</a>
-            <a href="https://wa.me/12063858350?text=Hola%2C%20quiero%20cotizar%20TheIA%20para%20mi%20negocio" target="_blank" rel="noopener" class="btn btn-outline-gold" onclick="theiaTrackCTA('whatsapp','precios-card')">Cotizar por WhatsApp</a>
-          </div>
-        </div>
+      <div class="dash-badge reveal">Precios y entrada</div>
+      <h1 class="section-title reveal">Precios claros para tu <span class="gold">pyme.</span></h1>
+      <div class="price-tagline reveal">IA configurada a la medida de tu pyme (tus precios, horarios, reglas y canales), con una persona al mando y sin permanencia.</div>
+      <div class="hero-actions reveal" style="margin-bottom: 28px;">
+        <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold" onclick="theiaTrackCTA('demo','precios-card')">Agenda una demo</a>
+        <a href="/auditoria-contactabilidad" class="link-editorial--paper">Ver detalle del Pack Despegue →</a>
       </div>
 
-      <div class="reveal" style="text-align:center; margin:-0.5rem auto 2.5rem;">
-        <button type="button" class="btn btn-outline-gold" style="font-size:0.9rem; padding:0.65rem 1.5rem; border-radius:8px; cursor:pointer;" onclick="openTheiaChat('precios-live')">
-          ¿No sabes si calza con tu negocio? Pruébalo en vivo →
-        </button>
+      <div class="pricing-cards reveal">
+        <div class="price-card">
+          <div class="price-type">Diagnóstico único abonable</div>
+          <div class="price-amount">$50.000</div>
+          <div class="price-clp"><span class="price-unit-nowrap">CLP + IVA</span> · 100% abonable al contratar</div>
+          <p class="price-note"><strong>Pack Despegue:</strong> revisamos tu canal en vivo y analizamos un requerimiento de Compra Ágil. Si contratas TheIA, se descuenta íntegro de tu mensualidad.</p>
+        </div>
+
+        <div class="price-card">
+          <div class="price-type" style="color: var(--gold-light);">Suscripción mensual por negocio · CRM incluido</div>
+          <div class="price-amount">desde $250.000</div>
+          <div class="price-clp"><span class="price-unit-nowrap">CLP/mes + IVA</span> · $0 por usuario adicional</div>
+          <p class="price-note">Atención de clientes, cotizaciones con tus reglas, agenda y CRM incluido.</p>
+        </div>
       </div>
 
       <div class="pricing-features-box reveal">
-        <h3>Incluido en tu suscripción TheIA</h3>
+        <h3>Incluido en tu suscripción</h3>
         <ul class="inc-list">
-          <li class="inc-item"><span class="inc-check">&#10003;</span> Atención continua y gestión de conversaciones por negocio</li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> <span><strong>Compatible con tus sistemas actuales</strong> — integrado a WhatsApp, Instagram, WebChat, Google Calendar, e-commerce (Shopify, Jumpseller), planillas Excel y ERPs</span></li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> Panel de administración, métricas y encuestas NPS</li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> Historial de conversaciones y contexto del cliente</li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> Captación de consultas desde el chat web según configuración</li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> TheIA Pulse — copiloto del dueño vía WhatsApp</li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> <span><a href="/crm" style="color:var(--gold-light);">Módulo CRM</a> — cada negocio queda registrado y avanza por tus etapas, sin costo aparte</span></li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> QR Check-In, recepción de documentos, memoria cross-canal y auto-merge de contactos</li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> Soporte en español y actualizaciones continuas</li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> Implementación acompañada según el alcance acordado</li>
-          <li class="inc-item"><span class="inc-check">&#10003;</span> <span><strong>Tecnología de IA incluida</strong> — sin API keys ni costos adicionales de inteligencia artificial</span></li>
+          <li class="inc-item"><span class="inc-check">&#10003;</span> Asistente configurado con tus precios, horarios y reglas de negocio</li>
+          <li class="inc-item"><span class="inc-check">&#10003;</span> Integraciones: WhatsApp, Instagram, WebChat, Google Calendar y correo</li>
+          <li class="inc-item"><span class="inc-check">&#10003;</span> CRM incluido para seguir oportunidades por etapas</li>
+          <li class="inc-item"><span class="inc-check">&#10003;</span> Historial unificado de cada cliente en tus canales</li>
+          <li class="inc-item"><span class="inc-check">&#10003;</span> Derivación a una persona con el resumen del caso</li>
+          <li class="inc-item"><span class="inc-check">&#10003;</span> Panel de control para revisar conversaciones y tomar el mando</li>
+          <li class="inc-item"><span class="inc-check">&#10003;</span> $0 por usuario adicional para tu equipo</li>
+          <li class="inc-item"><span class="inc-check">&#10003;</span> Tecnología de IA incluida: sin API keys ni costos adicionales de inteligencia artificial</li>
         </ul>
-        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.65; margin-top:1.25rem;">WhatsApp Business es un canal de terceros. Meta puede cobrar mensajes entregados según país, categoría y reglas vigentes. Esos cargos de canal no son un cobro de IA de TheIA y se informan en la propuesta y en los <a href="/terminos.html" style="color:var(--gold-light);">Términos de Servicio</a>.</p>
-      </div>
-
-      <!-- Bloque de Consultoría & Acompañamiento Técnico -->
-      <div class="pricing-consulting-box reveal" style="max-width: 900px; margin: 0 auto 3rem; background: var(--glass); border: 1px solid var(--glass-border-gold); border-radius: 18px; padding: 2rem; text-align: center;">
-        <div class="dash-badge" style="margin-bottom: 0.75rem;">Acompañamiento Técnico</div>
-        <h3 style="font-family: 'Merriweather', serif; font-size: 1.35rem; color: var(--text); margin-bottom: 0.75rem;">¿Buscas ordenar o integrar IA en tu empresa?</h3>
-        <p style="color: var(--text-sub); font-size: 0.95rem; max-width: 720px; margin: 0 auto 1.5rem; line-height: 1.6;">
-          Revisamos tus flujos de consulta, cotización y consumo de IA para definir una implementación concreta y ajustada a tu operación, sin sobreingeniería.
-        </p>
-        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-          <a href="https://wa.me/12063858350?text=Hola%20TheIA%2C%20quiero%20consultar%20por%20acompa%C3%B1amiento%20en%20IA" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            Consultar por WhatsApp
-          </a>
-          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-outline-gold">
-            Agendar conversación de 30 min →
-          </a>
-        </div>
-      </div>
-
-      <div class="why-theia reveal" style="max-width:900px; margin:0 auto 2.5rem;">
-        <h3 style="font-family:'Merriweather',serif; font-size:0.85rem; font-weight:700; color:var(--text-sub); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:0.08em; text-align:center;">¿Por qué TheIA?</h3>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:stretch;">
-          <div class="glass-card theia-card">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-1.5 1.5L16 7v3.5l-2.5 2.5a5.5 5.5 0 1 1-2.12-2.12L13.88 8.38H17V6l1.5-1.5"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.05rem; font-weight:700; color:var(--text);">Llave en mano</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6;">Nosotros configuramos todo. Tú no tocas nada técnico — dejamos a tu agente operando y atendiendo clientes.</p>
-            </div>
-          </div>
-          <div class="glass-card theia-card">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.05rem; font-weight:700; color:var(--text);">Precio accesible para PYMEs</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6;">Una mensualidad en pesos, con alcance y cargos de terceros explicados antes de activar.</p>
-            </div>
-          </div>
-          <div class="glass-card theia-card">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.05rem; font-weight:700; color:var(--text);">Precio claro</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6;">No necesitas API keys ni pagas IA aparte. Los posibles cargos de WhatsApp Business se transparentan por separado.</p>
-            </div>
-          </div>
-          <div class="glass-card theia-card">
-            <div class="theia-card__visual">
-              <div class="piece-icon-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </div>
-            </div>
-            <div class="theia-card__content">
-              <h3 style="font-family:'Merriweather',serif; font-size:1.05rem; font-weight:700; color:var(--text);">Atención directa y cercana</h3>
-              <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.6;">No hablas con un bot de soporte ni esperas un ticket. Tu contacto es directamente con el equipo que construyó la plataforma.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pricing-cta reveal">
-        <a href="https://wa.me/12063858350?text=Hola,%20quiero%20contratar%20TheIA" class="btn btn-whatsapp"
-          target="_blank" rel="noopener" onclick="theiaTrackCTA('whatsapp','precios')"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle; margin-top: -2px;">
-            <path
-              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
-            </path>
-          </svg>Contratar ahora</a>
-        <div class="cta-micro">Sin contrato de permanencia · Cancela cuando quieras</div>
-        <div style="margin-top:1.5rem;">
-          <a href="/calculadora" style="color:var(--gold); text-decoration:none; font-weight: 700; font-size:0.9rem; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">¿Vale la pena? Calcula tu ROI →</a>
-        </div>
+        <p class="price-note" style="margin-top: 1rem; font-size: 0.85rem;">WhatsApp Business es un canal de terceros. Meta puede cobrar mensajes entregados según país, categoría y reglas vigentes. Esos cargos de canal no son un cobro de IA de TheIA y se informan en la propuesta y en los <a href="/terminos.html" style="text-decoration: underline;">Términos de Servicio</a>.</p>
       </div>
     </div>
   </section>
 
   <section class="faq" id="faq">
     <div class="container">
-      <h2 class="section-title reveal">Preguntas <span class="gold">frecuentes</span></h2>
-      <p class="section-sub reveal">Todo lo que necesitas saber antes de empezar.</p>
-
+      <h2 class="section-title reveal">Preguntas frecuentes</h2>
       <div class="faq-list reveal">
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿Hay contrato de permanencia?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">No. TheIA funciona con suscripción mensual sin contrato de permanencia. Puedes cancelar en cualquier momento sin penalizaciones ni costos ocultos.</div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿Se cobra adicional por cada vendedor o persona del equipo?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">No. En TheIA cobramos por negocio, no por usuario. Toda tu gente puede acceder a la plataforma, revisar conversaciones y gestionar la agenda de clientes sin costos adicionales por asiento.</div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿La IA está incluida en el precio?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Sí. TheIA está construido con Google Gemini, con infraestructura sobre Google Cloud. Toda la tecnología de inteligencia artificial está 100% incluida en tu plan — no necesitas contratar API keys, modelos de lenguaje ni pagar costos adicionales por uso de IA.</div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿Cuánto demora la implementación?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">El plazo depende de la información y los canales que necesite tu negocio. Antes de empezar acordamos el alcance, configuramos WhatsApp, Instagram o tu sitio web según corresponda, y te acompañamos en la puesta en marcha.</div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿En qué se diferencia TheIA de un chatbot tradicional?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Un chatbot tradicional sigue flujos fijos tipo "presiona 1, presiona 2". TheIA usa inteligencia artificial (modelos de lenguaje como Gemini y OpenAI) para entender lenguaje natural, errores de ortografía, mensajes de voz y contexto de conversaciones anteriores. Puede tomar decisiones — sabe cuándo vender, cuándo agendar o cuándo escalar a un humano. <a href="/blog/agente-ia-vs-chatbot-tradicional/" style="color:var(--gold-light);">Lee la comparativa completa →</a></div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿Los cargos de WhatsApp Business están incluidos?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">La mensualidad incluye TheIA, su configuración, tecnología de IA y soporte. WhatsApp Business es operado por Meta y puede generar cargos por mensajes entregados según país, categoría y sus reglas vigentes. Te explicamos cómo aplica a tu cuenta antes de activar el canal. Revisa los <a href="/terminos.html" style="color:var(--gold-light);">Términos de Servicio</a>.</div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">Vi una plataforma de IA más grande, ¿por qué elegir TheIA?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">TheIA está pensado para PYMEs: mensualidad en pesos, implementación acompañada y soporte directo. La suscripción de TheIA es clara; si WhatsApp Business genera cargos de Meta, se informan antes y no se esconden dentro de una promesa de consumo ilimitado.</div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿Qué necesito para empezar?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Solo necesitas una cuenta de WhatsApp Business y la información de tus productos o servicios. Te acompañamos en la configuración de WhatsApp, Instagram y tu sitio web según lo que uses. No necesitas conocimientos técnicos.</div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿TheIA reemplaza a mi equipo de ventas?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">No. TheIA se ocupa de consultas rutinarias como horarios, disponibilidad, cotizaciones o agendamiento. Tu equipo conserva los casos complejos, los reclamos y las decisiones que requieren criterio humano. Es un complemento, no un reemplazo.</div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">¿Funciona para mi tipo de negocio?</button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">TheIA funciona para cualquier negocio que reciba consultas repetitivas por WhatsApp o Instagram: inmobiliarias, corredores de propiedades, clínicas, salud mental, e-commerce, alimentos, restaurantes, servicios profesionales. Si tus clientes preguntan precios, disponibilidad y horarios, TheIA puede atenderlos. <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" style="color:var(--gold-light);" onclick="theiaTrackCTA('demo','precios')">Agenda una demo para ver cómo se adapta a tu rubro →</a></div>
-          </div>
-        </div>
+        <details class="faq-item">
+          <summary>¿Hay contrato de permanencia?</summary>
+          <p>No. Trabajamos mes a mes y puedes pausar o cancelar cuando lo necesites.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo funciona el Pack Despegue de $50.000 CLP + IVA?</summary>
+          <p>Auditamos tu canal en vivo y analizamos un requerimiento de Compra Ágil en el plazo acordado contigo. Si luego contratas, el monto se abona íntegro a la suscripción.</p>
+        </details>
+      </div>
+      <div class="hero-actions" style="margin-top: 24px;">
+        <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold" onclick="theiaTrackCTA('demo','precios-faq')">Agenda una demo</a>
+        <span class="meta">Demo de 30 minutos para revisar tu operación.</span>
       </div>
     </div>
   </section>
 
-        <footer>
+    </main>
+<footer class="site-footer site-footer--minimal site-footer--paper">
     <div class="footer-inner">
-      <!-- Columna 1: Marca & Propósito -->
       <div class="footer-col footer-col--brand">
-        <a href="/" class="logo"><img src="/logo.png" alt="TheIA — Agentes de IA para Negocios, Ventas y CRM" width="70" height="70" /></a>
-        <p>Agentes de IA que potencian tu negocio.</p>
-        <div class="footer-craft">
-          <a href="https://omarchy.org" target="_blank" rel="noopener" class="footer-craft-link" title="Software desarrollado en Omarchy Linux">
-            <svg class="footer-craft-icon" viewBox="0 0 1200 1200" width="13" height="13" fill="currentColor"><path clip-rule="evenodd" d="m1200 1200h-480v-80h400v-1040h-479.996v160h-400v720h720v-720h-80v-80h159.996v880h-400v160h-640v-1200h1200zm-1120-80h480v-80h-400l.004-400h-80.004zm0-560h80.004v-400h400v-80h-480.004z" fill-rule="evenodd"/></svg>
-            <span>Desarrollado en Omarchy Linux</span>
-          </a>
-        </div>
+        <a href="/" class="logo" aria-label="TheIA inicio">
+          <img src="/logo-nav.png" alt="TheIA" width="81" height="72" />
+        </a>
+        <p>Configuramos e integramos inteligencia artificial para MiPymes en Chile.</p>
       </div>
 
-      <!-- Columna 2: Productos TheIA -->
       <div class="footer-col">
-        <h4>Productos</h4>
+        <h4>Navegación</h4>
         <div class="footer-links-group">
-          <a href="/atencion-cliente">Atención &amp; Ventas</a>
-          <a href="/pulse">TheIA Pulse</a>
-          <a href="/cerebro">TheIA Cerebro</a>
-          <a href="/crm">CRM Integrado</a>
-        </div>
-      </div>
-
-      <!-- Columna 3: Plataforma & Recursos -->
-      <div class="footer-col">
-        <h4>Plataforma</h4>
-        <div class="footer-links-group">
-          <a href="/precios">Planes y Precios</a>
           <a href="/servicios">Servicios</a>
-          <a href="/orquestacion">Arquitectura B2B</a>
+          <a href="/precios">Precios</a>
+          <a href="/auditoria-contactabilidad">Pack Despegue</a>
+          <a href="/nosotros">Nosotros</a>
           <a href="/blog/">Blog</a>
         </div>
       </div>
 
-            <!-- Columna 4: Contacto & Redes -->
       <div class="footer-col">
         <h4>Contacto</h4>
         <div class="footer-links-group">
-          <a href="mailto:hola@theia.cl" class="footer-contact-link">
-            <span class="footer-contact-badge footer-contact-badge--mail">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </span>
-            <span>hola@theia.cl</span>
-          </a>
-          <a href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="theiaTrackCTA('whatsapp','footer')" class="footer-contact-link">
-            <span class="footer-contact-badge footer-contact-badge--wa">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.62C9.36 7.62 9.09 7.68 8.87 7.93C8.64 8.17 8 8.78 8 10.02C8 11.26 8.91 12.45 9.03 12.62C9.16 12.79 10.79 15.3 13.28 16.38C15.36 17.27 15.78 17.1 16.23 17.05C16.68 17.01 17.68 16.46 17.89 15.88C18.1 15.3 18.1 14.81 18.03 14.7C17.97 14.59 17.81 14.53 17.56 14.41C17.31 14.28 16.08 13.68 15.86 13.59C15.63 13.51 15.47 13.47 15.3 13.72C15.14 13.97 14.67 14.53 14.53 14.7C14.39 14.86 14.24 14.88 13.99 14.76C13.74 14.63 12.93 14.37 11.98 13.52C11.23 12.85 10.73 12.03 10.6 11.8C10.46 11.55 10.58 11.42 10.71 11.3C10.82 11.19 10.96 11 11.09 10.86C11.21 10.71 11.26 10.61 11.34 10.44C11.42 10.27 11.38 10.13 11.32 10C11.26 9.88 10.76 8.66 10.56 8.16C10.36 7.68 10.16 7.74 10 7.74C9.86 7.73 9.7 7.62 9.53 7.62Z"/></svg>
-            </span>
-            <span>+1 (206) 385-8350</span>
-          </a>
-          <a href="https://www.linkedin.com/company/112228768/" target="_blank" rel="noopener" class="footer-contact-link">
-            <span class="footer-contact-badge footer-contact-badge--li">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28Z"/></svg>
-            </span>
-            <span>TheIA en LinkedIn</span>
-          </a>
-          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener" class="footer-contact-link">
-            <span class="footer-contact-badge footer-contact-badge--ig">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </span>
-            <span>@theiacl_</span>
-          </a>
+          <a href="mailto:hola@theia.cl">hola@theia.cl</a>
+          <a href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('wa-footer','footer');}">WhatsApp +1 (206) 385-8350</a>
+          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener">Instagram @theiacl_</a>
         </div>
       </div>
     </div>
+
     <div class="footer-bottom">
-      <div class="footer-copy">TheIA Agent by THEIA.CL © 2026 · Todos los derechos reservados.</div>
+      <p class="footer-copy">© 2026 THEIA SERVICIOS TECNOLÓGICOS SpA. Santiago, Chile.</p>
       <div class="footer-legal-links">
-        <a href="/privacidad">Política de Privacidad</a>
-        <a href="/terminos.html">Términos de Servicio</a>
-        <a href="/confianza">Confianza & DPA</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos.html">Términos</a>
+        <a href="/confianza">Confianza</a>
       </div>
     </div>
   </footer>
@@ -1005,7 +641,7 @@
     });
   </script>
 
-  <!-- JSON-LD: FAQPage (10 preguntas del FAQ de la página) -->
+  <!-- JSON-LD: FAQPage (preguntas visibles del FAQ de la página) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1017,87 +653,15 @@
         "name": "¿Hay contrato de permanencia?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. TheIA funciona con suscripción mensual sin contrato de permanencia. Puedes cancelar en cualquier momento sin penalizaciones ni costos ocultos."
+          "text": "No. Trabajamos mes a mes y puedes pausar o cancelar cuando lo necesites."
         }
       },
       {
         "@type": "Question",
-        "name": "¿Se cobra adicional por cada vendedor o persona del equipo?",
+        "name": "¿Cómo funciona el Pack Despegue de $50.000 CLP + IVA?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. En TheIA cobramos por negocio, no por usuario. Toda tu gente puede acceder a la plataforma, revisar conversaciones y gestionar la agenda de clientes sin costos adicionales por asiento."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿La IA está incluida en el precio?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí. TheIA está construido con Google Gemini, con infraestructura sobre Google Cloud. Toda la tecnología de inteligencia artificial está 100% incluida en tu plan — no necesitas contratar API keys, modelos de lenguaje ni pagar costos adicionales por uso de IA."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Los cargos de WhatsApp Business están incluidos?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "La mensualidad incluye TheIA, su configuración, tecnología de IA y soporte. WhatsApp Business es operado por Meta y puede generar cargos por mensajes entregados según país, categoría y sus reglas vigentes. Te explicamos cómo aplica a tu cuenta antes de activar el canal."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cuánto demora la implementación?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "El plazo depende de la información y los canales que necesite tu negocio. Antes de empezar acordamos el alcance, configuramos WhatsApp, Instagram o tu sitio web según corresponda, y te acompañamos en la puesta en marcha."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Puedo cancelar en cualquier momento?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí, puedes cancelar tu suscripción en cualquier momento. Sin penalizaciones, sin letra chica. Si decides volver, reactivamos tu agente con toda la configuración intacta."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿En qué se diferencia TheIA de un chatbot tradicional?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Un chatbot tradicional sigue flujos fijos tipo 'presiona 1, presiona 2'. TheIA usa inteligencia artificial (modelos de lenguaje como Gemini y OpenAI) para entender lenguaje natural, errores de ortografía, mensajes de voz y contexto de conversaciones anteriores. Puede tomar decisiones — sabe cuándo vender, cuándo agendar o cuándo escalar a un humano."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Vi una plataforma de IA más grande, ¿por qué elegir TheIA?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "TheIA está pensado para PYMEs: mensualidad en pesos, implementación acompañada y soporte directo. La suscripción de TheIA es clara; si WhatsApp Business genera cargos de Meta, se informan antes y no se esconden dentro de una promesa de consumo ilimitado."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué necesito para empezar?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Solo necesitas una cuenta de WhatsApp Business y la información de tus productos o servicios. Te acompañamos en la configuración de WhatsApp, Instagram y tu sitio web según lo que uses. No necesitas conocimientos técnicos."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿TheIA reemplaza a mi equipo de ventas?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. TheIA se ocupa de consultas rutinarias como horarios, disponibilidad, cotizaciones o agendamiento. Tu equipo conserva los casos complejos, los reclamos y las decisiones que requieren criterio humano. Es un complemento, no un reemplazo."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Funciona para mi tipo de negocio?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "TheIA funciona para cualquier negocio que reciba consultas repetitivas por WhatsApp o Instagram: inmobiliarias, corredores de propiedades, clínicas, salud mental, e-commerce, alimentos, restaurantes, servicios profesionales. Si tus clientes preguntan precios, disponibilidad y horarios, TheIA puede atenderlos."
+          "text": "Auditamos tu canal en vivo y analizamos un requerimiento de Compra Ágil en el plazo acordado contigo. Si luego contratas, el monto se abona íntegro a la suscripción."
         }
       }
     ]
@@ -1112,7 +676,7 @@
           data-api-url="https://admin.theia.cl"
           data-title="Asistente TheIA"
           data-color="#d4af37"
-          data-welcome="¡Hola! 👋 ¿Qué te trae por aquí?"
+          data-welcome="Hola, ¿en qué te ayudamos hoy?"
           data-prechat="true"
           data-welcome-replies="Qué incluye el plan,Cómo se implementa,Agenda una demo">
   </script>

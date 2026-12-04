@@ -472,12 +472,12 @@ def test_wording_fold_anchor_diversity():
     badge_match = re.search(r"<(?:div|span)\b[^>]*class=['\"][^'\"]*dash-badge[^'\"]*['\"][^>]*>(.*?)</(?:div|span)>", content_clean, flags=re.S | re.I)
     h2_match = re.search(r"<h2\b[^>]*>(.*?)</h2>", content_clean, flags=re.S | re.I)
 
-    assert h1_match and badge_match and h2_match, "Elementos clave del Hero no encontrados en index.html"
+    assert h1_match and h2_match, "Elementos clave del Hero no encontrados en index.html"
 
     stop_words = SPANISH_STOP_WORDS | {"de", "la", "el", "en", "y", "a", "para", "que", "tu"}
 
     h1_txt = re.sub(r"<[^>]+>", " ", h1_match.group(1)).strip()
-    badge_txt = re.sub(r"<[^>]+>", " ", badge_match.group(1)).strip()
+    badge_txt = re.sub(r"<[^>]+>", " ", badge_match.group(1)).strip() if badge_match else ""
     h2_txt = re.sub(r"<[^>]+>", " ", h2_match.group(1)).strip()
 
     h1_words = [w for w in re.findall(r"\b[a-záéíóúñ]{4,}\b", h1_txt.lower()) if w not in stop_words]
@@ -519,3 +519,20 @@ def test_wording_section_headings_conciseness_and_density():
                 )
 
     assert not violations, "Titulares H2 excesivamente largos o con oraciones compuestas detectados:\n" + "\n".join(violations)
+
+
+def test_no_typo_requirimiento():
+    """Guard v14: prohíbe la errata 'requirimiento'/'requirimientos' en archivos del sitio."""
+    exts = {".html", ".md", ".js", ".css"}
+    skip_dirs = {".git", "screenshots", ".venv-test", "tests", "node_modules", "__pycache__"}
+    hits = []
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in exts:
+            continue
+        if any(part in skip_dirs for part in path.relative_to(ROOT).parts):
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for idx, line in enumerate(text.splitlines(), 1):
+            if re.search(r"requirimient", line, re.I):
+                hits.append(f"{path.relative_to(ROOT)}:{idx}: {line.strip()[:100]}")
+    assert not hits, "Errata 'requirimient*' detectada:\n" + "\n".join(hits)

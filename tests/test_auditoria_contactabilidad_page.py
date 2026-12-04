@@ -15,7 +15,7 @@ def _visible_text(html: str) -> str:
     for tag in ("script", "style"):
         html = re.sub(rf"<{tag}[^>]*>.*?</{tag}>", " ", html, flags=re.DOTALL | re.I)
     html = re.sub(r"<!--.*?-->", " ", html, flags=re.DOTALL)
-    html = re.sub(r"<[^>]+>", " ", html)
+    html = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
     return html
 
 
@@ -34,21 +34,20 @@ def test_auditoria_contactabilidad_content_and_pillars():
     assert "$50.000" in visible
     assert "100% abonable" in visible
 
-    # Componente 1: Auditoría de canales y stress-test
-    assert "stress-test" in visible or "contactabilidad" in visible
-    assert "inasistencia" in visible or "no-show" in visible
-    assert "horas" in visible and "ociosa" in visible
+    # Componente 1: Auditoría de contactabilidad
+    assert "auditoría de contactabilidad" in visible
+    assert "tiempos de respuesta" in visible and "horarios inhábiles" in visible
 
-    # Componente 2: Análisis de Compra Ágil
-    assert "compra ágil" in visible
+    # Componente 2: Análisis de Compra Ágil y Mercado Público
+    assert "compra ágil" in visible or "compras ágiles" in visible
     assert "mercado público" in visible
     assert "admisibilidad" in visible
-    assert "borrador de propuesta" in visible
 
-    # Límites estrictos de alcance
-    assert "1 canal" in visible
-    assert "72 horas" in visible
-    assert "responsabilidad" in visible and "cliente" in visible
+    # Límites y condiciones (v7: sin promesas de plazo 72 h)
+    assert "72 horas" not in source.lower() and "72 h" not in source.lower()
+    assert "$50.000" in visible and "abonable" in visible
+    assert "$250.000" in visible
+    assert "agenda una demo" in visible
 
 
 def test_auditoria_contactabilidad_antislop_rules():
@@ -74,15 +73,12 @@ def test_auditoria_contactabilidad_antislop_rules():
 
 
 def test_auditoria_contactabilidad_organic_callouts_in_pages():
-    """AC3: Llamadas orgánicas en precios.html, salud.html y salud-publica.html."""
+    """AC3 (v9): Llamadas orgánicas en precios.html y servicios.html."""
     assert "/auditoria-contactabilidad" in PRECIOS_PAGE.read_text(encoding="utf-8"), (
         "precios.html debe enlazar a /auditoria-contactabilidad"
     )
-    assert "/auditoria-contactabilidad" in SALUD_PAGE.read_text(encoding="utf-8"), (
-        "salud.html debe enlazar a /auditoria-contactabilidad"
-    )
-    assert "/auditoria-contactabilidad" in SALUD_PUBLICA_PAGE.read_text(encoding="utf-8"), (
-        "salud-publica.html debe enlazar a /auditoria-contactabilidad"
+    assert "/auditoria-contactabilidad" in (ROOT / "servicios.html").read_text(encoding="utf-8"), (
+        "servicios.html debe enlazar a /auditoria-contactabilidad"
     )
 
 
@@ -94,6 +90,6 @@ def test_auditoria_contactabilidad_sitemap_and_nav():
     )
 
     source = AUDITORIA_PAGE.read_text(encoding="utf-8")
-    assert 'data-site-nav-page="auditoria-contactabilidad"' in source
+    assert "site-header--minimal" in source and "site-header--paper" in source
     assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in source
     assert "https://wa.me/12063858350" in source

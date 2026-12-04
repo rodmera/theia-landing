@@ -1,0 +1,492 @@
+{
+ "index-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 3279,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [
+   17.2
+  ],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "servicios-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 4262,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [
+   17.2
+  ],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "precios-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 2751,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [
+   17.2
+  ],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "orquestacion-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 1520,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [
+   17.2
+  ],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "casos-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 1362,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [
+   17.2
+  ],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "nosotros-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 1097,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [],
+  "h3Fs": [],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "confianza-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 4392,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [
+   17.2
+  ],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "auditoria-contactabilidad-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 2172,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [
+   17.2
+  ],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "inmobiliaria-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 1787,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 20,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [
+   17.2
+  ],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "privacidad-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 7111,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 144,
+  "navGap": 79,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 0,
+  "heroBtnLeft": null,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "terminos-m": {
+  "vw": 390,
+  "scrollW": 390,
+  "scrollH": 4724,
+  "overflow": false,
+  "navBottom": 65,
+  "firstTop": 112,
+  "navGap": 47,
+  "h1Left": 20,
+  "h1Fs": 30,
+  "h1Ta": "left",
+  "heroBtnCount": 0,
+  "heroBtnLeft": null,
+  "h2Fs": [
+   24
+  ],
+  "h3Fs": [],
+  "footLeft": 20,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "index-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 3537,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [
+   19.2
+  ],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "servicios-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 3807,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [
+   19.2
+  ],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "precios-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 2429,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [
+   19.2
+  ],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "orquestacion-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 1301,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [
+   19.2
+  ],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "casos-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 1481,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [
+   19.2
+  ],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "nosotros-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 1074,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [],
+  "h3Fs": [],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "confianza-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 3357,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [
+   19.2
+  ],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "auditoria-contactabilidad-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 1844,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [
+   19.2
+  ],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "inmobiliaria-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 1590,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 1,
+  "heroBtnLeft": 132,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [
+   19.2
+  ],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "privacidad-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 6110,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 192,
+  "navGap": 123,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 0,
+  "heroBtnLeft": null,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ },
+ "terminos-d": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "scrollH": 4498,
+  "overflow": false,
+  "navBottom": 69,
+  "firstTop": 136,
+  "navGap": 67,
+  "h1Left": 132,
+  "h1Fs": 48,
+  "h1Ta": "left",
+  "heroBtnCount": 0,
+  "heroBtnLeft": null,
+  "h2Fs": [
+   34
+  ],
+  "h3Fs": [],
+  "footLeft": 132,
+  "smallBodyCount": 0,
+  "smallTTCount": 0
+ }
+}

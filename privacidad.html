@@ -49,7 +49,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
     rel="stylesheet" />
-
+  <link rel="stylesheet" href="/tokens-minimal.css" />
+  <link rel="stylesheet" href="/site-nav.css" />
+  <link rel="stylesheet" href="/site-footer.css" />
   <style>
     html, body { overflow-x: hidden; } /* fix: nav-cta off-canvas expandía el scroll lateral en móvil */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -218,218 +220,41 @@
 
     .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
   </style>
-  <link rel="stylesheet" href="/site-nav.css">
   <script src="/site-nav.js" defer></script>
   <link rel="stylesheet" href="/site-cards.css">
+  <link rel="stylesheet" href="/paper-theme.css" />
+  <link rel="stylesheet" href="/site-layout.css" />
 </head>
 
-<body>
+<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
   <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
-        <nav class="site-header" data-site-nav data-site-nav-page="privacidad" data-site-nav-source="privacidad" aria-label="Navegación principal">
-    <a href="/" class="logo">
-      <img src="/logo.png" alt="TheIA — Atención de clientes confiable con IA para WhatsApp, Instagram y Web" width="100" height="100" />
-</a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-drawer">
+  <nav class="site-header site-header--minimal site-header--paper" aria-label="Navegación principal">
+    <a href="/" class="logo" aria-label="TheIA inicio">
+      <img src="/logo-nav.png" alt="TheIA" width="63" height="56" />
+    </a>
+
+    <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
-    <div class="nav-cta site-nav" data-site-nav-mount id="site-nav-drawer">
-      <!-- 1. Dropdown Soluciones -->
-      <div class="site-nav__group site-nav__group--solutions">
-        <button type="button" class="site-nav__trigger" aria-expanded="false" aria-controls="site-solutions-menu">
-          Soluciones
-          <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div id="site-solutions-menu" class="site-nav__popover site-nav__popover--solutions" aria-label="Soluciones TheIA">
-          <a href="/atencion-cliente" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Atención & Ventas</div>
-              <div class="site-nav__card-desc">WhatsApp, Instagram y Web con contexto</div>
-            </div>
-          </a>
-          <a href="/pulse" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">TheIA Pulse</div>
-              <div class="site-nav__card-desc">Copiloto por WhatsApp para el dueño</div>
-            </div>
-          </a>
-          <a href="/cerebro" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">TheIA Cerebro</div>
-              <div class="site-nav__card-desc">La IA de tu empresa llave en mano</div>
-            </div>
-          </a>
-          <a href="/crm" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">CRM Integrado</div>
-              <div class="site-nav__card-desc">Gestión comercial desde la conversación</div>
-            </div>
-          </a>
-          <a href="/panel" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Panel de Control</div>
-              <div class="site-nav__card-desc">Supervisión y métricas en vivo</div>
-            </div>
-          </a>
-          <a href="/orquestacion" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Arquitectura B2B</div>
-              <div class="site-nav__card-desc">Datos exactos y control total</div>
-            </div>
-          </a>
-                  <a href="/salud-publica" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Salud Pública &amp; Hospitales</div>
-              <div class="site-nav__card-desc">WhatsApp + SMS para hospitales y CESFAMs</div>
-            </div>
-          </a>
-          <a href="/mercado-publico" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Radar Mercado Público</div>
-              <div class="site-nav__card-desc">Licitaciones diarias y Compras Ágiles</div>
-            </div>
-          </a>
-        </div>
-      </div>
 
-      <!-- 2. Enlace Directo Precios -->
+    <div class="nav-cta site-nav site-nav--minimal site-nav--paper" id="site-nav-menu">
+      <a href="/servicios" class="site-nav__link">Servicios</a>
       <a href="/precios" class="site-nav__link">Precios</a>
-
-      <!-- 3. Dropdown Recursos -->
-      <div class="site-nav__group site-nav__group--resources">
-        <button type="button" class="site-nav__trigger" aria-expanded="false" aria-controls="site-resources-menu">
-          Recursos
-          <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div id="site-resources-menu" class="site-nav__popover site-nav__popover--resources" aria-label="Recursos TheIA">
-          <a href="/blog/" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Blog</div>
-              <div class="site-nav__card-desc">Artículos, guías y novedades</div>
-            </div>
-          </a>
-          <a href="/calculadora" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Calculadora ROI</div>
-              <div class="site-nav__card-desc">Calcula el retorno de inversión</div>
-            </div>
-          </a>
-          <a href="/criterios" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Criterios de IA</div>
-              <div class="site-nav__card-desc">Pauta para evaluar agentes en PYMEs</div>
-            </div>
-          </a>
-          <a href="/cumplimiento" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Cumplimiento &amp; Legal</div>
-              <div class="site-nav__card-desc">Seguridad, privacidad y Ley 21.719</div>
-            </div>
-          </a>
-          <a href="/confianza" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Confianza &amp; DPA</div>
-              <div class="site-nav__card-desc">DPA, subprocesadores y seguridad</div>
-            </div>
-          </a>
-          <a href="/casos" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Casos por Industria</div>
-              <div class="site-nav__card-desc">Salud, comercio, servicios e inmobiliaria</div>
-            </div>
-          </a>
-          <a href="/facil" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Setup en 3 Audios</div>
-              <div class="site-nav__card-desc">Activación ágil para tu negocio</div>
-            </div>
-          </a>
-          <a href="/funciones" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Cómo ayuda</div>
-              <div class="site-nav__card-desc">Funcionalidades y capacidades TheIA</div>
-            </div>
-          </a>
-          <a href="/servicios" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Servicios Especializados</div>
-              <div class="site-nav__card-desc">Ingeniería a medida e integraciones LLM</div>
-            </div>
-          </a>
-                  <a href="/auditoria-contactabilidad" class="site-nav__card">
-            <div class="site-nav__card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-            <div class="site-nav__card-text">
-              <div class="site-nav__card-title">Pack Despegue ($50k + IVA)</div>
-              <div class="site-nav__card-desc">Auditoría de canales y Mercado Público</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- 4. Enlace Directo Nosotros -->
       <a href="/nosotros" class="site-nav__link">Nosotros</a>
 
-      <!-- 5. Enlaces Directos Móviles (Drawer <= 960px) -->
       <div class="site-nav__mobile-links">
-        <div class="site-nav__mobile-section-label">Soluciones</div>
-        <a href="/atencion-cliente" class="site-nav__link">Atención & Ventas</a>
-        <a href="/pulse" class="site-nav__link">Pulse</a>
-        <a href="/cerebro" class="site-nav__link">TheIA Cerebro</a>
-        <a href="/crm" class="site-nav__link">CRM</a>
-        <a href="/panel" class="site-nav__link">Panel de Control</a>
-        <a href="/orquestacion" class="site-nav__link">Arquitectura B2B</a>
-        <a href="/salud-publica" class="site-nav__link">Salud Pública &amp; Hospitales</a>
-        <a href="/mercado-publico" class="site-nav__link">Radar Mercado Público</a>
         <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
-
-        <div class="site-nav__mobile-section-label">Precios</div>
-        <a href="/precios" class="site-nav__link">Planes y Precios</a>
-
-        <div class="site-nav__mobile-section-label">Industrias & Casos</div>
-        <a href="/salud" class="site-nav__link">Salud</a>
-        <a href="/servicios-pyme" class="site-nav__link">Servicios Profesionales B2B</a>
-        <a href="/automotriz" class="site-nav__link">Automotriz</a>
-        <a href="/comercio" class="site-nav__link">Comercio</a>
-        <a href="/inmobiliaria" class="site-nav__link">Inmobiliaria</a>
-        <a href="/casos" class="site-nav__link">Casos de Éxito</a>
-
-        <div class="site-nav__mobile-section-label">Recursos</div>
-        <a href="/blog/" class="site-nav__link">Blog</a>
-        <a href="/calculadora" class="site-nav__link">Calculadora ROI</a>
-        <a href="/criterios" class="site-nav__link">Criterios</a>
-        <a href="/cumplimiento" class="site-nav__link">Cumplimiento</a>
-        <a href="/funciones" class="site-nav__link">Cómo ayuda</a>
-        <a href="/servicios" class="site-nav__link">Servicios</a>
-
-        <div class="site-nav__mobile-section-label">Empresa</div>
-        <a href="/nosotros" class="site-nav__link">Nosotros</a>
       </div>
 
-      <!-- 6. Demo CTA -->
-      <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold site-nav__demo" onclick="theiaTrackCTA('demo','privacidad')">Agenda una demo →</a>
+      <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="site-nav__demo" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-nav','nav');}">Agenda una demo</a>
     </div>
   </nav>
+  <main id="main-content">
 
-  <div id="main-content" class="container" style="text-align: center;">
+  <div class="container" style="text-align: center;">
     <div style="display: flex; justify-content: center;">
       <div class="dash-badge">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -440,13 +265,13 @@
     <p class="updated">Última actualización: 24 de julio de 2026</p>
 
     <div class="policy-section">
-      <h2>1. Responsable del tratamiento</h2>
+      <h2 class="section-title">1. Responsable del tratamiento</h2>
       <p><strong>THEIA SERVICIOS TECNOLÓGICOS SpA</strong>, con domicilio en Antonio Bellet 193, Of. 1210, Providencia, Santiago de Chile, es la sociedad responsable del tratamiento de los datos personales recopilados a través de este sitio web (theia.cl), el widget de chat web, y los canales de mensajería asociados (WhatsApp Business, Instagram DM, Facebook Messenger).</p>
       <p>Contacto para asuntos de privacidad y ejercicio de derechos: <a href="mailto:hola@theia.cl">hola@theia.cl</a></p>
     </div>
 
     <div class="policy-section">
-      <h2>2. Datos personales que recopilamos</h2>
+      <h2 class="section-title">2. Datos personales que recopilamos</h2>
       <p>Recopilamos datos personales a través de los siguientes canales:</p>
       <p><strong>a) Formularios del sitio web:</strong> Dirección de correo electrónico y número de teléfono WhatsApp enviados voluntariamente a través de los formularios de contacto.</p>
       <p><strong>b) Chat web (widget):</strong> Mensajes de texto que el usuario envía voluntariamente a través del widget de chat integrado en el sitio. Se genera un identificador de sesión (session token) para mantener la continuidad de la conversación.</p>
@@ -456,7 +281,7 @@
     </div>
 
     <div class="policy-section">
-      <h2>3. Finalidad y base legal del tratamiento</h2>
+      <h2 class="section-title">3. Finalidad y base legal del tratamiento</h2>
       <p>Tratamos tus datos personales para las siguientes finalidades, cada una con su base legal correspondiente conforme a la Ley 21.719:</p>
       <p><strong>a) Proveer el servicio de asistencia conversacional</strong> (base legal: ejecución de contrato o medidas precontractuales). Incluye responder consultas, agendar citas, informar sobre productos y servicios, y gestionar conversaciones comerciales en nombre de las empresas clientes.</p>
       <p><strong>b) Enviar comunicaciones comerciales</strong> (base legal: consentimiento). Si te suscribes a nuestra newsletter o dejas tu teléfono para ser contactado, usaremos esos datos exclusivamente para esa finalidad.</p>
@@ -465,7 +290,7 @@
     </div>
 
     <div class="policy-section">
-      <h2>4. Decisiones automatizadas e inteligencia artificial</h2>
+      <h2 class="section-title">4. Decisiones automatizadas e inteligencia artificial</h2>
       <p>TheIA utiliza modelos de inteligencia artificial para responder mensajes, calificar consultas y derivar conversaciones. Estas interacciones constituyen tratamiento automatizado de datos personales.</p>
       <p>Conforme al artículo 8 bis de la Ley 21.719, tienes derecho a:</p>
       <p>• <strong>Oponerte</strong> a decisiones basadas exclusivamente en tratamiento automatizado que produzcan efectos significativos sobre ti.</p>
@@ -475,14 +300,14 @@
     </div>
 
     <div class="policy-section">
-      <h2>5. Uso de APIs de Meta (WhatsApp Business / Instagram / Messenger)</h2>
+      <h2 class="section-title">5. Uso de APIs de Meta (WhatsApp Business / Instagram / Messenger)</h2>
       <p>TheIA integra las APIs de Meta Platforms (WhatsApp Business API, Instagram Messaging API, Messenger Platform API) para recibir y enviar mensajes en nombre de las empresas que contratan el servicio. Los datos intercambiados a través de estas APIs se rigen también por la <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Política de Privacidad de Meta</a> y sus términos de uso de la plataforma.</p>
       <p>Cuando TheIA opera conversaciones en nombre de una empresa cliente, esa empresa define la finalidad comercial de la atención y debe contar con los avisos y permisos aplicables. TheIA trata esos datos para prestar el servicio conforme al acuerdo aplicable con el cliente.</p>
       <p>Las condiciones comerciales y los cargos que puedan aplicar los canales de terceros, incluido WhatsApp Business, se detallan en los <a href="/terminos.html">Términos de Servicio</a> y en la propuesta del cliente; no forman parte de esta política de privacidad.</p>
     </div>
 
     <div class="policy-section">
-      <h2>6. Cookies, analytics y tecnologías de seguimiento</h2>
+      <h2 class="section-title">6. Cookies, analytics y tecnologías de seguimiento</h2>
       <p>Este sitio utiliza cookies y tecnologías similares. A continuación se detallan:</p>
       <p><strong>Cookies esenciales (siempre activas):</strong></p>
       <p>• <code>theia_vid_*</code> — Cookie de 180 días. Identificador de visitante del widget de chat web para mantener la continuidad de la conversación.</p>
@@ -495,7 +320,7 @@
     </div>
 
     <div class="policy-section">
-      <h2>7. Conservación de datos</h2>
+      <h2 class="section-title">7. Conservación de datos</h2>
       <p>Aplicamos los siguientes plazos de conservación según el tipo de dato:</p>
       <p>• <strong>Datos de conversación (WhatsApp, Instagram, Messenger, chat web):</strong> Se conservan mientras la empresa cliente mantenga activo su servicio con TheIA. Al finalizar el servicio, los datos se eliminan o anonimizan en un plazo máximo de 90 días.</p>
       <p>• <strong>Datos de formularios (email, teléfono):</strong> Se conservan mientras mantengas tu suscripción activa o hasta que solicites su eliminación.</p>
@@ -504,7 +329,7 @@
     </div>
 
     <div class="policy-section">
-      <h2>8. Medidas de seguridad</h2>
+      <h2 class="section-title">8. Medidas de seguridad</h2>
       <p>Implementamos medidas técnicas y organizativas para proteger tus datos personales:</p>
       <p>• Cifrado en tránsito (HTTPS/TLS) en todas las comunicaciones.</p>
       <p>• Resguardo cifrado de credenciales y accesos restringidos solo a personal autorizado.</p>
@@ -513,17 +338,17 @@
     </div>
 
     <div class="policy-section">
-      <h2>9. Compartición de datos y encargados del tratamiento</h2>
+      <h2 class="section-title">9. Compartición de datos y encargados del tratamiento</h2>
       <p>No vendemos ni cedemos datos personales a terceros con fines comerciales. Usamos proveedores de infraestructura en la nube, canales de mensajería e inteligencia artificial que tratan los datos exclusivamente para prestar el servicio, bajo acuerdos de confidencialidad y tratamiento de datos.</p>
     </div>
 
     <div class="policy-section">
-      <h2>10. Transferencias internacionales de datos</h2>
+      <h2 class="section-title">10. Transferencias internacionales de datos</h2>
       <p>Cuando la prestación del servicio involucre proveedores de infraestructura en la nube o inteligencia artificial con operación internacional, el tratamiento se realiza conforme a los artículos 27 y 28 de la Ley 21.719, mediante acuerdos contractuales de confidencialidad y protección de datos.</p>
     </div>
 
     <div class="policy-section">
-      <h2>11. Derechos del titular</h2>
+      <h2 class="section-title">11. Derechos del titular</h2>
       <p>Conforme a la Ley 21.719, tienes los siguientes derechos sobre tus datos personales:</p>
       <p>• <strong>Acceso:</strong> Solicitar información sobre qué datos personales tuyos tratamos y con qué finalidad.</p>
       <p>• <strong>Rectificación:</strong> Solicitar la corrección de datos inexactos o incompletos.</p>
@@ -535,12 +360,12 @@
     </div>
 
     <div class="policy-section">
-      <h2>12. Cambios a esta política</h2>
+      <h2 class="section-title">12. Cambios a esta política</h2>
       <p>Podemos actualizar esta política cuando sea necesario, en particular para adaptarla a cambios normativos o nuevas funcionalidades del servicio. La fecha de última actualización siempre estará indicada al inicio de esta página. En caso de cambios sustanciales, notificaremos a los usuarios registrados por correo electrónico.</p>
     </div>
 
     <div class="policy-section">
-      <h2>13. Marco legal aplicable</h2>
+      <h2 class="section-title">13. Marco legal aplicable</h2>
       <p>Esta política se rige por la legislación chilena, en particular por la Ley 21.719 sobre Protección de Datos Personales y por las disposiciones de la Agencia de Protección de Datos Personales de Chile. Para consultas o reclamos ante la autoridad de protección de datos, puedes contactar a la Agencia una vez que inicie sus funciones.</p>
     </div>
 
@@ -556,10 +381,51 @@
           data-api-url="https://admin.theia.cl"
           data-title="Asistente TheIA"
           data-color="#d4af37"
-          data-welcome="¡Hola! 👋 ¿Qué te trae por aquí?"
+          data-welcome="Hola, ¿en qué te ayudamos hoy?"
           data-prechat="true"
           data-welcome-replies="Ver precios,Cómo funciona,Agendar demo">
   </script>
+
+  </main>
+<footer class="site-footer site-footer--minimal site-footer--paper">
+    <div class="footer-inner">
+      <div class="footer-col footer-col--brand">
+        <a href="/" class="logo" aria-label="TheIA inicio">
+          <img src="/logo-nav.png" alt="TheIA" width="81" height="72" />
+        </a>
+        <p>Configuramos e integramos inteligencia artificial para MiPymes en Chile.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <div class="footer-links-group">
+          <a href="/servicios">Servicios</a>
+          <a href="/precios">Precios</a>
+          <a href="/auditoria-contactabilidad">Pack Despegue</a>
+          <a href="/nosotros">Nosotros</a>
+          <a href="/blog/">Blog</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <div class="footer-links-group">
+          <a href="mailto:hola@theia.cl">hola@theia.cl</a>
+          <a href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('wa-footer','footer');}">WhatsApp +1 (206) 385-8350</a>
+          <a href="https://www.instagram.com/theiacl_/" target="_blank" rel="noopener">Instagram @theiacl_</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 THEIA SERVICIOS TECNOLÓGICOS SpA. Santiago, Chile.</p>
+      <div class="footer-legal-links">
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos.html">Términos</a>
+        <a href="/confianza">Confianza</a>
+      </div>
+    </div>
+  </footer>
 </body>
 
 </html>

@@ -1,18 +1,12 @@
-"""Pruebas de la arquitectura de navegación pública homologada (TASK-202608192246).
+"""Pruebas de la arquitectura de navegación pública unificada v3.
 
 Verifica:
-1. Catálogo completo de navegación:
-   - 3 Dropdowns: Soluciones (4 items), Industrias (5 items), Recursos (4 items).
-   - 3 Enlaces directos: Cómo ayuda (/funciones), Precios (/precios), Nosotros (/nosotros).
-   - 1 Botón CTA único: Agenda una demo → (.btn .btn-gold).
-2. Carga de /site-nav.css y /site-nav.js en todas las superficies públicas.
-3. Markup con data-site-nav, data-site-nav-page y data-site-nav-source.
-4. QA con Playwright:
-   - Desktop: Despliegue independiente de los 3 popovers al hover/focus, rotación de chevrons, navegación fluida, pin por clic y Escape.
-   - Mobile: Dropdowns desktop ocultos, drawer móvil con enlaces directos accesibles.
+1. 3 enlaces directos: Servicios (/servicios), Precios (/precios), Nosotros (/nosotros) + CTA único Agenda una demo.
+2. Carga de /site-nav.css y /site-nav.js en las 35 páginas.
+3. Markup minimalista oscuro (#0f172a) (.site-header--minimal.site-header--paper, /logo.png).
+4. QA con Playwright en desktop y mobile drawer.
 """
 from pathlib import Path
-import re
 import pytest
 
 from conftest import BASE, PAGES
@@ -21,8 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_NAV_CSS = ROOT / "site-nav.css"
 SITE_NAV_JS = ROOT / "site-nav.js"
 
-# Páginas con navegación homologada (todas menos redirects)
-NAV_SURFACES = [p for p in PAGES if p != "/plataforma.html"] + ["_layouts/post.html"]
+ACTIVE_PAGES = [p for p in PAGES if p in {"/", "/servicios.html", "/precios.html", "/orquestacion.html", "/casos.html", "/nosotros.html", "/auditoria-contactabilidad.html", "/inmobiliaria.html", "/confianza.html", "/terminos.html", "/privacidad.html", "/blog/"}]
+NAV_SURFACES = [p for p in ACTIVE_PAGES if p != "/plataforma.html"] + ["_layouts/post.html"]
 
 
 def get_html_file(path_str):
@@ -41,89 +35,48 @@ def test_site_nav_assets_exist():
     assert SITE_NAV_JS.is_file()
 
 
-def test_site_nav_css_contains_multi_dropdown_and_drawer_rules():
-    """site-nav.css debe definir los popovers de los 3 grupos y el drawer móvil."""
+def test_site_nav_css_contains_minimal_and_drawer_rules():
+    """site-nav.css debe definir la variante minimalista y el drawer móvil."""
     css = SITE_NAV_CSS.read_text(encoding="utf-8")
-    
-    assert ".site-nav" in css
-    assert ".site-nav__group" in css or ".site-nav__dropdown" in css or ".site-nav__solutions" in css
-    assert ".site-nav__popover" in css
-    assert ".site-nav__chevron" in css
-    assert ".site-nav__demo" in css
+    for sel in (".site-nav", ".site-header--minimal", ".site-nav__link", ".site-nav__demo", ".site-nav__mobile-links"):
+        assert sel in css
 
 
 @pytest.mark.parametrize("page_path", NAV_SURFACES)
 def test_surface_loads_assets_and_has_nav_contract(page_path):
-    """Cada superficie pública debe enlazar /site-nav.css, /site-nav.js y declarar data-site-nav."""
+    """Cada superficie pública debe enlazar /site-nav.css, /site-nav.js y usar nav minimalista papel cálido."""
     file = get_html_file(page_path)
     content = file.read_text(encoding="utf-8")
-    
-    # Assets absolutos
+
     assert 'href="/site-nav.css"' in content, f"{file.name} debe enlazar /site-nav.css"
     assert 'src="/site-nav.js"' in content, f"{file.name} debe enlazar /site-nav.js"
-    
-    # Contrato data-site-nav
-    assert "data-site-nav" in content, f"{file.name} debe incluir atributo data-site-nav"
-    assert "data-site-nav-page" in content, f"{file.name} debe incluir atributo data-site-nav-page"
-    assert "data-site-nav-source" in content, f"{file.name} debe incluir atributo data-site-nav-source"
+    assert "site-header--minimal" in content and "site-header--paper" in content, (
+        f"{file.name} debe usar .site-header--minimal.site-header--paper"
+    )
+    assert "/logo-nav.png" in content, f"{file.name} debe usar /logo-nav.png"
 
 
-def test_desktop_two_dropdowns_interaction(desktop_page):
-    """Verifica en desktop que los 2 dropdowns simplificados (Soluciones, Recursos) funcionen de forma independiente."""
-    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
-    desktop_page.wait_for_timeout(200)
-    
-    # 1. Dropdown Soluciones
-    sol_trigger = desktop_page.locator(".site-nav__trigger:has-text('Soluciones'), .site-nav__solutions-trigger").first
-    assert sol_trigger.is_visible()
-    sol_trigger.hover()
+def test_desktop_minimal_nav_links(desktop_page):
+    """Verifica en desktop los 3 enlaces directos y el CTA único sin dropdowns."""
+    desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(150)
-    
-    popover_sol = desktop_page.locator("#site-solutions-menu, .site-nav__popover--solutions, .site-nav__popover").first
-    assert popover_sol.is_visible()
-    assert popover_sol.locator("a[href='/atencion-cliente']").count() == 1
-    assert popover_sol.locator("a[href='/pulse']").count() == 1
-    assert popover_sol.locator("a[href='/cerebro']").count() == 1
-    assert popover_sol.locator("a[href='/crm']").count() == 1
-    assert popover_sol.locator("a[href='/panel']").count() == 1
-    
-    # 2. Dropdown Recursos
-    rec_trigger = desktop_page.locator(".site-nav__trigger:has-text('Recursos')").first
-    assert rec_trigger.is_visible()
-    rec_trigger.hover()
-    desktop_page.wait_for_timeout(150)
-    
-    popover_rec = desktop_page.locator("#site-resources-menu, .site-nav__popover--resources").first
-    assert popover_rec.is_visible()
-    assert popover_rec.locator("a[href='/blog/']").count() == 1
-    assert popover_rec.locator("a[href='/criterios']").count() == 1
-    assert popover_rec.locator("a[href='/calculadora']").count() == 1
-    assert popover_rec.locator("a[href='/cumplimiento']").count() == 1
-    assert popover_rec.locator("a[href='/casos']").count() == 1
-    
-    # Enlaces directos visibles en orden lógico (Precios -> Nosotros -> Demo)
-    assert desktop_page.locator(".site-nav > a[href='/precios']").first.is_visible()
-    assert desktop_page.locator(".site-nav > a[href='/nosotros']").first.is_visible()
+
+    assert desktop_page.locator(".site-nav__trigger, .site-nav__popover").count() == 0
+    for href in ("/servicios", "/precios", "/nosotros"):
+        assert desktop_page.locator(f".site-nav > a[href='{href}']").first.is_visible()
     assert desktop_page.locator(".site-nav .site-nav__demo").first.is_visible()
 
 
 def test_mobile_drawer_shows_all_destinations_directly(mobile_page):
-    """Verifica en móvil que el menú lateral contenga los enlaces de todas las secciones como links directos."""
-    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
-    mobile_page.wait_for_timeout(200)
-    
+    """Verifica en móvil que el drawer contenga los enlaces directos y Pack Despegue."""
+    mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
+    mobile_page.wait_for_timeout(150)
+
     toggle = mobile_page.locator(".menu-toggle")
     assert toggle.is_visible()
     toggle.click()
-    mobile_page.wait_for_timeout(250)
-    
-    # Destinos directos en el menú móvil
-    destinations = [
-        "/atencion-cliente", "/pulse", "/crm", "/panel",
-        "/salud", "/servicios-pyme", "/automotriz", "/comercio", "/casos",
-        "/servicios", "/funciones", "/precios", "/nosotros",
-        "/blog/", "/criterios", "/calculadora", "/cumplimiento"
-    ]
-    for dest in destinations:
-        link = mobile_page.locator(f".nav-cta a[href='{dest}'], .site-nav a[href='{dest}']").first
-        assert link.count() >= 1, f"Falta enlace móvil a {dest}"
+    mobile_page.wait_for_timeout(200)
+
+    for dest in ("/servicios", "/precios", "/nosotros", "/auditoria-contactabilidad"):
+        link = mobile_page.locator(f"#site-nav-menu a[href='{dest}']").first
+        assert link.is_visible(), f"Falta enlace móvil visible a {dest}"

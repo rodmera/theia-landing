@@ -22,6 +22,11 @@ include:
 exclude:
   - CHANGELOG.md
   - CLAUDE.md
+  - AGENTS.md
+  - docs/
+  - tools/
+  - screenshots/
+  - tests/
   - skills-lock.json
   - .claude
   - .agents

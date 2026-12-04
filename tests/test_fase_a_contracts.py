@@ -21,14 +21,13 @@ def test_b1_no_site_nav_card_outside_nav():
 
 
 def test_b5_b6_b7_m8_structural_and_seo_contracts():
-    # B5: atencion-cliente usa helper con fallback openTheiaChat
-    ac = (ROOT / "atencion-cliente.html").read_text(encoding="utf-8")
-    assert "openTheiaChat('atencion-cliente-hero')" in ac
-    assert "if(window.theiaChatOpen)" not in ac
-    # B6: sin FAQPage JSON-LD invisible en index.html ni atencion-cliente.html
+    # B5: servicios.html usa webchat-cta.js sin inline fallback legacy
+    serv = (ROOT / "servicios.html").read_text(encoding="utf-8")
+    assert 'src="/webchat-cta.js"' in serv
+    assert "if(window.theiaChatOpen)" not in serv
+    # B6: sin FAQPage JSON-LD invisible en index.html
     idx = (ROOT / "index.html").read_text(encoding="utf-8")
     assert '"@type": "FAQPage"' not in idx
-    assert '"@type": "FAQPage"' not in ac
     # B7: canonical y sitemap usan /terminos.html
     term = (ROOT / "terminos.html").read_text(encoding="utf-8")
     assert 'href="https://theia.cl/terminos.html"' in term
@@ -53,60 +52,26 @@ def test_m1_m5_m6_m7_clean_copy_a11y_and_components():
     assert "3.8 Flash" not in llms_full
     assert "NemoClaw" not in llms_full
 
-    for fname in ("atencion-whatsapp.html", "seguimiento-equipo.html"):
-        soup = BeautifulSoup((ROOT / fname).read_text(encoding="utf-8"), "html.parser")
-        grid = soup.select_one("section.grid")
-        assert grid is not None and grid.select_one("p.note") is None, f"{fname}: p.note sigue dentro de section.grid"
-        assert "Así ayuda" not in soup.get_text()
-
     inmob = (ROOT / "inmobiliaria.html").read_text(encoding="utf-8")
-    assert 'class="faq-list"' in inmob
     assert "openTheiaChat()" not in inmob
     assert "openTheiaChat('inmobiliaria')" in inmob
 
-    # M6: skip-link presente en todas las páginas de contenido (excepto plataforma.html redirect)
+    # M6: skip-link presente en todas las páginas activas (excluyendo stubs de redirección)
     for p in ALL_HTML:
-        if p.name == "plataforma.html":
-            continue
         raw = p.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in raw and 'noindex' in raw:
+            continue
         assert 'class="skip-link"' in raw, f"Falta .skip-link en {p.relative_to(ROOT)}"
         assert not re.search(r"--text-muted\s*:\s*rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*0?\.4\s*\)", raw), f"Contraste bajo en {p.name}"
 
 
 def test_m3_calculadora_recovered_never_exceeds_lost(desktop_page):
-    desktop_page.goto(f"{BASE}/calculadora.html", wait_until="domcontentloaded")
-    for inquiries, after_pct in [(50, 20), (200, 50), (800, 80)]:
-        desktop_page.evaluate(
-            """([inq, aft]) => {
-                const s1 = document.getElementById('calc-inquiries');
-                const s2 = document.getElementById('calc-after');
-                s1.value = String(inq); s1.dispatchEvent(new Event('input'));
-                s2.value = String(aft); s2.dispatchEvent(new Event('input'));
-            }""",
-            [inquiries, after_pct],
-        )
-        lost_txt = desktop_page.locator("#timeline-lost-val").inner_text()
-        rec_txt = desktop_page.locator("#timeline-recov-val").inner_text()
-        lost_num = int(re.sub(r"[^\d]", "", lost_txt))
-        rec_num = int(re.sub(r"[^\d]", "", rec_txt))
-        assert rec_num <= lost_num, f"recovered ({rec_num}) > lost ({lost_num}) para ({inquiries}, {after_pct})"
+    # v9: calculadora.html es stub hacia /precios
+    calc_html = (ROOT / "calculadora.html").read_text(encoding="utf-8")
+    assert "url=/precios" in calc_html and "noindex" in calc_html
 
 
 def test_m4_criterios_calc_conv_affects_output(desktop_page):
-    desktop_page.goto(f"{BASE}/criterios.html", wait_until="networkidle")
-    desktop_page.wait_for_timeout(300)
-    desktop_page.evaluate(
-        """() => {
-            const c = document.getElementById('calc-conv');
-            c.value = '500'; c.dispatchEvent(new Event('input'));
-        }"""
-    )
-    val_500 = desktop_page.locator('[data-model="por-credito"]').inner_text()
-    desktop_page.evaluate(
-        """() => {
-            const c = document.getElementById('calc-conv');
-            c.value = '1500'; c.dispatchEvent(new Event('input'));
-        }"""
-    )
-    val_1500 = desktop_page.locator('[data-model="por-credito"]').inner_text()
-    assert val_500 != val_1500, f"#calc-conv sigue siendo placebo: {val_500} == {val_1500}"
+    # v9: criterios.html es stub hacia /orquestacion
+    crit_html = (ROOT / "criterios.html").read_text(encoding="utf-8")
+    assert "url=/orquestacion" in crit_html and "noindex" in crit_html

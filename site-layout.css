@@ -1,0 +1,423 @@
+/* site-layout.css — Capa canónica UI/UX v12 (TheIA.cl)
+ * Se carga ÚLTIMA (después de paper-theme.css) en todas las páginas activas.
+ */
+
+:root {
+  --layout-max: 1016px;
+  --layout-gutter: 20px;
+  --space-sec-m: 40px;
+  --space-sec-d: 72px;
+  --space-hero-top-m: 112px;
+  --space-hero-top-d: 136px;
+  --type-h1: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+  --type-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
+  --type-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --btn-h: 48px;
+  --btn-radius: 8px;
+}
+
+/* 1) Contenedor único: 1016px interior (borde izquierdo 132px a 1280px), 20px móvil */
+body.theme-paper :is(.container, .home-container, .srv-container, .footer-inner, .site-footer__inner, .site-nav__inner, .hero-inner, .orq-hero-inner, .trust-hero-inner) {
+  width: 100% !important;
+  max-width: calc(var(--layout-max) + 2 * var(--layout-gutter)) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--layout-gutter) !important;
+  box-sizing: border-box !important;
+}
+
+body.theme-paper :is(.container, .home-container, .srv-container) :is(.container, .pricing-cards, .faq-section, .hero-inner) {
+  padding-inline: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+body.theme-paper :is(main > section, section.home-section, section.srv-hero, section.srv-section, section.srv-cta, footer, footer.site-footer) {
+  padding-inline: 0 !important;
+}
+
+body.theme-paper main > section:not(:has(> .container, > .home-container, > .srv-container, > .hero-inner)) {
+  padding-inline: max(var(--layout-gutter), calc((100% - var(--layout-max)) / 2)) !important;
+}
+
+/* Legales y blog: columna de lectura 66ch */
+body.theme-paper .legal-container {
+  max-width: calc(66ch + 2 * var(--layout-gutter)) !important;
+  margin-inline: auto !important;
+  padding: var(--space-hero-top-m) var(--layout-gutter) var(--space-sec-m) !important;
+}
+
+@media (min-width: 768px) {
+  body.theme-paper .legal-container {
+    padding-top: var(--space-hero-top-d) !important;
+    padding-bottom: var(--space-sec-d) !important;
+  }
+}
+
+body.theme-paper :is(.post-content, article .post-body, .post-article) {
+  max-width: 66ch !important;
+}
+
+/* 2) Eje de alineación único: todo a la izquierda */
+body.theme-paper main :is(h1, h2, h3, p, .section-sub, .section-header, .section-head, .lead, .hero-sub, .srv-hero__sub, .theia-card, .glass-card, .card, .price-card, .pricing-features-box, .faq-section, .faq-item, .abono-box, .cta-band, .cta-box, .srv-cta__inner, .hero, .page-hero, .orq-hero, .trust-hero, .hero-vertical) {
+  text-align: left !important;
+}
+
+body.theme-paper :is(.hero-actions, .hero-ctas, .hero-cta, .srv-hero__actions, .cta-btns, .cta-actions, .actions) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 12px 20px !important;
+  margin-inline: 0 !important;
+  text-align: left !important;
+}
+
+/* 3) Escala tipográfica canónica (enmienda v12: h1 > h2 > h3) */
+body.theme-paper main h1,
+body.theme-paper main.legal-container h1,
+body.theme-paper main#main-content.container h1,
+body.theme-paper main h1.section-title,
+body.theme-paper #main-content h1,
+body.theme-paper #main-content h1.section-title {
+  font-family: "Merriweather", Georgia, serif !important;
+  font-weight: 900 !important;
+  font-size: var(--type-h1) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  text-wrap: balance !important;
+  max-width: 22ch !important;
+  margin: 0 0 16px 0 !important;
+}
+
+body.theme-paper main h2 {
+  font-family: "Merriweather", Georgia, serif !important;
+  font-weight: 900 !important;
+  font-size: var(--type-h2) !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.015em !important;
+  text-wrap: balance !important;
+  margin: 0 0 24px 0 !important;
+}
+
+body.theme-paper main h3 {
+  font-family: "Merriweather", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: var(--type-h3) !important;
+  line-height: 1.32 !important;
+  text-wrap: balance !important;
+  margin: 0 0 8px 0 !important;
+}
+
+/* Cuerpo 16px mínimo en móvil y escritorio; 45ch en Jakarta Sans ≈ 58-72 cpl (<=78) */
+body.theme-paper main :is(p, li, dd, td, .home-copy, .section-sub, .audience-col__lead, .pricing-block p, .editorial-list li, .dialogue-turn p, .closing-criterion, .faq-answer, details p) {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  text-wrap: pretty !important;
+  max-width: 45ch !important;
+  margin-inline: 0 !important;
+}
+
+/* Bajada de hero: 17px móvil / 18px escritorio */
+body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .home-lead, .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
+  font-size: 1.0625rem !important;
+  line-height: 1.55 !important;
+  max-width: 34em !important;
+  margin: 0 0 24px 0 !important;
+}
+
+@media (min-width: 768px) {
+  body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .home-lead, .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
+    font-size: 1.125rem !important;
+  }
+}
+
+/* Meta / leyendas >= 14px; eyebrows 12px */
+body.theme-paper main :is(.meta, .hero-meta, .srv-hero__meta, .pricing-channel-note, .price-piece__unit, .pillar-example, .legal-meta, figcaption, small, .google-badge-text, .hero-backing, .price-type, .price-clp) {
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+}
+
+body.theme-paper main :is(.eyebrow, .eyebrow-label, .hero-eyebrow, .tag, .dash-badge, .case-eyebrow, .componente-badge, .alcance-tag, .pricing-tag) {
+  font-size: 0.75rem !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 12px !important;
+}
+
+/* 4) Ritmo vertical (escala 8) y aire bajo nav (>= 40px móvil, >= 64px desktop) */
+body.theme-paper main > section,
+body.theme-paper :is(.home-section, .srv-section, .srv-cta) {
+  padding-top: var(--space-sec-m) !important;
+  padding-bottom: var(--space-sec-m) !important;
+}
+
+body.theme-paper :is(main > section:first-of-type, .home-section--hero, .srv-hero, .hero, .hero-vertical, .page-hero, .orq-hero, .trust-hero, main#main-content:has(> h1, > .tag, > .eyebrow, > .back-link)) {
+  padding-top: var(--space-hero-top-m) !important;
+  padding-bottom: var(--space-sec-m) !important;
+}
+
+@media (min-width: 768px) {
+  body.theme-paper main > section,
+  body.theme-paper :is(.home-section, .srv-section, .srv-cta) {
+    padding-top: var(--space-sec-d) !important;
+    padding-bottom: var(--space-sec-d) !important;
+  }
+  body.theme-paper :is(main > section:first-of-type, .home-section--hero, .srv-hero, .hero, .hero-vertical, .page-hero, .orq-hero, .trust-hero, main#main-content:has(> h1, > .tag, > .eyebrow, > .back-link)) {
+    padding-top: var(--space-hero-top-d) !important;
+    padding-bottom: var(--space-sec-d) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body.theme-paper :is(.container, .home-container, .srv-container, .legal-container, .footer-inner, .site-footer__inner, .footer-bottom) {
+    padding-right: 54px !important;
+  }
+  body.theme-paper .footer-bottom {
+    padding-left: 20px !important;
+    text-align: left !important;
+  }
+  body.theme-paper .subproc-table-wrap {
+    max-width: calc(100vw - 74px) !important;
+    overflow-x: auto !important;
+  }
+  body.theme-paper[data-minimal-widget='1'] #theia-widget-btn {
+    right: 4px !important;
+    bottom: 12px !important;
+  }
+  body.theme-paper :is(.home-section, .srv-section, .srv-cta) {
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+  }
+  body.theme-paper :is(.home-section--hero, .srv-hero) {
+    padding-top: var(--space-hero-top-m) !important;
+    padding-bottom: 16px !important;
+  }
+  body.theme-paper main h2 { margin-bottom: 6px !important; }
+  body.theme-paper main h3 { margin-bottom: 2px !important; }
+  body.theme-paper main :is(.eyebrow, .eyebrow-label) { margin-bottom: 4px !important; }
+  body.theme-paper main :is(.service-row, .dialogue-turn, .audience-item) { padding-block: 4px !important; }
+  body.theme-paper main .pricing-asymmetric { gap: 8px !important; padding-top: 6px !important; }
+  body.theme-paper main .price-piece + .price-piece { padding-top: 8px !important; }
+  body.theme-paper main :is(p, li, .home-copy, .audience-col__lead, .pricing-block p, .editorial-list li, .dialogue-turn p) {
+    line-height: 1.38 !important;
+  }
+  body.theme-paper .pillar-row { padding: 8px 0 !important; gap: 2px !important; }
+  body.theme-paper .pillar-body p { margin-bottom: 4px !important; }
+  body.theme-paper .pillars-list { margin-top: 8px !important; }
+  body.theme-paper .audiences-grid,
+  body.theme-paper .pricing-grid { gap: 10px !important; margin-top: 10px !important; }
+  body.theme-paper .audience-col,
+  body.theme-paper .pricing-block { padding: 16px !important; }
+  body.theme-paper .editorial-list { gap: 4px !important; margin: 6px 0 !important; }
+  body.theme-paper .srv-section .meta-note { margin-top: 8px !important; }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper { padding: 14px 0 10px !important; }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-inner {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px 12px !important;
+  }
+  body.theme-paper footer.site-footer .footer-col--brand {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  body.theme-paper footer.site-footer .footer-col--brand .logo { margin: 0 !important; }
+  body.theme-paper footer.site-footer .footer-col--brand .logo img { height: 44px !important; width: auto !important; }
+  body.theme-paper footer.site-footer .footer-col { gap: 0 !important; }
+  body.theme-paper footer.site-footer .footer-col h4 { margin: 0 0 2px !important; font-size: 0.875rem !important; }
+  body.theme-paper footer.site-footer .footer-bottom { margin-top: 8px !important; padding-top: 8px !important; }
+}
+
+/* 5) Botón primario único y enlace secundario editorial */
+body.theme-paper main :is(.btn, button.btn, .btn-ink, .btn-gold, .btn-primary, .cta-btn) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: var(--btn-h) !important;
+  height: var(--btn-h) !important;
+  padding: 0 24px !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  border-radius: var(--btn-radius) !important;
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--ink) !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+
+body.theme-paper main :is(.btn, button.btn, .btn-ink, .btn-gold):hover {
+  background: #1e293b !important;
+  color: #fbf9f5 !important;
+  transform: none !important;
+}
+
+body.theme-paper main :is(.link-editorial--paper, a.link-editorial, button.link-editorial--paper) {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  padding: 4px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #855e00 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  cursor: pointer !important;
+}
+
+/* 6) Tarjetas planas, grid inmobiliaria y sin bordes anidados */
+body.theme-paper .cards-grid-3 {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 16px !important;
+  margin-top: 24px !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  body.theme-paper .cards-grid-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important;
+  }
+}
+
+body.theme-paper main :is(.theia-card, .glass-card, .card, .price-card, .audience-col, .pricing-block, .pricing-features-box, .abono-box) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  padding: 20px 24px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  background: #f3efe6 !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  transform: none !important;
+}
+
+body.theme-paper main :is(.theia-card, .glass-card, .price-card, .card)::before,
+body.theme-paper main :is(.theia-card__visual, .piece-icon-wrap, .theia-card__icon, .card-icon) {
+  display: none !important;
+  content: none !important;
+}
+
+body.theme-paper #main-content section .pricing-cards.reveal,
+body.theme-paper main section .pricing-cards,
+body.theme-paper main .pricing-cards {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 20px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border: 0 none transparent !important;
+  border-width: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.theme-paper main .container > div[style*="margin: 0 auto"],
+body.theme-paper main .section-header,
+body.theme-paper main .section-head,
+body.theme-paper main .trust-contact-box {
+  margin-inline: 0 !important;
+  max-width: 100% !important;
+  text-align: left !important;
+}
+
+body.theme-paper main :is(.faq-list, .faq-section, .pricing-features-box) {
+  margin-inline: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Precios intro (.price-tagline): alineada a la izquierda con ancho de contenedor (v13 #2) */
+body.theme-paper main .price-tagline {
+  text-align: left !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body.theme-paper main .pillar-row {
+  grid-template-columns: 1fr !important;
+  gap: 4px !important;
+}
+
+@media (min-width: 768px) {
+  body.theme-paper #main-content section .pricing-cards.reveal,
+  body.theme-paper main section .pricing-cards,
+  body.theme-paper main .pricing-cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+}
+
+/* 7) FAQ unificado con líneas finas y "+" */
+body.theme-paper main :is(details.faq-item, .faq-section details) {
+  border: none !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+body.theme-paper main :is(details.faq-item, .faq-section details):last-of-type {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+
+body.theme-paper main details summary {
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  min-height: 48px !important;
+  padding: 12px 0 !important;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
+
+body.theme-paper main details summary::-webkit-details-marker { display: none !important; }
+body.theme-paper main details summary::after { content: "+" !important; font-size: 1.25rem !important; font-weight: 400 !important; color: #855e00 !important; flex-shrink: 0 !important; }
+body.theme-paper main details[open] summary::after { content: "−" !important; }
+body.theme-paper main details > :is(p, .faq-answer) { padding: 0 0 16px 0 !important; margin: 0 !important; }
+
+/* 8) Tap targets >= 44px en pie, skip-link y enlaces sueltos */
+body.theme-paper :is(footer a, .site-footer a, .back-link, main a.back, main a[href="/"], .skip-link) {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  padding-block: 4px !important;
+}
+
+body.theme-paper :is(.site-footer__list, .footer-links-group) { gap: 0 !important; }
+body.theme-paper .site-footer__legal { gap: 4px 16px !important; }
+
+/* 9) Utilidades precios, legales y chat flotante móvil */
+.price-unit-nowrap { white-space: nowrap !important; }
+body.theme-paper .legal-list { margin: 0 0 16px 20px !important; padding: 0 !important; display: flex; flex-direction: column; gap: 8px; }
+body.theme-paper #theia-widget-btn.theia-scroll-hidden { opacity: 0 !important; pointer-events: none !important; transform: translateY(16px) !important; }

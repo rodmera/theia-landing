@@ -69,6 +69,18 @@ window.openTheiaChat = function openTheiaChat(source) {
         "font-family: 'Plus Jakarta Sans', system-ui, sans-serif;" +
         "animation: theiaTooltipPulse 2.5s infinite ease-in-out;" +
       "}" +
+      /* Variante minimalista v2 (data-minimal-widget="1"): botón único 44x44 plano, sin tooltip */
+      "body[data-minimal-widget='1'] #theia-widget-btn {" +
+        "background: #0f172a !important;" +
+        "color: #d4af37 !important;" +
+        "border: 1px solid rgba(212, 175, 55, 0.5) !important;" +
+        "box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18) !important;" +
+        "width: 44px !important;" +
+        "height: 44px !important;" +
+        "bottom: 16px !important;" +
+        "right: 16px !important;" +
+      "}" +
+      "body[data-minimal-widget='1'] #theia-widget-tooltip { display: none !important; }" +
       /* Estilos Internos del Frame - Alto Contraste */
       "#theia-widget-header {" +
         "background: #0f172a !important;" +
@@ -240,16 +252,19 @@ window.openTheiaChat = function openTheiaChat(source) {
     var btn = document.getElementById("theia-widget-btn");
     if (!btn) return false;
 
+    var isMinimalWidget = !!(document.body && document.body.dataset && document.body.dataset.minimalWidget === "1");
+    var iconColor = isMinimalWidget ? "#d4af37" : "#0f172a";
+    var iconSize = isMinimalWidget ? "22" : "28";
     // Sustituir emoji por icono SVG vectorial de AI Spark + Chat
     btn.innerHTML =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + iconSize + '" height="' + iconSize + '" viewBox="0 0 24 24" fill="none" stroke="' + iconColor + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>' +
-        '<path d="M12 7l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z" fill="#0f172a" stroke="none"></path>' +
+        '<path d="M12 7l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z" fill="' + iconColor + '" stroke="none"></path>' +
       '</svg>';
     btn.setAttribute("title", "Chatea con TheIA en vivo");
 
-    // Inyectar tooltip flotante "Chatea con TheIA" + chispa SVG (Design System: cero emojis)
-    if (!document.getElementById("theia-widget-tooltip")) {
+    // Inyectar tooltip flotante solo fuera del modo minimalista (en 390px tapaba contenido)
+    if (!isMinimalWidget && !document.getElementById("theia-widget-tooltip")) {
       var tooltip = document.createElement("div");
       tooltip.id = "theia-widget-tooltip";
       tooltip.innerHTML =
@@ -273,6 +288,7 @@ window.openTheiaChat = function openTheiaChat(source) {
   }
 
   function injectWhatsAppFloat() {
+    if (document.body && document.body.dataset && document.body.dataset.noWaFloat === "1") return true;
     if (document.getElementById("theia-wa-float")) return true;
     if (!document.body) return false;
 
@@ -317,4 +333,21 @@ window.openTheiaChat = function openTheiaChat(source) {
       if (enhanceWidgetButton() || ++retries > 40) clearInterval(iv);
     }, 50);
   }
+  // B1: ocultar chat flotante al bajar scroll en móvil y mostrarlo al subir o detenerse
+  var lastY = window.scrollY || 0;
+  var scrollTimer = null;
+  window.addEventListener("scroll", function () {
+    if (window.innerWidth >= 768) return;
+    var btn = document.getElementById("theia-widget-btn");
+    if (!btn) return;
+    var y = window.scrollY || 0;
+    if (y > lastY + 8 && y > 60) {
+      btn.classList.add("theia-scroll-hidden");
+    } else if (y < lastY - 4) {
+      btn.classList.remove("theia-scroll-hidden");
+    }
+    lastY = y;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () { btn.classList.remove("theia-scroll-hidden"); }, 450);
+  }, { passive: true });
 })();
