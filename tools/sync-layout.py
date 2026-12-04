@@ -40,9 +40,10 @@ SHARED_LINKS = [
     '<link rel="stylesheet" href="/site-footer.css" />',
 ]
 PAPER_LINK = '<link rel="stylesheet" href="/paper-theme.css" />'
+LAYOUT_LINK = '<link rel="stylesheet" href="/site-layout.css" />'
 
 SHARED_LINK_RX = re.compile(
-    r'[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme)\.css"[^>]*/?>[ \t]*\r?\n?',
+    r'[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme|site-layout)\.css"[^>]*/?>[ \t]*\r?\n?',
     re.IGNORECASE,
 )
 
@@ -82,8 +83,8 @@ def _sync_head(html: str) -> str:
         cleaned = before + base_block + cleaned[m_style.start():]
     else:
         cleaned = cleaned.rstrip() + "\n" + base_block
-    # paper-theme.css SIEMPRE al final de <head> para gobernar sobre cualquier <style> inline
-    cleaned = cleaned.rstrip() + "\n  " + PAPER_LINK + "\n"
+    # paper-theme.css y site-layout.css SIEMPRE al final de <head> para gobernar sobre cualquier <style> inline
+    cleaned = cleaned.rstrip() + "\n  " + PAPER_LINK + "\n  " + LAYOUT_LINK + "\n"
     return html[:m_head.start()] + head_open + cleaned + head_close + html[m_head.end():]
 
 
