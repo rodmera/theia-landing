@@ -333,4 +333,21 @@ window.openTheiaChat = function openTheiaChat(source) {
       if (enhanceWidgetButton() || ++retries > 40) clearInterval(iv);
     }, 50);
   }
+  // B1: ocultar chat flotante al bajar scroll en móvil y mostrarlo al subir o detenerse
+  var lastY = window.scrollY || 0;
+  var scrollTimer = null;
+  window.addEventListener("scroll", function () {
+    if (window.innerWidth >= 768) return;
+    var btn = document.getElementById("theia-widget-btn");
+    if (!btn) return;
+    var y = window.scrollY || 0;
+    if (y > lastY + 8 && y > 60) {
+      btn.classList.add("theia-scroll-hidden");
+    } else if (y < lastY - 4) {
+      btn.classList.remove("theia-scroll-hidden");
+    }
+    lastY = y;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () { btn.classList.remove("theia-scroll-hidden"); }, 450);
+  }, { passive: true });
 })();

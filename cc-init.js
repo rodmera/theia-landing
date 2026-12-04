@@ -62,12 +62,12 @@
     var banner = document.createElement("div");
     banner.id = "theia-cookie-banner";
     banner.innerHTML =
-      '<div style="max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:nowrap;">' +
-        '<p style="flex:1;min-width:0;margin:0;font-size:0.74rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Usamos cookies. ' +
-          '<a href="/privacidad" style="color:#ebca73;text-decoration:underline;">Privacidad</a></p>' +
-        '<div style="display:flex;gap:0.35rem;flex-shrink:0;">' +
-          '<button id="theia-cc-reject" style="background:transparent;color:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.28);padding:0.25rem 0.55rem;min-height:30px;border-radius:8px;font-size:0.75rem;font-weight:500;cursor:pointer;font-family:inherit;">Rechazar</button>' +
-          '<button id="theia-cc-accept" style="background:#d4af37;color:#0f172a;border:none;padding:0.25rem 0.65rem;min-height:30px;border-radius:8px;font-size:0.75rem;font-weight:700;cursor:pointer;font-family:inherit;">Aceptar</button>' +
+      '<div style="max-width:1016px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">' +
+        '<p style="flex:1;min-width:140px;margin:0;font-size:0.875rem;line-height:1.3;">Usamos cookies. ' +
+          '<a href="/privacidad" style="color:#ebca73;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;">Privacidad</a></p>' +
+        '<div style="display:flex;gap:0.5rem;flex-shrink:0;">' +
+          '<button id="theia-cc-reject" style="background:transparent;color:rgba(255,255,255,0.88);border:1px solid rgba(255,255,255,0.32);padding:0 16px;min-height:44px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;">Rechazar</button>' +
+          '<button id="theia-cc-accept" style="background:#d4af37;color:#0f172a;border:none;padding:0 16px;min-height:44px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">Aceptar</button>' +
         '</div>' +
       '</div>';
 
