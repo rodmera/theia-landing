@@ -46,6 +46,19 @@ CROSS_SITE_CLAIMS = (
 
 ALLOWED_CLAIM_PAGES = {"index.html", "servicios.html", "precios.html"}
 
+FORBIDDEN_V8_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("consumidor", re.compile(r"\bconsumidor(?:es)?\b")),
+    ("particulares_audiencia", re.compile(r"\b(?:empresas\s+y\s+particulares|para\s+particulares|particulares\s*/|particulares\s+e\s+independientes)\b")),
+    ("independientes_audiencia", re.compile(r"\b(?:profesionales?\s+independientes?|empresas\s+e\s+independientes|como\s+independiente|trabajo\s+independiente|cuentas\s+unipersonales)\b")),
+    ("independientes_heading", re.compile(r"^independientes?$")),
+    ("revolucion", re.compile(r"\brevolucion\w*")),
+    ("potencia", re.compile(r"\bpotencia(?:r|mos|ndo)?\b")),
+    ("siguiente_nivel", re.compile(r"\bsiguiente\s+nivel\b")),
+    ("vanguardia", re.compile(r"\bde\s+vanguardia\b")),
+    ("soluciones_integrales", re.compile(r"\bsoluciones?\s+integrales?\b")),
+    ("jerga_knowledge_factory", re.compile(r"\b(?:knowledge\s+factory|fabrica\s+de\s+conocimiento|curator)\b")),
+]
+
 CARD_TITLE_CLASSES = (
     "servicios-title", "step-name", "auto-title", "price-type", "credencial-title",
 )
@@ -180,6 +193,21 @@ def audit_page_redundancy(page: pathlib.Path) -> tuple[list[str], set[str]]:
     # (iii) Claims cross-site presentes en esta página
     full_vis = _norm(" ".join(t for _, t in blocks))
     present_claims = {c for c in CROSS_SITE_CLAIMS if _norm(c) in full_vis}
+
+    # (iv) Palabras/patrones prohibidos v8 (B2C / independientes / slop / jerga)
+    for k, t in blocks:
+        nt = _norm(t)
+        for label, rx in FORBIDDEN_V8_PATTERNS:
+            if label == "independientes_heading" and k not in ("h1", "h2", "h3", "h4"):
+                continue
+            if rx.search(nt):
+                findings.append(f"(iv) {rel}: término prohibido [{label}] en {k}='{t[:55]}'")
+                break
+
+    # Revisar también footer y meta/title por 'particulares'/'independientes' como audiencia
+    if re.search(r"empresas\s+e\s+independientes|empresas\s+y\s+particulares|profesionales\s+independientes", _norm(html)):
+        findings.append(f"(iv) {rel}: conserva audiencia 'particulares/independientes' en HTML/meta/footer")
+
     return findings, present_claims
 
 
