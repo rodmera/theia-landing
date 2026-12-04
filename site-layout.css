@@ -306,11 +306,11 @@ body.theme-paper main .trust-contact-box {
   margin-inline: 0 !important;
   max-width: 100% !important;
   text-align: left !important;
-  padding: 16px 20px !important;
+  padding: 16px 24px !important;
 }
 
 body.theme-paper main .abono-box {
-  padding: 16px 20px !important;
+  padding: 16px 24px !important;
 }
 
 body.theme-paper main .price-tagline {
@@ -423,7 +423,7 @@ body.theme-paper .site-footer__legal { gap: 4px 16px !important; }
     padding-right: 54px !important;
   }
   body.theme-paper main :is(.trust-contact-section, .cta-final) { padding-top: 20px !important; }
-  body.theme-paper main .alcance-card { padding: 16px 20px !important; }
+  body.theme-paper main .alcance-card { padding: 16px 24px !important; }
   body.theme-paper .footer-bottom { padding-left: 20px !important; text-align: left !important; }
   body.theme-paper[data-minimal-widget='1'] #theia-widget-btn { right: 4px !important; bottom: 12px !important; }
   body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper { padding: 20px 0 14px !important; }
