@@ -85,6 +85,9 @@ def test_editorial_cards_geometry_in_browser(desktop_page, page_path):
     
     cards = desktop_page.locator(".theia-card")
     count = cards.count()
+    if page_path == "/nosotros.html":
+        assert count == 0, f"v11: nosotros.html simplificado no debe tener tarjetas .theia-card, encontradas {count}"
+        return
     assert count >= 2, f"Se esperaban tarjetas .theia-card en {page_path}"
     
     for i in range(min(count, 4)):

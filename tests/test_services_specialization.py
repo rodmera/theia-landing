@@ -56,12 +56,15 @@ def test_navbar_exact_order_and_b2b_label(page_path):
 
 
 def test_home_and_servicios_contain_specialized_ai_pillars():
-    """index.html y servicios.html deben presentar los 3 ejes minimalistas (Configuramos, Integramos, Hacemos rendir el gasto)."""
+    """index.html presenta los 2 pilares de entrada (Configuramos, Integramos) y servicios.html mantiene los 3 pilares."""
     index_content = INDEX_HTML.read_text(encoding="utf-8")
     servicios_content = SERVICIOS_HTML.read_text(encoding="utf-8")
 
-    for pillar in ("Configuramos", "Integramos", "Hacemos rendir el gasto"):
+    for pillar in ("Configuramos", "Integramos"):
         assert pillar in index_content, f"index.html debe contener el pilar '{pillar}'"
+    assert "Hacemos rendir el gasto" not in index_content, "index.html no debe incluir 'Hacemos rendir el gasto' (solo en servicios.html)"
+
+    for pillar in ("Configuramos", "Integramos", "Hacemos rendir el gasto"):
         assert pillar in servicios_content, f"servicios.html debe contener el pilar '{pillar}'"
 
     assert 'href="/servicios"' in index_content, "index.html debe enlazar a /servicios"

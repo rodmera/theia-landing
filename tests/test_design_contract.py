@@ -196,7 +196,7 @@ def test_hero_de_home_usa_imagen_conceptual_de_orquestacion_sin_interfaz_fictici
     """El hero comunica la propuesta de valor con un diseño minimalista centrado, no una app simulada."""
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     hero = source[source.index('<section class="home-section home-section--hero"'):source.index("</section>", source.index('<section class="home-section home-section--hero"'))]
-    for marker in ("IA a la medida de tu pyme, sobre tus canales reales", "Agenda una demo", "Google for Startups"):
+    for marker in ("IA a medida para tu pyme", "Agenda una demo", "Google for Startups"):
         assert marker in hero, f"hero perdió el componente obligatorio: {marker}"
     for stale in ("hero-console", "hero-stage-", "client-header", "client-channels"):
         assert stale not in hero, f"hero conserva interfaz ficticia: {stale}"
@@ -642,7 +642,7 @@ def test_home_cards_left_aligned_consistency(desktop_page):
 
     servicios_rows = desktop_page.locator("#que-hacemos .service-row")
     count = servicios_rows.count()
-    assert count == 3, f"Se esperaban 3 filas .service-row en #que-hacemos, encontradas {count}"
+    assert count == 2, f"Se esperaban 2 filas .service-row en #que-hacemos, encontradas {count}"
 
     for i in range(count):
         row = servicios_rows.nth(i)

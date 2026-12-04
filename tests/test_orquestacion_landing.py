@@ -27,7 +27,7 @@ def test_orquestacion_contains_4_layers_and_3_services():
     assert "1. Cómo se hace el trabajo" in content
     assert "2. Cómo funciona tu negocio" in content
     assert "3. Dónde está el dato actual" in content
-    assert "Agendar demo de 30 min" in content
+    assert "Agenda una demo" in content
 
 
 def test_orquestacion_contains_interactive_evaluator():

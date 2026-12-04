@@ -49,14 +49,16 @@ def test_home_hero_contains_trust_strip():
 
 
 def test_nosotros_contains_manifiesto_and_respaldo_tech():
-    """nosotros.html debe contener el Manifiesto y el Respaldo Tecnológico con Google Cloud y Gemini."""
+    """v11: nosotros.html se simplifica a lo verificable y sobrio (infraestructura/manifiesto viven en confianza.html)."""
     content = NOSOTROS_HTML.read_text(encoding="utf-8")
-    
-    assert "Por qué existe" in content or "manifiesto" in content, "nosotros.html debe contener el Manifiesto"
-    assert "respaldo-tech" in content, "nosotros.html debe contener el Respaldo Tecnológico"
-    assert "Google Cloud" in content
-    assert "Google Gemini" in content
-    assert "Seguridad" in content
+
+    for removed in ("78.474.636-4", "Equipo TheIA", "Más de 20 años", "respaldo-tech"):
+        assert removed not in content, f"nosotros.html no debe contener '{removed}' en v11"
+
+    confianza = (ROOT / "confianza.html").read_text(encoding="utf-8")
+    assert "Google Cloud" in confianza
+    assert "Seguridad" in confianza
+    assert "Ley 21.719" in confianza
 
 
 def test_cumplimiento_contains_security_pillars():

@@ -91,9 +91,9 @@ def test_home_no_promete_casos_ni_comparaciones_de_precio():
 
 
 def test_home_empaqueta_operacion_comercial_sin_canales_no_vigentes():
-    """Minimalista v1: la promesa conecta IA a canales y datos reales y no comunica Messenger."""
+    """Minimalista v11: la promesa conecta IA a medida para tu pyme sobre canales reales y no comunica Messenger."""
     html = (Path(__file__).parent.parent / "index.html").read_text(encoding="utf-8")
-    for text in ["IA a la medida de tu pyme", "canales reales", "Agenda una demo"]:
+    for text in ["IA a medida para tu pyme", "WhatsApp, Instagram y web", "Agenda una demo"]:
         assert text in html, f"home no conserva el contrato de oferta: {text}"
     assert "Facebook Messenger" not in html, "home comunica Messenger como canal vigente"
 
@@ -119,8 +119,12 @@ def test_casos_usa_dogfooding_sin_prueba_social_no_autorizada(mobile_page):
     goto(mobile_page, "/casos.html")
     text = visible_text(mobile_page)
     assert "Mira cómo atiende TheIA para tu pyme." in text
-    assert "Ejemplos de uso" in text
-    assert "Agenda y recordatorios" in text
+    assert "ejemplos de uso" in text.lower()
+    assert "Ejemplo ilustrativo" in text
+    assert "1. Consulta entrante" in text
+    assert "2. Respuesta con tus reglas" in text
+    assert "3. Excepción a una persona" in text
+    assert "Agenda una demo" in text
     assert "Cliente en conversación" not in text
     assert "Métricas en preparación" not in text
     html = (Path(__file__).parent.parent / "casos.html").read_text(encoding="utf-8")
@@ -521,15 +525,14 @@ def test_seccion_como_funciona_sin_linea_y_texto_alineado(desktop_page):
 
 
 def test_respaldo_tech_icons_son_oficiales():
-    """QA Respaldo Tecnológico:
-    1. Google Cloud lleva el logo oficial de Google Cloud.
-    2. Google Gemini lleva la estrella sparkle oficial de Gemini (no un signo peso $).
-    3. Google for Startups lleva el logo oficial de Google ('G' 4 colores), no el logo de TheIA.
+    """QA Respaldo Tecnológico v11:
+    nosotros.html se simplifica sin tarjetas repetidas de infraestructura (que viven en confianza.html),
+    y no conserva el icono desalineado con signo peso $.
     """
-    source = (ROOT / "nosotros.html").read_text(encoding="utf-8")
-    assert "gemini-grad" in source or "12 0C12 6.627" in source, "Google Gemini no usa la estrella sparkle oficial de Gemini"
-    assert "34A853" in source or "4285F4" in source, "Google for Startups no usa el logo oficial de Google"
-    assert "M12 2v20M17 5H9.5" not in source, "Google Gemini conservó el icono desalineado con signo peso $"
+    nosotros = (ROOT / "nosotros.html").read_text(encoding="utf-8")
+    assert "M12 2v20M17 5H9.5" not in nosotros, "nosotros.html conservó el icono desalineado con signo peso $"
+    confianza = (ROOT / "confianza.html").read_text(encoding="utf-8")
+    assert "Google Cloud" in confianza, "confianza.html debe respaldar la infraestructura en Google Cloud"
 
 
 def test_badge_nvidia_inception_oficial():

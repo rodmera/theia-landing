@@ -17,12 +17,12 @@ INDEX_HTML = ROOT / "index.html"
 
 
 def test_ac1_hero_growth_framing_copy_and_hierarchy():
-    """Minimalista v1: Hero principal con titular claro, bajada y CTAs."""
+    """Minimalista v11: Hero principal con titular corto (<=6 palabras), bajada y CTAs."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "IA a la medida de tu pyme, sobre tus canales reales" in content, "Falta titular principal en hero"
-    assert "canales reales" in content, "Falta canales reales en hero"
-    assert "Atiende, cotiza y pasa a una persona" in content, "Falta promesa de atención, cotización y derivación humana en bajada"
+    assert "IA a medida para tu pyme" in content, "Falta titular principal en hero"
+    assert "WhatsApp, Instagram y web" in content, "Faltan canales en bajada del hero"
+    assert "Las excepciones pasan a una persona" in content, "Falta promesa de derivación humana en bajada"
     assert "CRM" in content, "Falta mención a CRM"
     assert "Agenda una demo" in content, "Falta CTA Agenda una demo"
     assert "Pack Despegue" in content, "Falta enlace a Pack Despegue"
@@ -71,12 +71,13 @@ def test_ac6_no_horizontal_overflow_mobile(mobile_page):
 
 
 def test_agentes_especialistas_section_present_and_clean():
-    """Minimalista v1: Verifica la sección #servicios con los 3 ejes y sin clínicas dentales."""
+    """Minimalista v11: Verifica la sección #que-hacemos con los 2 ejes de home y sin clínicas dentales."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
     assert 'id="que-hacemos"' in content
-    for eje in ("Configuramos", "Integramos", "Hacemos rendir el gasto"):
+    for eje in ("Configuramos", "Integramos"):
         assert eje in content
+    assert "Hacemos rendir el gasto" not in content
 
     # Verificación de exclusión de clínica dental
     assert "Clínica Dental" not in content

@@ -202,3 +202,33 @@ def test_v9_stubs_redirect_and_no_internal_links_to_stubs():
                 continue
             slug = clean.lstrip("/").removesuffix(".html")
             assert slug not in stub_slugs, f"{rel} enlaza a stub prohibido: {href}"
+
+
+def test_home_v11_mobile_viewport_and_copy_contracts(mobile_page):
+    """Valida contratos v11 en 390x844 (hero <= 75% viewport, h1 <= 6 palabras, alturas y exclusiones)."""
+    mobile_page.set_viewport_size({"width": 390, "height": 844})
+    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+    mobile_page.wait_for_timeout(150)
+
+    hero_box = mobile_page.locator("#hero").bounding_box()
+    assert hero_box is not None and hero_box["height"] <= 633, (
+        f"Altura hero en 390x844 debe ser <= 633px (75% de 844px), es {hero_box}"
+    )
+    h1_words = mobile_page.locator("#hero h1").inner_text().strip().split()
+    assert len(h1_words) <= 6, f"H1 debe tener <= 6 palabras, tiene {len(h1_words)}: {h1_words}"
+
+    index_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
+    assert index_h < 3000, f"Altura móvil de index.html debe ser < 3000px, es {index_h}px"
+
+    index_html = INDEX_HTML.read_text(encoding="utf-8")
+    assert "Ejemplo ilustrativo" in index_html
+    assert "Hacemos rendir el gasto" not in index_html
+
+    mobile_page.goto(f"{BASE}/servicios.html", wait_until="domcontentloaded")
+    mobile_page.wait_for_timeout(150)
+    servicios_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
+    assert servicios_h < 3500, f"Altura móvil de servicios.html debe ser < 3500px, es {servicios_h}px"
+
+    nosotros_html = (ROOT / "nosotros.html").read_text(encoding="utf-8")
+    for forbidden in ("78.474.636-4", "Equipo TheIA", "Más de 20 años"):
+        assert forbidden not in nosotros_html, f"nosotros.html no debe contener '{forbidden}'"
