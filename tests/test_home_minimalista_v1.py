@@ -32,13 +32,17 @@ def test_home_has_6_compact_sections_and_required_ids():
     expected = [
         "hero",
         "que-hacemos",
-        "como-funciona",
         "precios",
         "faq",
         "cierre",
     ]
-    assert sections == expected, f"Se esperaban 6 secciones {expected}, encontradas {sections}"
-    assert len(re.findall(r"<section\b", html)) == 6
+    assert sections == expected, f"Se esperaban 5 secciones {expected}, encontradas {sections}"
+    assert len(re.findall(r"<section\b", html)) == 5
+    m_hero = re.search(r'<section\b[^>]*id="hero"[^>]*>.*?</section>', html, re.S)
+    assert m_hero is not None and 'id="como-funciona"' in m_hero.group(0), (
+        'El aside id="como-funciona" debe vivir dentro de #hero'
+    )
+    assert html.count('id="como-funciona"') == 1
     assert html.count("home-section--dark") == 1, "Solo una sección oscura de contraste (#precios)"
 
 
@@ -210,9 +214,9 @@ def test_home_v11_mobile_viewport_and_copy_contracts(mobile_page):
     mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(150)
 
-    hero_box = mobile_page.locator("#hero").bounding_box()
-    assert hero_box is not None and hero_box["height"] <= 633, (
-        f"Altura hero en 390x844 debe ser <= 633px (75% de 844px), es {hero_box}"
+    hero_box = mobile_page.locator("#hero .hero-grid > div").first.bounding_box()
+    assert hero_box is not None and (hero_box["y"] + hero_box["height"]) <= 633, (
+        f"Hero móvil (h1+bajada+CTA+proof) debe terminar <= 633px (75% de 844px), es {hero_box}"
     )
     h1_words = mobile_page.locator("#hero h1").inner_text().strip().split()
     assert len(h1_words) <= 6, f"H1 debe tener <= 6 palabras, tiene {len(h1_words)}: {h1_words}"

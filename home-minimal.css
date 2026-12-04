@@ -117,7 +117,16 @@
 }
 
 .hero-aside {
-  display: none;
+  display: block;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule, #d6cfc2);
+}
+
+.hero-aside .dialogue-turn p {
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+  margin-bottom: 0 !important;
 }
 
 /* Tipografía de sección */
@@ -534,17 +543,28 @@
   }
 
   .hero-grid {
-    grid-template-columns: 7fr 5fr;
-    gap: 3.5rem;
-    align-items: center;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
   }
 
   .hero-aside {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 0.35rem;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
     padding-left: 2.5rem;
     border-left: 1px solid var(--rule, #d6cfc2);
+  }
+
+  .hero-aside .home-h2 {
+    margin-bottom: 0.75rem !important;
+  }
+
+  .hero-aside .dialogue-turn {
+    padding: 0.55rem 0;
   }
 
   .hero-stat {

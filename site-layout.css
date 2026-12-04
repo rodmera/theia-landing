@@ -120,7 +120,7 @@ body.theme-paper main :is(p, li, dd, td, .home-copy, .section-sub, .audience-col
 }
 
 /* Bajada de hero: 17px móvil / 18px escritorio */
-body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .home-section--hero p:not(.eyebrow-label):not(.hero-meta), .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
+body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .home-lead, .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
   font-size: 1.0625rem !important;
   line-height: 1.55 !important;
   max-width: 34em !important;
@@ -128,7 +128,7 @@ body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .hom
 }
 
 @media (min-width: 768px) {
-  body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .home-section--hero p:not(.eyebrow-label):not(.hero-meta), .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
+  body.theme-paper main :is(.hero-sub, .srv-hero__sub, .lead, .price-tagline, .home-lead, .hero > .container > p:not(.eyebrow):not(.hero-meta), .page-hero p:not(.eyebrow):not(.hero-meta), .orq-hero p:not(.eyebrow):not(.hero-meta), .trust-hero p:not(.eyebrow):not(.hero-meta)) {
     font-size: 1.125rem !important;
   }
 }
