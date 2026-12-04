@@ -265,13 +265,14 @@ body.theme-paper main :is(.theia-card, .glass-card, .card, .price-card, .audienc
 
 body.theme-paper main :is(.theia-card, .glass-card, .price-card, .card)::before,
 body.theme-paper main :is(.theia-card__visual, .piece-icon-wrap, .theia-card__icon, .card-icon, .trust-pillar-icon, .trust-icon, .pillar-icon),
+body.theme-paper .trust-pillar-card > div:has(> svg),
 body.theme-paper .trust-pillar-card svg {
   display: none !important;
   content: none !important;
 }
 
-/* Eliminar margen/padding sobrante del último elemento de cada banda para ritmo uniforme */
-body.theme-paper main section :is(.container, .home-container, .srv-container) > :last-child,
+/* Eliminar margen/padding sobrante del último elemento no-tarjeta de cada banda para ritmo uniforme */
+body.theme-paper main section :is(.container, .home-container, .srv-container) > :last-child:not(.theia-card, .glass-card, .card, .price-card, .pricing-features-box, .abono-box, .trust-contact-box),
 body.theme-paper main .pillar-row:last-child,
 body.theme-paper main .service-row:last-child,
 body.theme-paper main .case-row:last-child {
@@ -441,8 +442,8 @@ body.theme-paper .site-footer__legal { gap: 4px 16px !important; }
   body.theme-paper :is(.container, .home-container, .srv-container, .legal-container, .footer-inner, .site-footer__inner, .footer-bottom, .blog-container) {
     padding-right: 54px !important;
   }
-  body.theme-paper main :is(.trust-contact-section, .cta-final) { padding-top: 8px !important; }
-  body.theme-paper main .subproc-section { padding-bottom: 8px !important; }
+  body.theme-paper main :is(.trust-contact-section, .cta-final) { padding-top: 16px !important; }
+  body.theme-paper main .subproc-section { padding-bottom: 16px !important; }
   body.theme-paper main#main-content.container > h2:first-of-type { margin-top: 20px !important; }
   body.theme-paper main .alcance-card { padding: 16px 24px !important; }
   body.theme-paper .footer-bottom { padding-left: 20px !important; text-align: left !important; }
