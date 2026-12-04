@@ -1,5 +1,6 @@
 ---
-title: "Chatbot WhatsApp en Chile: Guía Completa para PYMEs que Quieren Vender Más"
+title: "Chatbot WhatsApp con IA para pymes en Chile (2026): qué hace y cuánto cuesta"
+description: "Guía práctica para dueños de pymes en Chile: cómo funciona un asistente de IA en WhatsApp con tus precios y agenda, qué supervisar y cómo evaluar el costo en CLP."
 category: Guía
 reading_time: 6
 author: Equipo TheIA

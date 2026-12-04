@@ -1,5 +1,6 @@
 ---
-title: "Cuánto Cuesta un Agente IA para tu Negocio en Chile (2026)"
+title: "¿Cuánto cuesta un agente de IA en Chile en 2026? Costos reales en CLP"
+description: "Desglose real en pesos chilenos de lo que cuesta operar un agente de IA para WhatsApp y CRM en Chile en 2026: implementación, mensualidad y cargos de Meta."
 category: Guía
 reading_time: 5
 author: Equipo TheIA
