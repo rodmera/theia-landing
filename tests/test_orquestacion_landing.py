@@ -13,10 +13,10 @@ def test_orquestacion_html_exists_and_has_valid_metadata():
     assert ORQUESTACION_HTML.is_file(), "orquestacion.html debe existir"
     content = ORQUESTACION_HTML.read_text(encoding="utf-8")
 
-    assert "<title>Arquitectura y Orquestación Multi-Agente Determinista" in content
+    assert "<title>Cómo opera el asistente de TheIA con los datos de tu empresa</title>" in content
     assert 'canonical" href="https://theia.cl/orquestacion"' in content
-    assert "Closed-World Entailment" in content
-    assert "Diamond Pattern" in content or "Diamond Multi-Especialista" in content
+    assert "B2B" not in content
+    assert "Multi-Agente" not in content
 
 
 def test_orquestacion_contains_4_layers_and_3_services():

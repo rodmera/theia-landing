@@ -72,6 +72,19 @@ FORBIDDEN_V8_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("sigla_b2b", re.compile(r"\bb2b\b")),
 ]
 
+FORBIDDEN_HEAD_META_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("sigla_b2b", re.compile(r"\bb2b\b")),
+    ("determinista", re.compile(r"\bdeterministas?\b")),
+    ("multi_agente", re.compile(r"\bmulti-?agentes?\b")),
+    ("orquestacion", re.compile(r"\borquestaci[oó]n\b")),
+]
+
+STOPWORDS = {
+    "a", "al", "con", "de", "del", "e", "el", "en", "es", "la", "las", "lo",
+    "los", "o", "para", "por", "que", "se", "sin", "su", "sus", "tu", "tus",
+    "un", "una", "y",
+}
+
 FACT_REPEAT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("50.000", re.compile(r"(?<!\d)50\.000\b")),
     ("250.000", re.compile(r"(?<!\d)250\.000\b")),
@@ -257,6 +270,57 @@ def audit_page_redundancy(page: pathlib.Path) -> tuple[list[str], set[str]]:
     # Revisar también footer y meta/title por 'particulares'/'independientes' como audiencia
     if re.search(r"empresas\s+e\s+independientes|empresas\s+y\s+particulares|profesionales\s+independientes", _norm(html)):
         findings.append(f"(iv) {rel}: conserva audiencia 'particulares/independientes' en HTML/meta/footer")
+
+    # (v) Sección con h2 sin cuerpo de texto real (títulos huecos o solo botones)
+    soup = BeautifulSoup(html, "html.parser")
+    for sec in soup.find_all("section"):
+        h2 = sec.find("h2")
+        if not h2:
+            continue
+        sec_copy = BeautifulSoup(str(sec), "html.parser")
+        for rm in sec_copy.find_all(["h2", "a", "button", "script", "style", "svg"]):
+            rm.decompose()
+        body_txt = re.sub(r"\s+", " ", sec_copy.get_text(" ", strip=True)).strip()
+        if len(body_txt) < 10:
+            findings.append(f"(v) {rel}: sección con h2 sin cuerpo de texto ('{h2.get_text(' ', strip=True)[:45]}')")
+
+    # (vi) h1 vs bajada (primer <p> del hero/sección principal) con >= 60% de palabras significativas en común
+    h1_el = soup.find("h1")
+    if h1_el:
+        hero_scope = h1_el.find_parent(["section", "header", "main"]) or soup.body
+        first_p = hero_scope.find("p") if hero_scope else None
+        if first_p:
+            w_h1 = {w for w in _words(h1_el.get_text(" ", strip=True)) if w not in STOPWORDS and len(w) > 2}
+            w_p = {w for w in _words(first_p.get_text(" ", strip=True)) if w not in STOPWORDS and len(w) > 2}
+            if w_h1 and w_p:
+                overlap = len(w_h1 & w_p) / min(len(w_h1), len(w_p))
+                if overlap >= 0.60:
+                    findings.append(
+                        f"(vi) {rel}: bajada repite >=60% de palabras del h1 ({overlap:.0%}: {sorted(w_h1 & w_p)})"
+                    )
+
+    # (vii) Jerga/términos prohibidos en <title>, <meta>, OG, Twitter y JSON-LD
+    if soup.head:
+        head_texts: list[str] = []
+        if soup.head.title and soup.head.title.string:
+            head_texts.append(("title", soup.head.title.string))
+        for meta in soup.head.find_all("meta"):
+            m_name = (meta.get("name") or meta.get("property") or "").lower()
+            if m_name in ("description", "keywords", "og:title", "og:description", "twitter:title", "twitter:description"):
+                head_texts.append((m_name, meta.get("content") or ""))
+        for ld in soup.head.find_all("script", attrs={"type": "application/ld+json"}):
+            if ld.string:
+                # Excluir URLs https://... antes de evaluar jerga en JSON-LD
+                cleaned_ld = re.sub(r"https?://[^\s\"']+", " ", ld.string)
+                head_texts.append(("json-ld", cleaned_ld))
+        for src_name, raw_txt in head_texts:
+            nt_head = _norm(raw_txt)
+            for label, rx in FORBIDDEN_V8_PATTERNS + FORBIDDEN_HEAD_META_PATTERNS:
+                if label == "independientes_heading":
+                    continue
+                if rx.search(nt_head):
+                    findings.append(f"(vii) {rel}: término prohibido [{label}] en <head> {src_name}: '{raw_txt.strip()[:55]}'")
+                    break
 
     return findings, present_claims
 
