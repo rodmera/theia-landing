@@ -286,7 +286,7 @@ def test_sin_viudas_en_titulos(mobile_page, desktop_page, path):
                 let node;
                 while ((node = walker.nextNode())) {
                     const text = node.textContent;
-                    for (const m of text.matchAll(/\\S+/g)) {
+                    for (const m of text.matchAll(/\S+/g)) {
                         const range = document.createRange();
                         range.setStart(node, m.index);
                         range.setEnd(node, m.index + m[0].length);
