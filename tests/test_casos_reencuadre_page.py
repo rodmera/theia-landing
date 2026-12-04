@@ -25,13 +25,15 @@ def test_casos_page_content_and_industry_cases():
     source = CASOS_PAGE.read_text(encoding="utf-8")
     visible = _visible_text(source).lower()
 
-    # Industrias clave
-    required_industries = [
-        "salud & clínicas", "servicios & consultoría",
-        "comercio & retail", "automotriz & talleres"
+    # Ejemplos de uso operativos
+    required_use_cases = [
+        "ejemplos de uso",
+        "agenda y recordatorios",
+        "calificación y cotización",
+        "consultas de catálogo y despacho",
     ]
-    missing = [w for w in required_industries if w not in visible]
-    assert not missing, f"casos.html no contiene la reestructuración por industrias clave: {missing}"
+    missing = [w for w in required_use_cases if w not in visible]
+    assert not missing, f"casos.html no contiene los ejemplos de uso clave: {missing}"
 
     # Cero jerga startup
     forbidden_jargon = ["pipeline", "tenant", "lead scoring"]

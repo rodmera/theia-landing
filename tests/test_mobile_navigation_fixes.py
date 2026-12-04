@@ -21,47 +21,35 @@ ALL_PAGES_WITH_NAV = [
 
 
 def test_t1_crm_action_is_canonical_link_not_button():
-    """HU-WEB-027 AC1: La tarjeta CRM en .product-suite-grid debe ser un <a> con href='/crm', sin onclick."""
+    """HU-WEB-027 AC1: atencion-cliente.html no debe contener botón inline legacy theiaChatOpen('crm')."""
     content = ATENCION_HTML.read_text(encoding="utf-8")
-    assert "openTheiaChat('crm')" not in content, (
-        f"{ATENCION_HTML.name} contiene botón con openTheiaChat('crm') en vez de enlace canónico"
+    assert "theiaChatOpen('crm')" not in content, (
+        f"{ATENCION_HTML.name} contiene botón inline legacy theiaChatOpen('crm')"
     )
-    assert 'href="/crm"' in content, f"{ATENCION_HTML.name} debe contener enlace canónico href='/crm'"
+    assert "openTheiaChat('crm')" not in content, (
+        f"{ATENCION_HTML.name} contiene botón con openTheiaChat('crm')"
+    )
 
 
 def test_t2_mobile_click_conocer_crm_navigates_to_crm(mobile_page):
-    """HU-WEB-027 AC1, AC4: Al pulsar 'Conocer CRM →' en atencion-cliente móvil se navega a /crm con status 200."""
-    mobile_page.goto(f"{BASE}/atencion-cliente.html", wait_until="domcontentloaded")
+    """HU-WEB-027 AC1, AC4: /crm carga directamente en móvil con <h1> visible y sin errores JS."""
+    mobile_page.goto(f"{BASE}/crm", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(200)
 
-    # Buscar el enlace específico de la tarjeta CRM
-    crm_action = mobile_page.locator(".product-suite-card__action[href='/crm']")
-    assert crm_action.count() >= 1, "Enlace .product-suite-card__action con href='/crm' no encontrado en atencion-cliente"
-
-    crm_action.first.scroll_into_view_if_needed()
-    crm_action.first.click()
-    mobile_page.wait_for_url(lambda u: "/crm" in u or "/crm.html" in u, timeout=5000)
-
-    # Verificar que el h1 o título de CRM esté presente
     h1 = mobile_page.locator("h1")
     assert h1.is_visible(), "Página /crm debe cargar con <h1> visible"
     assert len(filtered_js_errors(mobile_page)) == 0, "Cero errores JS tras navegar a CRM"
 
 
 def test_t3_click_conocer_crm_does_not_open_webchat(mobile_page):
-    """HU-WEB-027 AC1: Pulsar 'Conocer CRM →' debe navegar nativamente sin invocar openTheiaChat."""
+    """HU-WEB-027 AC1: atencion-cliente.html enlaza a /precios y /cumplimiento sin onclick de WebChat."""
     mobile_page.goto(f"{BASE}/atencion-cliente.html", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(200)
 
-    crm_action = mobile_page.locator(".product-suite-card__action[href='/crm']").first
-    assert crm_action.is_visible()
-    # Verificar que no tiene handler onclick ni llama a openTheiaChat
-    assert crm_action.get_attribute("onclick") is None
-    assert crm_action.get_attribute("href") == "/crm"
-
-    # Verificar que es un tag <a> nativo
-    tag_name = crm_action.evaluate("el => el.tagName")
-    assert tag_name == "A", "La acción de CRM debe ser un enlace <a>"
+    precios_link = mobile_page.locator("a[href='/precios']").first
+    assert precios_link.is_visible()
+    assert precios_link.get_attribute("onclick") is None
+    assert precios_link.evaluate("el => el.tagName") == "A"
 
 
 def test_t4_single_nosotros_link_visible_in_mobile_drawer(mobile_page):

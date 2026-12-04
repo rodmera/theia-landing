@@ -34,21 +34,19 @@ def test_auditoria_contactabilidad_content_and_pillars():
     assert "$50.000" in visible
     assert "100% abonable" in visible
 
-    # Componente 1: Auditoría de canales y stress-test
-    assert "stress-test" in visible or "contactabilidad" in visible
-    assert "inasistencia" in visible or "no-show" in visible
-    assert "horas" in visible and "ociosa" in visible
+    # Componente 1: Auditoría de contactabilidad
+    assert "auditoría de contactabilidad" in visible
+    assert "tiempos de respuesta" in visible and "horarios inhábiles" in visible
 
-    # Componente 2: Análisis de Compra Ágil
-    assert "compra ágil" in visible
+    # Componente 2: Análisis de Compra Ágil y Mercado Público
+    assert "compra ágil" in visible or "compras ágiles" in visible
     assert "mercado público" in visible
     assert "admisibilidad" in visible
-    assert "borrador de propuesta" in visible
 
-    # Límites estrictos de alcance
-    assert "1 canal" in visible
-    assert "72 horas" in visible
-    assert "responsabilidad" in visible and "cliente" in visible
+    # Límites y condiciones
+    assert "72 horas hábiles" in visible
+    assert "$250.000" in visible
+    assert "30 min" in visible
 
 
 def test_auditoria_contactabilidad_antislop_rules():

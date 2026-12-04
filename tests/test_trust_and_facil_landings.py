@@ -33,11 +33,12 @@ def test_facil_html_structure_and_metadata():
 
     assert "<title>Tu Agente de WhatsApp en 3 Audios" in content
     assert 'canonical" href="https://theia.cl/facil"' in content
-    assert "3 Simples Pasos" in content or "3 Audios" in content
-    assert "Centro Veterinario" in content or "Veterinaria" in content
-    assert "Taller Mecánico" in content
-    assert "Abogados" in content
-    assert "btn-whatsapp" in content
+    assert "3 Audios" in content
+    assert "1. Compartes tus reglas" in content
+    assert "2. Cargamos tus canales" in content
+    assert "3. Validamos contigo" in content
+    assert "Agendar demo de 30 min" in content
+    assert 'href="/precios"' in content
 
 
 def test_confianza_and_facil_design_system_conformance():
@@ -54,5 +55,5 @@ def test_confianza_and_facil_navigation_in_browser(mobile_page):
     assert mobile_page.is_visible("text=Proveedores de Infraestructura")
 
     mobile_page.goto(f"{BASE}/facil.html", wait_until="domcontentloaded")
-    assert mobile_page.is_visible("text=¿Cuánto tiempo pierdes respondiendo")
-    assert mobile_page.is_visible("text=Tu IA Operativa en 3 Simples Pasos")
+    assert mobile_page.is_visible("text=Puesta en marcha asistida")
+    assert mobile_page.is_visible("text=1. Compartes tus reglas")

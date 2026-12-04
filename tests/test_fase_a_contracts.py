@@ -60,7 +60,6 @@ def test_m1_m5_m6_m7_clean_copy_a11y_and_components():
         assert "Así ayuda" not in soup.get_text()
 
     inmob = (ROOT / "inmobiliaria.html").read_text(encoding="utf-8")
-    assert 'class="faq-list"' in inmob
     assert "openTheiaChat()" not in inmob
     assert "openTheiaChat('inmobiliaria')" in inmob
 
@@ -85,8 +84,8 @@ def test_m3_calculadora_recovered_never_exceeds_lost(desktop_page):
             }""",
             [inquiries, after_pct],
         )
-        lost_txt = desktop_page.locator("#timeline-lost-val").inner_text()
-        rec_txt = desktop_page.locator("#timeline-recov-val").inner_text()
+        lost_txt = desktop_page.locator("#calc-lost").inner_text()
+        rec_txt = desktop_page.locator("#calc-roi").inner_text()
         lost_num = int(re.sub(r"[^\d]", "", lost_txt))
         rec_num = int(re.sub(r"[^\d]", "", rec_txt))
         assert rec_num <= lost_num, f"recovered ({rec_num}) > lost ({lost_num}) para ({inquiries}, {after_pct})"

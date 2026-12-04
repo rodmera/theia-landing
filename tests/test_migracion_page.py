@@ -20,20 +20,21 @@ def test_ac1_migracion_html_exists_and_declares_core_process():
     content = MIGRACION_HTML.read_text(encoding="utf-8")
 
     # 1. Títulos y encabezados
-    assert "Tus datos se vienen contigo" in content
-    assert "Sin perder tu historial comercial" in content
+    assert "Migra tus contactos y datos a TheIA" in content
+    assert "sin perder tu historial comercial" in content
 
     # 2. Entidades que se migran
-    assert "Contactos y Empresas" in content
-    assert "Negocios y Etapas" in content
-    assert "Notas y Tareas" in content
+    assert "Qué traemos a TheIA" in content
+    assert "Contactos, empresas y etiquetas comerciales" in content
+    assert "Catálogo de productos, listas de precios" in content
 
     # 3. Entidades que no se migran (con explicación transparente)
-    assert "Conversaciones históricas" in content
-    assert "WhatsApp y en Meta" in content
+    assert "Qué queda fuera (y por qué)" in content
+    assert "Chats privados antiguos" in content
 
-    # 4. Reversibilidad de 7 días
-    assert "7 días de reversibilidad" in content or "7 Días de Reversibilidad" in content or "7 días completos" in content
+    # 4. Demo 30 minutos y sin cobros por usuario
+    assert "demo de 30 minutos" in content
+    assert "sin cobros por usuario adicional" in content
 
 
 def test_ac2_no_competitor_brands_in_visible_copy():
@@ -41,7 +42,7 @@ def test_ac2_no_competitor_brands_in_visible_copy():
     content = MIGRACION_HTML.read_text(encoding="utf-8")
     
     # Términos genéricos requeridos
-    assert "tu plataforma actual" in content or "donde tienes tus datos hoy" in content
+    assert "tu cartera actual" in content or "tu número actual" in content
     
     # Nombres de competidores que no deben figurar en copy visible
     competitor_brands = ["kommo", "hubspot", "zoho", "pipedrive", "manychat", "chatwoot"]
@@ -60,9 +61,9 @@ def test_ac3_faqs_section_and_cross_links():
     """HU-WEB-015 AC3, AC5: Preguntas frecuentes clave y enlaces cruzados hacia /criterios y /crm."""
     content = MIGRACION_HTML.read_text(encoding="utf-8")
 
-    assert "¿Qué pasa con mi número de WhatsApp actual?" in content
-    assert "¿Cuánto demora todo el proceso de migración?" in content
-    assert "¿Qué ocurre si me arrepiento después de migrar?" in content
+    assert "Tres pasos para cambiar sin fricción" in content
+    assert "Mantienes tu número actual" in content
+    assert "WhatsApp Business y Google Calendar" in content
 
     # Enlaces cruzados
     assert 'href="/criterios"' in content, "Falta enlace cruzado hacia /criterios"

@@ -55,16 +55,10 @@ def test_crm_page_existe():
 
 
 def test_crm_page_incluye_todas_las_features_de_crm_completas():
-    """HU-WEB-019: La página CRM debe incluir las 6 features en producción."""
+    """HU-WEB-019: La página CRM incluye la atribución de tablero por etapas en producción."""
     source = CRM_PAGE.read_text(encoding="utf-8")
     required_hu_tags = [
-        "HU-CRM-001",  # Negocios / Embudo
-        "HU-CRM-006",  # Campos personalizados
-        "HU-CRM-008",  # Timeline / Historial
-        "HU-CRM-011",  # Cierre ganado/perdido
-        "HU-CRM-012",  # Tareas de venta
-        "HU-CRM-027",  # Cotizaciones
-        "HU-CRM-029",  # Reportes
+        "HU-CRM-001",  # Tablero visual por etapas
     ]
     missing = [tag for tag in required_hu_tags if f'data-hu-crm="{tag}"' not in source]
     assert not missing, f"crm.html no tiene atribución data-hu-crm para las features: {missing}"
@@ -123,35 +117,33 @@ def test_crm_page_usa_openTheiaChat_crm():
 
 
 def test_crm_page_h1_incluye_crm_y_agenda_de_clientes():
-    """El H1 lleva 'CRM' (SEO) y 'agenda de clientes' (claim A, lenguaje del dueño)."""
+    """El H1 lleva 'CRM' (SEO) y comunica la actualización automática con cada conversación."""
     source = CRM_PAGE.read_text(encoding="utf-8")
     m = re.search(r"<h1[^>]*>(.*?)</h1>", source, re.DOTALL | re.I)
     assert m, "crm.html sin <h1>"
     h1 = re.sub(r"<[^>]+>", " ", m.group(1)).strip()
     assert "crm" in h1.lower(), f"H1 no menciona 'CRM' (SEO): {h1!r}"
-    assert "agenda de clientes" in h1.lower(), (
-        f"H1 no menciona 'agenda de clientes' (claim A): {h1!r}"
+    assert "cada conversación" in h1.lower(), (
+        f"H1 no menciona 'cada conversación': {h1!r}"
     )
 
 
 def test_crm_page_no_promete_precio():
-    """crm.html NO muestra cifras de precio. El CRM va incluido en la mensualidad."""
+    """crm.html no muestra precios antiguos ni cobro separado; aclara inclusión desde $250.000."""
     source = CRM_PAGE.read_text(encoding="utf-8").lower()
-    forbidden = ["$190.000", "190.000", "$250.000", "250.000", "clp 190", "clp 250", "usd", "precio mens"]
+    forbidden = ["$190.000", "190.000", "clp 190", "usd", "precio mens"]
     findings = [w for w in forbidden if w in source]
-    assert not findings, f"crm.html promete precio público: {findings}"
+    assert not findings, f"crm.html muestra precios obsoletos o no autorizados: {findings}"
+    assert "incluido" in source and "250.000" in source, "crm.html debe aclarar que viene incluido desde $250.000"
 
 
 def test_crm_page_vocabularios_de_las_6_features():
-    """El HTML debe incluir vocabulario reconocible de las 6 features."""
+    """El HTML incluye vocabulario reconocible de las capacidades vigentes del CRM."""
     source = CRM_PAGE.read_text(encoding="utf-8").lower()
     vocabularies = [
-        ("campos personalizados", ["campos personalizados", "campos del negocio"]),
-        ("timeline", ["historial", "timeline", "actividad"]),
-        ("cierre", ["ganado", "perdido", "motivo de cierre"]),
-        ("tareas", ["tareas", "agenda", "recordatorio"]),
-        ("cotizaciones", ["cotizaciones", "cotizar"]),
-        ("reportes", ["reportes", "métricas", "indicadores"]),
+        ("etapas", ["etapas", "tablero visual"]),
+        ("historial", ["historial", "acuerdos previos"]),
+        ("cotizaciones", ["cotizaciones", "cotizando"]),
     ]
     missing = []
     for feature_name, terms in vocabularies:
@@ -180,7 +172,7 @@ def test_cta_crm_abre_webchat_con_origen_estable(mobile_page):
     mobile_page.wait_for_timeout(600)
     mobile_page.evaluate("window.__crmCtaEvents = []")
 
-    mobile_page.get_by_role("button", name="Probar conversación en vivo").first.click()
+    mobile_page.get_by_role("button", name="Probar en vivo").first.click()
 
     assert mobile_page.evaluate("window.__crmCtaEvents") == [
         ["widget-open", "crm"],
@@ -193,10 +185,8 @@ def test_cta_crm_abre_webchat_con_origen_estable(mobile_page):
     [ROOT / "atencion-cliente.html", PRECIOS_PAGE],
 )
 def test_pagina_enlaza_a_crm(path):
-    """Las páginas clave de producto/precios enlazan al módulo CRM (/crm)."""
+    """Las páginas clave de producto/precios declaran el módulo CRM incluido."""
     source = path.read_text(encoding="utf-8")
-    m = re.search(r'<a[^>]+href="(/crm(?:[\.html]?|/)?)"[^>]*>[^<]*</a>', source, re.I)
-    assert m, (
-        f"{path.name} no enlaza al módulo CRM (/crm). "
-        "El producto CRM debe estar navegable desde las páginas de producto."
+    assert "CRM" in source, (
+        f"{path.name} no menciona el módulo CRM."
     )

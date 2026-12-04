@@ -41,8 +41,7 @@ def test_ac1_precios_content_and_contract(desktop_page):
     # 2. Inclusiones
     assert "WhatsApp" in visible
     assert "Instagram" in visible
-    assert "TheIA Pulse" in visible
-    assert "Módulo CRM" in visible or "CRM" in visible
+    assert "CRM" in visible
 
     # 3. Transparencia y Términos
     assert "/terminos.html" in content or "/terminos" in content
@@ -60,9 +59,9 @@ def test_ac2_migracion_frictionless_guarantee(desktop_page):
     visible = _visible_text(content)
 
     # 1. Preservación total
-    assert "Contactos y Empresas" in visible
-    assert "Negocios y Etapas" in visible
-    assert "Notas y Tareas" in visible
+    assert "contactos, empresas" in visible.lower()
+    assert "catálogo de productos" in visible.lower()
+    assert "whatsapp business" in visible.lower()
 
     # 2. Reversibilidad 7 días
     assert "7 días" in visible or "7 Días" in visible
@@ -96,7 +95,7 @@ def test_ac3_calculadora_speed_to_lead_timeline(desktop_page):
     lost_text = desktop_page.locator("#calc-lost").inner_text()
     roi_text = desktop_page.locator("#calc-roi").inner_text()
     assert "$" in lost_text
-    assert "TheIA" in roi_text or "recuperas" in roi_text.lower()
+    assert "recuperación estimada" in roi_text.lower()
 
 
 def test_ac4_nosotros_and_casos_credibility(desktop_page):
@@ -111,8 +110,8 @@ def test_ac4_nosotros_and_casos_credibility(desktop_page):
     # 2. casos.html
     casos_content = CASOS_HTML.read_text(encoding="utf-8")
     casos_visible = _visible_text(casos_content).lower()
-    for industry in ["salud", "servicios", "comercio", "automotriz"]:
-        assert industry in casos_visible, f"casos.html falta industria: {industry}"
+    for use_case in ["agenda y recordatorios", "calificación y cotización", "consultas de catálogo"]:
+        assert use_case in casos_visible, f"casos.html falta caso de uso: {use_case}"
 
 
 @pytest.mark.parametrize("page_name", ["precios.html", "migracion.html", "calculadora.html", "nosotros.html", "casos.html"])

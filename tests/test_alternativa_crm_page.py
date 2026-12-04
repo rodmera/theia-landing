@@ -27,8 +27,8 @@ def test_alternativa_page_content_and_pillars():
 
     # Vocabulario de la comparativa
     required_keywords = [
-        "asiento", "tarifa plana", "vendedores",
-        "mensualidad", "módulo", "agenda"
+        "asiento", "tarifa plana", "vendedor",
+        "mensual", "crm", "$250.000", "agenda"
     ]
     missing = [w for w in required_keywords if w not in visible]
     assert not missing, f"alternativa-crm.html no contiene vocabulario operativo clave: {missing}"

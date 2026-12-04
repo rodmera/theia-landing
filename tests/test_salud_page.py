@@ -27,8 +27,8 @@ def test_salud_page_content_and_pillars():
 
     # Vocabulario específico del sector
     required_keywords = [
-        "clínica", "pacientes", "horas", "inasistencia",
-        "confirmación", "recepción"
+        "clínica", "pacientes", "horas", "recordatorios",
+        "confirmación", "whatsapp", "ley 21.719"
     ]
     missing = [w for w in required_keywords if w not in visible]
     assert not missing, f"salud.html no contiene vocabulario operativo clave del sector: {missing}"

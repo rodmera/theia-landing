@@ -21,9 +21,8 @@ def test_cotizaciones_agendamiento_explains_both_services_and_human_review():
     html = COTIZ_HTML.read_text(encoding="utf-8")
     low = html.lower()
     for term in (
-        "cotiza más rápido y no pierdas consultas",
-        "cotizaciones listas para revisar, sin perder correos",
-        "asesor comercial con ia",
+        "cotiza más rápido y sin perder consultas",
+        "borradores de cotización",
         "correo",
         "adjunt",
         "planos",
@@ -32,10 +31,8 @@ def test_cotizaciones_agendamiento_explains_both_services_and_human_review():
         "revisión humana",
         "webchat",
         "whatsapp",
-        "planillas",
-        "catálogo",
+        "listas de precios",
         "crm",
-        "openTheiaChat('cotizaciones-agendamiento')".lower(),
     ):
         assert term in low, f"Falta '{term}' en cotizaciones-agendamiento.html"
     assert "valora design" not in low

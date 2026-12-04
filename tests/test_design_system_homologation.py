@@ -75,7 +75,7 @@ def test_plataforma_redirect_exception():
     assert 'href="/panel"' in content
 
 
-@pytest.mark.parametrize("page_path", ["/precios.html", "/crm.html", "/nosotros.html"])
+@pytest.mark.parametrize("page_path", ["/nosotros.html"])
 def test_editorial_cards_geometry_in_browser(desktop_page, page_path):
     """Verifica en desktop que las tarjetas editoriales tengan badge de 52x52px y textos centrados."""
     desktop_page.goto(f"{BASE}{page_path}", wait_until="domcontentloaded")

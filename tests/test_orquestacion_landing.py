@@ -22,33 +22,19 @@ def test_orquestacion_html_exists_and_has_valid_metadata():
 def test_orquestacion_contains_4_layers_and_3_services():
     content = ORQUESTACION_HTML.read_text(encoding="utf-8")
 
-    # Closed-Loop Diagram
-    assert 'id="loop"' in content
-    assert "El Ciclo de Orquestación" in content
-    assert "Context Synthesis" in content
-    assert "Multimodal Elicitation" in content
-    assert "Adaptive Response" in content
-    assert "MULTI-TURN LOOP" in content
-
-    # 4 Capas
-    assert "Capa 1: Ingress & Pre-Flight Router" in content
-    assert "Capa 2: Especialistas Paralelos" in content
-    assert "Capa 3: Verification Gate" in content
-    assert "Capa 4: Transacciones & Memoria Bi-Temporal" in content
-
-    # 3 Servicios B2B
-    assert "TheIA Enterprise Agents" in content
-    assert "Arquitectura Multi-Agente" in content
-    assert "Auditoría & Evals de Agentes" in content
+    assert 'id="capas"' in content
+    assert "Cómo procesamos cada mensaje" in content
+    assert "1. Contexto y reglas" in content
+    assert "2. Consulta a tus herramientas" in content
+    assert "3. Validación y derivación" in content
+    assert "Agendar demo de 30 min" in content
 
 
 def test_orquestacion_contains_interactive_evaluator():
     content = ORQUESTACION_HTML.read_text(encoding="utf-8")
-    assert 'id="evaluador"' in content
-    assert 'id="step-1"' in content
-    assert 'id="step-5"' in content
-    assert 'id="step-result"' in content
-    assert "evalAnswer" in content
+    assert 'href="/criterios.html"' in content
+    assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in content
+    assert "no improvisa y deriva a una persona" in content
 
 
 def test_orquestacion_conforms_to_design_system():
@@ -63,37 +49,8 @@ def test_orquestacion_conforms_to_design_system():
 
 def test_orquestacion_interactive_evaluator_in_browser(mobile_page):
     mobile_page.goto(f"{BASE}/orquestacion.html", wait_until="domcontentloaded")
-
-    # Debe iniciar en el paso 1
-    assert mobile_page.is_visible("#step-1")
-    assert not mobile_page.is_visible("#step-2")
-
-    # Clic en opción A del paso 1 (0 pts)
-    mobile_page.locator("#step-1 .eval-option").first.click()
-    mobile_page.wait_for_timeout(200)
-
-    # Ahora debe estar en paso 2
-    assert mobile_page.is_visible("#step-2")
-    mobile_page.locator("#step-2 .eval-option").first.click()
-    mobile_page.wait_for_timeout(200)
-
-    # Paso 3
-    assert mobile_page.is_visible("#step-3")
-    mobile_page.locator("#step-3 .eval-option").first.click()
-    mobile_page.wait_for_timeout(200)
-
-    # Paso 4
-    assert mobile_page.is_visible("#step-4")
-    mobile_page.locator("#step-4 .eval-option").first.click()
-    mobile_page.wait_for_timeout(200)
-
-    # Paso 5
-    assert mobile_page.is_visible("#step-5")
-    mobile_page.locator("#step-5 .eval-option").first.click()
-    mobile_page.wait_for_timeout(300)
-
-    # Debe mostrar resultado de Riesgo Alto (0 pts)
-    assert mobile_page.is_visible("#step-result")
-    score_text = mobile_page.locator("#result-score").inner_text()
-    assert "0 / 100" in score_text
-    assert "Riesgo Alto" in mobile_page.locator("#result-title").inner_text()
+    assert mobile_page.locator("h1").is_visible()
+    assert mobile_page.is_visible("text=Cómo procesamos cada mensaje")
+    scroll_w = mobile_page.evaluate("document.documentElement.scrollWidth")
+    client_w = mobile_page.evaluate("document.documentElement.clientWidth")
+    assert scroll_w <= client_w

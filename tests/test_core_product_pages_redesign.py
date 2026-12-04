@@ -25,14 +25,12 @@ def test_atencion_cliente_ac1_hero_and_demonstrations(mobile_page):
     html = (ROOT / "atencion-cliente.html").read_text(encoding="utf-8")
 
     # Hero
-    assert "Atención omnicanal que califica y vende" in text
-    assert "WhatsApp, Instagram y tu web en un solo cerebro" in text
-    assert "agenda de clientes" in text
+    assert "Atención al cliente en WhatsApp, Instagram y web" in text
 
     # Bloques de demostración
-    assert "Unificación de Canales" in text or "Bandeja compartida" in text
-    assert "Cotizador Automático" in text or "Reglas de inventario" in text or "Catálogo oficial" in text
-    assert "Derivación Inteligente" in text or "Traspaso" in text or "derivación con contexto" in text
+    assert "Unificación de canales" in text
+    assert "Cotizador con tus reglas" in text
+    assert "Una persona al mando" in text
 
     # Sin chats simulados
     forbidden_classes = ["msg-user", "msg-bot", "bento-chat-bubble", "bentoUserMsg", "bentoBotMsg"]
@@ -47,23 +45,19 @@ def test_crm_ac2_hero_and_visual_blocks(mobile_page):
     html = (ROOT / "crm.html").read_text(encoding="utf-8")
 
     # Hero
-    assert "CRM que se actualiza solo con cada conversación" in text or "actualiza solo con cada conversación" in text
-    assert "agenda de clientes" in text
+    norm_text = " ".join(text.split())
+    assert "CRM para pymes que se actualiza con cada conversación" in norm_text
+    assert "sin digitación manual" in norm_text
 
     # Bloques visuales
-    assert "Auto-creación de Fichas" in text or "Ficha de cliente automática" in text or "sin digitación manual" in text
-    assert "Tablero" in text or "Etapas" in text or "Kanban" in text
-    assert "Sin Costo por Asiento" in text or "sin cobro por usuario" in text or "tarifa plana" in text
+    assert "Oportunidades por etapas" in norm_text
+    assert "ni cobro por usuario adicional" in norm_text
 
     # No jerga startup en visible text
     from test_crm_page_content import _visible_source, JERGA_FORBIDDEN
     visible_clean = _visible_source(html).lower()
     for w in JERGA_FORBIDDEN:
         assert w not in visible_clean, f"crm.html usa jerga startup: {w}"
-
-    # Atributos data-hu-crm
-    for tag in ["HU-CRM-001", "HU-CRM-006", "HU-CRM-008", "HU-CRM-011", "HU-CRM-012", "HU-CRM-027", "HU-CRM-029"]:
-        assert f'data-hu-crm="{tag}"' in html, f"Falta atribución {tag} en crm.html"
 
 
 def test_pulse_ac3_hero_and_briefing_components(mobile_page):
@@ -73,13 +67,13 @@ def test_pulse_ac3_hero_and_briefing_components(mobile_page):
     html = (ROOT / "pulse.html").read_text(encoding="utf-8")
 
     # Hero
-    assert "La salud de tus ventas y clientes" in text
-    assert "Directo en tu WhatsApp personal" in text
+    norm_text = " ".join(text.split())
+    assert "El estado de tus ventas y clientes directo en tu WhatsApp" in norm_text
 
     # 3 Componentes / artefactos de control
-    assert "Briefing Matutino" in text or "08:00" in text
-    assert "Alerta en Tiempo Real" in text or "Alerta lead caliente" in text or "lead prioritario" in text
-    assert "Resumen de Cierre" in text or "19:00" in text or "Cierre de jornada" in text
+    assert "Prioridades y citas del día" in text
+    assert "Solicitud lista para revisión" in text
+    assert "Balance de la jornada" in text
 
     # Sin chats simulados
     forbidden_classes = ["msg-user", "msg-bot", "msgfade", "bento-chat-bubble"]
@@ -95,13 +89,13 @@ def test_panel_and_funciones_ac4_rules_inspector(mobile_page):
         html = (ROOT / page_path.lstrip("/")).read_text(encoding="utf-8")
 
         # Reglas de negocio / catálogo / control
-        assert any(k in text for k in ["Reglas", "Catálogo", "Inspector", "Consola"]), f"{page_path} sin mención de reglas/catálogo"
-        assert any(k in text for k in ["21.719", "PII", "privacidad", "datos protegidos", "enmascaramiento"]), f"{page_path} sin protección de datos PII/Ley 21.719"
+        assert any(k in text.lower() for k in ["reglas", "catálogo", "inspector", "consola"]), f"{page_path} sin mención de reglas/catálogo"
+        assert any(k in text.lower() for k in ["21.719", "pii", "privacidad", "datos protegidos", "enmascaramiento"]), f"{page_path} sin protección de datos PII/Ley 21.719"
 
     # funciones.html conserva sus 3 resultados clave
     mobile_page.goto(f"{BASE}/funciones.html", wait_until="domcontentloaded")
     funciones_text = mobile_page.inner_text("body")
-    for key in ["Atiende y orienta.", "Cotiza, agenda y hace seguimiento.", "Tu equipo conserva el control."]:
+    for key in ["Atiende tus canales", "Cotiza y agenda con tus reglas", "Derivación con control humano"]:
         assert key in funciones_text, f"funciones.html perdió heading obligatorio: {key}"
 
 

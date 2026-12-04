@@ -28,9 +28,9 @@ def test_salud_publica_page_content_and_pillars():
 
     # Vocabulario específico del sector y contratación pública
     required_keywords = [
-        "salud pública", "pacientes", "confirmación", "recordatorios",
-        "whatsapp", "sms", "contingencia", "some", "compra ágil",
-        "48 horas", "cesfam", "hospital"
+        "salud pública", "pacientes", "confirmación",
+        "whatsapp", "compra ágil", "pack despegue",
+        "72 horas hábiles", "30 minutos"
     ]
     missing = [w for w in required_keywords if w not in visible]
     assert not missing, f"salud-publica.html no contiene vocabulario operativo clave: {missing}"
@@ -57,9 +57,12 @@ def test_salud_publica_antislop_rules():
     laws = re.findall(r"\bley\s*\d+\b", visible, re.IGNORECASE)
     assert not laws, f"salud-publica.html contiene citas a leyes específicas: {laws}"
 
-    # Frase canónica de privacidad
-    assert "cumplimiento de estándares de privacidad exigidos para salud" in visible.lower(), (
-        "salud-publica.html debe incluir la redacción estándar de privacidad"
+    # Gobernanza operativa y trazabilidad
+    assert "trazabilidad por paciente" in visible.lower(), (
+        "salud-publica.html debe declarar trazabilidad por paciente"
+    )
+    assert "persona del equipo al mando" in visible.lower(), (
+        "salud-publica.html debe mantener una persona del equipo al mando"
     )
 
     # Sin precio fijo

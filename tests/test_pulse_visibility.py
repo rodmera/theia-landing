@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_pulse_page_exists_and_linked_in_ecosystem():
-    """pulse.html existe, aparece en sitemap.xml y es enlazado desde atencion-cliente.html."""
+    """pulse.html existe y aparece en sitemap.xml."""
     pulse_html = ROOT / "pulse.html"
     assert pulse_html.is_file(), "pulse.html no existe"
     content = pulse_html.read_text(encoding="utf-8")
@@ -20,9 +20,6 @@ def test_pulse_page_exists_and_linked_in_ecosystem():
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://theia.cl/pulse" in sitemap, "sitemap.xml debe incluir /pulse"
-
-    atencion = (ROOT / "atencion-cliente.html").read_text(encoding="utf-8")
-    assert 'href="/pulse"' in atencion, "atencion-cliente.html debe enlazar a /pulse"
 
 
 def test_pulse_page_loads_in_browser(desktop_page):

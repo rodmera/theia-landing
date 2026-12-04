@@ -106,7 +106,7 @@ def test_ac7_inmobiliaria(desktop_page):
     desktop_page.wait_for_timeout(200)
 
     # Verificar H1 temático
-    h1 = desktop_page.locator("h1.hero-title").first
+    h1 = desktop_page.locator("h1").first
     assert h1.is_visible()
     h1_text = h1.text_content().lower()
     assert "corretaje de propiedades" in h1_text

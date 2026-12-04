@@ -28,15 +28,14 @@ def test_mercado_publico_content_and_pillars():
 
     # Titular y subtítulo exactos
     assert "radar diario de compras ágiles y licitaciones de mercado público" in visible
-    assert "detección automatizada de oportunidades" in visible
-    assert "extracción de requisitos en las bases técnicas" in visible
-    assert "verificación de admisibilidad" in visible
+    assert "monitoreamos oportunidades según tu rubro" in visible
+    assert "resumen de admisibilidad" in visible
 
     # Pilares operativos
-    assert "monitoreo diario" in visible or "monitoreo continuo" in visible
-    assert "extracción de requisitos" in visible
-    assert "catálogo de productos" in visible
-    assert "alertas inmediatas" in visible and "whatsapp" in visible
+    assert "filtro por rubro y capacidad" in visible
+    assert "checklist de admisibilidad" in visible
+    assert "anexos obligatorios, plazos de cierre y requisitos técnicos" in visible
+    assert "30 minutos" in visible
 
     # Llamada orgánica al Pack Despegue
     assert "/auditoria-contactabilidad" in source

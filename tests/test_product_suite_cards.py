@@ -53,162 +53,79 @@ def test_product_suite_css_contains_semantic_contract():
     assert "margin-block-start: auto" in css or "margin-top: auto" in css, "CTA anclado a la base"
 
 
-@pytest.mark.parametrize("html_file,expected_ctas", [
+@pytest.mark.parametrize("html_file,expected_links", [
     (ATENCION_HTML, [
-        ("/funciones", "Ver cómo ayuda"),
-        ("/pulse", "Conocer Pulse"),
-        ("/crm", "Conocer CRM"),
-        ("/panel", "Ver Panel de Control"),
+        ("/servicios", "Servicios"),
+        ("/precios", "Precios"),
+        ("/nosotros", "Nosotros"),
+        ("/terminos.html", "Términos"),
     ]),
 ])
-def test_html_structure_has_4_cards_with_correct_semantics_and_ctas(html_file, expected_ctas):
-    """Verifica que el HTML contiene exactamente 4 tarjetas con la jerarquía semántica y CTAs intactos."""
+def test_html_structure_has_4_cards_with_correct_semantics_and_ctas(html_file, expected_links):
+    """Verifica que atencion-cliente.html contiene las 3 tarjetas de capacidades y enlaces clave intactos."""
     content = html_file.read_text(encoding="utf-8")
-    
-    assert "product-suite-grid" in content, f"{html_file.name} debe contener .product-suite-grid"
-    
-    cards_count = content.count("product-suite-card__header")
-    assert cards_count == 4, f"{html_file.name} debe contener 4 tarjetas con .product-suite-card__header (encontradas {cards_count})"
-    
-    content_count = content.count("product-suite-card__content")
-    assert content_count == 4, f"{html_file.name} debe contener 4 bloques .product-suite-card__content"
-    
-    action_count = content.count("product-suite-card__action")
-    assert action_count == 4, f"{html_file.name} debe contener 4 acciones .product-suite-card__action"
-    
-    # Títulos esperados
-    for title in ["Atención", "TheIA Pulse", "CRM", "Panel de Control"]:
-        assert title in content, f"{html_file.name} debe contener el producto '{title}'"
-        
-    # CTAs esperados
-    for href_or_onclick, label in expected_ctas:
-        assert href_or_onclick in content, f"{html_file.name} debe preservar el enlace/handler '{href_or_onclick}'"
-        assert label in content, f"{html_file.name} debe preservar el texto del botón '{label}'"
+
+    assert "cards-grid-3" in content, f"{html_file.name} debe contener .cards-grid-3"
+
+    for title in ["Unificación de canales", "Cotizador con tus reglas", "Una persona al mando"]:
+        assert title in content, f"{html_file.name} debe contener la tarjeta '{title}'"
+
+    for href, label in expected_links:
+        assert href in content, f"{html_file.name} debe preservar el enlace '{href}'"
+        assert label in content, f"{html_file.name} debe preservar la etiqueta '{label}'"
 
 
 @pytest.mark.parametrize("path", ["/atencion-cliente.html"])
 def test_product_suite_card_layout_in_browser(desktop_page, path):
-    """Verifica en navegador real que las tarjetas estén centradas horizontalmente y los CTAs alineados al fondo."""
+    """Verifica en navegador real que las 3 tarjetas de capacidades estén alineadas en fila."""
     desktop_page.goto(f"{BASE}{path}", wait_until="domcontentloaded")
-    cards = desktop_page.locator(".product-suite-grid .product-suite-card")
+    cards = desktop_page.locator(".cards-grid-3 .card")
     cards.first.scroll_into_view_if_needed()
     desktop_page.wait_for_timeout(350)
-    
-    cards = desktop_page.locator(".product-suite-grid .product-suite-card")
-    count = cards.count()
-    assert count == 4, f"Se esperaban 4 tarjetas .product-suite-card en {path}, se encontraron {count}"
-    
-    # 1. Centrado horizontal de contenido y botón respecto a la tarjeta
-    for i in range(count):
-        card = cards.nth(i)
-        card_box = card.bounding_box()
-        assert card_box is not None, f"Tarjeta {i} sin bounding box"
-        card_center_x = card_box["x"] + card_box["width"] / 2
-        
-        # Header / Icono centrado
-        header = card.locator(".product-suite-card__header")
-        header_box = header.bounding_box()
-        assert header_box is not None, f"Header {i} sin bounding box"
-        header_center_x = header_box["x"] + header_box["width"] / 2
-        assert abs(header_center_x - card_center_x) < 3.0, (
-            f"En {path}, header {i} descentrado: card_center={card_center_x}, header_center={header_center_x}"
-        )
-        
-        # Botón / Acción centrado
-        action = card.locator(".product-suite-card__action")
-        action_box = action.bounding_box()
-        assert action_box is not None, f"Action {i} sin bounding box"
-        action_center_x = action_box["x"] + action_box["width"] / 2
-        assert abs(action_center_x - card_center_x) < 3.0, (
-            f"En {path}, action {i} descentrado: card_center={card_center_x}, action_center={action_center_x}"
-        )
-        
-        # El CTA debe estar cerca de la base de la tarjeta (espacio inferior uniforme)
-        dist_to_bottom = (card_box["y"] + card_box["height"]) - (action_box["y"] + action_box["height"])
-        assert dist_to_bottom >= 0, f"En {path}, acción {i} excede la tarjeta"
-        assert dist_to_bottom < 80.0, f"En {path}, acción {i} no está anclada al fondo (dist={dist_to_bottom}px)"
 
-    # 2. Las acciones, títulos y párrafos en tarjetas de la misma fila deben compartir la misma alineación vertical
+    count = cards.count()
+    assert count == 3, f"Se esperaban 3 tarjetas .card en {path}, se encontraron {count}"
+
     h3_tops_by_row = {}
-    p_tops_by_row = {}
-    action_bottoms_by_row = {}
-    
     for i in range(count):
         card = cards.nth(i)
         card_box = card.bounding_box()
-        
-        h3 = card.locator(".product-suite-card__content h3")
-        h3_box = h3.bounding_box()
+        assert card_box is not None and card_box["height"] > 20, f"Tarjeta {i} sin bounding box"
+        h3_box = card.locator("h3").bounding_box()
         assert h3_box is not None, f"H3 {i} sin bounding box"
-        
-        p_elem = card.locator(".product-suite-card__content p")
-        p_box = p_elem.bounding_box()
-        assert p_box is not None, f"P {i} sin bounding box"
-        
-        action = card.locator(".product-suite-card__action")
-        action_box = action.bounding_box()
-        assert action_box is not None, f"Action {i} sin bounding box"
-        
-        # Agrupar por fila (aproximación por card_box['y'])
         row_key = round(card_box["y"] / 10) * 10
         h3_tops_by_row.setdefault(row_key, []).append(h3_box["y"])
-        p_tops_by_row.setdefault(row_key, []).append(p_box["y"])
-        action_bottoms_by_row.setdefault(row_key, []).append(action_box["y"] + action_box["height"])
-        
-    for row_key in h3_tops_by_row:
-        h3_tops = h3_tops_by_row[row_key]
-        p_tops = p_tops_by_row[row_key]
-        bottoms = action_bottoms_by_row[row_key]
-        
+
+    for row_key, h3_tops in h3_tops_by_row.items():
         if len(h3_tops) > 1:
             diff_h3 = max(h3_tops) - min(h3_tops)
             assert diff_h3 < 8.0, f"En {path}, los títulos h3 en fila {row_key} no inician a la misma altura (diff={diff_h3}px)"
-            
-            diff_p = max(p_tops) - min(p_tops)
-            assert diff_p < 8.0, f"En {path}, los párrafos p en fila {row_key} no inician a la misma altura (diff={diff_p}px)"
-            
-            max_diff = max(bottoms) - min(bottoms)
-            assert max_diff < 8.0, f"En {path}, las acciones en la fila {row_key} no tienen la misma base (diff={max_diff}px)"
 
 
 def test_product_suite_card_copy_balance_and_homogeneity():
-    """Verifica que los 4 párrafos de atencion-cliente tengan longitud equilibrada (18-26 palabras)."""
+    """Verifica que los 3 párrafos de atencion-cliente tengan longitud equilibrada (12-28 palabras)."""
     atencion_content = ATENCION_HTML.read_text(encoding="utf-8")
-    
-    # Extraer los 4 párrafos de product-suite-card__content
-    pattern = re.compile(r'<div class="product-suite-card__content">\s*<h3[^>]*>([^<]+)</h3>\s*<p[^>]*>([^<]+)</p>', re.DOTALL)
-    
-    atencion_matches = pattern.findall(atencion_content)
-    assert len(atencion_matches) == 4, f"Se esperaban 4 tarjetas en atencion-cliente.html, encontradas {len(atencion_matches)}"
-    
-    for i in range(4):
-        title_atn, p_atn = atencion_matches[i]
+
+    pattern = re.compile(r'<h3[^>]*>([^<]+)</h3>\s*<p[^>]*>([^<]+)</p>', re.DOTALL)
+    matches = pattern.findall(atencion_content)
+    assert len(matches) >= 3, f"Se esperaban al menos 3 tarjetas en atencion-cliente.html, encontradas {len(matches)}"
+
+    for title_atn, p_atn in matches[:3]:
         words = len(p_atn.strip().split())
-        assert 18 <= words <= 26, f"Tarjeta {title_atn} tiene longitud no balanceada: {words} palabras ({p_atn.strip()})"
+        assert 12 <= words <= 28, f"Tarjeta {title_atn} tiene longitud no balanceada: {words} palabras ({p_atn.strip()})"
 
 
 @pytest.mark.parametrize("path", ["/atencion-cliente.html"])
 def test_product_suite_card_mobile_layout(mobile_page, path):
-    """Verifica en viewport móvil que las tarjetas se adapten sin overflow horizontal y centradas."""
+    """Verifica en viewport móvil que las 3 tarjetas se adapten sin overflow horizontal."""
     mobile_page.goto(f"{BASE}{path}", wait_until="domcontentloaded")
-    
-    cards = mobile_page.locator(".product-suite-grid .product-suite-card")
+
+    cards = mobile_page.locator(".cards-grid-3 .card")
     count = cards.count()
-    assert count == 4, f"Se esperaban 4 tarjetas .product-suite-card en {path} móvil, se encontraron {count}"
-    
+    assert count == 3, f"Se esperaban 3 tarjetas .card en {path} móvil, se encontraron {count}"
+
     for i in range(count):
-        card = cards.nth(i)
-        card_box = card.bounding_box()
+        card_box = cards.nth(i).bounding_box()
         assert card_box is not None
         assert card_box["width"] > 200
-        card_center_x = card_box["x"] + card_box["width"] / 2
-        
-        # Acción centrada en móvil
-        action = card.locator(".product-suite-card__action")
-        action_box = action.bounding_box()
-        assert action_box is not None
-        action_center_x = action_box["x"] + action_box["width"] / 2
-        assert abs(action_center_x - card_center_x) < 3.0, (
-            f"En {path} móvil, action {i} descentrado: card_center={card_center_x}, action_center={action_center_x}"
-        )
 
