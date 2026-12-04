@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System TheIA v2 — Referencia Viva</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens-minimal.css" />
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="stylesheet" href="../../site-footer.css" />
+  <link rel="stylesheet" href="../../paper-theme.css" />
+  <link rel="stylesheet" href="../../site-layout.css" />
+  <style>
+    .ds-swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .ds-swatch { border: 1px solid var(--ds-color-card-border); border-radius: var(--ds-radius-card); background: var(--ds-color-card); overflow: hidden; }
+    .ds-swatch__chip { height: 52px; border-bottom: 1px solid var(--ds-color-card-border); }
+    .ds-swatch__meta { padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; }
+    .ds-swatch__meta code { font-size: 0.78rem; color: var(--ds-color-ink-sub); }
+    .ds-swatch__meta span { font-size: 0.8rem; color: var(--ds-color-ink-muted); line-height: 1.4; }
+    .ds-token-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.875rem; }
+    .ds-token-table th, .ds-token-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--ds-color-card-border); }
+    .ds-alt-band { background: var(--ds-color-paper-alt); }
+  </style>
+</head>
+<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="dash-badge">Referencia interna · v2.0.0</div>
+        <h1>Design System TheIA v2</h1>
+        <p class="lead">Muestra viva de tokens y componentes del look papel editorial de theia.cl, enlazando las hojas CSS reales del repositorio.</p>
+        <div class="hero-actions">
+          <a href="#componentes" class="btn btn-gold">Agenda una demo</a>
+          <a href="#paleta" class="link-editorial--paper">Ver paleta y tokens</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="paleta" class="ds-alt-band">
+      <div class="container">
+        <span class="eyebrow-label">Tokens generados desde tokens.json</span>
+        <h2 class="section-title">Paleta, tipografía y medidas</h2>
+        <!-- ds:ref:start -->
+<div class="ds-swatch-grid">
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#fbf9f5;"></div><div class="ds-swatch__meta"><strong>paper</strong><code>#fbf9f5</code><code>--ds-color-paper</code><span>Lienzo principal claro (papel cálido editorial)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#f3efe6;"></div><div class="ds-swatch__meta"><strong>paper-alt</strong><code>#f3efe6</code><code>--ds-color-paper-alt</code><span>Banda alterna y fondo de tarjetas sobre lienzo papel</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#ebe4d7;"></div><div class="ds-swatch__meta"><strong>paper-alt-2</strong><code>#ebe4d7</code><code>--ds-color-paper-alt-2</code><span>Superficie secundaria cálida (--bg3 en paper-theme)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#ffffff;"></div><div class="ds-swatch__meta"><strong>card</strong><code>#ffffff</code><code>--ds-color-card</code><span>Fondo de tarjetas elevadas sobre banda paper-alt (.lean-card)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#0f172a;"></div><div class="ds-swatch__meta"><strong>ink</strong><code>#0f172a</code><code>--ds-color-ink</code><span>Texto principal, botón primario y banda oscura opcional</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#334155;"></div><div class="ds-swatch__meta"><strong>ink-sub</strong><code>#334155</code><code>--ds-color-ink-sub</code><span>Texto secundario y bajadas sobre papel</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#57534e;"></div><div class="ds-swatch__meta"><strong>ink-muted</strong><code>#57534e</code><code>--ds-color-ink-muted</code><span>Metadatos, leyendas y notas sobre papel</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#855e00;"></div><div class="ds-swatch__meta"><strong>gold-ink</strong><code>#855e00</code><code>--ds-color-gold-ink</code><span>Acento editorial sobre papel (enlaces subrayados, &#x27;+&#x27; FAQ, eyebrows; WCAG AA &gt;= 5.09:1)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#d6cfc2;"></div><div class="ds-swatch__meta"><strong>rule</strong><code>#d6cfc2</code><code>--ds-color-rule</code><span>Filetes y divisores sutiles sobre papel</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:rgba(15, 23, 42, 0.14);"></div><div class="ds-swatch__meta"><strong>card-border</strong><code>rgba(15, 23, 42, 0.14)</code><code>--ds-color-card-border</code><span>Borde 1px de tarjetas, FAQ y tablas apiladas sobre papel</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:rgba(251, 249, 245, 0.18);"></div><div class="ds-swatch__meta"><strong>rule-dark</strong><code>rgba(251, 249, 245, 0.18)</code><code>--ds-color-rule-dark</code><span>Filetes y divisores sobre banda oscura o chrome</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#fbf9f5;"></div><div class="ds-swatch__meta"><strong>dark-text</strong><code>#fbf9f5</code><code>--ds-color-dark-text</code><span>Texto principal sobre banda oscura (#precios)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#94a3b8;"></div><div class="ds-swatch__meta"><strong>dark-muted</strong><code>#94a3b8</code><code>--ds-color-dark-muted</code><span>Texto atenuado sobre banda oscura</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#0f172a;"></div><div class="ds-swatch__meta"><strong>chrome-bg</strong><code>#0f172a</code><code>--ds-color-chrome-bg</code><span>Fondo del chrome (navbar fija y footer)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#f8fafc;"></div><div class="ds-swatch__meta"><strong>chrome-text</strong><code>#f8fafc</code><code>--ds-color-chrome-text</code><span>Texto y títulos en navbar y footer</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#cbd5e1;"></div><div class="ds-swatch__meta"><strong>chrome-sub</strong><code>#cbd5e1</code><code>--ds-color-chrome-sub</code><span>Enlaces y texto secundario en navbar y footer</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#d4af37;"></div><div class="ds-swatch__meta"><strong>chrome-gold</strong><code>#d4af37</code><code>--ds-color-chrome-gold</code><span>Acento dorado en chrome (CTA nav, foco visible, chat widget)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#e5c158;"></div><div class="ds-swatch__meta"><strong>chrome-gold-hover</strong><code>#e5c158</code><code>--ds-color-chrome-gold-hover</code><span>Hover de acento dorado en chrome</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#15803d;"></div><div class="ds-swatch__meta"><strong>green</strong><code>#15803d</code><code>--ds-color-green</code><span>Estado positivo / confirmación sobre papel</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#25D366;"></div><div class="ds-swatch__meta"><strong>green-bright</strong><code>#25D366</code><code>--ds-color-green-bright</code><span>Exclusivo para logo / mención oficial de WhatsApp</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#1e293b;"></div><div class="ds-swatch__meta"><strong>btn-hover</strong><code>#1e293b</code><code>--ds-color-btn-hover</code><span>Hover del botón primario (.btn / .btn-ink / .btn-gold)</span></div></div>
+</div>
+<table class="ds-token-table"><thead><tr><th>Token</th><th>CSS</th><th>Valor</th></tr></thead><tbody>
+<tr><td>type.h1</td><td><code>--type-h1</code></td><td><code>clamp(1.875rem, 1.2rem + 2.6vw, 3rem)</code></td></tr>
+<tr><td>type.h2</td><td><code>--type-h2</code></td><td><code>clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)</code></td></tr>
+<tr><td>type.h3</td><td><code>--type-h3</code></td><td><code>clamp(1.0625rem, 1rem + 0.3vw, 1.2rem)</code></td></tr>
+<tr><td>type.body</td><td><code>--ds-type-body</code></td><td><code>1rem</code></td></tr>
+<tr><td>type.lead-m</td><td><code>--ds-type-lead-m</code></td><td><code>1.0625rem</code></td></tr>
+<tr><td>type.lead-d</td><td><code>--ds-type-lead-d</code></td><td><code>1.125rem</code></td></tr>
+<tr><td>type.meta</td><td><code>--ds-type-meta</code></td><td><code>0.875rem</code></td></tr>
+<tr><td>type.eyebrow</td><td><code>--ds-type-eyebrow</code></td><td><code>0.75rem</code></td></tr>
+<tr><td>space.layout-max</td><td><code>--layout-max</code></td><td><code>1016px</code></td></tr>
+<tr><td>space.layout-gutter</td><td><code>--layout-gutter</code></td><td><code>20px</code></td></tr>
+<tr><td>space.rhythm-m</td><td><code>--rhythm-m</code></td><td><code>48px</code></td></tr>
+<tr><td>space.rhythm-d</td><td><code>--rhythm-d</code></td><td><code>80px</code></td></tr>
+<tr><td>space.sec-m</td><td><code>--space-sec-m</code></td><td><code>calc(var(--rhythm-m) / 2)</code></td></tr>
+<tr><td>space.sec-d</td><td><code>--space-sec-d</code></td><td><code>calc(var(--rhythm-d) / 2)</code></td></tr>
+<tr><td>space.hero-top-m</td><td><code>--space-hero-top-m</code></td><td><code>112px</code></td></tr>
+<tr><td>space.hero-top-d</td><td><code>--space-hero-top-d</code></td><td><code>136px</code></td></tr>
+<tr><td>space.gap-card-m</td><td><code>--ds-space-gap-card-m</code></td><td><code>16px</code></td></tr>
+<tr><td>space.gap-card-d</td><td><code>--ds-space-gap-card-d</code></td><td><code>24px</code></td></tr>
+<tr><td>space.chat-reserve</td><td><code>--ds-space-chat-reserve</code></td><td><code>54px</code></td></tr>
+<tr><td>radius.btn</td><td><code>--btn-radius</code></td><td><code>8px</code></td></tr>
+<tr><td>radius.card</td><td><code>--ds-radius-card</code></td><td><code>10px</code></td></tr>
+<tr><td>radius.pill</td><td><code>--ds-radius-pill</code></td><td><code>100px</code></td></tr>
+<tr><td>radius.circle</td><td><code>--ds-radius-circle</code></td><td><code>50%</code></td></tr>
+<tr><td>size.btn-h</td><td><code>--btn-h</code></td><td><code>48px</code></td></tr>
+<tr><td>size.tap</td><td><code>--ds-size-tap</code></td><td><code>44px</code></td></tr>
+<tr><td>size.chat</td><td><code>--ds-size-chat</code></td><td><code>44px</code></td></tr>
+</tbody></table>
+<!-- ds:ref:end -->
+      </div>
+    </section>
+
+    <section id="componentes">
+      <div class="container">
+        <span class="eyebrow-label">Escala y componentes</span>
+        <h2 class="section-title">Jerarquía tipográfica y tarjetas</h2>
+        <h3>Encabezado H3 en Merriweather 700</h3>
+        <p>Párrafo de cuerpo a 16px con interlineado 1.6 y medida máxima de 45ch para lectura cómoda en móvil y escritorio.</p>
+        <div class="cards-grid-3" style="margin-top: 20px;">
+          <article class="card">
+            <h3>Tarjeta estándar (.card)</h3>
+            <p>Fondo paper-alt, borde 1px, radio 10px, padding 16px 24px, sin sombra ni icono.</p>
+          </article>
+          <article class="lean-card">
+            <h3>Tarjeta sobre arena (.lean-card)</h3>
+            <p>Fondo blanco #ffffff para contrastar sobre bandas paper-alt.</p>
+          </article>
+          <article class="price-card">
+            <div class="price-type">Tarjeta de precio</div>
+            <div class="price-amount">$50.000</div>
+            <div class="price-clp">CLP + IVA · 100% abonable</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-alt-band">
+      <div class="container">
+        <h2 class="section-title">FAQ y banda CTA final</h2>
+        <div class="faq-list" style="margin-bottom: 24px;">
+          <details class="faq-item">
+            <summary>¿Cómo se actualiza un token del Design System?</summary>
+            <p>Se edita docs/design-system/tokens.json y se ejecuta python3 tools/sync-design-tokens.py.</p>
+          </details>
+        </div>
+        <div class="abono-box">
+          <h2 class="section-title abono-title">Parte con datos reales de tu operación</h2>
+          <p class="abono-desc">Componente .abono-box reutilizado en bandas de cierre con CTA único.</p>
+          <div class="cta-btns">
+            <a href="#main-content" class="btn btn-gold">Agenda una demo</a>
+            <a href="#paleta" class="link-editorial--paper">Ver tokens →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
