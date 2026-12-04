@@ -77,7 +77,7 @@ Skill obligatorio para todo desarrollo frontend en TheIA. Asegura que cada panta
 ### Títulos y Subtítulos de Sección Homologados en Landing (Regla Dura 2026-09-04)
 - **Títulos (`.section-title` / H2):**
   - `font-family: 'Merriweather', serif; font-weight: 900;`
-  - `font-size: clamp(2rem, 3.5vw, 3rem);`
+  - `font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);` (24px móvil / 34px escritorio)
   - `line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0.75rem; text-align: center; color: var(--text, #ffffff);`
   - Spans dorados (`span.gold`, `.gold`): `color: var(--gold);` (`#d4af37`, TheIA Gold). PROHIBIDO usar `#ebca73` en títulos.
 - **Subtítulos (`.section-sub`):**

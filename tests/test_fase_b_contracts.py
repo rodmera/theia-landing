@@ -35,7 +35,7 @@ def test_fase_b_unified_pricing_no_conflicting_tiers():
     assert "$50.000" in aud
     assert "100% abonable" in aud.lower()
     assert "en 15 min" not in aud
-    assert "30 min" in aud
+    assert "Agenda una demo" in aud
 
     pulse = (ROOT / "pulse.html").read_text(encoding="utf-8")
     assert "incluido en todos los planes" not in pulse.lower()

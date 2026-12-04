@@ -274,8 +274,8 @@ def test_roles_tipograficos_se_renderizan_en_el_navegador(mobile_page, path):
     assert not state["violations"], f"{path} usa pesos renderizados inválidos: {state['violations'][:5]}"
 
 
-SUBTITULO_CANONICO_REM = "1.05rem"
-SUBTITULO_CANONICO_PX = "16.8px"  # 1.05rem a font-size raíz 16px
+SUBTITULO_CANONICO_REM = "1.0625rem"
+SUBTITULO_CANONICO_PX = "17px"  # 1.0625rem móvil / 18px (1.125rem) escritorio
 SUBTITULO_SELECTORES = (
     ".hero-sub", ".section-sub", ".price-tagline", ".subtitle", ".lead",
     ".crm-hero p", ".pulse-hero p",
@@ -306,7 +306,7 @@ def _subtitulo_hero(mobile_page, path):
 def test_subtitulo_hero_tamano_consistente_entre_paginas(mobile_page, path):
     """Regresión 2026-08-10: los subtítulos de las páginas interiores tenían
     hasta 6 tamaños distintos (0.95rem a 1.2rem) y ningún test lo detectaba.
-    Contrato: el subtítulo del hero renderiza a 1.05rem (16.8px) en todas las
+    Contrato: el subtítulo del hero renderiza a 1.0625rem (17px) en móvil en todas las
     páginas de marketing."""
     if path in SUBTITULO_EXCLUIDAS:
         pytest.skip(f"{path}: página legal/blog, diseño propio")
@@ -440,7 +440,7 @@ def test_static_no_hay_overrides_inline_ni_css_en_titulos():
     deben seguir deterministamente el sistema de diseño central.
     Está PROHIBIDO el uso de estilos inline con font-size o font-weight en h1/h2,
     así como overrides en archivos CSS secundarios que reduzcan el peso a 700 o
-    desalineen la escala clamp(2rem, 3.5vw, 3rem).
+    desalineen la escala clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem).
     """
     violations = []
     # 1. Chequeo de estilos inline en HTML
@@ -469,7 +469,7 @@ def test_titulos_de_seccion_homologados_estrictamente(desktop_page, path):
       - font-weight: 900 (PROHIBIDO degradar a 700 en títulos de sección)
       - color: blanco (#ffffff)
       - span.gold / .gold: #d4af37 (TheIA Gold, PROHIBIDO #ebca73 o colores deslavados)
-      - font-size: clamp(2rem, 3.5vw, 3rem) -> entre 40px y 48px en desktop
+      - font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem) -> 24px móvil / 34px escritorio
       - line-height: 1.2
     """
     if path in SUBTITULO_EXCLUIDAS:
@@ -491,8 +491,12 @@ def test_titulos_de_seccion_homologados_estrictamente(desktop_page, path):
             if (weight !== '900') {
                 issues.push(`"${h.textContent.trim().slice(0, 30)}": peso ${weight} (debe ser 900)`);
             }
-            if (size < 38 || size > 49) {
-                issues.push(`"${h.textContent.trim().slice(0, 30)}": tamaño ${size}px fuera del clamp(2rem, 3.5vw, 3rem)`);
+            if (h.tagName === 'H1') {
+                if (size < 46 || size > 50) {
+                    issues.push(`"${h.textContent.trim().slice(0, 30)}": tamaño H1 ${size}px fuera del clamp(1.875rem, 1.2rem + 2.6vw, 3rem)`);
+                }
+            } else if (size < 33 || size > 35) {
+                issues.push(`"${h.textContent.trim().slice(0, 30)}": tamaño ${size}px fuera del clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)`);
             }
             if (color !== 'rgb(15, 23, 42)' && color !== 'rgb(255, 255, 255)' && color !== 'rgb(251, 249, 245)') {
                 issues.push(`"${h.textContent.trim().slice(0, 30)}": color ${color} (debe ser ink rgb(15, 23, 42) o blanco en sección oscura)`);
@@ -518,7 +522,7 @@ def test_subtitulos_de_seccion_homologados_estrictamente(desktop_page, path):
     en todas las páginas de marketing deben computar:
       - font-family: Plus Jakarta Sans
       - font-weight: 400 o 500
-      - font-size: 1.05rem (16.8px)
+      - font-size: 17px móvil (1.0625rem) / 18px escritorio (1.125rem)
       - max-width: <= 680px
     """
     if path in SUBTITULO_EXCLUIDAS:
@@ -540,8 +544,8 @@ def test_subtitulos_de_seccion_homologados_estrictamente(desktop_page, path):
             if (weight !== '400' && weight !== '500') {
                 issues.push(`"${s.textContent.trim().slice(0, 30)}": peso ${weight} (debe ser 400 o 500)`);
             }
-            if (size !== '16.8px' && size !== '16px') {
-                issues.push(`"${s.textContent.trim().slice(0, 30)}": tamaño ${size} (debe ser 16px o 16.8px)`);
+            if (size !== '18px' && size !== '17px' && size !== '16px') {
+                issues.push(`"${s.textContent.trim().slice(0, 30)}": tamaño ${size} (debe ser 16px, 17px o 18px)`);
             }
             if (maxW > 685) {
                 issues.push(`"${s.textContent.trim().slice(0, 30)}": max-width ${maxW}px excede 680px`);
