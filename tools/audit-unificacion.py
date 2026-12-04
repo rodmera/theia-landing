@@ -99,11 +99,14 @@ def audit_page(page: pathlib.Path) -> list[str]:
         if not _internal_link_exists(href):
             errs.append(f"{rel}: enlace interno roto '{href}'")
 
-    # 6. Canonical y cc-init.js
+    # 6. Canonical, cc-init.js y exactamente 1 skip-link
     if 'rel="canonical"' not in html:
         errs.append(f"{rel}: falta rel='canonical'")
     if "cc-init.js" not in html:
         errs.append(f"{rel}: falta cc-init.js")
+    skip_count = len(re.findall(r'class="skip-link"', html))
+    if skip_count != 1:
+        errs.append(f"{rel}: se esperaba exactamente 1 skip-link, encontrados {skip_count}")
 
     # 7. Sin gradientes índigo ni radial-gradient decorativos en <style> inline
     for m_st in re.finditer(r"<style\b[^>]*>(.*?)</style>", html, re.DOTALL | re.IGNORECASE):

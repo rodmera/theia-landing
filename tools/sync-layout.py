@@ -93,17 +93,22 @@ def _sync_body_tag(html: str) -> str:
 
 def _sync_nav(html: str, page: pathlib.Path) -> str:
     nav_block = _nav_for_page(page)
+    skip_tag = '<a href="#main-content" class="skip-link">Saltar al contenido</a>'
+    # Eliminar todos los skip-link existentes para dejar exactamente uno antes de <nav>
+    html = re.sub(
+        r'\s*<a\b[^>]*class="[^"]*\bskip-link\b[^"]*"[^>]*>.*?</a>',
+        "",
+        html,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
     # Reemplazar el primer <nav ...>...</nav> del encabezado si existe
     m_nav = re.search(r"<nav\b[^>]*>.*?</nav>", html, re.DOTALL | re.IGNORECASE)
     if m_nav and m_nav.start() < (html.lower().find("<main") if "<main" in html.lower() else len(html)):
-        return html[:m_nav.start()] + nav_block + html[m_nav.end():]
-    # Si no hay <nav> (ej. plataforma.html), inyectar tras skip-link o tras <body...>
-    m_skip = re.search(r'<a\b[^>]*class="skip-link"[^>]*>.*?</a>', html, re.DOTALL | re.IGNORECASE)
-    if m_skip:
-        return html[:m_skip.end()] + "\n\n" + nav_block + html[m_skip.end():]
+        before = html[:m_nav.start()].rstrip()
+        return before + "\n  " + skip_tag + "\n\n  " + nav_block + html[m_nav.end():]
     m_body = re.search(r"<body[^>]*>", html, re.IGNORECASE)
     if m_body:
-        return html[:m_body.end()] + "\n" + nav_block + "\n" + html[m_body.end():]
+        return html[:m_body.end()] + "\n  " + skip_tag + "\n\n  " + nav_block + "\n" + html[m_body.end():]
     return html
 
 
