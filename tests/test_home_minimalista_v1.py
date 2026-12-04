@@ -230,5 +230,5 @@ def test_home_v11_mobile_viewport_and_copy_contracts(mobile_page):
     assert servicios_h < 3500, f"Altura móvil de servicios.html debe ser < 3500px, es {servicios_h}px"
 
     nosotros_html = (ROOT / "nosotros.html").read_text(encoding="utf-8")
-    for forbidden in ("78.474.636-4", "Equipo TheIA", "Más de 20 años"):
+    for forbidden in ("78.474.636-4", "Equipo TheIA", "Más de 20 años", "+20 años"):
         assert forbidden not in nosotros_html, f"nosotros.html no debe contener '{forbidden}'"
