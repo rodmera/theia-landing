@@ -426,11 +426,13 @@
     </div>
   </nav>
 
+<a href="#calculadora" class="skip-link">Saltar al contenido</a>
+
   <section class="calc-section" id="calculadora">
     <div class="container">
-      <div class="dash-badge reveal"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;"><line x1="12" x2="12" y1="20" y2="10" /><line x1="18" x2="18" y1="20" y2="4" /><line x1="6" x2="6" y1="20" y2="16" /></svg> Calculadora ROI</div>
-      <h1 class="section-title reveal">¿Cuánto dinero pierde tu negocio por <span class="gold">no responder al instante?</span></h1>
-      <p class="section-sub reveal">Calcula las ventas que puedes recuperar activando agentes de IA 24/7 en WhatsApp, Web y Redes Sociales.</p>
+      <div class="dash-badge reveal">Calculadora referencial</div>
+      <h1 class="section-title reveal">Estima las consultas sin respuesta <span class="gold">en tu pyme.</span></h1>
+      <p class="section-sub reveal">Cálculo referencial (ejemplo) según tu volumen mensual. IA configurada a la medida de tu pyme, con una persona al mando.</p>
       <div class="calc-card reveal">
         <div class="calc-group">
           <label class="calc-label" for="calc-inquiries">Consultas por mes <span class="calc-value" id="calc-inquiries-val">200</span></label>
@@ -451,71 +453,19 @@
           <input type="range" class="calc-slider" id="calc-after" min="10" max="80" value="50" step="5">
         </div>
         <div class="calc-result">
-          <div class="calc-result-label">Ventas que pierdes al mes</div>
+          <div class="calc-result-label">Ejemplo de ventas en riesgo al mes</div>
           <div class="calc-result-number" id="calc-lost">$140.000</div>
-          <div class="calc-result-sub">en consultas que nadie responde fuera de horario</div>
-          <div class="calc-result-roi" id="calc-roi">Con TheIA recuperas hasta <strong>$320.000/mes</strong></div>
-          <div class="calc-result-proof">Fuentes: Lead Connect (78% compra al primero que responde) · HubSpot (52% consultas llegan fuera de horario) · Meta Business LATAM (8-15% conversión en WhatsApp) · MIT/InsideSales.com (responder en 5 min = 21x más conversión)</div>
+          <div class="calc-result-sub">en consultas que llegan fuera de horario</div>
+          <div class="calc-result-roi" id="calc-roi">Ejemplo de recuperación estimada: <strong>$320.000/mes</strong></div>
         </div>
-
-        <!-- Componente D: Timeline Comparativo Speed-to-Lead (HU-WEB-033 AC3) -->
-        <div class="timeline-speed-to-lead" style="margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 1.75rem; text-align: left;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-            <span style="font-family: 'Merriweather', serif; font-weight: 700; font-size: 0.95rem; color: var(--gold-light);">Timeline Speed-to-Lead</span>
-            <span style="background: rgba(212, 175, 55, 0.15); color: var(--gold-light); font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 100px;">Impacto de Conversión</span>
-          </div>
-
-          <div class="timeline-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
-            <!-- Flujo Tradicional -->
-            <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 12px; padding: 1rem;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                <strong style="font-size: 0.82rem; color: #b91c1c;">Flujo Tradicional</strong>
-                <span style="font-size: 0.75rem; color: var(--text-muted);">~4 horas de espera</span>
-              </div>
-              <div style="font-size: 0.78rem; color: var(--text-sub); line-height: 1.5;">
-                El 80% de los prospectos cotiza con la competencia o abandona si no recibe respuesta inmediata fuera de horario hábil.
-              </div>
-              <div style="margin-top: 0.75rem; font-size: 0.75rem; color: #b91c1c; font-weight: 700;">
-                Pérdida estimada: <span id="timeline-lost-val">$390.000</span>/mes
-              </div>
-            </div>
-
-            <!-- Con TheIA Suite -->
-            <div style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 1rem;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                <strong style="font-size: 0.82rem; color: var(--gold-light);">Con TheIA Suite</strong>
-                <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--gold-light); font-weight: 700;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Respuesta inmediata</span>
-              </div>
-              <div style="font-size: 0.78rem; color: var(--text-sub); line-height: 1.5;">
-                Captura en tiempo real 24/7, cotización con catálogo oficial, registro en CRM y rescate de ventas antes del abandono.
-              </div>
-              <div style="margin-top: 0.75rem; font-size: 0.75rem; color: var(--gold-light); font-weight: 700;">
-                Recuperación estimada: <span id="timeline-recov-val">$292.500</span>/mes
-              </div>
-            </div>
-          </div>
-
-          <!-- Retorno sobre $250.000 CLP -->
-          <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-            <div style="font-size: 0.8rem; color: var(--text-sub);">
-              Retorno sobre tarifa plana ($250.000 CLP/mes):
-            </div>
-            <div id="timeline-roi-multiple" style="font-size: 0.85rem; font-weight: 700; color: var(--gold-light);">
-              1.3x retorno de inversión
-            </div>
-          </div>
-        </div>
-
-        <div class="calc-cta">
-          <a href="https://wa.me/12063858350?text=Hola%20TheIA%2C%20quiero%20recuperar%20las%20ventas%20fuera%20de%20horario%20de%20mi%20negocio" id="calc-wa-btn" class="btn btn-whatsapp" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>Quiero recuperar esas ventas</a>
-          <div class="cta-micro">Demo de 30 min, sin compromiso</div>
+        <div style="text-align: center; margin-top: 1.75rem;">
+          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold" onclick="theiaTrackCTA('demo','calculadora')">Agendar demo de 30 min →</a>
         </div>
       </div>
     </div>
   </section>
 
-        <footer class="site-footer site-footer--minimal site-footer--paper">
+  <footer class="site-footer site-footer--minimal site-footer--paper">
     <div class="footer-inner">
       <div class="footer-col footer-col--brand">
         <a href="/" class="logo" aria-label="TheIA inicio">
@@ -601,7 +551,7 @@
         inquiriesVal.textContent = inquiries;
         afterVal.textContent = Math.round(afterPct * 100) + '%';
         lostEl.textContent = formatCLP(lost);
-        roiEl.innerHTML = 'Con TheIA recuperas hasta <strong>' + formatCLP(recovered) + '/mes</strong>';
+        roiEl.innerHTML = 'Ejemplo de recuperación estimada: <strong>' + formatCLP(recovered) + '/mes</strong>';
 
         if (timelineLostEl) timelineLostEl.textContent = formatCLP(lost);
         if (timelineRecovEl) timelineRecovEl.textContent = formatCLP(recovered);
@@ -610,9 +560,11 @@
           timelineRoiMultEl.textContent = ratio + 'x retorno de inversión';
         }
 
-        // WhatsApp CTA con datos pre-cargados
-        var msg = 'Hola, pierdo aprox ' + formatCLP(lost) + '/mes fuera de horario. Quiero una demo de TheIA.';
-        waBtn.href = 'https://wa.me/12063858350?text=' + encodeURIComponent(msg);
+        // WhatsApp CTA con datos pre-cargados (si existe botón)
+        if (waBtn) {
+          var msg = 'Hola, pierdo aprox ' + formatCLP(lost) + '/mes fuera de horario. Quiero una demo de TheIA.';
+          waBtn.href = 'https://wa.me/12063858350?text=' + encodeURIComponent(msg);
+        }
       }
 
       inquiriesSlider.addEventListener('input', calculate);
