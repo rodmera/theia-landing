@@ -688,7 +688,7 @@ def test_firma_email_theia_design_contract():
     assert 'href="tel:+56977298344"' in content, "Firma debe tener enlace telefónico oficial"
     
     # 3. Assets institucionales oficiales presentes
-    assert "logo-tight.png" in content, "Firma debe incluir logo-tight.png"
+    assert "logo-nav.png" in content, "Firma debe incluir logo-nav.png"
     assert "google-for-startups-badge.png" in content, "Firma debe incluir badge Google for Startups"
     assert "nvidia-inception-program-badge.png" in content, "Firma debe incluir badge NVIDIA Inception"
     
