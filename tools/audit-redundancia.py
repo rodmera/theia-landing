@@ -21,10 +21,22 @@ import unicodedata
 from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TARGET_PAGES = sorted(
-    [p for p in ROOT.glob("*.html")]
-    + [ROOT / "blog/index.html", ROOT / "_layouts/post.html"]
-)
+ACTIVE_PAGE_NAMES = [
+    "index.html",
+    "servicios.html",
+    "precios.html",
+    "orquestacion.html",
+    "casos.html",
+    "nosotros.html",
+    "auditoria-contactabilidad.html",
+    "inmobiliaria.html",
+    "confianza.html",
+    "terminos.html",
+    "privacidad.html",
+    "blog/index.html",
+    "_layouts/post.html",
+]
+TARGET_PAGES = [ROOT / p for p in ACTIVE_PAGE_NAMES if (ROOT / p).exists()]
 
 KEY_NOUN_STEMS = {
     "pyme": re.compile(r"\bpymes?\b"),
@@ -57,7 +69,17 @@ FORBIDDEN_V8_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("vanguardia", re.compile(r"\bde\s+vanguardia\b")),
     ("soluciones_integrales", re.compile(r"\bsoluciones?\s+integrales?\b")),
     ("jerga_knowledge_factory", re.compile(r"\b(?:knowledge\s+factory|fabrica\s+de\s+conocimiento|curator)\b")),
+    ("sigla_b2b", re.compile(r"\bb2b\b")),
 ]
+
+FACT_REPEAT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("50.000", re.compile(r"(?<!\d)50\.000\b")),
+    ("250.000", re.compile(r"(?<!\d)250\.000\b")),
+    ("$0 por usuario", re.compile(r"\$0\s+por\s+(?:usuario|asiento|corredor)")),
+    ("CRM incluido", re.compile(r"\bcrm\s+incluido\b")),
+    ("Pack Despegue", re.compile(r"\bpack\s+despegue\b")),
+]
+FACT_EXEMPT_PAGES = {"precios.html", "auditoria-contactabilidad.html"}
 
 CARD_TITLE_CLASSES = (
     "servicios-title", "step-name", "auto-title", "price-type", "credencial-title",
@@ -164,7 +186,7 @@ def audit_page_redundancy(page: pathlib.Path) -> tuple[list[str], set[str]]:
                         f"(i) {rel}: eco {sorted(common2)} entre h2='{cur_h2[:45]}' y {k}='{t[:35]}'"
                     )
 
-    # (ii) Similitud >= 0.6 por 5-gramas dentro de la misma página
+    # (ii) Similitud >= 0.6 por 5-gramas dentro de la misma página + frases exactas/casi iguales >= 8 palabras por oración
     prose_blocks: list[tuple[str, str, set[tuple[str, ...]]]] = []
     for k, t in blocks:
         ws = _words(t)
@@ -190,8 +212,36 @@ def audit_page_redundancy(page: pathlib.Path) -> tuple[list[str], set[str]]:
                         f"(ii) {rel}: repetición interna (jaccard={jaccard:.2f}): '{t1[:55]}' ~= '{t2[:55]}'"
                     )
 
-    # (iii) Claims cross-site presentes en esta página
+    # Oraciones >= 8 palabras repetidas (exactas o Jaccard >= 0.6 en 8-gramas) dentro de la página
+    sentences: list[tuple[str, set[tuple[str, ...]]]] = []
+    for _, t in blocks:
+        for sent in re.split(r"[.!?]+", t):
+            ws = _words(sent)
+            if len(ws) >= 8:
+                sentences.append((sent.strip(), _ngrams(ws, 8)))
+    seen_s8: set[tuple[str, str]] = set()
+    for i in range(len(sentences)):
+        for j in range(i + 1, len(sentences)):
+            s1, g1 = sentences[i]
+            s2, g2 = sentences[j]
+            if not g1 or not g2:
+                continue
+            inter = len(g1 & g2)
+            if inter and (inter / len(g1 | g2)) >= 0.6:
+                key = (s1[:40], s2[:40])
+                if key not in seen_s8:
+                    seen_s8.add(key)
+                    findings.append(f"(ii-8w) {rel}: oración >=8 palabras repetida: '{s1[:60]}'")
+
+    # Hechos comerciales repetidos > 1 vez dentro de la misma página (fuera de precios y auditoria-contactabilidad)
     full_vis = _norm(" ".join(t for _, t in blocks))
+    if rel not in FACT_EXEMPT_PAGES:
+        for fname, rx in FACT_REPEAT_PATTERNS:
+            cnt = len(rx.findall(full_vis))
+            if cnt > 1:
+                findings.append(f"(ii-fact) {rel}: hecho '{fname}' repetido {cnt} veces en la misma página (máx 1)")
+
+    # (iii) Claims cross-site presentes en esta página
     present_claims = {c for c in CROSS_SITE_CLAIMS if _norm(c) in full_vis}
 
     # (iv) Palabras/patrones prohibidos v8 (B2C / independientes / slop / jerga)
@@ -212,8 +262,8 @@ def audit_page_redundancy(page: pathlib.Path) -> tuple[list[str], set[str]]:
 
 
 def main() -> int:
-    if len(TARGET_PAGES) < 35:
-        print(f"AUDIT-REDUNDANCIA: ERROR — se esperaban al menos 35 páginas, encontradas {len(TARGET_PAGES)}.", file=sys.stderr)
+    if len(TARGET_PAGES) != 13:
+        print(f"AUDIT-REDUNDANCIA: ERROR — se esperaban 13 páginas/layouts activos, encontradas {len(TARGET_PAGES)}.", file=sys.stderr)
         return 1
 
     total_findings: list[str] = []
