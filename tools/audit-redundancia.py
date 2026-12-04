@@ -2,14 +2,15 @@
 """Auditor determinista de redundancia y repetición de texto visible en las 35 páginas de theia.cl.
 
 Detecta:
-(i)  Eco consecutivo de un mismo sustantivo clave (pyme, profesional, cliente, canal, equipo,
-     usuario, crm, whatsapp) en etiqueta/eyebrow -> h2 -> título de tarjeta/h3 consecutivos.
+(i)  Eco de un mismo sustantivo clave (pyme, profesional, cliente, canal, equipo, usuario, crm,
+     whatsapp) en cadena etiqueta/eyebrow -> h2 -> título de tarjeta/h3 (ignorando <p> intermedios)
+     y eco/duplicación exacta entre h2 activo y h3 de su sección.
 (ii) Frases o bloques repetidos o casi iguales dentro de la misma página (Jaccard >= 0.6 sobre
      5-gramas de palabras normalizadas).
 (iii) Conteo cross-site de afirmaciones comerciales repetidas en más de 2 páginas
      ('$0 por usuario', 'crm incluido', 'con una persona al mando', 'sin cambiar el software que ya usas').
 
-Exit 1 si existen hallazgos bloqueantes de (i) o (ii).
+Exit 1 si existen hallazgos bloqueantes de (i) o (ii) (o de (iii) con --strict-cross).
 """
 from __future__ import annotations
 
@@ -45,6 +46,14 @@ CROSS_SITE_CLAIMS = (
 
 ALLOWED_CLAIM_PAGES = {"index.html", "servicios.html", "precios.html"}
 
+CARD_TITLE_CLASSES = (
+    "servicios-title", "step-name", "auto-title", "price-type", "credencial-title",
+)
+LEAF_TEXT_CLASSES = (
+    "faq-item__body", "hero-stat__num", "hero-stat__desc",
+    "price-stat__num", "price-stat__label", "price-clp", "price-tagline",
+)
+
 
 def _norm(text: str) -> str:
     low = text.lower()
@@ -75,16 +84,28 @@ def _extract_blocks(html: str) -> list[tuple[str, str]]:
     for el in body.find_all(["h1", "h2", "h3", "h4", "p", "li", "summary", "div", "span"]):
         classes = " ".join(el.get("class") or [])
         is_eyebrow = any(c in classes for c in ("eyebrow", "dash-badge", "hero-badge", "tag"))
-        if el.name in ("div", "span"):
-            if not is_eyebrow and not any(c in classes for c in ("servicios-title", "step-name", "auto-title", "price-type", "price-tagline", "credencial-title")):
-                continue
-        # Evitar duplicar texto de un contenedor si ya tiene hijos de bloque
-        if el.name in ("div", "li") and el.find(["p", "h2", "h3", "h4"]):
+        is_card_title = any(c in classes for c in CARD_TITLE_CLASSES)
+        is_leaf_text = any(c in classes for c in LEAF_TEXT_CLASSES)
+        if el.name == "span" and not (is_eyebrow or is_card_title or is_leaf_text):
+            continue
+        if el.name == "div":
+            if el.find(["p", "h1", "h2", "h3", "h4", "li", "div", "span", "a", "button"]):
+                if not is_leaf_text:
+                    continue
+            if not (is_eyebrow or is_card_title or is_leaf_text):
+                if len(el.get_text(" ", strip=True)) < 12:
+                    continue
+        if el.name == "li" and el.find(["p", "h2", "h3", "h4"]):
             continue
         txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
-        if len(txt) < 3:
+        if len(txt) < 2:
             continue
-        kind = "eyebrow" if is_eyebrow else el.name
+        if is_eyebrow:
+            kind = "eyebrow"
+        elif is_card_title:
+            kind = "h3"
+        else:
+            kind = el.name
         blocks.append((kind, txt))
     return blocks
 
@@ -100,28 +121,34 @@ def audit_page_redundancy(page: pathlib.Path) -> tuple[list[str], set[str]]:
     blocks = _extract_blocks(html)
     findings: list[str] = []
 
-    # (i) Eco consecutivo en etiqueta/eyebrow -> h2 -> h3/título de tarjeta (o h1/h2 -> h3 inmediato con mismo título)
-    for i in range(len(blocks)):
-        k1, t1 = blocks[i]
-        if k1 == "eyebrow" and i + 2 < len(blocks):
-            k2, t2 = blocks[i + 1]
-            k3, t3 = blocks[i + 2]
-            if k2 in ("h1", "h2") and k3 in ("h3", "h4", "div", "span"):
-                common = _noun_hits(t1) & _noun_hits(t2) & _noun_hits(t3)
-                if common:
+    if not blocks and page.name != "plataforma.html":
+        findings.append(f"(0) {rel}: sin bloques visibles extraídos (posible error de parseo)")
+        return findings, set()
+
+    # (i) Evaluar sobre secuencia filtrada de encabezados y etiquetas (sin romperse por <p> intermedios)
+    headings = [(k, t) for k, t in blocks if k in ("eyebrow", "h1", "h2", "h3", "h4")]
+    cur_eyebrow: str | None = None
+    cur_h2: str | None = None
+    for k, t in headings:
+        if k == "eyebrow":
+            cur_eyebrow = t
+            cur_h2 = None
+        elif k in ("h1", "h2"):
+            cur_h2 = t
+        elif k in ("h3", "h4") and cur_h2:
+            if cur_eyebrow:
+                common3 = _noun_hits(cur_eyebrow) & _noun_hits(cur_h2) & _noun_hits(t)
+                if common3:
                     findings.append(
-                        f"(i) {rel}: eco triple {sorted(common)} en {k1}='{t1[:35]}' -> {k2}='{t2[:40]}' -> {k3}='{t3[:35]}'"
+                        f"(i) {rel}: eco triple {sorted(common3)} en eyebrow='{cur_eyebrow[:35]}' -> h2='{cur_h2[:40]}' -> {k}='{t[:35]}'"
                     )
-        if k1 in ("h1", "h2") and i + 1 < len(blocks):
-            k2, t2 = blocks[i + 1]
-            if k2 in ("h2", "h3") and _norm(t1) != _norm(t2):
-                # Detectar si h2 nombra la audiencia y la tarjeta inmediatamente siguiente repite exactamente ese sustantivo
-                h2_n = _noun_hits(t1)
-                h3_n = _noun_hits(t2)
-                common2 = h2_n & h3_n
-                if common2 and len(_words(t2)) <= 3:
+            if _norm(cur_h2) == _norm(t):
+                findings.append(f"(i) {rel}: duplicado exacto h2 == {k}: '{t[:45]}'")
+            elif len(_words(t)) <= 3:
+                common2 = _noun_hits(cur_h2) & _noun_hits(t)
+                if common2:
                     findings.append(
-                        f"(i) {rel}: eco {sorted(common2)} entre {k1}='{t1[:45]}' y {k2}='{t2[:35]}'"
+                        f"(i) {rel}: eco {sorted(common2)} entre h2='{cur_h2[:45]}' y {k}='{t[:35]}'"
                     )
 
     # (ii) Similitud >= 0.6 por 5-gramas dentro de la misma página
@@ -157,6 +184,10 @@ def audit_page_redundancy(page: pathlib.Path) -> tuple[list[str], set[str]]:
 
 
 def main() -> int:
+    if len(TARGET_PAGES) < 35:
+        print(f"AUDIT-REDUNDANCIA: ERROR — se esperaban al menos 35 páginas, encontradas {len(TARGET_PAGES)}.", file=sys.stderr)
+        return 1
+
     total_findings: list[str] = []
     claim_pages: dict[str, list[str]] = {c: [] for c in CROSS_SITE_CLAIMS}
 
@@ -181,7 +212,7 @@ def main() -> int:
             print("  -", w)
         return 1
 
-    print(f"AUDIT-REDUNDANCIA: OK (35/35 páginas, 0 hallazgos (i)/(ii), {len(cross_warnings)} avisos (iii)).")
+    print(f"AUDIT-REDUNDANCIA: OK ({len(TARGET_PAGES)}/{len(TARGET_PAGES)} páginas, 0 hallazgos (i)/(ii), {len(cross_warnings)} avisos (iii)).")
     for w in cross_warnings:
         print("  -", w)
     return 0
