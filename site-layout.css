@@ -146,6 +146,11 @@ body.theme-paper main h3 {
   margin: 0 0 8px 0 !important;
 }
 
+/* Artículos del blog no usan <main>; el balance de títulos no les llegaba. */
+body.theme-paper :is(.article-main, .post-content, .post-header, .related-section, .blog-container) :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
 /* Cláusulas legales: ritmo consistente (28px móvil / 48px escritorio) */
 body.theme-paper :is(main.legal-container h2, main#main-content.container > h2, main#main-content .legal-section h2, main#main-content section.legal-section h2) {
   margin-top: 28px !important;
