@@ -289,6 +289,12 @@ body.theme-paper .lean-grid {
     gap: 8px 32px !important;
     width: 100% !important;
   }
+  body.theme-paper .pricing-features-box p.price-note {
+    width: 100% !important;
+    max-width: 100% !important;
+    columns: 2 !important;
+    column-gap: 32px !important;
+  }
 }
 
 body.theme-paper main :is(.theia-card, .glass-card, .price-card, .card)::before,
@@ -518,9 +524,10 @@ body.theme-paper .site-footer__legal { gap: 4px 16px !important; }
 
 @media (min-width: 768px) {
   body.theme-paper footer.site-footer .footer-bottom {
-    max-width: calc(var(--layout-max) + 2 * var(--layout-gutter)) !important;
+    width: calc(100% - 2 * var(--layout-gutter)) !important;
+    max-width: var(--layout-max) !important;
     margin-inline: auto !important;
-    padding-inline: var(--layout-gutter) !important;
+    padding-inline: 0 !important;
     box-sizing: border-box !important;
     display: flex !important;
     flex-direction: row !important;

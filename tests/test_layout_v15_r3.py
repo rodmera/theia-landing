@@ -242,3 +242,50 @@ def test_precios_incluido_sin_vacio_derecho(desktop_page):
     }""")
     assert info is not None
     assert info["usedRatio"] >= 85, f"/precios@1280 .pricing-features-box solo usa {info['usedRatio']}% (<85%): {info}"
+
+
+def test_r1_footer_divider_alineado_1280(desktop_page):
+    """R1: a 1280, el filete (border-top) de .footer-bottom mide exactamente 132..1148 (== © left y último enlace right)."""
+    for path in PAGES_12:
+        _open(desktop_page, path, 1280, 800)
+        info = desktop_page.evaluate("""() => {
+            const fb = document.querySelector('footer .footer-bottom');
+            const fi = document.querySelector('footer .footer-inner');
+            const c = document.querySelector('footer .footer-copy');
+            const links = [...document.querySelectorAll('footer .footer-legal-links a')];
+            if (!fb || !fi || !c || !links.length) return null;
+            const fbr = fb.getBoundingClientRect();
+            const fir = fi.getBoundingClientRect();
+            const fics = getComputedStyle(fi);
+            const fiLeft = Math.round(fir.left + parseFloat(fics.paddingLeft));
+            const fiRight = Math.round(fir.right - parseFloat(fics.paddingRight));
+            const cL = Math.round(c.getBoundingClientRect().left);
+            const lR = Math.round(links[links.length - 1].getBoundingClientRect().right);
+            return { fbL: Math.round(fbr.left), fbR: Math.round(fbr.right), fiLeft, fiRight, cL, lR };
+        }""")
+        assert info is not None
+        assert abs(info["fbL"] - info["cL"]) <= 1 and abs(info["fbL"] - info["fiLeft"]) <= 1, f"{path}@1280 R1 left: {info}"
+        assert abs(info["fbR"] - info["lR"]) <= 1 and abs(info["fbR"] - info["fiRight"]) <= 1, f"{path}@1280 R1 right: {info}"
+
+
+def test_r2_precios_nota_whatsapp_ancho_1280(desktop_page):
+    """R2: en /precios a 1280, la nota de WhatsApp bajo 'Incluido' ocupa <= 2 líneas con <= 78 cpl (o >= 85% del ancho)."""
+    _open(desktop_page, "/precios.html", 1280, 800)
+    info = desktop_page.evaluate("""() => {
+        const box = document.querySelector('.pricing-features-box');
+        const note = box ? box.querySelector('p.price-note') : null;
+        if (!box || !note) return null;
+        const br = box.getBoundingClientRect();
+        const bcs = getComputedStyle(box);
+        const innerW = br.width - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight);
+        const nr = note.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(note);
+        const ys = [...new Set([...range.getClientRects()].filter(r => r.width > 2).map(r => Math.round(r.top / 4)))];
+        const lines = ys.length;
+        const cpl = lines ? Math.round(note.innerText.trim().length / lines) : 0;
+        return { innerW: Math.round(innerW), noteW: Math.round(nr.width), ratio: Math.round((nr.width / innerW) * 100), lines, cpl };
+    }""")
+    assert info is not None
+    ok = (info["ratio"] >= 85) or (info["lines"] <= 2 and info["cpl"] <= 78)
+    assert ok, f"/precios@1280 R2 nota WhatsApp: {info}"
