@@ -137,7 +137,7 @@ def test_webchat_paper_estados_tokens_contraste_y_tap_targets(browser, w, h, mob
                 header: info('#theia-widget-header'),
                 close: info('#theia-close-btn'),
                 prechat: info('#theia-prechat'),
-                preP: info('#theia-prechat p'),
+                preP: (() => { const o = info('#theia-prechat p'); if (o) o.text = (document.querySelector('#theia-prechat p')?.textContent || '').trim(); return o; })(),
                 preName: info('#theia-prechat-name'),
                 preBtn: info('#theia-prechat-btn'),
                 sw: document.documentElement.scrollWidth, vw: innerWidth,
@@ -151,6 +151,7 @@ def test_webchat_paper_estados_tokens_contraste_y_tap_targets(browser, w, h, mob
         assert pre["close"]["w"] >= 44 and pre["close"]["h"] >= 44, f"@{w} close < 44: {pre['close']}"
         assert pre["prechat"]["bg"] == exp_paper
         assert pre["preP"]["ta"] in ("left", "start") and pre["preP"]["fs"] >= 16.0
+        assert "👋" not in pre["preP"]["text"], f"@{w} prechat conserva emoji: {pre['preP']['text']!r}"
         assert pre["preName"]["h"] >= 44 and pre["preName"]["fs"] >= 16.0
         assert pre["preBtn"]["h"] >= 48 and pre["preBtn"]["bg"] == exp_ink and pre["preBtn"]["color"] == exp_paper
         assert "gradient" not in pre["preBtn"]["bgImg"] and pre["preBtn"]["shadow"] == "none"
