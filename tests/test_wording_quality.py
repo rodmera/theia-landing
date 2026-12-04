@@ -519,3 +519,20 @@ def test_wording_section_headings_conciseness_and_density():
                 )
 
     assert not violations, "Titulares H2 excesivamente largos o con oraciones compuestas detectados:\n" + "\n".join(violations)
+
+
+def test_no_typo_requirimiento():
+    """Guard v14: prohíbe la errata 'requirimiento'/'requirimientos' en archivos del sitio."""
+    exts = {".html", ".md", ".js", ".css"}
+    skip_dirs = {".git", "screenshots", ".venv-test", "tests", "node_modules", "__pycache__"}
+    hits = []
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in exts:
+            continue
+        if any(part in skip_dirs for part in path.relative_to(ROOT).parts):
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for idx, line in enumerate(text.splitlines(), 1):
+            if re.search(r"requirimient", line, re.I):
+                hits.append(f"{path.relative_to(ROOT)}:{idx}: {line.strip()[:100]}")
+    assert not hits, "Errata 'requirimient*' detectada:\n" + "\n".join(hits)
