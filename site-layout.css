@@ -583,3 +583,241 @@ body.theme-paper .post-content h2 { margin: 12px 0 8px !important; }
 body.theme-paper .post-content hr { margin: 8px 0 !important; }
 body.theme-paper .post-content :is(blockquote, .callout) { margin: 12px 0 !important; padding: 12px 16px !important; }
 body.theme-paper .post-content tr:last-child { margin-bottom: 0 !important; }
+
+/* 11) WebChat (Design System v2 papel editorial; !important porque webchat-widget.js inyecta su <style> después) */
+body.theme-paper #theia-widget-tooltip { display: none !important; }
+
+body.theme-paper #theia-widget-btn {
+  width: var(--ds-size-chat) !important;
+  height: var(--ds-size-chat) !important;
+  min-width: var(--ds-size-chat) !important;
+  min-height: var(--ds-size-chat) !important;
+  border-radius: var(--ds-radius-circle) !important;
+  background: var(--ds-color-ink) !important;
+  color: var(--ds-color-chrome-gold) !important;
+  border: none !important;
+  box-shadow: var(--ds-shadow-none) !important;
+  bottom: 16px !important;
+  right: 16px !important;
+}
+
+@media (max-width: 767px) {
+  body.theme-paper #theia-widget-btn { right: 4px !important; bottom: 12px !important; }
+}
+
+body.theme-paper #theia-widget-box {
+  background: var(--ds-color-paper) !important;
+  color: var(--ds-color-ink) !important;
+  border: 1px solid var(--ds-color-card-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+  box-shadow: var(--ds-shadow-none) !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  width: 360px !important;
+  max-width: calc(100vw - 24px) !important;
+  right: 16px !important;
+  bottom: 72px !important;
+}
+
+@media (max-width: 440px) {
+  body.theme-paper #theia-widget-box {
+    width: min(366px, calc(100vw - 24px)) !important;
+    right: 12px !important;
+    bottom: 68px !important;
+  }
+}
+
+body.theme-paper #theia-widget-header {
+  background: var(--ds-color-chrome-bg) !important;
+  color: var(--ds-color-chrome-text) !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: var(--ds-type-body) !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid var(--ds-color-rule-dark) !important;
+  padding: 6px 8px 6px 16px !important;
+}
+
+body.theme-paper #theia-widget-header span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: var(--ds-color-chrome-text) !important;
+}
+
+body.theme-paper #theia-widget-header button,
+body.theme-paper #theia-close-btn {
+  min-width: var(--ds-size-tap) !important;
+  min-height: var(--ds-size-tap) !important;
+  width: var(--ds-size-tap) !important;
+  height: var(--ds-size-tap) !important;
+  color: var(--ds-color-chrome-sub) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+body.theme-paper #theia-widget-messages {
+  background: var(--ds-color-paper) !important;
+  padding: 16px !important;
+  gap: 10px !important;
+}
+
+body.theme-paper .theia-msg {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: var(--ds-type-body) !important;
+  line-height: 1.5 !important;
+  border-radius: var(--ds-radius-card) !important;
+  padding: 10px 14px !important;
+  box-shadow: var(--ds-shadow-none) !important;
+}
+
+body.theme-paper .theia-msg.bot {
+  background: var(--ds-color-card) !important;
+  color: var(--ds-color-ink) !important;
+  border: 1px solid var(--ds-color-card-border) !important;
+}
+
+body.theme-paper .theia-msg.user {
+  background: var(--ds-color-ink) !important;
+  color: var(--ds-color-paper) !important;
+  border: none !important;
+}
+
+body.theme-paper .theia-typing {
+  background: var(--ds-color-card) !important;
+  color: var(--ds-color-ink-muted) !important;
+  border: 1px solid var(--ds-color-card-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+}
+
+body.theme-paper .theia-quick-replies {
+  background: var(--ds-color-paper) !important;
+  gap: 8px !important;
+  padding: 0 16px 12px !important;
+  flex-wrap: wrap !important;
+}
+
+body.theme-paper .theia-quick-replies button {
+  min-height: var(--ds-size-tap) !important;
+  padding: 8px 14px !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: var(--ds-type-body) !important;
+  font-weight: 700 !important;
+  border-radius: var(--btn-radius) !important;
+  background: var(--ds-color-paper) !important;
+  color: var(--ds-color-ink) !important;
+  border: 1px solid var(--ds-color-ink) !important;
+  box-shadow: var(--ds-shadow-none) !important;
+  white-space: normal !important;
+  text-align: left !important;
+}
+
+body.theme-paper .theia-quick-replies button:hover {
+  background: var(--ds-color-ink) !important;
+  color: var(--ds-color-paper) !important;
+}
+
+body.theme-paper #theia-widget-input {
+  background: var(--ds-color-paper-alt) !important;
+  border-top: 1px solid var(--ds-color-card-border) !important;
+  padding: 10px 12px !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+body.theme-paper #theia-widget-input input,
+body.theme-paper #theia-msg-input {
+  height: var(--btn-h) !important;
+  min-height: var(--btn-h) !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: var(--ds-type-body) !important;
+  background: var(--ds-color-card) !important;
+  color: var(--ds-color-ink) !important;
+  border: 1px solid var(--ds-color-rule) !important;
+  border-radius: var(--btn-radius) !important;
+  padding: 0 12px !important;
+  box-shadow: var(--ds-shadow-none) !important;
+}
+
+body.theme-paper #theia-widget-input input:focus,
+body.theme-paper #theia-prechat input:focus {
+  outline: 2px solid var(--ds-color-chrome-gold) !important;
+  outline-offset: 1px !important;
+  box-shadow: var(--ds-shadow-none) !important;
+}
+
+body.theme-paper #theia-widget-input button,
+body.theme-paper #theia-send-btn {
+  width: var(--ds-size-tap) !important;
+  height: var(--ds-size-tap) !important;
+  min-width: var(--ds-size-tap) !important;
+  min-height: var(--ds-size-tap) !important;
+  border-radius: var(--btn-radius) !important;
+  background: var(--ds-color-ink) !important;
+  color: var(--ds-color-paper) !important;
+  border: none !important;
+  box-shadow: var(--ds-shadow-none) !important;
+}
+
+body.theme-paper #theia-prechat {
+  background: var(--ds-color-paper) !important;
+  color: var(--ds-color-ink) !important;
+  padding: 20px 16px !important;
+  gap: 12px !important;
+}
+
+body.theme-paper #theia-prechat[style*="display: none"],
+body.theme-paper #theia-prechat[style*="display:none"] { display: none !important; }
+
+body.theme-paper #theia-prechat p {
+  color: var(--ds-color-ink-sub) !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: var(--ds-type-body) !important;
+  text-align: left !important;
+  margin: 0 !important;
+}
+
+body.theme-paper #theia-prechat input {
+  height: var(--btn-h) !important;
+  min-height: var(--btn-h) !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: var(--ds-type-body) !important;
+  background: var(--ds-color-card) !important;
+  color: var(--ds-color-ink) !important;
+  border: 1px solid var(--ds-color-rule) !important;
+  border-radius: var(--btn-radius) !important;
+  padding: 0 12px !important;
+  box-shadow: var(--ds-shadow-none) !important;
+}
+
+body.theme-paper #theia-prechat button,
+body.theme-paper #theia-prechat-btn {
+  height: var(--btn-h) !important;
+  min-height: var(--btn-h) !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: var(--ds-type-body) !important;
+  font-weight: 700 !important;
+  border-radius: var(--btn-radius) !important;
+  background: var(--ds-color-ink) !important;
+  color: var(--ds-color-paper) !important;
+  border: 1px solid var(--ds-color-ink) !important;
+  box-shadow: var(--ds-shadow-none) !important;
+}
+
+body.theme-paper #theia-prechat button:hover {
+  background: var(--ds-color-btn-hover) !important;
+}
+
+body.theme-paper #theia-powered {
+  background: var(--ds-color-paper-alt) !important;
+  color: var(--ds-color-ink-muted) !important;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-size: var(--ds-type-meta) !important;
+  border-top: 1px solid var(--ds-color-card-border) !important;
+  padding: 8px 12px !important;
+}
+
+body.theme-paper #theia-powered a {
+  color: var(--ds-color-gold-ink) !important;
+  font-weight: 700 !important;
+}
