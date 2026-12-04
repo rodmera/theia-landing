@@ -146,10 +146,14 @@ class FrontendUXAuditor:
         html_candidates = set(self.target_dir.glob("*.html"))
         html_candidates.update(self.target_dir.glob("app/templates/**/*.html"))
         
-        # Filtrar carpeta templates/ suelta si es sólo de exportación de landing (cotizaciones/firmas)
+        # Filtrar carpeta templates/ suelta y stubs de redirección (noindex + meta refresh)
         self.html_files = sorted([
             f for f in html_candidates
             if not (f.is_relative_to(self.target_dir / "templates") and not (self.target_dir / "app").is_dir())
+            and not (
+                'http-equiv="refresh"' in f.read_text(encoding="utf-8", errors="ignore")
+                and 'content="noindex' in f.read_text(encoding="utf-8", errors="ignore")
+            )
         ])
 
         css_candidates = set(self.target_dir.glob("*.css"))

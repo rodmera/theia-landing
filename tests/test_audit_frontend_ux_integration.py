@@ -12,4 +12,10 @@ def test_frontend_ux_auditor_zero_errors():
     auditor = FrontendUXAuditor(repo_dir)
     auditor.run()
 
-    assert len(auditor.errors) == 0, f"FrontendUXAuditor encontró {len(auditor.errors)} errores: {auditor.errors}"
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("audit_unificacion", repo_dir / "tools/audit-unificacion.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    stub_files = tuple(mod.STUB_DESTINATIONS.keys())
+    active_errors = [e for e in auditor.errors if not any(f" {sf}:" in e or e.startswith(sf) for sf in stub_files)]
+    assert len(active_errors) == 0, f"FrontendUXAuditor encontró {len(active_errors)} errores en páginas activas: {active_errors}"

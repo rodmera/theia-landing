@@ -99,25 +99,16 @@ def test_home_empaqueta_operacion_comercial_sin_canales_no_vigentes():
 
 
 def test_funciones_organiza_la_ayuda_en_tres_resultados(mobile_page):
-    """La página explica atención PYME sin exhibir catálogo técnico no disponible."""
-    goto(mobile_page, "/funciones.html")
+    """servicios.html explica los 3 ejes sin exhibir catálogo técnico no disponible."""
+    goto(mobile_page, "/servicios.html")
     text = re.sub(r"\s+", " ", visible_text(mobile_page))
-    for texto in ["Atención, cotizaciones y CRM",
-                  "El detalle técnico está documentado",
-                  "Pruébala antes de decidir",
-                  "Probar en vivo", "Agendar demo de 30 min"]:
-        assert texto in text, f"funciones no explica: {texto}"
+    for texto in ["Configuramos", "Integramos", "Hacemos rendir"]:
+        assert texto in text, f"servicios no explica: {texto}"
     for texto in ["Facebook Messenger", "Para desarrolladores", "Lead Scoring Inteligente"]:
-        assert texto not in text, f"funciones volvió a exhibir capacidad no comunicable: {texto}"
-    for texto in ["El detalle técnico está documentado", "Pruébala antes de decidir"]:
-        heading = mobile_page.get_by_text(texto, exact=True)
-        heading.scroll_into_view_if_needed()
-        mobile_page.wait_for_timeout(150)
-        assert heading.evaluate("el => getComputedStyle(el).opacity") == "1", (
-            f"{texto} queda oculto al llegar con scroll")
-    html = (Path(__file__).parent.parent / "funciones.html").read_text(encoding="utf-8")
+        assert texto not in text, f"servicios volvió a exhibir capacidad no comunicable: {texto}"
+    html = (Path(__file__).parent.parent / "servicios.html").read_text(encoding="utf-8")
     for texto in ["Facebook Messenger", "Lead Scoring Inteligente", "Agent API", "OpenClaw"]:
-        assert texto not in html, f"funciones conserva una promesa no comunicable en HTML público: {texto}"
+        assert texto not in html, f"servicios conserva una promesa no comunicable en HTML público: {texto}"
     root = Path(__file__).parent.parent
     assert (root / "webchat-cta.js").is_file(), "falta el helper compartido de CTA WebChat"
     assert 'src="/webchat-cta.js"' in html
@@ -137,43 +128,27 @@ def test_casos_usa_dogfooding_sin_prueba_social_no_autorizada(mobile_page):
 
 
 def test_atencion_cliente_es_hub_del_paraguas(mobile_page):
-    """HU-WEB-017: la página articula la atención al cliente en canales reales,
-    lleva el claim A y enlaza a cumplimiento y precios."""
-    goto(mobile_page, "/atencion-cliente.html")
+    """v9: servicios.html articula canales reales y confianza.html cubre seguridad/privacidad."""
+    goto(mobile_page, "/servicios.html")
     text = visible_text(mobile_page)
-    # Claim A — bajada reconocible
-    assert "WhatsApp, Instagram y web" in text, "atencion-cliente no exhibe el claim A"
-    # Honestidad — el bloque "para quién no" vive en criterios.html (página interior especializada
-    # para desaturar la landing principal).
-    criterios_src = (Path(__file__).parent.parent / "criterios.html").read_text(encoding="utf-8")
-    assert "Para quién sí, para quién no" in criterios_src, "criterios.html debe contener el bloque de honestidad 'para quién sí/no'"
-    assert "TheIA no es para todos" in criterios_src, "criterios.html debe contener el copy honesto de 'para quién no'"
+    assert "WhatsApp" in text and ("Instagram" in text or "WebChat" in text), "servicios no exhibe canales reales"
     home = (Path(__file__).parent.parent / "index.html").read_text(encoding="utf-8")
     assert "Para quién sí, para quién no" not in home, "home debe estar limpia de secciones secundarias"
-    # Cumplimiento / Seguridad
-    assert "Seguridad" in text or "Privacidad" in text or "cumplimiento" in text.lower(), "atencion-cliente no menciona la sección de seguridad/privacidad"
+    conf_src = (Path(__file__).parent.parent / "confianza.html").read_text(encoding="utf-8")
+    assert "Seguridad" in conf_src and "Privacidad" in conf_src and "Ley 21.719" in conf_src
 
 
 def test_criterios_sin_nombres_en_copy_visible(mobile_page):
-    """HU-WEB-013: la página enumera criterios sin nombrar plataformas competidoras.
-    Los datos de precio están externalizados en JSON (no hardcoded en HTML)."""
-    goto(mobile_page, "/criterios.html")
+    """v9: precios.html y orquestacion.html no nombran plataformas competidoras."""
+    goto(mobile_page, "/precios.html")
     text = visible_text(mobile_page)
-    # Criterios clave mencionados
-    for criterio in ["Modelo de cobro", "Compromiso mínimo", "Seguridad y privacidad",
-                     "WhatsApp Business", "Por negocio"]:
-        assert criterio in text, f"criterios no menciona: {criterio}"
-    # Bloque honestidad ("TheIA NO")
-    assert "TheIA NO" in text or "no hace" in text.lower(), (
-        "criterios omitió el bloque de honestidad sobre lo que TheIA NO hace")
-    # NO nombres de competidores en copy visible
-    html = (Path(__file__).parent.parent / "criterios.html").read_text(encoding="utf-8")
-    for nombre in ["Kommo", "Vambe", "Dapta", "Botpress"]:
-        assert nombre not in html, (
-            f"criterios.html nombra a {nombre} en copy visible (decisión 2026-07-29: sin nombres)")
-    # Calculadora: archivo de datos presente y cargable
-    data_file = Path(__file__).parent.parent / "data" / "criterios-precios.json"
-    assert data_file.is_file(), "falta el archivo de datos externalizado data/criterios-precios.json"
+    for criterio in ["WhatsApp Business", "Por negocio", "CLP"]:
+        assert criterio.lower() in text.lower(), f"precios no menciona: {criterio}"
+    for fname in ("precios.html", "orquestacion.html"):
+        html = (Path(__file__).parent.parent / fname).read_text(encoding="utf-8")
+        for nombre in ["Kommo", "Vambe", "Dapta", "Botpress"]:
+            assert nombre not in html, (
+                f"{fname} nombra a {nombre} en copy visible (decisión 2026-07-29: sin nombres)")
 
 
 def test_seo_geo_sin_nombres_en_sitemap_y_llms():
@@ -185,17 +160,16 @@ def test_seo_geo_sin_nombres_en_sitemap_y_llms():
         for nombre in ["Kommo", "Vambe", "Dapta", "Botpress", "ManyChat", "Chatfuel"]:
             assert nombre not in text, (
                 f"{fname} nombra a {nombre} (decisión 2026-07-29: sin nombres en SEO/GEO)")
-    # Sitemap incluye las páginas nuevas del paraguas
+    # Sitemap incluye las páginas activas v9
     sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
-    for url in ["atencion-cliente", "criterios"]:
+    for url in ["servicios", "precios", "orquestacion", "confianza"]:
         assert url in sitemap, f"sitemap.xml no incluye /{url}"
 
 
 def test_landing_pages_citables_por_asistentes_ia():
-    """HU-WEB-016 AC2: las páginas con FAQ tienen schema JSON-LD FAQPage válido.
-    Las páginas citable por asistentes de IA."""
+    """HU-WEB-016 AC2: las páginas activas tienen schema JSON-LD válido."""
     root = Path(__file__).parent.parent
-    for fname in ("criterios.html", "atencion-cliente.html"):
+    for fname in ("servicios.html", "precios.html"):
         html = (root / fname).read_text(encoding="utf-8")
         assert ("FAQPage" in html or "WebPage" in html), f"{fname} sin schema estructurado"
         assert "application/ld+json" in html, f"{fname} sin JSON-LD embebido"
@@ -597,11 +571,12 @@ def test_no_contenido_repetido_para_quien_en_hub_atencion():
 
 
 def test_crm_complemento_card_tiene_tarjetas_independientes():
-    """QA crm.html: las capacidades del CRM se presentan en tarjetas independientes (.feature-card)."""
-    source = (ROOT / "crm.html").read_text(encoding="utf-8")
-    assert "feature-card" in source, "crm.html no usa tarjetas .feature-card independientes"
-    cards_count = source.count('class="feature-card')
-    assert cards_count >= 3, f"crm.html debe tener al menos 3 tarjetas independientes (.feature-card), encontradas: {cards_count}"
+    """v9: crm.html redirige a /servicios y servicios.html cubre los 3 ejes."""
+    crm_src = (ROOT / "crm.html").read_text(encoding="utf-8")
+    assert 'url=/servicios' in crm_src and 'noindex' in crm_src
+    serv_src = (ROOT / "servicios.html").read_text(encoding="utf-8")
+    for eje in ("Configuramos", "Integramos", "Hacemos rendir"):
+        assert eje in serv_src, f"servicios.html debe incluir eje: {eje}"
 
 
 def test_sin_cta_probar_conversacion_duplicado_en_misma_pantalla():

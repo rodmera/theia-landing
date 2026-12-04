@@ -16,10 +16,48 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TARGET_PAGES = sorted(
-    [p for p in ROOT.glob("*.html")]
-    + [ROOT / "blog/index.html", ROOT / "_layouts/post.html"]
-)
+ACTIVE_PAGE_NAMES = [
+    "index.html",
+    "servicios.html",
+    "precios.html",
+    "orquestacion.html",
+    "casos.html",
+    "nosotros.html",
+    "auditoria-contactabilidad.html",
+    "inmobiliaria.html",
+    "confianza.html",
+    "terminos.html",
+    "privacidad.html",
+    "blog/index.html",
+    "_layouts/post.html",
+]
+TARGET_PAGES = [ROOT / p for p in ACTIVE_PAGE_NAMES if (ROOT / p).exists()]
+
+STUB_DESTINATIONS: dict[str, str] = {
+    "funciones.html": "/servicios",
+    "crm.html": "/servicios",
+    "panel.html": "/servicios",
+    "plataforma.html": "/servicios",
+    "pulse.html": "/servicios",
+    "cerebro.html": "/servicios",
+    "facil.html": "/servicios",
+    "atencion-whatsapp.html": "/servicios",
+    "atencion-cliente.html": "/servicios",
+    "cotizaciones-agendamiento.html": "/servicios",
+    "seguimiento-equipo.html": "/servicios",
+    "servicios-pyme.html": "/servicios",
+    "salud.html": "/servicios",
+    "salud-publica.html": "/servicios",
+    "comercio.html": "/servicios",
+    "automotriz.html": "/servicios",
+    "calculadora.html": "/precios",
+    "alternativa-crm.html": "/precios",
+    "migracion.html": "/precios",
+    "criterios.html": "/orquestacion",
+    "mercado-publico.html": "/auditoria-contactabilidad",
+    "cumplimiento.html": "/confianza",
+}
+STUB_SLUGS = {k.replace(".html", "") for k in STUB_DESTINATIONS}
 
 REQUIRED_CSS = ("tokens-minimal.css", "site-nav.css", "site-footer.css", "paper-theme.css")
 
@@ -92,12 +130,15 @@ def audit_page(page: pathlib.Path) -> list[str]:
         if "/terminos.html" not in foot_html:
             errs.append(f"{rel}: <footer> no enlaza a /terminos.html")
 
-    # 5. Enlaces internos rotos (excluyendo liquid tags {{ ... }})
+    # 5. Enlaces internos rotos o apuntando a stubs podados (excluyendo liquid tags {{ ... }})
     for href in re.findall(r'href="(/[^"]*)"', html):
         if "{{" in href or "{%" in href:
             continue
         if not _internal_link_exists(href):
             errs.append(f"{rel}: enlace interno roto '{href}'")
+        slug = href.split("#", 1)[0].split("?", 1)[0].lstrip("/").replace(".html", "")
+        if slug in STUB_SLUGS:
+            errs.append(f"{rel}: enlace interno apunta a stub eliminado '{href}'")
 
     # 6. Canonical, cc-init.js y exactamente 1 skip-link
     if 'rel="canonical"' not in html:
@@ -234,7 +275,7 @@ def audit_contrast_playwright() -> list[str]:
     import threading
     from playwright.async_api import async_playwright
 
-    render_pages = sorted([p.name for p in ROOT.glob("*.html") if p.name != "plataforma.html"] + ["blog/index.html"])
+    render_pages = [p for p in ACTIVE_PAGE_NAMES if p != "_layouts/post.html"]
 
     class _Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *a, **kw):
@@ -275,16 +316,34 @@ def audit_contrast_playwright() -> list[str]:
     return asyncio.run(_run())
 
 
+def audit_stubs() -> list[str]:
+    errs: list[str] = []
+    for fname, dest in STUB_DESTINATIONS.items():
+        p = ROOT / fname
+        if not p.is_file():
+            errs.append(f"stub faltante: {fname}")
+            continue
+        html = p.read_text(encoding="utf-8")
+        if "<nav" in html.lower() or "<footer" in html.lower():
+            errs.append(f"{fname}: stub no debe incluir <nav> ni <footer>")
+        if 'name="robots" content="noindex' not in html:
+            errs.append(f"{fname}: stub sin meta noindex")
+        if f'url={dest}"' not in html or f'href="https://theia.cl{dest}"' not in html:
+            errs.append(f"{fname}: stub no redirige/canonicaliza a {dest}")
+    return errs
+
+
 def main() -> int:
     if not (ROOT / "logo-nav.png").is_file():
         print("ERROR: falta logo-nav.png en raíz del repo", file=sys.stderr)
         return 1
-    if len(TARGET_PAGES) < 35:
-        print(f"ERROR: se esperaban al menos 35 páginas, encontradas {len(TARGET_PAGES)}", file=sys.stderr)
+    if len(TARGET_PAGES) != 13:
+        print(f"ERROR: se esperaban exactamente 13 páginas/layouts activos (12 + _layouts/post.html), encontradas {len(TARGET_PAGES)}", file=sys.stderr)
         return 1
     all_errors: list[str] = []
     for p in TARGET_PAGES:
         all_errors.extend(audit_page(p))
+    all_errors.extend(audit_stubs())
     if "--contrast" in sys.argv:
         all_errors.extend(audit_contrast_playwright())
     if all_errors:

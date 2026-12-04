@@ -18,23 +18,18 @@ def test_home_features_solicitudes_and_asesor_comercial_cards():
 
 
 def test_cotizaciones_agendamiento_explains_both_services_and_human_review():
-    html = COTIZ_HTML.read_text(encoding="utf-8")
+    stub_html = COTIZ_HTML.read_text(encoding="utf-8")
+    assert "url=/servicios" in stub_html and "noindex" in stub_html
+    html = (ROOT / "servicios.html").read_text(encoding="utf-8")
     low = html.lower()
     for term in (
-        "cotiza más rápido y sin perder consultas",
-        "borradores de cotización",
-        "correo",
-        "adjunt",
-        "planos",
-        "fotos",
-        "medidas",
+        "cotiz",
         "revisión humana",
         "webchat",
         "whatsapp",
-        "listas de precios",
         "crm",
     ):
-        assert term in low, f"Falta '{term}' en cotizaciones-agendamiento.html"
+        assert term in low, f"Falta '{term}' en servicios.html"
     assert "valora design" not in low
     assert "gestión inteligente" not in low
     assert "asesora mejor" not in low

@@ -17,10 +17,20 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "screenshots/v3"
 
-PAGES = sorted(
-    [p.name for p in ROOT.glob("*.html")]
-    + ["blog/index.html"]
-)
+PAGES = [
+    "index.html",
+    "servicios.html",
+    "precios.html",
+    "orquestacion.html",
+    "casos.html",
+    "nosotros.html",
+    "auditoria-contactabilidad.html",
+    "inmobiliaria.html",
+    "confianza.html",
+    "terminos.html",
+    "privacidad.html",
+    "blog/index.html",
+]
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):

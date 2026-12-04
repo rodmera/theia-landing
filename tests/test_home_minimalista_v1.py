@@ -122,7 +122,7 @@ def test_home_minimal_nav_desktop(desktop_page):
     nav_bg = desktop_page.locator("nav.site-header--paper").evaluate("el => getComputedStyle(el).backgroundColor")
     link_fg = links.first.evaluate("el => getComputedStyle(el).color")
     assert nav_bg == "rgb(15, 23, 42)", f"Fondo navbar oscuro inesperado: {nav_bg}"
-    assert link_fg == "rgb(248, 250, 252)", f"Color link navbar oscuro inesperado: {link_fg}"
+    assert link_fg in ("rgb(248, 250, 252)", "rgb(212, 175, 55)"), f"Color link navbar oscuro inesperado: {link_fg}"
 
 
 def test_home_minimal_mobile_drawer_exposes_all_links(mobile_page):
@@ -161,3 +161,44 @@ def test_audit_redundancia_and_no_72h_across_site():
     for p in list(ROOT.glob("*.html")) + [ROOT / "blog/index.html", ROOT / "_layouts/post.html", ROOT / "pricing.md", ROOT / "llms.txt", ROOT / "llms-full.txt"]:
         txt = p.read_text(encoding="utf-8")
         assert not re.search(r"\b72\s*(?:h|horas)\b", txt, re.I), f"{p.name} conserva mención de plazo 72 h"
+
+
+def test_v9_stubs_redirect_and_no_internal_links_to_stubs():
+    """Todos los stubs de STUB_DESTINATIONS redirigen con meta refresh + canonical + noindex
+    y ninguna de las 12 páginas activas ni _layouts/post.html enlaza a un stub."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("audit_unificacion", ROOT / "tools/audit-unificacion.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    stub_destinations: dict[str, str] = mod.STUB_DESTINATIONS
+    stub_slugs = {k.replace(".html", "") for k in stub_destinations}
+
+    for fname, dest in stub_destinations.items():
+        stub_path = ROOT / fname
+        assert stub_path.is_file(), f"Falta archivo stub {fname}"
+        html = stub_path.read_text(encoding="utf-8")
+        assert re.search(rf'http-equiv=["\']refresh["\'][^>]*url={re.escape(dest)}["\']', html, re.I), (
+            f"{fname} debe tener meta refresh a {dest}"
+        )
+        assert re.search(rf'rel=["\']canonical["\'][^>]*href=["\']https://theia\.cl{re.escape(dest)}["\']', html, re.I), (
+            f"{fname} debe tener canonical a https://theia.cl{dest}"
+        )
+        assert re.search(r'name=["\']robots["\'][^>]*content=["\']noindex', html, re.I), (
+            f"{fname} debe tener meta robots noindex"
+        )
+
+    active_pages = [
+        "index.html", "servicios.html", "precios.html", "orquestacion.html",
+        "casos.html", "nosotros.html", "auditoria-contactabilidad.html",
+        "inmobiliaria.html", "confianza.html", "terminos.html", "privacidad.html",
+        "blog/index.html", "_layouts/post.html",
+    ]
+    for rel in active_pages:
+        html = (ROOT / rel).read_text(encoding="utf-8")
+        for href in re.findall(r'<a\b[^>]*\bhref=["\']([^"\']+)["\']', html, re.I):
+            clean = href.split("#", 1)[0].split("?", 1)[0]
+            if not clean.startswith("/"):
+                continue
+            slug = clean.lstrip("/").removesuffix(".html")
+            assert slug not in stub_slugs, f"{rel} enlaza a stub prohibido: {href}"

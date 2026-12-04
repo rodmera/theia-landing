@@ -17,10 +17,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAV_HTML = (ROOT / "_includes/nav-minimal.html").read_text(encoding="utf-8").strip()
 FOOTER_HTML = (ROOT / "_includes/footer-minimal.html").read_text(encoding="utf-8").strip()
 
-TARGET_PAGES = sorted(
-    [p for p in ROOT.glob("*.html")]
-    + [ROOT / "blog/index.html", ROOT / "_layouts/post.html"]
-)
+ACTIVE_PAGE_NAMES = [
+    "index.html",
+    "servicios.html",
+    "precios.html",
+    "orquestacion.html",
+    "casos.html",
+    "nosotros.html",
+    "auditoria-contactabilidad.html",
+    "inmobiliaria.html",
+    "confianza.html",
+    "terminos.html",
+    "privacidad.html",
+    "blog/index.html",
+    "_layouts/post.html",
+]
+TARGET_PAGES = [ROOT / p for p in ACTIVE_PAGE_NAMES if (ROOT / p).exists()]
 
 SHARED_LINKS = [
     '<link rel="stylesheet" href="/tokens-minimal.css" />',

@@ -14,7 +14,7 @@ from conftest import BASE, ROOT
 SITE_FOOTER_CSS = ROOT / "site-footer.css"
 
 HTML_FILES_WITH_FOOTER = sorted(
-    [f for f in ROOT.glob("*.html") if not f.name.startswith("google")]
+    [f for f in ROOT.glob("*.html") if f.name in {"index.html", "servicios.html", "precios.html", "orquestacion.html", "casos.html", "nosotros.html", "auditoria-contactabilidad.html", "inmobiliaria.html", "confianza.html", "terminos.html", "privacidad.html"}]
     + [ROOT / "blog" / "index.html", ROOT / "_layouts" / "post.html"]
 )
 
@@ -41,7 +41,7 @@ def test_site_footer_css_exists_and_has_rules():
 
 def test_all_pages_link_site_footer_css():
     """Todas las 35 páginas deben enlazar /site-footer.css en su <head>."""
-    assert len(HTML_FILES_WITH_FOOTER) == 35, f"Se esperaban 35 páginas, encontradas {len(HTML_FILES_WITH_FOOTER)}"
+    assert len(HTML_FILES_WITH_FOOTER) == 13, f"Se esperaban 13 páginas, encontradas {len(HTML_FILES_WITH_FOOTER)}"
     for html_file in HTML_FILES_WITH_FOOTER:
         content = html_file.read_text(encoding="utf-8")
         assert "site-footer.css" in content, f"{html_file.name} debe enlazar /site-footer.css"

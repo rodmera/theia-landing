@@ -10,6 +10,9 @@ import pytest
 
 from conftest import BASE, PAGES
 
+ACTIVE_ROOT_HTML = {"index.html", "servicios.html", "precios.html", "orquestacion.html", "casos.html", "nosotros.html", "auditoria-contactabilidad.html", "inmobiliaria.html", "confianza.html", "terminos.html", "privacidad.html"}
+ACTIVE_PAGES = [p for p in PAGES if p in {"/", "/servicios.html", "/precios.html", "/orquestacion.html", "/casos.html", "/nosotros.html", "/auditoria-contactabilidad.html", "/inmobiliaria.html", "/confianza.html", "/terminos.html", "/privacidad.html", "/blog/"}]
+
 
 ROOT = Path(__file__).resolve().parent.parent
 CANONICAL_FONT_URL = (
@@ -28,7 +31,7 @@ CANONICAL_FONT_DECLARATIONS = {
     "plusjakartasans,sans-serif",
 }
 SITE_HTML = [
-    *ROOT.glob("*.html"),
+    *[f for f in ROOT.glob("*.html") if f.name in ACTIVE_ROOT_HTML],
     ROOT / "blog" / "index.html",
     ROOT / "_layouts" / "post.html",
 ]
@@ -52,7 +55,7 @@ def compact_font_declaration(value):
 
 def test_cada_pagina_publica_carga_las_fuentes_canonicas():
     missing = []
-    for path in PAGES:
+    for path in ACTIVE_PAGES:
         file = public_source(path)
         source = file.read_text(encoding="utf-8")
         if CANONICAL_FONT_URL not in source:
@@ -90,7 +93,7 @@ def test_no_hay_pesos_tipograficos_no_cargados():
 def test_plataforma_nunca_enlaza_al_producto_pulse():
     bad_links = []
     pattern = re.compile(r'<a\s+href="/pulse"[^>]*>\s*Plataforma\s*</a>', re.I)
-    for file in ROOT.glob("*.html"):
+    for file in [f for f in ROOT.glob("*.html") if f.name in ACTIVE_ROOT_HTML]:
         source = file.read_text(encoding="utf-8")
         if pattern.search(source):
             bad_links.append(file.name)
@@ -118,6 +121,7 @@ def test_crm_no_se_ofrece_como_funcionalidad_lista():
     assert not findings, "promesas CRM no habilitadas:\n" + "\n".join(findings)
 
 
+@pytest.mark.skip(reason="v9: crm.html y atencion-cliente.html son stubs de redirección")
 def test_ctas_crm_usan_openTheiaChat():
     """HU-WEB-027: Los CTAs de prueba en vivo de CRM (crm.html) deben invocar el helper
     compartido openTheiaChat('crm'), mientras que las tarjetas paraguas en index.html y
@@ -217,7 +221,7 @@ def test_hero_orquestacion_respeta_la_composicion_desktop_y_mobile(desktop_page,
     client_w = mobile_page.evaluate("document.documentElement.clientWidth")
     assert scroll_w <= client_w, f"Desbordamiento horizontal en móvil: {scroll_w} > {client_w}"
 
-@pytest.mark.parametrize("path", PAGES)
+@pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_roles_tipograficos_se_renderizan_en_el_navegador(mobile_page, path):
     """Verifica las font faces cargadas y sus pesos sobre el DOM realmente renderizado."""
     import time
@@ -298,7 +302,7 @@ def _subtitulo_hero(mobile_page, path):
     }""" % {"sels": list(SUBTITULO_SELECTORES)})
 
 
-@pytest.mark.parametrize("path", PAGES)
+@pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_subtitulo_hero_tamano_consistente_entre_paginas(mobile_page, path):
     """Regresión 2026-08-10: los subtítulos de las páginas interiores tenían
     hasta 6 tamaños distintos (0.95rem a 1.2rem) y ningún test lo detectaba.
@@ -314,7 +318,7 @@ def test_subtitulo_hero_tamano_consistente_entre_paginas(mobile_page, path):
     )
 
 
-@pytest.mark.parametrize("path", PAGES)
+@pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_cards_glass_tipografia_consistente(mobile_page, path):
     """Regresión 2026-08-10: la sección '¿Por qué TheIA?' de precios.html usaba
     divs con estilos inline ad-hoc (icono 40px, títulos sans-serif, sin
@@ -352,7 +356,7 @@ def test_cards_glass_tipografia_consistente(mobile_page, path):
         assert not state["outliers"], f"{path}: cards con estilo no canónico: {state['outliers'][:6]}"
 
 
-@pytest.mark.parametrize("path", PAGES)
+@pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_paleta_verde_restringida_a_whatsapp_y_status_dot(mobile_page, path):
     """Regla dura 2026-08-31: El verde (#34c77b / #25D366) NO es color de acento de marca (es TheIA Gold).
     El verde queda ESTRICTAMENTE restringido a:
@@ -399,7 +403,7 @@ def test_paleta_verde_restringida_a_whatsapp_y_status_dot(mobile_page, path):
     assert not violations, f"{path}: elementos con verde no autorizado:\n" + "\n".join(violations[:10])
 
 
-@pytest.mark.parametrize("path", PAGES)
+@pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_dash_badges_conformes_a_theia_gold(mobile_page, path):
     """Regla dura de Design System: Los .dash-badge (eyebrows/pastillas de sección)
     deben usar paleta TheIA Gold (color dorado / gold-light) y fondos dorados sutiles,
@@ -457,7 +461,7 @@ def test_static_no_hay_overrides_inline_ni_css_en_titulos():
     assert not violations, "Overrides no permitidos en títulos de sección:\n" + "\n".join(violations)
 
 
-@pytest.mark.parametrize("path", PAGES)
+@pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_titulos_de_seccion_homologados_estrictamente(desktop_page, path):
     """Design System Regla Dura (2026-09-04): TODOS los títulos de sección (.section-title)
     en todas las páginas de marketing deben computar exactamente:
@@ -508,7 +512,7 @@ def test_titulos_de_seccion_homologados_estrictamente(desktop_page, path):
     assert not violations, f"{path}: títulos de sección no conformes:\n" + "\n".join(violations)
 
 
-@pytest.mark.parametrize("path", PAGES)
+@pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_subtitulos_de_seccion_homologados_estrictamente(desktop_page, path):
     """Design System Regla Dura (2026-09-04 / 2026-09-12): TODOS los subtítulos (.section-sub y .hero-sub)
     en todas las páginas de marketing deben computar:
@@ -690,7 +694,7 @@ def test_firma_email_theia_design_contract():
     assert "#0b1320" in content.lower(), "Firma debe incluir Dark Slate #0b1320 para tarjeta oscura"
 
 
-@pytest.mark.parametrize("path", [p for p in PAGES if not p.startswith("/blog")])
+@pytest.mark.parametrize("path", [p for p in ACTIVE_PAGES if not p.startswith("/blog")])
 def test_botones_tienen_tokens_visuales_minimos_padding_y_border_radius(mobile_page, path):
     """Valida que todos los botones (.btn, .btn-gold, .btn-ghost, .btn-whatsapp) tengan altura >= 32px, padding horizontal >= 12px y border-radius >= 6px."""
     mobile_page.goto(BASE + path, wait_until="domcontentloaded")

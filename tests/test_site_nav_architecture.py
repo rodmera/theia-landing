@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_NAV_CSS = ROOT / "site-nav.css"
 SITE_NAV_JS = ROOT / "site-nav.js"
 
-NAV_SURFACES = [p for p in PAGES if p != "/plataforma.html"] + ["_layouts/post.html"]
+ACTIVE_PAGES = [p for p in PAGES if p in {"/", "/servicios.html", "/precios.html", "/orquestacion.html", "/casos.html", "/nosotros.html", "/auditoria-contactabilidad.html", "/inmobiliaria.html", "/confianza.html", "/terminos.html", "/privacidad.html", "/blog/"}]
+NAV_SURFACES = [p for p in ACTIVE_PAGES if p != "/plataforma.html"] + ["_layouts/post.html"]
 
 
 def get_html_file(path_str):

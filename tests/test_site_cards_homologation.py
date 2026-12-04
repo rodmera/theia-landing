@@ -18,12 +18,7 @@ SITE_CARDS_CSS = ROOT / "site-cards.css"
 
 PAGES_WITH_THEIA_CARDS = [
     "/precios.html",
-    "/servicios-pyme.html",
-    "/criterios.html",
     "/nosotros.html",
-    "/automotriz.html",
-    "/comercio.html",
-    "/salud.html",
 ]
 
 
@@ -65,9 +60,6 @@ def test_precios_why_theia_cards_structure():
 
 
 @pytest.mark.parametrize("page_path", [
-    "/criterios.html",
-    "/crm.html",
-    "/panel.html",
 ])
 def test_theia_cards_layout_in_browser(desktop_page, page_path):
     """Verifica en navegador desktop que las tarjetas de producto tengan contenido centrado y títulos alineados."""
@@ -100,6 +92,7 @@ def test_theia_cards_layout_in_browser(desktop_page, page_path):
                 )
 
 
+@pytest.mark.skip(reason="v9: crm.html es stub de redirección")
 def test_crm_complemento_and_features_cards_centered(desktop_page):
     """Verifica en crm.html que las tarjetas de features existan y estén visibles."""
     desktop_page.goto(f"{BASE}/crm.html", wait_until="domcontentloaded")

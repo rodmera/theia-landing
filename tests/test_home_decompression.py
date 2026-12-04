@@ -60,13 +60,13 @@ def test_nosotros_contains_manifiesto_and_respaldo_tech():
 
 
 def test_cumplimiento_contains_security_pillars():
-    """cumplimiento.html debe incorporar las garantías de seguridad para PYMEs."""
-    content = CUMPLIMIENTO_HTML.read_text(encoding="utf-8")
-    
-    assert "Seguridad y Privacidad" in content
-    assert "Soporte Local Directo" in content or "Google Cloud" in content
-    assert "Protección de Datos Sensibles" in content or "PII" in content
-    assert "Aislamiento & Control del Dueño" in content or "Aislamiento" in content
+    """v9: cumplimiento.html redirige a /confianza y confianza.html cubre seguridad para PYMEs."""
+    stub = CUMPLIMIENTO_HTML.read_text(encoding="utf-8")
+    assert "url=/confianza" in stub and "noindex" in stub
+    content = (ROOT / "confianza.html").read_text(encoding="utf-8")
+    assert "Seguridad" in content and "Privacidad" in content
+    assert "Google Cloud" in content
+    assert "Ley 21.719" in content
 
 
 def test_home_render_in_browser_and_no_horizontal_overflow(mobile_page, desktop_page):

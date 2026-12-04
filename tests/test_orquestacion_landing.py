@@ -32,7 +32,8 @@ def test_orquestacion_contains_4_layers_and_3_services():
 
 def test_orquestacion_contains_interactive_evaluator():
     content = ORQUESTACION_HTML.read_text(encoding="utf-8")
-    assert 'href="/criterios.html"' in content
+    assert 'href="/criterios.html"' not in content
+    assert 'href="/precios"' in content
     assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in content
     assert "una persona de TheIA lo corrige" in content
 

@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_NAV_CSS = ROOT / "site-nav.css"
 
 EXCLUDED_NAV_PAGES = {"/plataforma.html"}
-HOMOLOGOUS_PAGES = [p for p in PAGES if p not in EXCLUDED_NAV_PAGES]
+ACTIVE_PAGES = [p for p in PAGES if p in {"/", "/servicios.html", "/precios.html", "/orquestacion.html", "/casos.html", "/nosotros.html", "/auditoria-contactabilidad.html", "/inmobiliaria.html", "/confianza.html", "/terminos.html", "/privacidad.html", "/blog/"}]
+HOMOLOGOUS_PAGES = [p for p in ACTIVE_PAGES if p not in EXCLUDED_NAV_PAGES]
 
 
 def get_html_file(path_str):

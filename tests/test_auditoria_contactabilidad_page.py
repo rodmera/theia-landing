@@ -73,15 +73,12 @@ def test_auditoria_contactabilidad_antislop_rules():
 
 
 def test_auditoria_contactabilidad_organic_callouts_in_pages():
-    """AC3: Llamadas orgánicas en precios.html, salud.html y salud-publica.html."""
+    """AC3 (v9): Llamadas orgánicas en precios.html y servicios.html."""
     assert "/auditoria-contactabilidad" in PRECIOS_PAGE.read_text(encoding="utf-8"), (
         "precios.html debe enlazar a /auditoria-contactabilidad"
     )
-    assert "/auditoria-contactabilidad" in SALUD_PAGE.read_text(encoding="utf-8"), (
-        "salud.html debe enlazar a /auditoria-contactabilidad"
-    )
-    assert "/auditoria-contactabilidad" in SALUD_PUBLICA_PAGE.read_text(encoding="utf-8"), (
-        "salud-publica.html debe enlazar a /auditoria-contactabilidad"
+    assert "/auditoria-contactabilidad" in (ROOT / "servicios.html").read_text(encoding="utf-8"), (
+        "servicios.html debe enlazar a /auditoria-contactabilidad"
     )
 
 
