@@ -167,13 +167,47 @@ body.theme-paper :is(main > section:first-of-type, .home-section--hero, .srv-her
 
 @media (max-width: 767px) {
   body.theme-paper :is(.home-section, .srv-section, .srv-cta) {
-    padding-top: 28px !important;
-    padding-bottom: 28px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
   }
   body.theme-paper :is(.home-section--hero, .srv-hero) {
     padding-top: var(--space-hero-top-m) !important;
-    padding-bottom: 28px !important;
+    padding-bottom: 16px !important;
   }
+  body.theme-paper main h2 { margin-bottom: 10px !important; }
+  body.theme-paper main h3 { margin-bottom: 4px !important; }
+  body.theme-paper main :is(p, li, .home-copy, .audience-col__lead, .pricing-block p, .editorial-list li, .dialogue-turn p) {
+    line-height: 1.4 !important;
+  }
+  body.theme-paper .pillar-row { padding: 8px 0 !important; gap: 2px !important; }
+  body.theme-paper .pillar-body p { margin-bottom: 4px !important; }
+  body.theme-paper .pillars-list { margin-top: 8px !important; }
+  body.theme-paper .audiences-grid,
+  body.theme-paper .pricing-grid { gap: 10px !important; margin-top: 10px !important; }
+  body.theme-paper .audience-col,
+  body.theme-paper .pricing-block { padding: 16px !important; }
+  body.theme-paper .editorial-list { gap: 4px !important; margin: 6px 0 !important; }
+  body.theme-paper .srv-section .meta-note { margin-top: 8px !important; }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper {
+    padding: 16px 0 12px !important;
+  }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-inner {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px 12px !important;
+  }
+  body.theme-paper footer.site-footer .footer-col--brand {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  body.theme-paper footer.site-footer .footer-col--brand .logo { margin: 0 !important; }
+  body.theme-paper footer.site-footer .footer-col--brand .logo img { height: 40px !important; width: auto !important; }
+  body.theme-paper footer.site-footer .footer-col { gap: 0 !important; }
+  body.theme-paper footer.site-footer .footer-col h4 { margin: 0 0 2px !important; font-size: 0.875rem !important; }
+  body.theme-paper footer.site-footer .footer-bottom { margin-top: 8px !important; padding-top: 8px !important; }
 }
 
 /* 5) Botón primario único y enlace secundario editorial */
