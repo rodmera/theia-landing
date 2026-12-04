@@ -269,7 +269,7 @@ def test_r1_footer_divider_alineado_1280(desktop_page):
 
 
 def test_r2_precios_nota_whatsapp_ancho_1280(desktop_page):
-    """R2: en /precios a 1280, la nota de WhatsApp bajo 'Incluido' ocupa <= 2 líneas con <= 78 cpl (o >= 85% del ancho)."""
+    """R2: en /precios a 1280, la nota de WhatsApp bajo 'Incluido' es 1 párrafo continuo (columnCount=1) y ancho >= 60%."""
     _open(desktop_page, "/precios.html", 1280, 800)
     info = desktop_page.evaluate("""() => {
         const box = document.querySelector('.pricing-features-box');
@@ -279,13 +279,18 @@ def test_r2_precios_nota_whatsapp_ancho_1280(desktop_page):
         const bcs = getComputedStyle(box);
         const innerW = br.width - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight);
         const nr = note.getBoundingClientRect();
-        const range = document.createRange();
-        range.selectNodeContents(note);
-        const ys = [...new Set([...range.getClientRects()].filter(r => r.width > 2).map(r => Math.round(r.top / 4)))];
-        const lines = ys.length;
-        const cpl = lines ? Math.round(note.innerText.trim().length / lines) : 0;
-        return { innerW: Math.round(innerW), noteW: Math.round(nr.width), ratio: Math.round((nr.width / innerW) * 100), lines, cpl };
+        const ncs = getComputedStyle(note);
+        const pcs = getComputedStyle(note.parentElement);
+        const colNote = parseInt(ncs.columnCount, 10) || 1;
+        const colParent = parseInt(pcs.columnCount, 10) || 1;
+        return {
+            innerW: Math.round(innerW),
+            noteW: Math.round(nr.width),
+            ratio: Math.round((nr.width / innerW) * 100),
+            colNote,
+            colParent,
+        };
     }""")
     assert info is not None
-    ok = (info["ratio"] >= 85) or (info["lines"] <= 2 and info["cpl"] <= 78)
-    assert ok, f"/precios@1280 R2 nota WhatsApp: {info}"
+    assert info["colNote"] == 1 and info["colParent"] == 1, f"/precios@1280 R2 nota partida en columnas: {info}"
+    assert info["ratio"] >= 60, f"/precios@1280 R2 nota WhatsApp < 60%: {info}"

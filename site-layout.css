@@ -291,9 +291,8 @@ body.theme-paper .lean-grid {
   }
   body.theme-paper .pricing-features-box p.price-note {
     width: 100% !important;
-    max-width: 100% !important;
-    columns: 2 !important;
-    column-gap: 32px !important;
+    max-width: 50ch !important;
+    margin-top: 16px !important;
   }
 }
 
