@@ -392,7 +392,6 @@ body.theme-paper .trust-pillar-card svg {
 /* Eliminar margen/padding sobrante del último elemento no-tarjeta de cada banda para ritmo uniforme */
 body.theme-paper main section :is(.container, .home-container, .srv-container) > :last-child:not(.theia-card, .glass-card, .card, .price-card, .pricing-features-box, .abono-box, .trust-contact-box),
 body.theme-paper main .pillar-row:last-child,
-body.theme-paper main .service-row:last-child,
 body.theme-paper main .case-row:last-child {
   margin-bottom: 0 !important;
   padding-bottom: 0 !important;
@@ -1315,6 +1314,31 @@ body.theme-paper main .example-dialogue .dialogue-turn--handoff p {
   max-width: none !important;
 }
 
+@media (max-width: 720px) {
+  body.theme-paper main .example-dialogue {
+    padding: 20px !important;
+    max-width: 100% !important;
+  }
+  body.theme-paper main .example-dialogue .dialogue-turn--client {
+    max-width: 88% !important;
+  }
+  body.theme-paper main .example-dialogue .dialogue-turn--bot {
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: flex-end !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+  }
+  body.theme-paper main .example-dialogue .dialogue-avatar {
+    align-self: flex-end !important;
+  }
+  body.theme-paper main .example-dialogue .dialogue-bubble-bot {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 42px) !important;
+  }
+}
+
 body.theme-paper :is(.hero-actions, .hero-ctas, .cta-actions) {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -1475,7 +1499,7 @@ body.theme-paper :is(section#precios, .home-section--dark) :is(h2, h3, .section-
   color: var(--ds-color-ink) !important;
 }
 
-body.theme-paper :is(section#precios, .home-section--dark) :is(p, .home-copy, .price-piece__unit, .price-stat__label, .pricing-channel-note) {
+body.theme-paper :is(section#precios, .home-section--dark) :is(p:not(.price-piece__figure), .home-copy, .price-piece__unit, .price-stat__label, .pricing-channel-note) {
   color: var(--ds-color-muted) !important;
 }
 
@@ -1499,6 +1523,21 @@ body.theme-paper :is(section#precios, .home-section--dark) .price-piece__figure 
   font-family: var(--ds-font-body) !important;
   font-size: var(--ds-type-price) !important;
   font-weight: 600 !important;
+  color: var(--ds-color-ink) !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.15 !important;
+  max-width: none !important;
+}
+
+body.theme-paper :is(section#precios, .home-section--dark) .price-piece__unit {
+  font-family: var(--ds-font-body) !important;
+  font-size: var(--ds-type-body) !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  line-height: 1.5 !important;
+  color: var(--ds-color-muted) !important;
+  display: inline-block !important;
+  margin-left: 4px !important;
 }
 
 body.theme-paper :is(section#precios, .home-section--dark) .pricing-channel-note {
