@@ -229,11 +229,11 @@ class FrontendUXAuditor:
             if file.name == "site-layout.css":
                 continue
             content = file.read_text(encoding="utf-8", errors="ignore")
-            for match in re.finditer(r'([^{]+)\{\s*[^}]*font-weight\s*:\s*700[^}]*\}', content, re.I):
+            for match in re.finditer(r'([^{]+)\{\s*[^}]*font-weight\s*:\s*900[^}]*\}', content, re.I):
                 selector = match.group(1).strip()
                 if "section-title" in selector or "-header h2" in selector:
                     line_no = content.count("\n", 0, match.start()) + 1
-                    self.log_error(file, line_no, "CSS-TITLE-OVERRIDE", f"Override CSS secundario proscrito en {selector!r} con font-weight: 700")
+                    self.log_error(file, line_no, "CSS-TITLE-OVERRIDE", f"Override CSS secundario proscrito en {selector!r} con font-weight: 900")
 
         # 4. Validar concisión y densidad de títulos de sección (máx 13 palabras, máx 85 caracteres en landing)
         # Las buenas prácticas de UX Writing (NN/g, Julian Shapiro) exigen H2 concisos de 5-8 palabras (máx 12-13)

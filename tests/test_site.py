@@ -456,8 +456,8 @@ def test_webchat_box_no_subpixel_corner_artifacts(mobile_page):
         if (!box) return '';
         return getComputedStyle(box).backgroundColor;
     }""")
-    assert bg_box in ("rgb(255, 255, 255)", "rgb(247, 246, 252)", "rgb(72, 57, 132)", ""), (
-        f"#theia-widget-box tiene fondo inesperado ({bg_box})"
+    assert bg_box in ("rgb(255, 255, 255)", "rgb(247, 246, 252)", "rgb(72, 57, 132)"), (
+        f"#theia-widget-box ausente o con fondo inesperado ({bg_box!r})"
     )
 
 

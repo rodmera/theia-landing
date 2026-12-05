@@ -80,4 +80,4 @@ def test_mobile_drawer_open_and_direct_links_visible(mobile_page):
 
     assert not mobile_page.locator(".menu-toggle").is_visible()
     assert mobile_page.locator("nav.site-header .logo img").first.is_visible()
-    assert mobile_page.locator("nav.site-header .site-nav__demo").first.is_visible(), f"Enlace móvil '{href}' no visible al abrir el drawer"
+    assert mobile_page.locator("nav.site-header .site-nav__demo").first.is_visible(), "CTA dorado .site-nav__demo no visible en móvil"
