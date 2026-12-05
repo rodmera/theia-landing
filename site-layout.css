@@ -1399,15 +1399,22 @@ body.theme-paper :is(.theia-card, .card, .lean-card, .price-card, .alcance-card,
 
 /* 6) Panel CTA final en blue-tint radius 40, centrado, sin barra lateral */
 body.theme-paper main #cierre,
-body.theme-paper main .cta-final {
+body.theme-paper main .cta-final,
+body.theme-paper main .srv-cta {
   background: var(--ds-color-surface) !important;
   padding-top: 16px !important;
+  padding-bottom: 32px !important;
 }
 
-body.theme-paper main :is(#cierre .closing-block, .cta-final .container, .abono-box, .srv-cta .srv-container) {
+body.theme-paper main .cta-final > .container:has(.abono-box) {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body.theme-paper main :is(#cierre .closing-block, .abono-box, .srv-cta .srv-container, .cta-final > .container:not(:has(.abono-box))) {
   background: var(--ds-color-blue-tint) !important;
   border-radius: var(--ds-radius-cta-panel) !important;
-  padding: 56px 32px !important;
+  padding: 48px 28px !important;
   text-align: center !important;
   display: flex !important;
   flex-direction: column !important;
@@ -1415,6 +1422,7 @@ body.theme-paper main :is(#cierre .closing-block, .cta-final .container, .abono-
   gap: 16px !important;
   max-width: var(--layout-max) !important;
   margin-inline: auto !important;
+  border: 0 !important;
 }
 
 body.theme-paper main .closing-criterion {
@@ -1548,7 +1556,7 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper {
   background: var(--ds-color-brand) !important;
   color: var(--ds-color-on-brand) !important;
   border-top: 1px solid var(--ds-color-rule-dark) !important;
-  padding: 56px var(--layout-gutter) 36px !important;
+  padding: 40px var(--layout-gutter) 32px !important;
   text-align: center !important;
 }
 

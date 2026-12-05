@@ -104,10 +104,10 @@ def test_hero_dos_columnas_desktop_y_una_movil(mobile_page, desktop_page):
 @pytest.mark.parametrize("path", MAIN_PAGES)
 def test_sin_huecos_verticales_ni_viudas_parrafos(mobile_page, desktop_page, path):
     gap_js = (ROOT / "tests/layout_gaps.js").read_text(encoding="utf-8")
-    # Umbrales mínimos medidos en DS v3 (padding clamp(4rem,9vw,7rem) + panel CTA): max real 218px@390, 248px@1280
+    # Umbrales mínimos medidos en DS v3 (2026-12-04): max real 144px@390 (/ CTA->footer), 157px@1280 (/ entre secciones)
     for page, vp, thr, label in (
-        (mobile_page, MOBILE_VP, 220, "390"),
-        (desktop_page, DESKTOP_VP, 250, "1280"),
+        (mobile_page, MOBILE_VP, 150, "390"),
+        (desktop_page, DESKTOP_VP, 160, "1280"),
     ):
         _open(page, path, viewport=vp)
         res = page.evaluate(f"({gap_js})({{mobile: {'true' if label == '390' else 'false'}, gapMax: {thr}}})")
