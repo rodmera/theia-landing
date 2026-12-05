@@ -218,8 +218,8 @@ def test_b2_precios_nota_whatsapp_sin_viuda_ultima_linea(mobile_page, desktop_pa
 
 
 def test_b3_posts_pre_code_sin_desborde(mobile_page, tmp_path):
-    """B3: en los 8 posts renderizados a 390px, ningún <pre> tiene scrollWidth > clientWidth ni desborda la página."""
-    import http.server, importlib.util, socketserver, threading
+    """B3: en los posts renderizados a 390px, ningún <pre> tiene scrollWidth > clientWidth ni desborda la página."""
+    import http.server, importlib.util, posixpath, threading, urllib.parse
 
     if importlib.util.find_spec("markdown") is None or importlib.util.find_spec("yaml") is None:
         pytest.skip("Módulo markdown/pyyaml no instalado en este entorno")
@@ -228,38 +228,57 @@ def test_b3_posts_pre_code_sin_desborde(mobile_page, tmp_path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     slugs = mod.render_posts(ROOT, tmp_path)
+    assert len(slugs) > 0, "render_posts devolvió lista vacía"
+
+    tmp_resolved = tmp_path.resolve()
+    root_resolved = ROOT.resolve()
 
     class OverlayHandler(http.server.SimpleHTTPRequestHandler):
         def translate_path(self, path):
-            clean = path.split("?", 1)[0].lstrip("/")
-            cand = tmp_path / clean
-            if cand.is_dir():
-                cand = cand / "index.html"
-            return str(cand if cand.exists() else ROOT / clean)
+            raw = urllib.parse.unquote(path.split("#", 1)[0].split("?", 1)[0])
+            norm = posixpath.normpath(raw).lstrip("/")
+            for base_dir in (tmp_resolved, root_resolved):
+                cand = (base_dir / norm).resolve()
+                if not cand.is_relative_to(base_dir):
+                    continue
+                if cand.is_dir():
+                    cand = (cand / "index.html").resolve()
+                if cand.is_relative_to(base_dir) and cand.exists():
+                    return str(cand)
+            return str(tmp_resolved / "__not_found__")
+
         def log_message(self, *a):
             pass
 
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), OverlayHandler)
-    port = httpd.server_address[1]
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), OverlayHandler)
+    httpd.daemon_threads = True
+    srv_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    srv_thread.start()
     try:
+        port = httpd.server_address[1]
         mobile_page.set_viewport_size({"width": 390, "height": 844})
+        total_pre = 0
         for slug in slugs:
-            mobile_page.goto(f"http://127.0.0.1:{port}/blog/{slug}/", wait_until="domcontentloaded")
+            resp = mobile_page.goto(f"http://127.0.0.1:{port}/blog/{slug}/", wait_until="load")
+            assert resp is not None and resp.status == 200, f"post {slug} devolvió status={getattr(resp, 'status', None)}"
             mobile_page.evaluate("() => document.fonts.ready")
-            bad = mobile_page.evaluate("""() => {
+            res = mobile_page.evaluate("""() => {
                 const errs = [];
                 if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
                     errs.push(`page overflow ${document.documentElement.scrollWidth}>${document.documentElement.clientWidth}`);
                 }
-                document.querySelectorAll('.post-content pre').forEach((pre, i) => {
+                const pres = document.querySelectorAll('.post-content pre');
+                pres.forEach((pre, i) => {
                     if (pre.scrollWidth > pre.clientWidth + 1) {
                         errs.push(`pre[${i}] scrollWidth=${pre.scrollWidth} > clientWidth=${pre.clientWidth}`);
                     }
                 });
-                return errs;
+                return {errs, preCount: pres.length};
             }""")
-            assert not bad, f"post {slug}@390 B3: {bad}"
+            assert not res["errs"], f"post {slug}@390 B3: {res['errs']}"
+            total_pre += res["preCount"]
+        assert total_pre > 0, "No se encontró ningún bloque .post-content pre en los posts renderizados"
     finally:
         httpd.shutdown()
         httpd.server_close()
+        srv_thread.join(timeout=5)
