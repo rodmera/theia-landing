@@ -932,7 +932,7 @@ body.theme-paper h3 {
   text-align: left !important;
 }
 
-body.theme-paper :is(p, li, span, a, button, label, input, summary, td, th) {
+body.theme-paper :is(p, li, button, label, input, summary, td, th) {
   font-family: var(--ds-font-body);
 }
 
@@ -1135,7 +1135,7 @@ body.theme-paper :is(section#precios, .home-section--dark) :is(p, .home-copy, .p
   color: var(--ds-color-muted) !important;
 }
 
-body.theme-paper :is(section#precios, .home-section--dark) :is(.eyebrow-label, .price-piece__tag, a, .link-editorial) {
+body.theme-paper :is(section#precios, .home-section--dark) :is(.eyebrow-label, .price-piece__tag, a:not(.btn):not(.btn-ink):not(.btn-gold):not(.btn-primary), .link-editorial) {
   color: var(--ds-color-brand) !important;
 }
 

@@ -120,7 +120,10 @@ def test_ds_v3_valores_computados_en_navegador(mobile_page, desktop_page, path):
             };
         }""")
         assert not info["overflow"], f"{path}@{w} tiene overflow horizontal"
-        assert 33.5 <= info["h1Fs"] <= 60.5, f"{path}@{w} h1={info['h1Fs']} fuera de [34, 60]"
+        if w == 390:
+            assert 33.5 <= info["h1Fs"] <= 42.0, f"{path}@390 h1={info['h1Fs']} fuera de [34, 42]"
+        else:
+            assert 52.0 <= info["h1Fs"] <= 60.5, f"{path}@1280 h1={info['h1Fs']} fuera de [52, 60]"
         assert info["h1Fw"] == 700, f"{path}@{w} h1 weight={info['h1Fw']} != 700"
         assert "merriweather" in info["h1Ff"].lower(), f"{path}@{w} h1 font={info['h1Ff']}"
         assert "inter" in info["bodyFf"].lower(), f"{path}@{w} body font={info['bodyFf']}"
@@ -129,7 +132,7 @@ def test_ds_v3_valores_computados_en_navegador(mobile_page, desktop_page, path):
         if info["pFs"] is not None:
             assert info["pFs"] >= 15.5, f"{path}@{w} p={info['pFs']} < 16"
         if info["btnH"] is not None:
-            assert info["btnH"] >= 51.5 and info["btnR"] == "999px", f"{path}@{w} btn={info}"
+            assert 51.5 <= info["btnH"] <= 58.0 and info["btnR"] == "999px", f"{path}@{w} btn={info}"
         assert info["navBg"] == "rgb(72, 57, 132)", f"{path}@{w} navBg={info['navBg']}"
         assert info["footerBg"] == "rgb(72, 57, 132)", f"{path}@{w} footerBg={info['footerBg']}"
 
@@ -212,3 +215,51 @@ def test_b2_precios_nota_whatsapp_sin_viuda_ultima_linea(mobile_page, desktop_pa
         }""")
         assert info is not None
         assert info["words"] >= 3, f"/precios@{w} B2 última línea < 3 palabras: {info}"
+
+
+def test_b3_posts_pre_code_sin_desborde(mobile_page, tmp_path):
+    """B3: en los 8 posts renderizados a 390px, ningún <pre> tiene scrollWidth > clientWidth ni desborda la página."""
+    import http.server, importlib.util, socketserver, threading
+
+    if importlib.util.find_spec("markdown") is None or importlib.util.find_spec("yaml") is None:
+        pytest.skip("Módulo markdown/pyyaml no instalado en este entorno")
+
+    spec = importlib.util.spec_from_file_location("render_posts_preview", ROOT / "tools/render-posts-preview.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    slugs = mod.render_posts(ROOT, tmp_path)
+
+    class OverlayHandler(http.server.SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            clean = path.split("?", 1)[0].lstrip("/")
+            cand = tmp_path / clean
+            if cand.is_dir():
+                cand = cand / "index.html"
+            return str(cand if cand.exists() else ROOT / clean)
+        def log_message(self, *a):
+            pass
+
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), OverlayHandler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        mobile_page.set_viewport_size({"width": 390, "height": 844})
+        for slug in slugs:
+            mobile_page.goto(f"http://127.0.0.1:{port}/blog/{slug}/", wait_until="domcontentloaded")
+            mobile_page.evaluate("() => document.fonts.ready")
+            bad = mobile_page.evaluate("""() => {
+                const errs = [];
+                if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+                    errs.push(`page overflow ${document.documentElement.scrollWidth}>${document.documentElement.clientWidth}`);
+                }
+                document.querySelectorAll('.post-content pre').forEach((pre, i) => {
+                    if (pre.scrollWidth > pre.clientWidth + 1) {
+                        errs.push(`pre[${i}] scrollWidth=${pre.scrollWidth} > clientWidth=${pre.clientWidth}`);
+                    }
+                });
+                return errs;
+            }""")
+            assert not bad, f"post {slug}@390 B3: {bad}"
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
