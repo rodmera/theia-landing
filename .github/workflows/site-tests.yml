@@ -1,17 +1,26 @@
-name: Site tests
+name: Site tests & Pages deploy
 
-# Red de seguridad del sitio: Pages deploya directo desde main en cada push, así
-# que esta suite corre EN PARALELO al deploy y ALERTA (rojo + screenshots) si algo
-# se rompió — mobile-first, sin revisión manual.
+# Compuerta obligatoria: ningún push a main llega a GitHub Pages si falla pytest
+# o check-site-layout.py (tools/pre-publish.sh). En pull_request solo corren tests.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  playwright:
+  tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -25,8 +34,8 @@ jobs:
           pip install -r tests/requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Correr suite (mobile-first, paralelo)
-        run: python -m pytest tests/ -v --tb=short -n 2 --dist loadfile
+      - name: Correr compuerta pre-publish (pytest + check-site-layout)
+        run: ./tools/pre-publish.sh
 
       - name: Subir screenshots (evidencia visual)
         if: always()
@@ -35,3 +44,30 @@ jobs:
           name: screenshots-mobile
           path: tests/screenshots/
           retention-days: 14
+
+  build:
+    needs: tests
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: [tests, build]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

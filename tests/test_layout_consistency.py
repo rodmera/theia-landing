@@ -4,21 +4,11 @@ import re
 import pytest
 
 from conftest import BASE, ROOT
+from sitemap_helper import blog_post_paths, sitemap_paths
 
-PAGES_11 = [
-    "/",
-    "/servicios.html",
-    "/precios.html",
-    "/orquestacion.html",
-    "/casos.html",
-    "/nosotros.html",
-    "/auditoria-contactabilidad.html",
-    "/inmobiliaria.html",
-    "/confianza.html",
-    "/terminos.html",
-    "/privacidad.html",
-]
-LEGAL_PAGES = {"/privacidad.html", "/terminos.html"}
+SITEMAP_PAGES = sitemap_paths(include_blog_posts=False)
+MAIN_PAGES = [p for p in SITEMAP_PAGES if p != "/blog/"]
+LEGAL_PAGES = {"/privacidad", "/privacidad.html", "/terminos.html"}
 
 MOBILE_VP = {"width": 390, "height": 844}
 DESKTOP_VP = {"width": 1280, "height": 800}
@@ -35,7 +25,7 @@ def _open(page, path, viewport=None, hide_cookies=True):
         )
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", MAIN_PAGES)
 def test_h1_left_edge_unico(mobile_page, desktop_page, path):
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
@@ -78,7 +68,7 @@ def test_h1_left_edge_unico(mobile_page, desktop_page, path):
         assert not res["diffs"], f"{path} ({label}) bordes desalineados: {res['diffs']}"
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", MAIN_PAGES)
 def test_bordes_izquierdos_por_pagina(mobile_page, desktop_page, path):
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
@@ -119,7 +109,7 @@ def test_bordes_izquierdos_por_pagina(mobile_page, desktop_page, path):
         assert len(lefts) <= 2, f"{path} ({label}): > 2 bordes izquierdos distintos en main: {lefts}"
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", MAIN_PAGES)
 def test_cta_alineado_con_texto(mobile_page, desktop_page, path):
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
@@ -148,7 +138,7 @@ def test_escala_tipografica(mobile_page, desktop_page):
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         h1_sizes, h2_sizes, h3_sizes = set(), set(), set()
         violations = []
-        for path in PAGES_11:
+        for path in MAIN_PAGES:
             _open(page, path, viewport=vp)
             data = page.evaluate("""() => {
                 const collect = (sel) => [...document.querySelectorAll(sel)]
@@ -183,7 +173,7 @@ def test_escala_tipografica(mobile_page, desktop_page):
         assert h2_s >= 1.25 * h3_s - 0.1, f"({label}) h2 ({h2_s}) < 1.25 * h3 ({h3_s})"
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", MAIN_PAGES)
 def test_cuerpo_minimo_16_movil(mobile_page, path):
     _open(mobile_page, path, viewport=MOBILE_VP)
     issues = mobile_page.evaluate("""() => {
@@ -216,7 +206,7 @@ def test_boton_unico_y_consistente(mobile_page, desktop_page):
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         variants = set()
         errors = []
-        for path in PAGES_11:
+        for path in MAIN_PAGES:
             _open(page, path, viewport=vp)
             res = page.evaluate("""() => {
                 const hero = document.querySelector('main section') || document.querySelector('main');
@@ -246,7 +236,7 @@ def test_boton_unico_y_consistente(mobile_page, desktop_page):
         assert len(variants) <= 1, f"({label}) Variantes de .btn inconsistentes: {variants}"
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", MAIN_PAGES)
 def test_tap_targets_44(mobile_page, path):
     _open(mobile_page, path, viewport=MOBILE_VP, hide_cookies=False)
     issues = mobile_page.evaluate("""() => {
@@ -269,7 +259,7 @@ def test_tap_targets_44(mobile_page, path):
     assert not issues, f"{path} (390) tap targets < 44px:\n" + "\n".join(issues[:10])
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", SITEMAP_PAGES)
 def test_sin_viudas_en_titulos(mobile_page, desktop_page, path):
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
@@ -306,7 +296,7 @@ def test_sin_viudas_en_titulos(mobile_page, desktop_page, path):
         assert not widows, f"{path} ({label}) viudas en títulos:\n" + "\n".join(widows)
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", MAIN_PAGES)
 def test_aire_bajo_nav(mobile_page, desktop_page, path):
     for page, vp, min_gap, label in (
         (mobile_page, MOBILE_VP, 40, "390"),
@@ -325,7 +315,7 @@ def test_aire_bajo_nav(mobile_page, desktop_page, path):
         assert gap is not None and gap >= min_gap, f"{path} ({label}): aire bajo nav={gap}px (mínimo {min_gap}px)"
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", MAIN_PAGES)
 def test_medida_lectura(mobile_page, desktop_page, path):
     for page, vp, max_cpl, label in (
         (mobile_page, MOBILE_VP, 62, "390"),
@@ -362,7 +352,7 @@ def test_medida_lectura(mobile_page, desktop_page, path):
         assert not issues, f"{path} ({label}) medida de lectura excedida:\n" + "\n".join(issues[:8])
 
 
-@pytest.mark.parametrize("path", PAGES_11)
+@pytest.mark.parametrize("path", MAIN_PAGES)
 def test_tarjetas_con_padding(mobile_page, desktop_page, path):
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
@@ -392,10 +382,28 @@ def test_tarjetas_con_padding(mobile_page, desktop_page, path):
 
 def test_fuentes_swap():
     bad = []
-    for path in PAGES_11:
-        fname = "index.html" if path == "/" else path.lstrip("/")
+    for path in SITEMAP_PAGES:
+        if path == "/":
+            fname = "index.html"
+        elif path == "/blog/":
+            fname = "blog/index.html"
+        else:
+            cand = ROOT / path.lstrip("/")
+            fname = path.lstrip("/") if cand.is_file() else (path.lstrip("/") + ".html")
         html = (ROOT / fname).read_text(encoding="utf-8")
         for m in re.finditer(r'<link[^>]+fonts\.googleapis\.com[^>]*>', html, re.I):
             if "display=optional" in m.group(0):
                 bad.append(fname)
     assert not bad, f"Páginas con Google Fonts display=optional: {bad}"
+
+
+def test_blog_posts_tienen_balance_y_sin_viudas_css():
+    """Cubre todos los artículos del blog declarados en sitemap.xml: text-wrap: balance en site-layout.css."""
+    posts = blog_post_paths()
+    assert len(posts) >= 8, f"Se esperaban >=8 posts en sitemap.xml, hay {len(posts)}"
+    css = (ROOT / "site-layout.css").read_text(encoding="utf-8")
+    assert ".article-main" in css and ".post-content" in css and "text-wrap: balance" in css
+    layout_html = (ROOT / "_layouts/post.html").read_text(encoding="utf-8")
+    assert "site-layout.css" in layout_html
+    assert 'class="article-main"' in layout_html
+    assert 'class="post-content"' in layout_html

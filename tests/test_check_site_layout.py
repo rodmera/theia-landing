@@ -17,6 +17,18 @@ GOOD = """<!doctype html><meta name=viewport content="width=device-width,initial
 <h1 style="margin:0">Titulo corto</h1><p>Texto de una pagina sana.</p><p>Otro parrafo breve.</p></body>"""
 
 
+BAD_SPEC = """<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><body style="margin:0;font:16px sans-serif">
+<main style="padding:16px">
+<h1 style="font-size:24px;margin:0">Titulo H1</h1>
+<h2 style="font-size:26px;margin:0">Subtitulo H2 mayor que H1</h2>
+<p style="font-size:13px;margin-left:0">Texto muy pequeno bajo 16px.</p>
+<p style="font-size:16px;margin-left:20px">Parrafo desplazado 1.</p>
+<p style="font-size:16px;margin-left:50px">Parrafo desplazado 2.</p>
+<a href="#x" style="display:inline-block;height:24px;line-height:24px">Boton chico</a>
+<div style="position:fixed;top:0;left:0;width:200px;height:60px;background:#000;color:#fff">Fijo encima</div>
+</main></body>"""
+
+
 def run(tmp_path, html, name):
     f = tmp_path / name
     f.write_text(html, "utf-8")
@@ -38,3 +50,12 @@ def test_pagina_sana_pasa(tmp_path):
     if r.returncode == 2:
         pytest.skip("chromium de Playwright no disponible")
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_detecta_criterios_spec_extendidos(tmp_path):
+    r = run(tmp_path, BAD_SPEC, "bad_spec.html")
+    if r.returncode == 2:
+        pytest.skip("chromium de Playwright no disponible")
+    assert r.returncode == 1, r.stdout + r.stderr
+    for kind in ("cuerpo", "tap", "jerarquia", "eje", "tapado"):
+        assert kind in r.stdout, r.stdout

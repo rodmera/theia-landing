@@ -826,3 +826,12 @@ body.theme-paper #theia-powered a {
   color: var(--ds-color-gold-ink) !important;
   font-weight: 700 !important;
 }
+
+/* Zonas táctiles >= 44px en móvil para controles y enlaces de blog/artículos */
+@media (max-width: 767px) {
+  body.theme-paper :is(.blog-container .filter-pill, .article-main a:not(p a):not(li a), .post-back a) {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+}
