@@ -1,119 +1,107 @@
-# Design System TheIA v2 — `theia.cl` (Papel Editorial)
+# Design System TheIA v3 — `theia.cl` (Índigo & Dorado Minimalista)
 
-- **Versión:** `2.0.0` · **Fecha:** `2026-12-04` · **Estado:** Canónico para `theia.cl` (landing + blog).
+- **Versión:** `3.0.0` · **Fecha:** `2026-12-04` · **Estado:** Canónico aprobado por Rodrigo (spec `REDISENO-SPEC.md`).
 - **Fuente única de tokens:** [`tokens.json`](./tokens.json) → sincronizada hacia `site-layout.css`, [`tokens.generated.md`](./tokens.generated.md) y [`referencia.html`](./referencia.html) vía `python3 tools/sync-design-tokens.py`.
-- **Artefacto externo `claude.ai` («TheIA»):** no verificado, **no es fuente de verdad**.
+- **Referencia visual aprobada:** `~/.openclaw/workspace/tmp/theia-redesign/propuesta-desktop.dc.html` y `propuesta-movil.dc.html`.
 
 ## 0. Alcance por superficie
 
 | Superficie | Sistema vigente | Notas |
 |---|---|---|
-| `theia.cl` (11 páginas + `/blog/` + 8 posts) | **v2 Papel Editorial** (este doc) | Papel `#fbf9f5`, eje izquierdo único, sin sombras ni glassmorphism. |
-| WebChat `theia.cl` y plantillas RRSS (`theia_photo_post.py`, theme/layout papel) | **v2 Papel Editorial** (publicado en `main`) | Migrados a `tokens.json`; `overlay-dark`/`dark` conservados como legado. |
-| `theia-diagram` (loops), panel admin, firma, cotizaciones (`render_propuesta`), `render_comparison` (`dark` legado) | **v1 Oscuro** (Vault `202608121018`) | Siguen en v1 hasta decisión de Rodrigo (§10). |
+| `theia.cl` — todas las páginas (inicio, comerciales, servicios, precios, nosotros, legales, `/blog/` y posts) | **v3 Índigo & Dorado Minimalista** (este doc) | Una sola columna centrada (`max-width: 720px`), paleta de marca (`#483984`, `#d2b166`, `#e8ecfa`), `Merriweather 700` + `Inter`. |
+| `_includes` compartidos (`nav`, `footer`), plantillas de cotización y firma | **v3 Índigo & Dorado Minimalista** (migración Paso 3) | Menú y footer índigo con `/logo-nav.png` sin recolorear. |
+| WebChat widget, RRSS (`theia_photo_post.py`), `theia-diagram` y panel admin | **En transición desde v1/v2** | Heredan tokens v3 progresivamente; mientras tanto no mezclar hex v2 (`#fbf9f5`, `#0f172a`) en nuevas piezas de `theia.cl`. |
 
 ## 1. Principios
 
-1. **Menos es más:** minimalista, sin orbs, gradientes decorativos ni glassmorphism.
-2. **Mobile-first:** validado en `360 / 390 / 430 px` y `1280 px`.
-3. **B2B MiPyme sobrio:** lenguaje operativo para dueños y equipos comerciales en Chile; nunca parecer retail B2C ni teatro de IA.
-4. **Un solo sistema:** contenedor único, eje izquierdo único, escala estricta `h1 > h2 > h3` y un solo botón primario.
+1. **Minimalista tipo Google:** una sola columna centrada (`max-width: 720px`), sin secciones en 2 columnas, poco contenido por sección y aire generoso.
+2. **Colores de marca reales:** índigo `#483984`, dorado `#d2b166` y azul claro `#e8ecfa` reemplazan el navy + crema de v2 Papel Editorial.
+3. **B2B MiPyme sobrio:** lenguaje claro y directo para dueños y equipos comerciales en Chile; el contenido/copy no cambia durante la migración del DS.
+4. **Un solo sistema:** todas las páginas heredan tokens, menú, footer, tipografía y patrones de tarjeta/botón.
 
 ## 2. Tokens (fuente: `tokens.json` / tabla completa: `tokens.generated.md`)
 
-- **Colores (`color.*`):** `paper` (`#fbf9f5`), `paper-alt` (`#f3efe6`), `paper-alt-2` (`#ebe4d7`), `card` (`#ffffff`), `ink` (`#0f172a`), `ink-sub` (`#334155`), `ink-muted` (`#57534e`), `gold-ink` (`#855e00`, WCAG AA ≥ 5,09:1), `rule` (`#d6cfc2`), `card-border` (`rgba(15, 23, 42, 0.14)`), `rule-dark` (`rgba(251, 249, 245, 0.18)`), `dark-text` (`#fbf9f5`), `dark-muted` (`#94a3b8`), `chrome-bg` (`#0f172a`), `chrome-text` (`#f8fafc`), `chrome-sub` (`#cbd5e1`), `chrome-gold` (`#d4af37`), `chrome-gold-hover` (`#e5c158`), `green` (`#15803d`), `green-bright` (`#25D366`, solo WhatsApp), `btn-hover` (`#1e293b`).
-- **Tipografía (`font.*`, `type.*`):** `font.heading` (`Merriweather`, `weights-heading`: `700, 900`), `font.body` (`Plus Jakarta Sans`, `weights-body`: `400, 500, 700`; prohibido `600`, siempre `display=swap`). Escala `h1 > h2 > h3`: `type.h1` (`clamp(1.875rem, 1.2rem + 2.6vw, 3rem)` = `30/48 px`), `type.h2` (`clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)` = `24/34 px`), `type.h3` (`clamp(1.0625rem, 1rem + 0.3vw, 1.2rem)` = `17.17/19.2 px`), `type.body` (`1rem` = `16 px`, `lh 1.6`, `45ch`), `type.lead-m` (`1.0625rem` = `17 px`), `type.lead-d` (`1.125rem` = `18 px`), `type.meta` (`0.875rem` = `14 px`), `type.eyebrow` (`0.75rem` = `12 px`).
-- **Espaciado (`space.*`):** `layout-max` (`1016px`), `layout-gutter` (`20px`), `rhythm-m` (`48px` → `sec-m` `24px`), `rhythm-d` (`80px` → `sec-d` `40px`), `hero-top-m` (`112px`), `hero-top-d` (`136px`), `gap-card-m` (`16px`), `gap-card-d` (`24px`), `chat-reserve` (`54px`).
-- **Radios (`radius.*`), tamaños (`size.*`), sombras (`shadow.*`) y breakpoints (`breakpoints.*`):** `radius.btn` (`8px`), `radius.card` (`10px`), `radius.pill` (`100px`), `radius.circle` (`50%`); `size.btn-h` (`48px`), `size.tap` (`44px`), `size.chat` (`44px`); `shadow.none` (`none`); `breakpoints.grid` (`768px`), `breakpoints.nav` (`961px`), `breakpoints.hero-desktop` (`1024px`).
+- **Colores (`color.*`):** `brand` (`#483984`), `ink` (`#1f1b3a`), `muted` (`#55526b`, contraste ≥ 4.5:1 sobre `#ffffff` y `#f7f6fc`), `surface` (`#ffffff`), `surface-tonal` (`#f7f6fc`), `chip` (`#f1f0f8`), `border` (`#e4e2f0`), `border-secondary` (`#cfcbe6`), `blue-tint` (`#e8ecfa`), `gold` (`#d2b166`, **NUNCA como texto sobre blanco**; solo relleno/acento), `gold-soft` (`#f8f0dc`), `gold-ink` (`#6b4e0c`), `on-gold` (`#26204f`, contraste ~6.4:1), `on-brand` (`#ffffff`), `on-brand-nav` (`#e4e1f5`), `on-brand-muted` (`#d6d2ee`), `eye-blue` (`#98a8d8`), `green` (`#15803d`), `green-bright` (`#25D366`, solo WhatsApp).
+- **Tipografía (`font.*`, `type.*`):** `font.heading` (`Merriweather`, `weights-heading`: `700`), `font.body` (`Inter`, `weights-body`: `400, 500, 600, 700`, `display=swap`). Escala: `type.h1` (`clamp(34px, 5.2vw, 60px)`, lh `1.15`, ls `-0.01em`), `type.h2` (`clamp(26px, 3.4vw, 36px)`, lh `1.25`, ls `-0.005em`), `type.h3` (`18px`, lh `1.4`), `type.body` (`16px`, lh `1.6`), `type.lead` (`clamp(17px, 1.8vw, 20px)`, lh `1.6`), `type.eyebrow` (`14px`, peso `600`, color `brand`), `type.meta` (`14px`), `type.chip` (`15px`, peso `500`), `type.price` (`clamp(36px, 5vw, 48px)`, Inter `600`).
+- **Espaciado (`space.*`):** `layout-max` (`720px`), `hero-text-max` (`900px`), `hero-lead-max` (`640px`), `nav-max` (`1160px`), `layout-gutter` (`24px`), `section-y` (`clamp(64px, 9vw, 112px)`), `gap-card` (`20px`), `chat-reserve` (`54px`).
+- **Radios (`radius.*`), tamaños (`size.*`), sombras (`shadow.*`) y breakpoints (`breakpoints.*`):** `radius.btn` (`999px`), `radius.card` (`28px`), `radius.cta-panel` (`40px`), `radius.pill` (`999px`), `radius.circle` (`50%`); `size.btn-h` (`52px`), `size.btn-nav-h` (`44px`), `size.btn-cta-h` (`56px`), `size.nav-h` (`72px`), `size.logo-nav-h` (`60px`), `size.logo-footer-h` (`96px`), `size.tap` (`44px`), `size.chat` (`44px`); `shadow.none` (`none`), `shadow.chat-example` (`0 8px 32px rgba(72, 57, 132, 0.08)`); `breakpoints.mobile` (`720px`).
 
 ## 3. Layout y ritmo
 
-- **Contenedor único:** `1016 px` interior + `20 px` gutter → eje izquierdo `x = 20 px` (móvil) / `132 px` (escritorio `1280`). Todo alineado a la izquierda. Legales/blog: columna `66ch`, párrafos `45ch` (≤ 78 cpl).
-- **Ritmo vertical:** `24 px` arriba/abajo por banda móvil (`48 px` entre bandas) y `40 px` escritorio (`80 px`). Hero identificado **solo por clase explícita** (nunca `:first-of-type`). Móvil reserva `padding-right: 54px` para el chat flotante.
+- **Una sola columna centrada:** sin grids de 2 columnas. Secciones con `padding: clamp(64px, 9vw, 112px) 24px`, encabezados centrados (`max-width: 640px`, H1 hasta `900px`) y tarjetas apiladas a ancho completo dentro de `max-width: 720px` con `gap: 20px`.
+- **Alternancia de bandas:** `surface` (`#ffffff`) y `surface-tonal` (`#f7f6fc`); panel CTA final en `blue-tint` (`#e8ecfa`, `border-radius: 40px`).
+- **Orden del inicio:** menú · hero (píldora Google for Startups, H1, lead, CTAs, ejemplo de chat) · Para quién (2 filas en una tarjeta) · Cómo trabajamos (pasos numerados en tarjetas) · Precios (Pack Despegue + Suscripción apiladas, nota Meta) · FAQ acordeón · panel CTA (`blue-tint`) · footer.
 
 ## 4. Componentes
 
-| Componente | Clases / HTML base | Reglas clave |
-|---|---|---|
-| **Hero inicio** | `.home-section--hero` + `.hero-grid` + `<aside id="como-funciona" class="hero-aside">` | 2 cols desde `1024px`: `h1` ≤ 6w + `.home-lead` + `.btn.btn-ink` + Google for Startups; ejemplo ilustrativo (`.example-dialogue`, 3 `.dialogue-turn`) a la derecha. |
-| **Hero interior** | `.hero` / `.srv-hero` / `.orq-hero` / `.trust-hero` / `.pricing` / `.about-hero` | `.dash-badge` + `h1` + `.lead` + `.hero-actions` (máx. 1 `.btn` + 1 enlace). |
-| **Botón primario** | `.btn`, `.btn-ink`, `.btn-gold` | `48px` alto, `16px/700`, radio `8px`, `#0f172a` sobre `#fbf9f5`, hover `#1e293b`, sin sombra. Único CTA primario: «Agenda una demo». |
-| **Enlace editorial** | `.link-editorial--paper` | `16px/700`, `#855e00`, subrayado, `min-height: 44px` suelto; dentro de `<p>` hereda `display: inline; line-height: inherit; min-height: 0`. |
-| **Tarjetas** | `.theia-card`, `.card`, `.lean-card`, `.price-card`, `.alcance-card`, `.trust-pillar-card` | Plana `1px` `rgba(15,23,42,.14)`, radio `10px`, padding `16px 24px`, `#f3efe6` (`.lean-card` `#ffffff`), sin sombra ni icono. |
-| **Banda CTA final** | `.cta-final` + `.abono-box` | Mismo padding que secciones (`24/40px`), `h2` ancho completo (≤ 2 líneas en 390), `gap: 12px`, CTA único. |
-| **FAQ** | `details.faq-item` + `<summary>` | Filetes `1px`, `summary` `48px`, `+`/`−` en `#855e00`, sin marcador nativo. |
-| **Nav** | `_includes/nav-minimal.html` + `site-nav.css` | Fija en chrome `#0f172a`, logo `/logo-nav.png`, 3 links + CTA «Agenda una demo» en `#d4af37`, hamburguesa `< 961px`. |
-| **Footer** | `_includes/footer-minimal.html` + `site-footer.css` | Chrome `#0f172a`; móvil marca apilada en columna (`x=20`) + `.footer-bottom` en `x=20`; escritorio filete `132..1148`, `©` izq / legales der. Sincronizado con `tools/sync-layout.py`. |
-| **Legales** | `privacidad.html`, `terminos.html` | Eje único `20/132px` para `h1`, badge, `.updated`, `.notice` y `h2` (`mt 28/48px`); sin centrado inline. |
-| **Blog y posts** | `blog/index.html`, `_layouts/post.html` | Sin placeholders vacíos ni cajas anidadas (lista explícita en `paper-theme.css`), imágenes en `/assets/blog/`, tablas apiladas en móvil con `data-label`, `<pre><code>` sin desborde. |
-| **Chat flotante** | `#theia-widget-btn` (`data-minimal-widget="1"`) | `44×44` fixed, `0` solapes en reposo, auto-hide al bajar scroll móvil; `data-no-wa-float="1"` (sin WA flotante). |
-| **Badge / Eyebrow** | `.dash-badge`, `.eyebrow-label` | `12px` mayúsculas, `ls 0.08em`, alineado a la izquierda. |
+| Componente | Reglas clave v3 |
+|---|---|
+| **Menú (`nav`)** | Franja `brand` (`#483984`) a todo el ancho, alto ~`72px`, `max-width: 1160px`, logo `/logo-nav.png` a `60px` de alto **sin recolorear**, links en `on-brand-nav` (`#e4e1f5`), CTA dorado (`#d2b166` / `on-gold` `#26204f`, `44px`, píldora). En `≤ 720px`: links colapsan y queda logo + CTA. |
+| **Botones** | Píldora (`radius: 999px`), `Inter 600`. Altos: hero `52px`, menú `44px`, CTA final `56px`. Primario: fondo `brand` (`#483984`), texto `#ffffff`. Secundario: borde `#cfcbe6`, texto `brand`. En menú/oscuro: dorado `#d2b166` con `on-gold` `#26204f`. Un único CTA primario por vista: «Agenda una demo». |
+| **Tarjetas** | `border-radius: 28px`, `border: 1px solid #e4e2f0`, fondo `#ffffff`, sin sombra, apiladas a `max-width: 720px`. Única sombra permitida: tarjeta del ejemplo de chat (`0 8px 32px rgba(72, 57, 132, 0.08)`). |
+| **Chips** | Píldora (`999px`), `Inter 15px 500`, fondo `chip` (`#f1f0f8`), `gold-soft` (`#f8f0dc` + `gold-ink` `#6b4e0c`) o `blue-tint` (`#e8ecfa` + `brand` `#483984`). |
+| **Precios** | Tarjetas apiladas (Pack Despegue + Suscripción con borde `2px solid #483984`), cifras en `Inter 600`, nota Meta al pie. |
+| **FAQ** | Acordeón accesible con botones reales y `aria-expanded`, hover `#f7f6fc`. |
+| **Panel CTA final** | Fondo `blue-tint` (`#e8ecfa`), `border-radius: 40px`, botón primario `56px` píldora. |
+| **Footer** | Fondo `brand` (`#483984`), todo centrado: logo `/logo-nav.png` a `96px`, descripción, contacto, enlaces legales (`#d6d2ee`) y copyright. |
 
 ## 5. Accesibilidad
 
-- Contraste WCAG AA verificado (mín. `5,09:1` en `#855e00`).
-- Tap targets ≥ `44 px` (footer, nav, cookies 1 fila `44px/14px`, `summary`, `.back-link`, `.skip-link`); cuerpo ≥ `16 px`; foco `2px solid #d4af37`; `prefers-reduced-motion`; `0` emojis en UI.
+- Contraste de texto ≥ `4.5:1` (≥ `3:1` solo en texto grande ≥ `24px`). El dorado `#d2b166` **nunca** se usa como texto sobre blanco.
+- Botones reales, acordeón con `aria-expanded`, targets táctiles ≥ `44px`, foco visible, `prefers-reduced-motion`, `0` emojis en UI.
 
 ## 6. Voz y copy
 
-- Español chileno con **tuteo** (sin voseo ni «usted»), B2B MiPyme sobrio.
-- Prohibido: tono retail B2C, «B2B»/«determinista»/«multi-agente»/«orquestación» en copy público, plazos («72 h» / «72 horas»), llamadas de voz IA, LinkedIn visible, RUT o nombres personales en `/nosotros`. WhatsApp oficial en pie: `+1 (206) 385-8350`.
-- Anti-slop y anti-pleonasmo vigentes (`tests/test_wording_quality.py`, `tools/audit-redundancia.py --strict-cross`).
+- Español chileno con **tuteo**, B2B MiPyme sobrio, sin jerga startup ni AI slop (`tests/test_wording_quality.py`, `tools/audit-redundancia.py --strict-cross`).
+- **Regla de migración v3:** NO cambiar textos/copy durante la aplicación del DS; Rodrigo ajustará contenido después.
 
-## 7. Reglas de revisión visual (360 / 390 / 430 / 1280)
+## 7. Revisión visual (390 / 1280 / 1440)
 
-1. Huecos vacíos ≤ `96 px` móvil / ≤ `160 px` escritorio (entre bandas `48–72` / `80–112`).
-2. Eje izquierdo único (`20/132 px`), `0` overflow horizontal, escala `h1 > h2 > h3`, cuerpo ≥ `16 px`, medida ≤ `78 cpl`.
-3. `0` viudas en `h1–h3`, `p`, `li`, `summary` (`tools/nbsp-ultima-palabra.py --check`).
-4. `0` solapes del chat en reposo; tap ≥ `44 px`; imágenes `200 OK` fuera de `exclude:` de `_config.yml`.
-5. Capturas full-page antes/después revisadas una por una + test de regresión por defecto.
+1. Una sola columna centrada (`max-width: 720px`), `0` overflow horizontal en `390`, `1280` y `1440`.
+2. Contraste ≥ `4.5:1` verificado en todos los estados y superficies.
+3. Menú en `390px` colapsa links y deja logo + CTA dorado sin desborde.
+4. Capturas full-page guardadas y revisadas en `/home/rodmera/Descargas/theia-capturas/`.
 
 ## 8. Do / Don't
 
 | Do | Don't |
 |---|---|
-| Usar tokens `--ds-*` desde `tokens.json` en `site-layout.css`. | Repetir hex/px literales o `<style>` inline por página. |
-| Alinear títulos, bajadas, tarjetas, badges y pie a la izquierda. | Centrar `h2`, `.section-sub`, `.dash-badge` o tarjetas. |
-| Usar 1 `.btn` primario («Agenda una demo») por pantalla. | Competir con 2 botones primarios o botones fantasma. |
-| Poner Pack Despegue y links legales como `.link-editorial--paper`. | Convertir el Pack Despegue en botón secundario. |
-| Identificar heroes por clase explícita. | Usar `main > section:first-of-type`. |
-| Usar lista explícita de clases de tarjeta en `paper-theme.css`. | Usar `[class*="-card"]` (crea cajas anidadas en `/blog/`). |
-| Apilar tablas con `data-label` en móvil. | Cortar columnas en móvil sin scroll visible. |
-| Publicar imágenes en `/assets/blog/`. | Usar `screenshots/` (excluida en `_config.yml`). |
-| Cargar Google Fonts con `display=swap` (`400,500,700,900`). | Usar `display=optional` o peso `600`. |
-| Dejar `<a>` dentro de `<p>` con `display: inline; line-height: inherit`. | Aplicar `inline-flex; min-height: 44px` a enlaces dentro de `<p>`. |
-| Verificar cambios con `fingerprint.py` y `pytest tests/ -q -n 2`. | Cerrar cambios visuales sin capturas ni tests en verde. |
+| Usar tokens `--ds-*` desde `tokens.json` sincronizados con `tools/sync-design-tokens.py`. | Mezclar paleta v2 (`#fbf9f5`, `#0f172a`, `#855e00`) o v1 en páginas v3. |
+| Mantener una sola columna centrada (`max-width: 720px`) y tarjetas apiladas (`radius: 28px`). | Crear secciones de 2 columnas o tarjetas con sombra (salvo ejemplo de chat). |
+| Usar botones píldora (`999px`) y un solo CTA primario («Agenda una demo») por vista. | Usar botones rectangulares (`8px`) o dorado `#d2b166` como texto sobre blanco. |
+| Usar `/logo-nav.png` sin recolorear sobre menú y footer `#483984`. | Aplicar filtros CSS al logo o recolorearlo. |
+| Usar `Merriweather 700` en títulos e `Inter 400/500/600/700` en el resto. | Cargar `Plus Jakarta Sans` o `Merriweather 900` en páginas v3. |
 
 ## 9. Mapa regla → test / auditor
 
-- **Tokens y literales:** `tools/sync-design-tokens.py --check` · `tests/test_design_system_v2.py`
-- **Unificación, contraste y copy:** `tools/audit-unificacion.py --contrast` · `tools/audit-redundancia.py --strict-cross` · `tests/test_wording_quality.py` · `.agents/skills/frontend-ux-review/scripts/audit_frontend_ux.py`
-- **Layout, ritmo, huecos, viudas, chat, posts:** `tests/test_layout_consistency.py` · `tests/test_design_contract.py` · `tests/test_layout_v13.py` · `tests/test_layout_v14.py` · `tests/test_layout_v15_gaps.py` · `tests/test_layout_v15_r3.py`
-- **Huella visual:** `~/rev-uiux/ds/fingerprint.py`
+- **Tokens y sincronización:** `tools/sync-design-tokens.py --check` · `tests/test_design_system_v2.py` (migrar contratos a v3 en Paso 3).
+- **Unificación, contraste y copy:** `tools/audit-unificacion.py --contrast` · `tools/audit-redundancia.py --strict-cross` · `tests/test_wording_quality.py`.
+- **Layout y huella visual:** `tools/check-site-layout.py` · `~/rev-uiux/ds/fingerprint.py`.
 
-## 10. Obsoleto / Deprecado (2026-12-04) y Decisiones abiertas
+## 10. Obsoleto / Deprecado y Changelog
 
-| Sección | v1 viejo (Vault `202608121018` / AGENTS viejo) | v2 hoy (`theia.cl`) | Estado |
-|---|---|---|---|
-| Modo | Oscuro `#0f172a` + glassmorphism | Papel `#fbf9f5` + chrome `#0f172a` | CONTRADICE |
-| Oro / Verde | `#d4af37` en títulos/botones; `#34c77b` | `#855e00` en papel, `#d4af37` solo chrome; `#15803d`/`#25D366` | CONTRADICE |
-| H1/H2/H3 y `.section-sub` | H2 `clamp(2rem,3.5vw,3rem)` centrado; sin H1/H3 | `30/48`, `24/34`, `17.17/19.2`, izquierda | CONTRADICE |
-| Botones y CTAs | `.btn-gold` gradiente + dobles CTAs | `.btn` navy `48/8px` único + enlace editorial | CONTRADICE |
-| Tarjetas y radios | `.glass-card`, icono `52px`, `8/12/18/24/100` | Plana `1px`, sin icono, `8px`/`10px` | CONTRADICE |
-| Hero y widgets | Sin diálogo; chat `52px` + WA flotante | Diálogo ilustrativo 2ª col; chat `44px`, sin WA flotante | CONTRADICE |
+### Comparativa v2 Papel Editorial (DEPRECADO) → v3 Índigo & Dorado
 
-### Decisiones abiertas (pendientes de Rodrigo)
-1. ¿Migrar posts RRSS, `theia-diagram`, cotizaciones y webchat a la identidad papel v2, o mantener v1 oscura?
-2. Radio de tarjeta `10px` (`radius.card`) fuera de la escala `8/12/18/24/100`: ¿unificar a `8px` o `12px` en un cambio futuro?
-3. Retirar tokens legacy re-mapeados en `paper-theme.css` (`--gold-light: #0f172a`, `--indigo: #0f172a`) en una limpieza posterior.
+| Dimensión | v2 Papel Editorial (2026-12-04, DEPRECADO) | v3 Índigo & Dorado (2026-12-04, CANÓNICO) |
+|---|---|---|
+| Paleta | Papel `#fbf9f5` / `#f3efe6`, navy `#0f172a`, oro `#855e00` / `#d4af37` | Marca `#483984`, ink `#1f1b3a`, muted `#55526b`, blanco `#ffffff`, tonal `#f7f6fc`, azul `#e8ecfa`, dorado `#d2b166` |
+| Tipografía | `Merriweather 700/900` + `Plus Jakarta Sans 400/500/700` (sin 600) | `Merriweather 700` + `Inter 400/500/600/700` |
+| Layout | Eje izquierdo único `1016px` (`20/132px`), grids 2–3 cols, hero 2 cols | Una sola columna centrada (`max-width: 720px`), sin secciones en 2 cols |
+| Ritmo | `24px` móvil / `40px` escritorio (`48/80px` entre bandas) | `clamp(64px, 9vw, 112px)` vertical, `24px` horizontal |
+| Forma | Botón `8px` (`48px`), tarjeta `10px`, sin sombras | Botón píldora `999px` (`52/44/56px`), tarjeta `28px`, panel CTA `40px`, sombra solo en ejemplo de chat |
+| Menú / Footer | Chrome `#0f172a`, logo `52px`, footer alineado a izquierda | Franja `#483984`, logo `60px` menú / `96px` footer (sin recolorear), footer centrado |
+
+### Changelog
+- **`3.0.0` (2026-12-04):** Rediseño completo aprobado por Rodrigo (`REDISENO-SPEC.md`). Paleta de marca índigo `#483984` + dorado `#d2b166` + azul claro `#e8ecfa`, columna única centrada `720px`, `Merriweather 700` + `Inter 400/500/600/700`, botones píldora `999px`, tarjetas `28px`, panel CTA `40px`, menú/footer índigo con `/logo-nav.png` sin recolorear. Depreca v2 Papel Editorial y v1 Oscuro.
+- **`2.0.0` (2026-12-04):** Sistema Papel Editorial (`#fbf9f5`, eje izquierdo único `1016px`, `Plus Jakarta Sans`). Deprecado por v3.0.0.
+- **`1.0.0` (2026-08-12):** Sistema Oscuro (`#0f172a` + glassmorphism, Vault `202608121018`). Deprecado.
 
 ## 11. Proceso de cambio
 
 1. Aprobación de **Rodrigo** → editar `docs/design-system/tokens.json` → `python3 tools/sync-design-tokens.py`.
-2. Correr `pytest tests/ -q -n 2`, ambos auditores, `fingerprint.py` y Gate 2 adversarial antes de `main`.
+2. Correr tests, auditores (`audit-unificacion.py --contrast`, `audit-redundancia.py --strict-cross`), `fingerprint.py` y Gate 2 adversarial antes de `main`.
 
 ## 12. Rutas canónicas del ecosistema
 
-- **Repo:** `~/projects/theia-landing/docs/design-system/` (`DESIGN-SYSTEM.md`, `tokens.json`, `tokens.generated.md`, `referencia.html`), `tools/sync-design-tokens.py`, `tests/test_design_system_v2.py`.
+- **Repo:** `~/projects/theia-landing/docs/design-system/` (`DESIGN-SYSTEM.md`, `tokens.json`, `tokens.generated.md`, `referencia.html`), `tools/sync-design-tokens.py`.
 - **Workspace:** `~/.openclaw/workspace/skills/theia-design-system/SKILL.md` · `~/.openclaw/workspace/memory/canonical-facts.md`.
-- **Vault:** `~/Vaults/Digital-Brain/04-Procesos/Plantillas/202612041200 - Design System TheIA v2 — theia.cl (papel editorial).md`.

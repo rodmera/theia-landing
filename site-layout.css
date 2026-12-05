@@ -5,58 +5,82 @@
 
 /* ds:tokens:start */
 :root {
-  --ds-color-paper: #fbf9f5;
-  --ds-color-paper-alt: #f3efe6;
-  --ds-color-paper-alt-2: #ebe4d7;
-  --ds-color-card: #ffffff;
-  --ds-color-ink: #0f172a;
-  --ds-color-ink-sub: #334155;
-  --ds-color-ink-muted: #57534e;
-  --ds-color-gold-ink: #855e00;
-  --ds-color-rule: #d6cfc2;
-  --ds-color-card-border: rgba(15, 23, 42, 0.14);
-  --ds-color-rule-dark: rgba(251, 249, 245, 0.18);
-  --ds-color-dark-text: #fbf9f5;
-  --ds-color-dark-muted: #94a3b8;
-  --ds-color-chrome-bg: #0f172a;
-  --ds-color-chrome-text: #f8fafc;
-  --ds-color-chrome-sub: #cbd5e1;
-  --ds-color-chrome-gold: #d4af37;
-  --ds-color-chrome-gold-hover: #e5c158;
+  --ds-color-brand: #483984;
+  --ds-color-ink: #1f1b3a;
+  --ds-color-muted: #55526b;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-tonal: #f7f6fc;
+  --ds-color-chip: #f1f0f8;
+  --ds-color-border: #e4e2f0;
+  --ds-color-border-secondary: #cfcbe6;
+  --ds-color-blue-tint: #e8ecfa;
+  --ds-color-gold: #d2b166;
+  --ds-color-gold-soft: #f8f0dc;
+  --ds-color-gold-ink: #6b4e0c;
+  --ds-color-on-gold: #26204f;
+  --ds-color-on-brand: #ffffff;
+  --ds-color-on-brand-nav: #e4e1f5;
+  --ds-color-on-brand-muted: #d6d2ee;
+  --ds-color-eye-blue: #98a8d8;
   --ds-color-green: #15803d;
   --ds-color-green-bright: #25D366;
-  --ds-color-btn-hover: #1e293b;
   --ds-font-heading: "Merriweather", Georgia, serif;
-  --ds-font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --type-h1: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
-  --type-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
-  --type-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
-  --ds-type-body: 1rem;
-  --ds-type-lead-m: 1.0625rem;
-  --ds-type-lead-d: 1.125rem;
-  --ds-type-meta: 0.875rem;
-  --ds-type-eyebrow: 0.75rem;
-  --layout-max: 1016px;
-  --layout-gutter: 20px;
-  --rhythm-m: 48px;
-  --rhythm-d: 80px;
-  --space-sec-m: calc(var(--rhythm-m) / 2);
-  --space-sec-d: calc(var(--rhythm-d) / 2);
-  --space-hero-top-m: 112px;
-  --space-hero-top-d: 136px;
-  --ds-space-gap-card-m: 16px;
-  --ds-space-gap-card-d: 24px;
+  --ds-font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --type-h1: clamp(34px, 5.2vw, 60px);
+  --type-h2: clamp(26px, 3.4vw, 36px);
+  --type-h3: 18px;
+  --ds-type-body: 16px;
+  --ds-type-lead: clamp(17px, 1.8vw, 20px);
+  --ds-type-eyebrow: 14px;
+  --ds-type-meta: 14px;
+  --ds-type-chip: 15px;
+  --ds-type-price: clamp(36px, 5vw, 48px);
+  --layout-max: 720px;
+  --ds-space-hero-text-max: 900px;
+  --ds-space-hero-lead-max: 640px;
+  --ds-space-nav-max: 1160px;
+  --layout-gutter: 24px;
+  --ds-space-section-y: clamp(64px, 9vw, 112px);
+  --ds-space-gap-card: 20px;
   --ds-space-chat-reserve: 54px;
-  --btn-radius: 8px;
-  --ds-radius-card: 10px;
-  --ds-radius-pill: 100px;
+  --btn-radius: 999px;
+  --ds-radius-card: 28px;
+  --ds-radius-cta-panel: 40px;
+  --ds-radius-pill: 999px;
   --ds-radius-circle: 50%;
-  --btn-h: 48px;
+  --btn-h: 52px;
+  --ds-size-btn-nav-h: 44px;
+  --ds-size-btn-cta-h: 56px;
+  --ds-size-nav-h: 72px;
+  --ds-size-logo-nav-h: 60px;
+  --ds-size-logo-footer-h: 96px;
   --ds-size-tap: 44px;
   --ds-size-chat: 44px;
   --ds-shadow-none: none;
+  --ds-shadow-chat-example: 0 8px 32px rgba(72, 57, 132, 0.08);
 }
 /* ds:tokens:end */
+
+/* Alias de compatibilidad v2 -> v3 (solo referencias var(), cero literales) mientras Paso 3 migra las páginas */
+:root {
+  --ds-color-paper: var(--ds-color-surface);
+  --ds-color-paper-alt: var(--ds-color-surface-tonal);
+  --ds-color-card: var(--ds-color-surface);
+  --ds-color-card-border: var(--ds-color-border);
+  --ds-color-rule: var(--ds-color-border);
+  --ds-color-rule-dark: rgba(255, 255, 255, 0.16);
+  --ds-color-ink-sub: var(--ds-color-muted);
+  --ds-color-ink-muted: var(--ds-color-muted);
+  --ds-color-chrome-bg: var(--ds-color-brand);
+  --ds-color-chrome-text: var(--ds-color-on-brand);
+  --ds-color-chrome-sub: var(--ds-color-on-brand-nav);
+  --ds-color-chrome-gold: var(--ds-color-gold);
+  --ds-color-btn-hover: var(--ds-color-brand);
+  --space-sec-m: var(--ds-space-section-y);
+  --space-sec-d: var(--ds-space-section-y);
+  --space-hero-top-m: 96px;
+  --space-hero-top-d: 120px;
+}
 
 /* 1) Contenedor único: 1016px interior (20px móvil / 132px a 1280px) */
 body.theme-paper :is(.container, .home-container, .srv-container, .footer-inner, .site-footer__inner, .site-nav__inner, .hero-inner, .orq-hero-inner, .trust-hero-inner, .blog-container) {
