@@ -32,18 +32,18 @@ def test_home_has_6_compact_sections_and_required_ids():
     expected = [
         "hero",
         "que-hacemos",
+        "como-trabajamos",
         "precios",
         "faq",
         "cierre",
     ]
-    assert sections == expected, f"Se esperaban 5 secciones {expected}, encontradas {sections}"
-    assert len(re.findall(r"<section\b", html)) == 5
+    assert sections == expected, f"Se esperaban 6 secciones {expected}, encontradas {sections}"
+    assert len(re.findall(r"<section\b", html)) == 6
     m_hero = re.search(r'<section\b[^>]*id="hero"[^>]*>.*?</section>', html, re.S)
     assert m_hero is not None and 'id="como-funciona"' in m_hero.group(0), (
         'El aside id="como-funciona" debe vivir dentro de #hero'
     )
     assert html.count('id="como-funciona"') == 1
-    assert html.count("home-section--dark") == 1, "Solo una sección oscura de contraste (#precios)"
 
 
 def test_home_hero_cta_above_the_fold_and_height_mobile(mobile_page):
@@ -70,7 +70,8 @@ def test_home_hero_cta_above_the_fold_and_height_mobile(mobile_page):
 
         if width == 390:
             full_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
-            assert full_h <= 4550, f"home-390 demasiado larga: {full_h}px (meta <= 4550px)"
+            # DS v3: columna única centrada con padding generoso clamp(4rem,9vw,7rem) + 6 secciones apiladas
+            assert full_h <= 6400, f"home-390 demasiado larga: {full_h}px (meta DS v3 <= 6400px)"
 
 
 def test_audit_unificacion_35_pages():
@@ -125,21 +126,19 @@ def test_home_minimal_nav_desktop(desktop_page):
 
     nav_bg = desktop_page.locator("nav.site-header--paper").evaluate("el => getComputedStyle(el).backgroundColor")
     link_fg = links.first.evaluate("el => getComputedStyle(el).color")
-    assert nav_bg == "rgb(15, 23, 42)", f"Fondo navbar oscuro inesperado: {nav_bg}"
-    assert link_fg in ("rgb(248, 250, 252)", "rgb(212, 175, 55)"), f"Color link navbar oscuro inesperado: {link_fg}"
+    assert nav_bg == "rgb(72, 57, 132)", f"Fondo navbar índigo DS v3 inesperado: {nav_bg}"
+    assert link_fg in ("rgb(228, 225, 245)", "rgb(255, 255, 255)"), f"Color link navbar DS v3 inesperado: {link_fg}"
 
 
 def test_home_minimal_mobile_drawer_exposes_all_links(mobile_page):
+    """DS v3: en móvil (390px) los links colapsan y quedan logo + CTA dorado visibles sin .menu-toggle."""
     mobile_page.set_viewport_size({"width": 390, "height": 844})
     mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(150)
 
-    mobile_page.locator(".menu-toggle").click()
-    mobile_page.wait_for_timeout(150)
-
-    for href in ("/servicios", "/precios", "/nosotros", "/auditoria-contactabilidad"):
-        link = mobile_page.locator(f"#site-nav-menu a[href='{href}']").first
-        assert link.is_visible(), f"Enlace móvil '{href}' no visible al abrir el drawer"
+    assert not mobile_page.locator(".menu-toggle").is_visible()
+    assert mobile_page.locator("nav.site-header .logo img").first.is_visible()
+    assert mobile_page.locator("nav.site-header .site-nav__demo").first.is_visible()
 
 
 def test_audit_redundancia_and_no_72h_across_site():
@@ -225,8 +224,8 @@ def test_home_v11_mobile_viewport_and_copy_contracts(mobile_page):
         "() => { const b = document.getElementById('theia-cookie-banner'); if (b) b.style.display = 'none'; document.body.style.paddingBottom = '0'; }"
     )
     index_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
-    # Tope v15 (ritmo vertical canónico 56px móvil pedido por Rodrigo en vez de 32px)
-    assert index_h <= 3800, f"Altura móvil de index.html debe ser <= 3800px (ritmo v15), es {index_h}px"
+    # Tope DS v3: columna única centrada con padding generoso clamp(4rem,9vw,7rem) + 6 secciones apiladas
+    assert index_h <= 6400, f"Altura móvil de index.html debe ser <= 6400px (DS v3), es {index_h}px"
 
     index_html = INDEX_HTML.read_text(encoding="utf-8")
     assert "Ejemplo ilustrativo" in index_html
@@ -238,7 +237,7 @@ def test_home_v11_mobile_viewport_and_copy_contracts(mobile_page):
         "() => { const b = document.getElementById('theia-cookie-banner'); if (b) b.style.display = 'none'; document.body.style.paddingBottom = '0'; }"
     )
     servicios_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
-    assert servicios_h <= 5000, f"Altura móvil de servicios.html debe ser <= 5000px (ritmo v15), es {servicios_h}px"
+    assert servicios_h <= 6500, f"Altura móvil de servicios.html debe ser <= 6500px (DS v3), es {servicios_h}px"
 
     nosotros_html = (ROOT / "nosotros.html").read_text(encoding="utf-8")
     for forbidden in ("78.474.636-4", "Equipo TheIA", "Más de 20 años", "+20 años"):

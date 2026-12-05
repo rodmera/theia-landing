@@ -77,12 +77,12 @@ def test_webchat_paper_estados_tokens_contraste_y_tap_targets(browser, w, h, mob
     ))
 
     colors = TOKENS["color"]
-    exp_paper = _hex_to_rgb(colors["paper"]["value"])
-    exp_paper_alt = _hex_to_rgb(colors["paper-alt"]["value"])
-    exp_card = _hex_to_rgb(colors["card"]["value"])
+    exp_paper = _hex_to_rgb(colors["surface"]["value"])
+    exp_paper_alt = _hex_to_rgb(colors["surface-tonal"]["value"])
+    exp_card = _hex_to_rgb(colors["surface"]["value"])
     exp_ink = _hex_to_rgb(colors["ink"]["value"])
-    exp_chrome_bg = _hex_to_rgb(colors["chrome-bg"]["value"])
-    exp_chrome_text = _hex_to_rgb(colors["chrome-text"]["value"])
+    exp_chrome_bg = _hex_to_rgb(colors["brand"]["value"])
+    exp_chrome_text = _hex_to_rgb(colors["on-brand"]["value"])
 
     try:
         # 1) Cerrado
@@ -153,7 +153,7 @@ def test_webchat_paper_estados_tokens_contraste_y_tap_targets(browser, w, h, mob
         assert pre["preP"]["ta"] in ("left", "start") and pre["preP"]["fs"] >= 16.0
         assert "👋" not in pre["preP"]["text"], f"@{w} prechat conserva emoji: {pre['preP']['text']!r}"
         assert pre["preName"]["h"] >= 44 and pre["preName"]["fs"] >= 16.0
-        assert pre["preBtn"]["h"] >= 48 and pre["preBtn"]["bg"] == exp_ink and pre["preBtn"]["color"] == exp_paper
+        assert pre["preBtn"]["h"] >= 48 and pre["preBtn"]["bg"] == exp_chrome_bg and pre["preBtn"]["color"] == exp_paper
         assert "gradient" not in pre["preBtn"]["bgImg"] and pre["preBtn"]["shadow"] == "none"
 
         # 3) Chat con mensajes y quick replies

@@ -63,12 +63,12 @@ Cubre: smoke de las 10 páginas, overflow horizontal móvil, errores JS, CTAs cr
 (incluido el número BLOQUEADO), links internos, regla de registro (jerga prohibida),
 consistencia comercial ($250.000, demo 30 min) y sticky WhatsApp.
 
-### Estándar Canónico de Tarjetas / Cards (Design System v2 — 2026-12-04)
+### Estándar Canónico de Tarjetas / Cards (Design System v3 — 2026-12-04)
 
-**PROHIBIDO** inventar estilos inline arbitrarios o mezclar alineaciones discordantes dentro de una misma página.
-1. **Un solo lenguaje de tarjeta:** en todas las páginas de `theia.cl` las tarjetas son planas, alineadas a la izquierda (`text-align: left`), borde `1px solid var(--ds-color-card-border)`, radio `10px`, padding `16px 24px`, fondo `var(--ds-color-paper-alt)` (o `var(--ds-color-card)` `#ffffff` en `.lean-card`), sin sombra ni iconos decorativos. Ver `docs/design-system/DESIGN-SYSTEM.md` §4.3. *(El patrón anterior de badge dorado y `.glass-card` queda DEPRECADO desde 2026-12-04 para `theia.cl`; vigente solo para webchat/RRSS/admin/firma).*
-2. **Cero Canibalización de CTAs:** un solo botón primario (`.btn` — «Agenda una demo») por pantalla; acciones secundarias (Pack Despegue, enlaces legales) van como `.link-editorial--paper`.
-3. **Taxonomía Limpia en Footer:** `_includes/footer-minimal.html` es la única fuente de verdad (sincronizado con `tools/sync-layout.py`). Prohibido definir `.footer-bottom` en `<style>` inline por página.
+**PROHIBIDO** inventar estilos inline arbitrarios o mezclar layouts de 2 columnas en `theia.cl`.
+1. **Un solo lenguaje de tarjeta:** en todas las páginas de `theia.cl` las tarjetas van apiladas en una sola columna centrada (`max-width: 720px`), fondo blanco `#ffffff`, borde `1px solid var(--ds-color-border)` (`#e4e2f0`), radio `28px`, sin sombra (salvo la tarjeta del ejemplo de chat del hero con `0 8px 32px rgba(72, 57, 132, 0.08)`). Ver `docs/design-system/DESIGN-SYSTEM.md`.
+2. **Cero Canibalización de CTAs:** un solo botón primario píldora (`radius 999px`, `#483984` / `#ffffff`, «Agenda una demo») por vista; botones secundarios en borde `#cfcbe6` y texto `#483984`.
+3. **Taxonomía Limpia en Footer:** `_includes/footer-minimal.html` es la única fuente de verdad (sincronizado con `tools/sync-layout.py`), en índigo `#483984` centrado con filas horizontales con wrap y `/logo-nav.png` a `96px`. Prohibido definir `.footer-bottom` en `<style>` inline por página.
 
 ### Estándar de QA de Interacción Frontend (Regla Dura, 2026-08-19)
 
@@ -94,13 +94,13 @@ Después del workflow, comprobar que `https://theia.cl/terminos.html` responda H
 - La página `precios.html` debe explicar esta separación en lenguaje simple y enlazar a `/terminos.html`. Los términos y la propuesta comercial definen el tratamiento concreto de esos cargos.
 - Al cambiar copy comercial, mantener la prueba `test_precios_explica_cargos_de_whatsapp_business` y actualizarla si cambia el contrato visible.
 
-## Design System v2 — `theia.cl` (Papel Editorial, canónico desde 2026-12-04)
+## Design System v3 — `theia.cl` (Índigo & Dorado Minimalista, canónico desde 2026-12-04)
 
 - **Documento canónico:** `docs/design-system/DESIGN-SYSTEM.md`
 - **Fuente única de tokens:** `docs/design-system/tokens.json` → sincronizada hacia `site-layout.css`, `docs/design-system/tokens.generated.md` y `docs/design-system/referencia.html` con `python3 tools/sync-design-tokens.py` (`--check` en CI).
-- **Look & feel vigente (`theia.cl` landing + blog):** papel claro `#fbf9f5` (`--ds-color-paper`), banda alterna `#f3efe6`, chrome oscuro `#0f172a` en nav/footer, acento sobre papel `#855e00` (`--ds-color-gold-ink`), eje izquierdo único (`20px` móvil / `132px` escritorio), ritmo `48px` móvil / `80px` escritorio, escala estricta `h1 > h2 > h3` (`Merriweather` 900/700 + `Plus Jakarta Sans` 400/500/700, `display=swap`, prohibido peso `600`), botón primario único `.btn` (`48px` alto, `16px/700`, radio `8px`, `#0f172a`), tarjeta plana radio `10px` sin icono ni sombra, chat flotante único `44×44` (`data-minimal-widget="1"`, `data-no-wa-float="1"`).
-- **Validez XML de SVG y Cero Emojis:** prohibido `width="auto"` / `height="auto"` en `<svg>` y prohibido usar emojis en UI/copy. Ejecutar `audit_frontend_ux.py`, `tools/audit-unificacion.py --contrast`, `tools/audit-redundancia.py --strict-cross` y `pytest tests/ -q -n 2`.
-- **Estado de v1 (DEPRECADO para `theia.cl` desde 2026-12-04):** la nota oscura del Vault `202608121018` y `Plantilla_LookFeel_theia-landing.md` quedan **DEPRECADAS para `theia.cl`**; siguen vigentes **solo** para webchat widget, posts RRSS, `theia-diagram`, panel admin, firma de correo y cotizaciones hasta decisión de Rodrigo. El artefacto externo de `claude.ai` no es fuente de verdad.
+- **Look & feel vigente (`theia.cl` todas las páginas + blog + plantillas):** lienzo `#ffffff` (`--ds-color-surface`), banda alterna `#f7f6fc` (`--ds-color-surface-tonal`), índigo de marca `#483984` (`--ds-color-brand`) en botones primarios, menú y footer, dorado `#d2b166` (`--ds-color-gold`, nunca como texto sobre blanco) en CTA menú/avatar/chips, azul claro `#e8ecfa` (`--ds-color-blue-tint`) en panel CTA final (`radius 40px`), una sola columna centrada (`max-width: 720px`, sin secciones en 2 columnas), `Merriweather 700` en títulos + `Inter 400/500/600/700` en el resto (`rem`, `display=swap`), botones píldora (`999px`, `52px` hero / `44px` nav / `56px` CTA final), tarjetas apiladas (`radius 28px`, borde `1px solid #e4e2f0`, sin sombra salvo ejemplo de chat), foco accesible `#483984` sobre claro y `#d2b166` sobre índigo.
+- **Validez XML de SVG y Cero Emojis:** prohibido `width="auto"` / `height="auto"` en `<svg>` y prohibido usar emojis en UI/copy. Ejecutar `audit_frontend_ux.py`, `tools/audit-unificacion.py --contrast`, `tools/audit-redundancia.py --strict-cross`, `tools/check-site-layout.py` y `pytest tests/ -q -n 2`.
+- **Historial:** v1 Oscuro (2026-08-12) y v2 Papel Editorial (2026-12-04) quedan deprecados por v3.0.0.
 
 ## Responsive
 
@@ -156,7 +156,7 @@ Las HUs del sitio viven en el **mismo backlog del vault que TheIA producto** (no
 Consultar: `python3 ~/projects/r2sport-whatsapp-bot/scripts/backlog.py --epica web`.
 - Los agentes que trabajen ACÁ solo toman HUs con `repo: theia-landing`. Las demás son del producto
   (r2sport-whatsapp-bot, otros gates) — no tomarlas desde este repo.
-- **Toda HU que toque front debe cumplir el Design System v2** (`docs/design-system/DESIGN-SYSTEM.md` y `docs/design-system/tokens.json`): tipografías, paleta papel, eje único, ritmo y rutas de assets. El gate incluye `tests/test_design_system_v2.py` y `tests/test_design_contract.py`.
+- **Toda HU que toque front debe cumplir el Design System v3** (`docs/design-system/DESIGN-SYSTEM.md` y `docs/design-system/tokens.json`): tipografías (`Merriweather 700` + `Inter`), paleta de marca índigo/dorado, columna única centrada `720px` y rutas de assets. El gate incluye `tests/test_design_system_v3.py` y `tests/test_design_contract.py`.
 - Cerrar una HU: mismo protocolo del vault (`estado: implementado` + `commit:` SOLO tras el deploy
   verificado en theia.cl).
 

@@ -42,66 +42,41 @@ def test_t2_mobile_click_conocer_crm_navigates_to_crm(mobile_page):
 
 
 def test_t3_click_conocer_crm_does_not_open_webchat(mobile_page):
-    """HU-WEB-027 AC1: atencion-cliente.html enlaza a /precios y /cumplimiento sin onclick de WebChat."""
-    mobile_page.goto(f"{BASE}/atencion-cliente.html", wait_until="domcontentloaded")
+    """HU-WEB-027 AC1: /precios y /servicios en footer móvil son enlaces <a> sin onclick de WebChat."""
+    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(200)
 
-    precios_link = mobile_page.locator("a[href='/precios']").first
+    precios_link = mobile_page.locator("footer a[href='/precios']").first
     assert precios_link.is_visible()
     assert precios_link.get_attribute("onclick") is None
     assert precios_link.evaluate("el => el.tagName") == "A"
 
 
 def test_t4_single_nosotros_link_visible_in_mobile_drawer(mobile_page):
-    """HU-WEB-027 AC2: En viewport móvil, debe existir exactamente UN solo enlace a Nosotros visible en el drawer."""
+    """DS v3: en móvil (<=720px) el nav colapsa links dejando logo + CTA dorado y Nosotros queda accesible en footer."""
     mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(200)
 
-    # Abrir menú hamburguesa
-    menu_toggle = mobile_page.locator(".menu-toggle")
-    assert menu_toggle.is_visible(), "Botón hamburguesa .menu-toggle debe ser visible en móvil"
-    menu_toggle.click()
-    mobile_page.wait_for_timeout(300)
-
-    # Contar enlaces a /nosotros dentro del nav que sean visibles
-    nosotros_links = mobile_page.locator(".site-nav a[href='/nosotros']")
-    total_count = nosotros_links.count()
-    assert total_count >= 1, "Debe existir al menos un enlace a /nosotros en el DOM"
-
-    visible_count = 0
-    for i in range(total_count):
-        if nosotros_links.nth(i).is_visible():
-            visible_count += 1
-
-    assert visible_count == 1, (
-        f"Debe haber exactamente 1 enlace a Nosotros visible en móvil, pero se encontraron {visible_count}"
-    )
+    assert not mobile_page.locator(".menu-toggle").is_visible()
+    assert mobile_page.locator("nav.site-header .logo img").first.is_visible()
+    assert mobile_page.locator("nav.site-header .site-nav__demo").first.is_visible()
+    assert mobile_page.locator("footer a[href='/nosotros']").count() == 1
 
 
 def test_t5_mobile_click_nosotros_navigates_and_closes_drawer(mobile_page):
-    """HU-WEB-027 AC3, AC4: Clic en 'Nosotros' en el drawer móvil navega a /nosotros y cierra el menú."""
+    """DS v3: clic en 'Nosotros' desde el footer móvil navega a /nosotros con <h1> visible."""
     mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     mobile_page.evaluate("() => { const b = document.getElementById('theia-cookie-banner'); if (b) b.remove(); }")
     mobile_page.wait_for_timeout(200)
 
-    menu_toggle = mobile_page.locator(".menu-toggle")
-    menu_toggle.click()
-    mobile_page.wait_for_timeout(300)
-
-    # Clic en el enlace visible a Nosotros
-    nosotros_link = mobile_page.locator(".site-nav a[href='/nosotros']").first
-    assert nosotros_link.is_visible(), "El enlace a Nosotros debe ser visible en el drawer móvil"
+    nosotros_link = mobile_page.locator("footer a[href='/nosotros']").first
+    nosotros_link.scroll_into_view_if_needed()
+    assert nosotros_link.is_visible(), "El enlace a Nosotros debe ser visible en el footer móvil"
     nosotros_link.click()
 
     mobile_page.wait_for_url(lambda u: "/nosotros" in u or "/nosotros.html" in u, timeout=5000)
-
-    # Verificar que el h1 esté presente
     h1 = mobile_page.locator("h1")
     assert h1.is_visible(), "Página /nosotros debe cargar con <h1> visible"
-
-    # Verificar que el body no tenga mobile-menu-open tras navegar
-    body_classes = mobile_page.locator("body").get_attribute("class") or ""
-    assert "mobile-menu-open" not in body_classes, "El drawer debe cerrarse tras navegar"
 
 
 def test_t6_no_horizontal_overflow_mobile(mobile_page):

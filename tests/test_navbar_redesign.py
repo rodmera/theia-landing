@@ -103,19 +103,10 @@ def test_navbar_visual_desktop_styles(desktop_page):
 
 
 def test_navbar_mobile_menu_open_and_close(mobile_page):
-    """En móvil, el botón de menú despliega la navegación y expone los 4 enlaces."""
+    """DS v3: en móvil (<=720px) los links colapsan y queda solo logo + CTA dorado (sin .menu-toggle)."""
     mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(150)
 
-    toggle = mobile_page.locator(".menu-toggle")
-    assert toggle.is_visible(), "El botón .menu-toggle debe ser visible en móvil"
-
-    nav_cta = mobile_page.locator(".nav-cta.site-nav")
-
-    toggle.click()
-    mobile_page.wait_for_timeout(200)
-    assert "active" in (nav_cta.get_attribute("class") or ""), "El menú móvil debe abrirse al hacer clic"
-
-    for href in ("/servicios", "/precios", "/nosotros", "/auditoria-contactabilidad"):
-        link = mobile_page.locator(f"#site-nav-menu a[href='{href}']").first
-        assert link.is_visible(), f"Enlace móvil '{href}' no visible al abrir el drawer"
+    assert not mobile_page.locator(".menu-toggle").is_visible(), "En DS v3 no debe mostrarse .menu-toggle en móvil"
+    assert mobile_page.locator("nav.site-header .logo img").first.is_visible()
+    assert mobile_page.locator("nav.site-header .site-nav__demo").first.is_visible()

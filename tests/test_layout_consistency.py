@@ -27,86 +27,58 @@ def _open(page, path, viewport=None, hide_cookies=True):
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
 def test_h1_left_edge_unico(mobile_page, desktop_page, path):
+    """DS v3: eje central único (columna centrada 720px en páginas comerciales; eje izquierdo en legales)."""
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
         res = page.evaluate("""(isLegal) => {
             const h1 = document.querySelector('main h1') || document.querySelector('h1');
             if (!h1) return { err: 'sin h1' };
-            const h1Left = Math.round(h1.getBoundingClientRect().left);
             const diffs = [];
             if (isLegal) {
+                const h1Left = Math.round(h1.getBoundingClientRect().left);
                 const p = document.querySelector('main p');
                 if (p) {
                     const pLeft = Math.round(p.getBoundingClientRect().left);
-                    if (Math.abs(h1Left - pLeft) > 1) diffs.push(`p.left=${pLeft} vs h1.left=${h1Left}`);
+                    if (Math.abs(h1Left - pLeft) > 2) diffs.push(`p.left=${pLeft} vs h1.left=${h1Left}`);
                 }
-                return { h1Left, diffs };
+                return { diffs };
             }
-            const container = h1.closest('.container') || document.querySelector('main .container');
-            if (container) {
-                const cs = getComputedStyle(container);
-                const cLeft = Math.round(container.getBoundingClientRect().left + parseFloat(cs.paddingLeft || 0));
-                if (Math.abs(h1Left - cLeft) > 1) diffs.push(`container.contentLeft=${cLeft} vs h1.left=${h1Left}`);
-            }
-            const secChild = document.querySelector('main section > *');
-            if (secChild) {
-                const cs = getComputedStyle(secChild);
-                const pad = secChild.classList.contains('container') ? parseFloat(cs.paddingLeft || 0) : 0;
-                const sLeft = Math.round(secChild.getBoundingClientRect().left + pad);
-                if (Math.abs(h1Left - sLeft) > 1) diffs.push(`section>*.left=${sLeft} vs h1.left=${h1Left}`);
-            }
-            const footerEl = document.querySelector('footer .container, footer .footer-inner, footer > div');
+            const mid = window.innerWidth / 2;
+            const hr = h1.getBoundingClientRect();
+            const h1Mid = (hr.left + hr.right) / 2;
+            if (Math.abs(h1Mid - mid) > 8) diffs.push(`h1.mid=${Math.round(h1Mid)} vs vw/2=${mid}`);
+            const footerEl = document.querySelector('footer .footer-inner, footer .footer-bottom');
             if (footerEl) {
-                const cs = getComputedStyle(footerEl);
-                const pad = parseFloat(cs.paddingLeft || 0);
-                const fLeft = Math.round(footerEl.getBoundingClientRect().left + pad);
-                if (Math.abs(h1Left - fLeft) > 1) diffs.push(`footer.left=${fLeft} vs h1.left=${h1Left}`);
+                const fr = footerEl.getBoundingClientRect();
+                const fMid = (fr.left + fr.right) / 2;
+                if (Math.abs(fMid - mid) > 8) diffs.push(`footer.mid=${Math.round(fMid)} vs vw/2=${mid}`);
             }
-            return { h1Left, diffs };
+            return { diffs };
         }""", path in LEGAL_PAGES)
         assert "err" not in res, f"{path} ({label}): {res}"
-        assert not res["diffs"], f"{path} ({label}) bordes desalineados: {res['diffs']}"
+        assert not res["diffs"], f"{path} ({label}) eje desalineado: {res['diffs']}"
 
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
 def test_bordes_izquierdos_por_pagina(mobile_page, desktop_page, path):
+    """DS v3: sin grids multi-columna activos en main; contenido contenido dentro del viewport sin desborde."""
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
-        lefts = page.evaluate(r"""() => {
-            // Excluye columnas 2..N de grids multi-columna (legítimos en desktop), pero detecta cualquier bloque/sección desalineada
-            const h1 = document.querySelector('main h1') || document.querySelector('h1');
-            const baseLeft = h1 ? Math.round(h1.getBoundingClientRect().left) : 0;
-            const els = [...document.querySelectorAll('main h1, main h2, main p, main .btn, main .card, main .price-card, main .glass-card, main .theia-card')];
-            const vals = [];
-            for (const el of els) {
-                if (el.closest('[hidden], details:not([open])')) continue;
-                const r = el.getBoundingClientRect();
+        res = page.evaluate("""() => {
+            const multiCol = [];
+            for (const el of document.querySelectorAll('main *')) {
                 const cs = getComputedStyle(el);
-                if (r.width === 0 || r.height === 0 || cs.display === 'none' || cs.visibility === 'hidden') continue;
-                // Si el elemento vive en una celda de columna 2..N de un CSS grid multi-columna, omitirlo
-                let inSecondaryCol = false;
-                let cur = el;
-                while (cur && cur !== document.body) {
-                    const p = cur.parentElement;
-                    if (p) {
-                        const pcs = getComputedStyle(p);
-                        if (pcs.display === 'grid' && pcs.gridTemplateColumns.trim().split(/\s+/).length >= 2) {
-                            const cr = cur.getBoundingClientRect();
-                            if (Math.round(cr.left) > baseLeft + 40) { inSecondaryCol = true; break; }
-                        }
+                if (cs.display === 'grid') {
+                    const cols = cs.gridTemplateColumns.trim().split(/\\s+/).filter(Boolean);
+                    if (cols.length >= 2 && el.getBoundingClientRect().height > 0 && !el.closest('table')) {
+                        multiCol.push(`${el.tagName}.${(el.className || '').toString().slice(0, 30)} (${cols.length} cols)`);
                     }
-                    cur = p;
                 }
-                if (inSecondaryCol) continue;
-                vals.push(Math.round(r.left));
             }
-            const groups = [];
-            for (const v of vals.sort((a, b) => a - b)) {
-                if (!groups.length || Math.abs(v - groups[groups.length - 1]) > 1) groups.push(v);
-            }
-            return groups;
+            return { multiCol, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
         }""")
-        assert len(lefts) <= 2, f"{path} ({label}): > 2 bordes izquierdos distintos en main: {lefts}"
+        assert not res["overflow"], f"{path} ({label}): overflow horizontal"
+        assert not res["multiCol"], f"{path} ({label}): grids multi-columna activos en DS v3: {res['multiCol'][:5]}"
 
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
@@ -156,7 +128,7 @@ def test_escala_tipografica(mobile_page, desktop_page):
                 h1_sizes.add(item["size"])
             for item in data["h2"]:
                 h2_sizes.add(item["size"])
-                if "merriweather" not in item["family"] or item["weight"] != "900":
+                if "merriweather" not in item["family"] or item["weight"] != "700":
                     violations.append(f"{path} h2 '{item['text']}': {item['family']} {item['weight']}")
                 if path not in LEGAL_PAGES and not item["hasSectionTitle"]:
                     violations.append(f"{path} h2 '{item['text']}' sin .section-title")
@@ -231,7 +203,9 @@ def test_boton_unico_y_consistente(mobile_page, desktop_page):
             for b in res["btns"]:
                 if b["bg"] in ("rgb(239, 239, 239)", "rgba(0, 0, 0, 0)"):
                     errors.append(f"{path} ({label}): botón sin estilo '{b['text']}' bg={b['bg']}")
-                variants.add((b["h"], b["fs"], b["br"], b["bg"]))
+                if b["h"] not in (52, 56):
+                    errors.append(f"{path} ({label}): altura de .btn fuera de contrato DS v3 (52/56px): {b}")
+                variants.add((b["fs"], b["br"], b["bg"]))
         assert not errors, "\n".join(errors)
         assert len(variants) <= 1, f"({label}) Variantes de .btn inconsistentes: {variants}"
 

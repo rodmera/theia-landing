@@ -5,21 +5,22 @@
   <title>{{ titulo }} — {{ cliente }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <style>
-    /* Tokens sincronizados desde docs/design-system/tokens.json (Design System TheIA v2 papel editorial) */
+    /* Tokens sincronizados desde docs/design-system/tokens.json (Design System TheIA v3 Índigo & Dorado Minimalista) */
     :root {
-      --bg: #fbf9f5;
-      --bg2: #f3efe6;
-      --chrome: #0f172a;
-      --gold: #855e00;
-      --gold-light: #855e00;
-      --glass: #f3efe6;
-      --glass-border: rgba(15, 23, 42, 0.14);
-      --glass-border-gold: #d6cfc2;
-      --text: #0f172a;
-      --text-sub: #334155;
-      --text-muted: #57534e;
+      --bg: #ffffff;
+      --bg2: #f7f6fc;
+      --chrome: #483984;
+      --gold: #6b4e0c;
+      --gold-light: #483984;
+      --gold-accent: #d2b166;
+      --glass: #f7f6fc;
+      --glass-border: #e4e2f0;
+      --glass-border-gold: #cfcbe6;
+      --text: #1f1b3a;
+      --text-sub: #55526b;
+      --text-muted: #55526b;
     }
 
     @page {
@@ -36,7 +37,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
       line-height: 1.5;
       -webkit-print-color-adjust: exact;
@@ -101,7 +102,7 @@
     }
     h1 {
       font-family: 'Merriweather', serif;
-      font-weight: 900;
+      font-weight: 700;
       font-size: 21px;
       color: var(--text);
       letter-spacing: -0.2px;

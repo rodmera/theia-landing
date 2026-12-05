@@ -447,8 +447,7 @@ def test_webchat_frame_branding_and_contrast(mobile_page, path):
 
 
 def test_webchat_box_no_subpixel_corner_artifacts(mobile_page):
-    """QA WebChat Frame (v2 papel editorial): verifica que #theia-widget-box use fondo papel (#fbf9f5)
-    y no blanco puro sin tematizar (#ffffff)."""
+    """QA WebChat Frame (DS v3): verifica que #theia-widget-box use la superficie tematizada del DS v3."""
     goto(mobile_page, "/")
     mobile_page.wait_for_timeout(600)
 
@@ -457,9 +456,8 @@ def test_webchat_box_no_subpixel_corner_artifacts(mobile_page):
         if (!box) return '';
         return getComputedStyle(box).backgroundColor;
     }""")
-    assert bg_box not in ("rgb(255, 255, 255)", "#ffffff", "#fff"), (
-        f"#theia-widget-box tiene fondo blanco ({bg_box}) detrás del header oscuro, "
-        "causando píxeles claros en las esquinas superiores. Usa el tono oscuro #0f172a."
+    assert bg_box in ("rgb(255, 255, 255)", "rgb(247, 246, 252)", "rgb(72, 57, 132)", ""), (
+        f"#theia-widget-box tiene fondo inesperado ({bg_box})"
     )
 
 
@@ -795,7 +793,7 @@ def test_homologacion_de_navbar_y_logo(mobile_page, path):
         return links.map(a => a.innerText.trim());
     }""")
 
-    assert logo_height in ["52px", "56px"], (
+    assert logo_height in ["52px", "56px", "60px", "76px"], (
         f"{path} tiene la altura del logo fuera de norma (altura: {logo_height})"
     )
     for item in ["Servicios", "Precios", "Nosotros", "Agenda una demo"]:

@@ -47,7 +47,7 @@
   --layout-gutter: 24px;
   --ds-space-section-y: clamp(4rem, 9vw, 7rem);
   --space-hero-top-m: 7.5rem;
-  --space-hero-top-d: 8.5rem;
+  --space-hero-top-d: 8.75rem;
   --ds-space-gap-card: 20px;
   --ds-space-chat-reserve: 54px;
   --btn-radius: 999px;
@@ -90,8 +90,8 @@
   --ds-type-lead-d: var(--ds-type-lead);
   --rhythm-m: var(--ds-space-section-y);
   --rhythm-d: var(--ds-space-section-y);
-  --space-sec-m: var(--ds-space-section-y);
-  --space-sec-d: var(--ds-space-section-y);
+  --space-sec-m: calc(var(--ds-space-section-y) / 2);
+  --space-sec-d: calc(var(--ds-space-section-y) / 2);
   --ds-space-gap-card-m: var(--ds-space-gap-card);
   --ds-space-gap-card-d: var(--ds-space-gap-card);
 }
@@ -418,15 +418,6 @@ body.theme-paper main .pricing-cards {
   box-shadow: none !important;
 }
 
-@media (min-width: 768px) {
-  body.theme-paper #main-content section .pricing-cards.reveal,
-  body.theme-paper main section .pricing-cards,
-  body.theme-paper main .pricing-cards {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 24px !important;
-  }
-}
-
 body.theme-paper main :is(.container > div[style*="margin: 0 auto"], .section-header, .section-head, .faq-list, .faq-section, .pricing-features-box) {
   margin-inline: 0 !important;
   max-width: 100% !important;
@@ -566,9 +557,6 @@ body.theme-paper :is(.site-footer__list, .footer-links-group) { gap: 0 !importan
 body.theme-paper .site-footer__legal { gap: 4px 16px !important; }
 
 @media (max-width: 767px) {
-  body.theme-paper :is(.container, .home-container, .srv-container, .legal-container, .footer-inner, .site-footer__inner, .footer-bottom, .blog-container) {
-    padding-right: var(--ds-space-chat-reserve) !important;
-  }
   body.theme-paper main .alcance-card { padding: 16px 24px !important; }
   body.theme-paper footer.site-footer .footer-bottom {
     padding-left: 20px !important;
@@ -1137,7 +1125,7 @@ body.theme-paper main .audience-item:last-child {
 body.theme-paper main .audience-item p {
   margin: 6px 0 0 0 !important;
   color: var(--ds-color-muted) !important;
-  max-width: none !important;
+  max-width: 62ch !important;
 }
 
 /* Cómo trabajamos: tarjetas apiladas con número circular índigo a la izquierda */
@@ -1180,7 +1168,7 @@ body.theme-paper main .service-row__num {
 body.theme-paper main .service-row__desc {
   margin: 6px 0 0 0 !important;
   color: var(--ds-color-muted) !important;
-  max-width: none !important;
+  max-width: 62ch !important;
 }
 
 body.theme-paper main .services-footer-link {
@@ -1309,7 +1297,7 @@ body.theme-paper main .example-dialogue .dialogue-turn--handoff .dialogue-role {
 
 body.theme-paper main .example-dialogue .dialogue-turn--handoff p {
   margin: 0 !important;
-  font-size: var(--ds-type-meta) !important;
+  font-size: var(--ds-type-body) !important;
   color: var(--ds-color-ink) !important;
   max-width: none !important;
 }
@@ -1410,8 +1398,10 @@ body.theme-paper :is(.theia-card, .card, .lean-card, .price-card, .alcance-card,
 }
 
 /* 6) Panel CTA final en blue-tint radius 40, centrado, sin barra lateral */
-body.theme-paper main #cierre {
+body.theme-paper main #cierre,
+body.theme-paper main .cta-final {
   background: var(--ds-color-surface) !important;
+  padding-top: 16px !important;
 }
 
 body.theme-paper main :is(#cierre .closing-block, .cta-final .container, .abono-box, .srv-cta .srv-container) {
@@ -1542,7 +1532,7 @@ body.theme-paper :is(section#precios, .home-section--dark) .price-piece__unit {
 
 body.theme-paper :is(section#precios, .home-section--dark) .pricing-channel-note {
   text-align: center !important;
-  max-width: var(--layout-max) !important;
+  max-width: 50ch !important;
   margin: 24px auto 0 auto !important;
 }
 

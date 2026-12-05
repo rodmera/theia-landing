@@ -64,7 +64,7 @@
 | `space.layout-gutter` | `--layout-gutter` | `24px` | Padding horizontal de contenedor en móvil y escritorio |
 | `space.section-y` | `--ds-space-section-y` | `clamp(4rem, 9vw, 7rem)` | Padding vertical generoso de cada sección (64px–112px) |
 | `space.hero-top-m` | `--space-hero-top-m` | `7.5rem` | Despeje superior del hero bajo nav fija en móvil (120px, >=48px aire bajo nav de 72px) |
-| `space.hero-top-d` | `--space-hero-top-d` | `8.5rem` | Despeje superior del hero bajo nav fija en escritorio (136px, >=64px aire bajo nav de 72px) |
+| `space.hero-top-d` | `--space-hero-top-d` | `8.75rem` | Despeje superior del hero bajo nav fija en escritorio (140px, >=64px aire bajo nav de 72px) |
 | `space.gap-card` | `--ds-space-gap-card` | `20px` | Separación vertical entre tarjetas apiladas |
 | `space.chat-reserve` | `--ds-space-chat-reserve` | `54px` | Reserva para evitar solape del chat flotante en móvil |
 

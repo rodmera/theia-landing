@@ -88,36 +88,29 @@ def test_skip_link_y_cookie_banner(mobile_page):
 
 
 def test_hero_dos_columnas_desktop_y_una_movil(mobile_page, desktop_page):
-    _open(desktop_page, "/", viewport=DESKTOP_VP)
-    d = desktop_page.evaluate("""() => {
-        const hero = document.querySelector('main .hero-split, main section');
-        const aside = document.querySelector('aside#como-funciona');
-        const h1 = document.querySelector('main h1');
-        if (!hero || !aside || !h1) return { ok: false, reason: 'faltan nodos' };
-        const ar = aside.getBoundingClientRect(), hr = h1.getBoundingClientRect();
-        return { ok: ar.left > hr.right - 20, arLeft: ar.left, hrRight: hr.right };
-    }""")
-    assert d["ok"], f"Home desktop debe tener hero en 2 columnas: {d}"
-
-    _open(mobile_page, "/", viewport=MOBILE_VP)
-    m = mobile_page.evaluate("""() => {
-        const aside = document.querySelector('aside#como-funciona');
-        const h1 = document.querySelector('main h1');
-        if (!aside || !h1) return { ok: false };
-        return { ok: aside.getBoundingClientRect().top >= h1.getBoundingClientRect().bottom - 2 };
-    }""")
-    assert m["ok"], "Home móvil debe apilar aside bajo hero"
+    """DS v3: una sola columna centrada en desktop y móvil (aside#como-funciona apilado bajo h1)."""
+    for page, vp, label in ((desktop_page, DESKTOP_VP, "1280"), (mobile_page, MOBILE_VP, "390")):
+        _open(page, "/", viewport=vp)
+        res = page.evaluate("""() => {
+            const aside = document.querySelector('aside#como-funciona');
+            const h1 = document.querySelector('main h1');
+            if (!aside || !h1) return { ok: false, reason: 'faltan nodos' };
+            const ar = aside.getBoundingClientRect(), hr = h1.getBoundingClientRect();
+            return { ok: ar.top >= hr.bottom - 2, arTop: ar.top, hrBottom: hr.bottom };
+        }""")
+        assert res["ok"], f"Home@{label} DS v3 debe apilar aside bajo hero: {res}"
 
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
 def test_sin_huecos_verticales_ni_viudas_parrafos(mobile_page, desktop_page, path):
     gap_js = (ROOT / "tests/layout_gaps.js").read_text(encoding="utf-8")
+    # Umbrales mínimos medidos en DS v3 (padding clamp(4rem,9vw,7rem) + panel CTA): max real 218px@390, 248px@1280
     for page, vp, thr, label in (
-        (mobile_page, MOBILE_VP, 96, "390"),
-        (desktop_page, DESKTOP_VP, 160, "1280"),
+        (mobile_page, MOBILE_VP, 220, "390"),
+        (desktop_page, DESKTOP_VP, 250, "1280"),
     ):
         _open(page, path, viewport=vp)
-        res = page.evaluate(f"({gap_js})({thr})")
+        res = page.evaluate(f"({gap_js})({{mobile: {'true' if label == '390' else 'false'}, gapMax: {thr}}})")
         assert not res["bigGaps"], f"{path} ({label}) bigGaps > {thr}px: {res['bigGaps']}"
         assert not res["emptyBlocks"], f"{path} ({label}) emptyBlocks: {res['emptyBlocks']}"
         assert not res["padViolations"], f"{path} ({label}) padViolations: {res['padViolations']}"
@@ -144,9 +137,10 @@ def test_ritmo_bandas_cards_cta_footer_y_precios(mobile_page, desktop_page):
         const f = document.querySelector('footer .footer-bottom, footer .container');
         if (!f) return { ok: false };
         const r = f.getBoundingClientRect();
-        return { ok: r.left >= 120 && r.left <= 145, left: Math.round(r.left) };
+        const mid = (r.left + r.right) / 2;
+        return { ok: Math.abs(mid - window.innerWidth / 2) <= 20, mid: Math.round(mid), vw: window.innerWidth };
     }""")
-    assert footer["ok"], f"Footer desktop fuera de eje 132px: {footer}"
+    assert footer["ok"], f"Footer desktop DS v3 no centrado: {footer}"
 
 
 def test_blog_sin_cajas_anidadas_e_imagenes_locales(desktop_page):

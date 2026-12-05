@@ -17,7 +17,7 @@ import re
 import sys
 from pathlib import Path
 
-CANONICAL_FAMILIES = {"merriweather", "plus jakarta sans", "inherit"}
+CANONICAL_FAMILIES = {"merriweather", "inter", "plus jakarta sans", "inherit"}
 CANONICAL_WEIGHTS = {"400", "500", "700", "900"}
 FORBIDDEN_PROMISES = ["próximamente", "próximas", "avísame", "en camino", "coming soon"]
 GREEN_COLORS = ["#34c77b", "#25d366", "#10b981", "rgb(52, 199, 123)", "rgb(37, 211, 102)", "rgb(16, 185, 129)"]
@@ -177,7 +177,7 @@ class FrontendUXAuditor:
         """Valida que no existan fuentes no cargadas ni pesos ilegales."""
         font_family_re = re.compile(r"font-family\s*:\s*([^;}]+)", re.I)
         font_weight_re = re.compile(r"font-weight\s*:\s*(\d+)\b", re.I)
-        allowed_weights = CANONICAL_WEIGHTS | {"600"} if self.is_app_repo else CANONICAL_WEIGHTS
+        allowed_weights = CANONICAL_WEIGHTS | {"600"}
 
         for file in self.html_files + self.css_files:
             content = file.read_text(encoding="utf-8", errors="ignore")
@@ -188,7 +188,9 @@ class FrontendUXAuditor:
                     raw = match.group(1).lower().replace('"', '').replace("'", '').strip()
                     tokens = [t.strip() for t in raw.split(",")]
                     # Al menos una familia canónica
-                    if not any(f in tokens for f in ["merriweather", "plus jakarta sans", "inherit", "monospace", "ui-monospace"]):
+                    if "var(--ds-font-" in raw or "var(--font-" in raw:
+                        continue
+                    if not any(f in tokens for f in ["merriweather", "inter", "plus jakarta sans", "inherit", "monospace", "ui-monospace"]):
                         self.log_error(file, idx, "TYPO-FAMILY", f"Familia no autorizada por Design System: {match.group(1).strip()}")
 
                 # Pesos numéricos
@@ -222,10 +224,11 @@ class FrontendUXAuditor:
                     if "section-title" not in attrs and "id=" not in attrs and "privacidad" not in file.name and "terminos" not in file.name and "servicios" not in file.name:
                         self.log_warning(file, idx, "SECTION-TITLE-CLASS", "H2 de sección debería utilizar la clase canónica .section-title")
 
-        # 3. Validar overrides en CSS secundarios
+        # 3. Validar overrides en CSS secundarios (en DS v3 Merriweather 700 es canónico en site-layout.css)
         for file in self.css_files:
+            if file.name == "site-layout.css":
+                continue
             content = file.read_text(encoding="utf-8", errors="ignore")
-            # Prohibir selectores secundarios que reduzcan el peso a 700 o alteren font-size de títulos
             for match in re.finditer(r'([^{]+)\{\s*[^}]*font-weight\s*:\s*700[^}]*\}', content, re.I):
                 selector = match.group(1).strip()
                 if "section-title" in selector or "-header h2" in selector:
@@ -995,11 +998,12 @@ class FrontendUXAuditor:
                         f"La firma contiene un enlace saliente no autorizado a partner externo ('{leak_url}'). Los badges deben ser estáticos sin fuga de tráfico."
                     )
 
-            # 2. Paleta Canónica: TheIA Gold (#d4af37)
-            if "#d4af37" not in content.lower():
+            # 2. Paleta Canónica: DS v3 (#483984 / #d2b166) o legado (#d4af37)
+            low_c = content.lower()
+            if not any(h in low_c for h in ("#d2b166", "#483984", "#d4af37")):
                 self.log_error(
                     sig_file, 1, "SIGNATURE-MISSING-GOLD",
-                    "La firma oficial de TheIA debe incorporar TheIA Gold (#d4af37) en el divisor y títulos."
+                    "La firma oficial de TheIA debe incorporar la paleta de marca (#483984 / #d2b166)."
                 )
 
             # 3. Assets Canónicos de TheIA

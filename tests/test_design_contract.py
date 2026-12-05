@@ -16,18 +16,19 @@ ACTIVE_PAGES = [p for p in PAGES if p in {"/", "/servicios.html", "/precios.html
 
 ROOT = Path(__file__).resolve().parent.parent
 CANONICAL_FONT_URL = (
-    "family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;700"
+    "family=Inter:wght@400;500;600;700&family=Merriweather:wght@700"
 )
 FONT_FAMILY = re.compile(r"font-family\s*:\s*([^;}]+)", re.I)
 FONT_SHORTHAND = re.compile(r"\bfont\s*:\s*([^;}]+)", re.I)
 NUMERIC_WEIGHT = re.compile(r"font-weight\s*:\s*(\d+)\b", re.I)
 CANONICAL_FAMILIES = {
-    "merriweather": {"700", "900"},
-    "plus jakarta sans": {"400", "500", "700"},
+    "merriweather": {"700"},
+    "inter": {"400", "500", "600", "700"},
 }
 CANONICAL_FONT_DECLARATIONS = {
     "inherit",
     "merriweather,serif",
+    "inter,sans-serif",
     "plusjakartasans,sans-serif",
 }
 SITE_HTML = [
@@ -230,15 +231,15 @@ def test_roles_tipograficos_se_renderizan_en_el_navegador(mobile_page, path):
     start = time.time()
     while time.time() - start < 15:
         ready = mobile_page.evaluate("""() => {
-            document.fonts.load('900 16px Merriweather');
-            document.fonts.load('400 16px "Plus Jakarta Sans"');
-            document.fonts.load('700 16px "Plus Jakarta Sans"');
+            document.fonts.load('700 16px Merriweather');
+            document.fonts.load('400 16px Inter');
+            document.fonts.load('600 16px Inter');
             const faces = [...document.fonts];
             const loadedFamily = fam => faces.some(
                 f => f.family.replaceAll('"', '').replaceAll("'", '').toLowerCase().includes(fam)
                      && f.status === 'loaded'
             );
-            return loadedFamily('merriweather') && loadedFamily('plus jakarta sans');
+            return loadedFamily('merriweather') && loadedFamily('inter');
         }""")
         if ready:
             break
@@ -255,18 +256,18 @@ def test_roles_tipograficos_se_renderizan_en_el_navegador(mobile_page, path):
             const style = getComputedStyle(element);
             const family = style.fontFamily.toLowerCase();
             const weight = style.fontWeight;
-            if (family.includes('plus jakarta sans') && !['400', '500', '700'].includes(weight)) {
-                return [`Plus Jakarta ${weight} en <${element.tagName.toLowerCase()}>`];
+            if (family.includes('inter') && !['400', '500', '600', '700'].includes(weight)) {
+                return [`Inter ${weight} en <${element.tagName.toLowerCase()}>`];
             }
-            if (family.includes('merriweather') && !['700', '900'].includes(weight)) {
+            if (family.includes('merriweather') && !['700'].includes(weight)) {
                 return [`Merriweather ${weight} en <${element.tagName.toLowerCase()}>`];
             }
             return [];
         });
         return { loaded, violations };
     }""")
-    assert any("plus jakarta sans" in face["family"] for face in state["loaded"]), (
-        f"{path} no cargó Plus Jakarta Sans: {state['loaded']}"
+    assert any("inter" in face["family"] for face in state["loaded"]), (
+        f"{path} no cargó Inter: {state['loaded']}"
     )
     assert any("merriweather" in face["family"] for face in state["loaded"]), (
         f"{path} no cargó Merriweather: {state['loaded']}"
@@ -452,26 +453,21 @@ def test_static_no_hay_overrides_inline_ni_css_en_titulos():
             violations.append(f"{file.relative_to(ROOT)}:{line_number(source, match.start())} → {match.group()!r}")
 
     # 2. Chequeo de CSS secundarios para evitar overrides no autorizados en .section-title
+    # (en DS v3 Merriweather 700 es el peso canónico definido en site-layout.css)
     for css_file in ROOT.glob("*.css"):
+        if css_file.name == "site-layout.css":
+            continue
         source = css_file.read_text(encoding="utf-8")
-        for match in re.finditer(r'([^{]+)\{\s*[^}]*font-weight\s*:\s*700[^}]*\}', source, re.I):
+        for match in re.finditer(r'([^{]+)\{\s*[^}]*font-weight\s*:\s*900[^}]*\}', source, re.I):
             selector = match.group(1).strip()
             if "section-title" in selector or "-header h2" in selector:
-                violations.append(f"{css_file.relative_to(ROOT)}: override no permitido en {selector!r} con font-weight: 700")
+                violations.append(f"{css_file.relative_to(ROOT)}: override no permitido en {selector!r} con font-weight: 900")
     assert not violations, "Overrides no permitidos en títulos de sección:\n" + "\n".join(violations)
 
 
 @pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_titulos_de_seccion_homologados_estrictamente(desktop_page, path):
-    """Design System Regla Dura (2026-09-04): TODOS los títulos de sección (.section-title)
-    en todas las páginas de marketing deben computar exactamente:
-      - font-family: Merriweather
-      - font-weight: 900 (PROHIBIDO degradar a 700 en títulos de sección)
-      - color: blanco (#ffffff)
-      - span.gold / .gold: #d4af37 (TheIA Gold, PROHIBIDO #ebca73 o colores deslavados)
-      - font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem) -> 24px móvil / 34px escritorio
-      - line-height: 1.2
-    """
+    """DS v3: TODOS los títulos de sección (.section-title) computan Merriweather 700, ink #1f1b3a y escala v3."""
     if path in SUBTITULO_EXCLUIDAS:
         pytest.skip(f"{path}: página legal/blog, estructura propia")
     desktop_page.goto(BASE + path, wait_until="domcontentloaded")
@@ -488,26 +484,26 @@ def test_titulos_de_seccion_homologados_estrictamente(desktop_page, path):
             if (!fam.includes('merriweather')) {
                 issues.push(`"${h.textContent.trim().slice(0, 30)}": familia no Merriweather (${cs.fontFamily})`);
             }
-            if (weight !== '900') {
-                issues.push(`"${h.textContent.trim().slice(0, 30)}": peso ${weight} (debe ser 900)`);
+            if (weight !== '700') {
+                issues.push(`"${h.textContent.trim().slice(0, 30)}": peso ${weight} (debe ser 700 en DS v3)`);
             }
             if (h.tagName === 'H1') {
-                if (size < 46 || size > 50) {
-                    issues.push(`"${h.textContent.trim().slice(0, 30)}": tamaño H1 ${size}px fuera del clamp(1.875rem, 1.2rem + 2.6vw, 3rem)`);
+                if (size < 52 || size > 61) {
+                    issues.push(`"${h.textContent.trim().slice(0, 30)}": tamaño H1 ${size}px fuera de escala DS v3 [52, 60]`);
                 }
-            } else if (size < 33 || size > 35) {
-                issues.push(`"${h.textContent.trim().slice(0, 30)}": tamaño ${size}px fuera del clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)`);
+            } else if (size < 34 || size > 37) {
+                issues.push(`"${h.textContent.trim().slice(0, 30)}": tamaño ${size}px fuera de escala DS v3 [34, 36]`);
             }
-            if (color !== 'rgb(15, 23, 42)' && color !== 'rgb(255, 255, 255)' && color !== 'rgb(251, 249, 245)') {
-                issues.push(`"${h.textContent.trim().slice(0, 30)}": color ${color} (debe ser ink rgb(15, 23, 42) o blanco en sección oscura)`);
+            if (color !== 'rgb(31, 27, 58)' && color !== 'rgb(255, 255, 255)') {
+                issues.push(`"${h.textContent.trim().slice(0, 30)}": color ${color} (debe ser ink DS v3 rgb(31, 27, 58))`);
             }
 
             // Validar spans dorados dentro del título
             const goldSpans = h.querySelectorAll('.gold, span.gold');
             for (const g of goldSpans) {
                 const gc = getComputedStyle(g).color;
-                if (!gc.includes('212, 175, 55') && !gc.includes('133, 94, 0')) {
-                    issues.push(`"${h.textContent.trim().slice(0, 30)}" span dorado con color ${gc} (debe ser TheIA Gold)`);
+                if (!gc.includes('107, 78, 12') && !gc.includes('72, 57, 132') && !gc.includes('212, 175, 55') && !gc.includes('133, 94, 0')) {
+                    issues.push(`"${h.textContent.trim().slice(0, 30)}" span de acento con color ${gc} (debe ser DS v3 gold-ink/brand)`);
                 }
             }
         }
@@ -626,27 +622,27 @@ def test_no_demo_cta_mixed_in_footer_navigation():
 
 
 def test_servicios_especializados_single_focused_cta():
-    """#que-hacemos en index.html debe tener un único enlace enfocado a /servicios sin botón dual de demo."""
+    """#como-trabajamos en index.html debe tener un único enlace enfocado a /servicios sin botón dual de demo."""
     index_file = ROOT / "index.html"
     content = index_file.read_text(encoding="utf-8")
-    sec_match = re.search(r'<section[^>]*id=["\']que-hacemos["\'][^>]*>(.*?)</section>', content, re.DOTALL)
-    assert sec_match, "No se encontró la sección #que-hacemos en index.html"
+    sec_match = re.search(r'<section[^>]*id=["\']como-trabajamos["\'][^>]*>(.*?)</section>', content, re.DOTALL)
+    assert sec_match, "No se encontró la sección #como-trabajamos en index.html"
     sec_html = sec_match.group(1)
 
     assert "/servicios" in sec_html, "Debe contener el enlace principal a /servicios"
     assert not re.search(r'Agenda.*demo', sec_html, re.I), (
-        "La sección #que-hacemos no debe tener botón redundante de agendar demo (canibaliza el enlace al catálogo)."
+        "La sección #como-trabajamos no debe tener botón redundante de agendar demo (canibaliza el enlace al catálogo)."
     )
 
 
 def test_home_cards_left_aligned_consistency(desktop_page):
-    """En la home minimalista v2, las filas de #que-hacemos deben tener textos alineados a la izquierda y sin secciones ocultas."""
+    """En la home DS v3, las tarjetas .service-row de #como-trabajamos deben tener textos alineados a la izquierda y sin secciones ocultas."""
     desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(300)
 
-    servicios_rows = desktop_page.locator("#que-hacemos .service-row")
+    servicios_rows = desktop_page.locator("#como-trabajamos .service-row")
     count = servicios_rows.count()
-    assert count == 2, f"Se esperaban 2 filas .service-row en #que-hacemos, encontradas {count}"
+    assert count == 2, f"Se esperaban 2 filas .service-row en #como-trabajamos, encontradas {count}"
 
     for i in range(count):
         row = servicios_rows.nth(i)
@@ -654,8 +650,8 @@ def test_home_cards_left_aligned_consistency(desktop_page):
         p = row.locator("p").first
         h3_align = h3.evaluate("el => window.getComputedStyle(el).textAlign")
         p_align = p.evaluate("el => window.getComputedStyle(el).textAlign")
-        assert h3_align in ["left", "start"], f"Fila {i} de #que-hacemos debe tener h3 text-align: left, computa: {h3_align}"
-        assert p_align in ["left", "start"], f"Fila {i} de #que-hacemos debe tener p text-align: left, computa: {p_align}"
+        assert h3_align in ["left", "start"], f"Fila {i} de #como-trabajamos debe tener h3 text-align: left, computa: {h3_align}"
+        assert p_align in ["left", "start"], f"Fila {i} de #como-trabajamos debe tener p text-align: left, computa: {p_align}"
 
     acomp_section = desktop_page.locator(".acompanamiento-section")
     triada_section = desktop_page.locator(".triada-productos-section")
@@ -669,34 +665,33 @@ def test_theia_card_system_enforced_in_home_and_subpages(desktop_page):
 
 
 def test_firma_email_theia_design_contract():
-    """Valida que la firma oficial de correo cumpla el Design System TheIA y no tenga fugas de tráfico."""
-    import re
+    """Valida que la firma oficial de correo cumpla el Design System TheIA v3 y no tenga fugas de tráfico."""
     from pathlib import Path
-    
+
     sig_path = Path(__file__).parent.parent / "templates" / "firma-email-theia.html"
     assert sig_path.is_file(), f"No se encontró la plantilla de firma en {sig_path}"
-    
+
     content = sig_path.read_text(encoding="utf-8")
-    
+
     # 1. Cero fugas de tráfico: Los badges de Google for Startups y NVIDIA Inception son estáticos
     assert "cloud.google.com" not in content, "Firma no debe tener enlaces salientes a cloud.google.com (fuga de tráfico)"
     assert "nvidia.com" not in content, "Firma no debe tener enlaces salientes a nvidia.com (fuga de tráfico)"
-    
+
     # 2. Enlaces propios de TheIA permanecen
     assert 'href="https://theia.cl"' in content, "Firma debe enlazar al sitio oficial theia.cl"
     assert 'href="mailto:rodrigo@theia.cl"' in content, "Firma debe tener enlace mailto oficial"
     assert 'href="tel:+56977298344"' in content, "Firma debe tener enlace telefónico oficial"
-    
+
     # 3. Assets institucionales oficiales presentes
     assert "logo-nav.png" in content, "Firma debe incluir logo-nav.png"
     assert "google-for-startups-badge.png" in content, "Firma debe incluir badge Google for Startups"
     assert "nvidia-inception-program-badge.png" in content, "Firma debe incluir badge NVIDIA Inception"
-    
-    # 4. Paleta canónica TheIA v2 (papel editorial + chip chrome para logo)
-    assert "#fbf9f5" in content.lower(), "Firma debe incluir Paper #fbf9f5"
-    assert "#0f172a" in content.lower(), "Firma debe incluir Ink/Chrome #0f172a"
-    assert "#855e00" in content.lower(), "Firma debe incluir Gold Ink #855e00"
-    assert "#d6cfc2" in content.lower(), "Firma debe incluir Rule #d6cfc2"
+
+    # 4. Paleta canónica TheIA v3 (índigo #483984, dorado #d2b166, ink #1f1b3a, borde #e4e2f0)
+    assert "#483984" in content.lower(), "Firma debe incluir Brand Índigo #483984"
+    assert "#d2b166" in content.lower(), "Firma debe incluir Gold #d2b166"
+    assert "#1f1b3a" in content.lower(), "Firma debe incluir Ink #1f1b3a"
+    assert "#e4e2f0" in content.lower(), "Firma debe incluir Border #e4e2f0"
 
 
 @pytest.mark.parametrize("path", [p for p in ACTIVE_PAGES if not p.startswith("/blog")])

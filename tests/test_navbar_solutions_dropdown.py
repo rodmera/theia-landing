@@ -74,18 +74,10 @@ def test_desktop_minimal_nav_navigation(desktop_page):
 
 
 def test_mobile_drawer_open_and_direct_links_visible(mobile_page):
-    """Verifica en móvil que el drawer exponga los enlaces directos y Pack Despegue."""
+    """DS v3: en móvil (<=720px) el menú colapsa los links y deja logo + CTA dorado."""
     mobile_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(150)
 
-    toggle = mobile_page.locator(".menu-toggle")
-    assert toggle.is_visible()
-    toggle.click()
-    mobile_page.wait_for_timeout(200)
-
-    nav = mobile_page.locator(".nav-cta.site-nav")
-    assert "active" in (nav.get_attribute("class") or "")
-
-    for href in ("/servicios", "/precios", "/nosotros", "/auditoria-contactabilidad"):
-        link = mobile_page.locator(f"#site-nav-menu a[href='{href}']").first
-        assert link.is_visible(), f"Enlace móvil '{href}' no visible al abrir el drawer"
+    assert not mobile_page.locator(".menu-toggle").is_visible()
+    assert mobile_page.locator("nav.site-header .logo img").first.is_visible()
+    assert mobile_page.locator("nav.site-header .site-nav__demo").first.is_visible(), f"Enlace móvil '{href}' no visible al abrir el drawer"

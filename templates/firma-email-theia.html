@@ -5,10 +5,10 @@
   <title>Firma de Correo Oficial — TheIA</title>
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       padding: 40px 20px;
-      background: #fbf9f5;
-      color: #0f172a;
+      background: #f7f6fc;
+      color: #1f1b3a;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -18,28 +18,29 @@
       width: 100%;
     }
     h1 {
+      font-family: 'Merriweather', Georgia, serif;
       font-size: 22px;
       font-weight: 700;
-      color: #0f172a;
+      color: #1f1b3a;
       margin-bottom: 6px;
     }
     .sub {
       font-size: 14px;
-      color: #64748b;
+      color: #55526b;
       margin-bottom: 24px;
     }
     .instructions {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border: 1px solid #e4e2f0;
+      border-radius: 16px;
       padding: 16px 20px;
       margin-bottom: 24px;
       font-size: 13.5px;
       line-height: 1.5;
-      color: #334155;
+      color: #55526b;
     }
     .instructions strong {
-      color: #0f172a;
+      color: #1f1b3a;
     }
     .card-wrap {
       margin-bottom: 32px;
@@ -52,19 +53,19 @@
     }
     .tag {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #475569;
+      color: #483984;
     }
     .btn-copy {
-      background: #0f172a;
+      background: #483984;
       color: #ffffff;
       border: none;
-      border-radius: 6px;
-      padding: 7px 14px;
+      border-radius: 999px;
+      padding: 8px 18px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -72,15 +73,15 @@
       transition: all 0.2s ease;
     }
     .btn-copy:hover {
-      background: #d4af37;
-      color: #0f172a;
+      background: #d2b166;
+      color: #26204f;
     }
     .signature-card {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border: 1px solid #e4e2f0;
+      border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: none;
     }
     .signature-card.dark-canvas {
       background: #060b13;
@@ -117,34 +118,34 @@
     2. En tu Gmail (<code>rodrigo@theia.cl</code>), entra a <strong>Configuración (engranaje) &rarr; Ver todos los ajustes &rarr; General &rarr; Firma</strong>, pega con <kbd>Ctrl + V</kbd> y guarda los cambios al final.
   </div>
 
-  <!-- OPCIÓN A: PAPEL EDITORIAL / TRANSPARENTE (v2, email-safe) -->
+  <!-- OPCIÓN A: FONDO TRANSPARENTE (DS v3 Índigo & Dorado, email-safe) -->
   <div class="card-wrap">
     <div class="card-header">
-      <div class="tag">Opción A: Fondo Transparente v2 (Recomendada — Papel editorial)</div>
+      <div class="tag">Opción A: Fondo Transparente v3 (Recomendada — Índigo &amp; Dorado)</div>
       <button class="btn-copy" onclick="copySignature('sig-transparent')">Copiar Firma Adaptativa</button>
     </div>
-    <div class="signature-card" style="background:#fbf9f5; border:1px solid rgba(15,23,42,0.14); border-radius:10px; box-shadow:none;">
+    <div class="signature-card" style="background:#ffffff; border:1px solid #e4e2f0; border-radius:20px; box-shadow:none;">
       <div id="sig-transparent">
-        <table cellpadding="0" cellspacing="0" border="0" style="font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.45; color: #334155; border-collapse: collapse;">
+        <table cellpadding="0" cellspacing="0" border="0" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.45; color: #55526b; border-collapse: collapse;">
           <tr>
-            <td valign="top" style="padding-right: 18px; border-right: 1px solid #d6cfc2; vertical-align: top;">
-              <a href="https://theia.cl" target="_blank" rel="noopener" style="text-decoration: none; display: inline-block; background-color: #0f172a; padding: 8px 10px; border-radius: 8px;">
+            <td valign="top" style="padding-right: 18px; border-right: 1px solid #e4e2f0; vertical-align: top;">
+              <a href="https://theia.cl" target="_blank" rel="noopener" style="text-decoration: none; display: inline-block; background-color: #483984; padding: 8px 10px; border-radius: 12px;">
                 <img src="https://theia.cl/logo-nav.png" alt="TheIA" width="56" height="49" style="display: block; border: 0; outline: none; width: 56px; height: auto;" />
               </a>
             </td>
             <td valign="top" style="padding-left: 18px; vertical-align: top;">
-              <div style="font-size: 15px; font-weight: 700; color: #0f172a; letter-spacing: -0.2px; line-height: 1.2;">
+              <div style="font-family: 'Merriweather', Georgia, serif; font-size: 15px; font-weight: 700; color: #1f1b3a; letter-spacing: -0.2px; line-height: 1.2;">
                 Rodrigo Mera R.
               </div>
-              <div style="font-size: 12px; font-weight: 700; color: #855e00; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; margin-bottom: 6px;">
-                Founder &amp; CEO <span style="color: #57534e; font-weight: 400; margin: 0 2px;">·</span> TheIA
+              <div style="font-size: 12px; font-weight: 600; color: #483984; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; margin-bottom: 6px;">
+                Founder &amp; CEO <span style="color: #55526b; font-weight: 400; margin: 0 2px;">·</span> TheIA
               </div>
-              <div style="font-size: 12px; color: #334155; margin-bottom: 14px; line-height: 1.4;">
-                <a href="mailto:rodrigo@theia.cl" style="color: #334155; text-decoration: none; font-weight: 500;">rodrigo@theia.cl</a>
-                <span style="color: #d6cfc2; margin: 0 5px;">|</span>
-                <a href="tel:+56977298344" style="color: #334155; text-decoration: none; font-weight: 500;">+56 9 7729 8344</a>
-                <span style="color: #d6cfc2; margin: 0 5px;">|</span>
-                <a href="https://theia.cl" target="_blank" rel="noopener" style="color: #855e00; font-weight: 700; text-decoration: underline;">theia.cl</a>
+              <div style="font-size: 12px; color: #55526b; margin-bottom: 14px; line-height: 1.4;">
+                <a href="mailto:rodrigo@theia.cl" style="color: #55526b; text-decoration: none; font-weight: 500;">rodrigo@theia.cl</a>
+                <span style="color: #cfcbe6; margin: 0 5px;">|</span>
+                <a href="tel:+56977298344" style="color: #55526b; text-decoration: none; font-weight: 500;">+56 9 7729 8344</a>
+                <span style="color: #cfcbe6; margin: 0 5px;">|</span>
+                <a href="https://theia.cl" target="_blank" rel="noopener" style="color: #483984; font-weight: 600; text-decoration: underline;">theia.cl</a>
               </div>
               <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
@@ -163,34 +164,34 @@
     </div>
   </div>
 
-  <!-- OPCIÓN B: TARJETA PAPEL EDITORIAL INTEGRADA (v2, email-safe) -->
+  <!-- OPCIÓN B: TARJETA TONAL INTEGRADA (DS v3, email-safe) -->
   <div class="card-wrap">
     <div class="card-header">
-      <div class="tag">Opción B: Tarjeta Papel Editorial (Fondo #fbf9f5 con borde #d6cfc2, email-safe)</div>
-      <button class="btn-copy" onclick="copySignature('sig-dark-card')">Copiar Tarjeta Papel</button>
+      <div class="tag">Opción B: Tarjeta Tonal v3 (Fondo #f7f6fc con borde #e4e2f0, email-safe)</div>
+      <button class="btn-copy" onclick="copySignature('sig-dark-card')">Copiar Tarjeta Tonal</button>
     </div>
-    <div class="signature-card" style="background:#f3efe6; border:1px solid rgba(15,23,42,0.14); border-radius:10px; box-shadow:none;">
+    <div class="signature-card" style="background:#f7f6fc; border:1px solid #e4e2f0; border-radius:20px; box-shadow:none;">
       <div id="sig-dark-card">
-        <table cellpadding="0" cellspacing="0" border="0" style="background-color: #fbf9f5; border: 1px solid #d6cfc2; border-radius: 10px; padding: 18px 22px; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.45; color: #0f172a; width: auto; max-width: 540px; border-collapse: separate;">
+        <table cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border: 1px solid #e4e2f0; border-radius: 16px; padding: 18px 22px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.45; color: #1f1b3a; width: auto; max-width: 540px; border-collapse: separate;">
           <tr>
-            <td valign="top" style="padding-right: 18px; border-right: 1px solid #d6cfc2; vertical-align: top;">
-              <a href="https://theia.cl" target="_blank" rel="noopener" style="text-decoration: none; display: inline-block; background-color: #0f172a; padding: 8px 10px; border-radius: 8px;">
+            <td valign="top" style="padding-right: 18px; border-right: 1px solid #e4e2f0; vertical-align: top;">
+              <a href="https://theia.cl" target="_blank" rel="noopener" style="text-decoration: none; display: inline-block; background-color: #483984; padding: 8px 10px; border-radius: 12px;">
                 <img src="https://theia.cl/logo-nav.png" alt="TheIA" width="56" height="49" style="display: block; border: 0; outline: none; width: 56px; height: auto;" />
               </a>
             </td>
             <td valign="top" style="padding-left: 18px; vertical-align: top;">
-              <div style="font-size: 15px; font-weight: 700; color: #0f172a; letter-spacing: -0.2px; line-height: 1.2;">
+              <div style="font-family: 'Merriweather', Georgia, serif; font-size: 15px; font-weight: 700; color: #1f1b3a; letter-spacing: -0.2px; line-height: 1.2;">
                 Rodrigo Mera R.
               </div>
-              <div style="font-size: 12px; font-weight: 700; color: #855e00; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; margin-bottom: 6px;">
-                Founder &amp; CEO <span style="color: #57534e; font-weight: 400; margin: 0 2px;">·</span> TheIA
+              <div style="font-size: 12px; font-weight: 600; color: #483984; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; margin-bottom: 6px;">
+                Founder &amp; CEO <span style="color: #55526b; font-weight: 400; margin: 0 2px;">·</span> TheIA
               </div>
-              <div style="font-size: 12px; color: #334155; margin-bottom: 14px; line-height: 1.4;">
-                <a href="mailto:rodrigo@theia.cl" style="color: #334155; text-decoration: none; font-weight: 500;">rodrigo@theia.cl</a>
-                <span style="color: #d6cfc2; margin: 0 5px;">|</span>
-                <a href="tel:+56977298344" style="color: #334155; text-decoration: none; font-weight: 500;">+56 9 7729 8344</a>
-                <span style="color: #d6cfc2; margin: 0 5px;">|</span>
-                <a href="https://theia.cl" target="_blank" rel="noopener" style="color: #855e00; font-weight: 700; text-decoration: underline;">theia.cl</a>
+              <div style="font-size: 12px; color: #55526b; margin-bottom: 14px; line-height: 1.4;">
+                <a href="mailto:rodrigo@theia.cl" style="color: #55526b; text-decoration: none; font-weight: 500;">rodrigo@theia.cl</a>
+                <span style="color: #cfcbe6; margin: 0 5px;">|</span>
+                <a href="tel:+56977298344" style="color: #55526b; text-decoration: none; font-weight: 500;">+56 9 7729 8344</a>
+                <span style="color: #cfcbe6; margin: 0 5px;">|</span>
+                <a href="https://theia.cl" target="_blank" rel="noopener" style="color: #483984; font-weight: 600; text-decoration: underline;">theia.cl</a>
               </div>
               <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>

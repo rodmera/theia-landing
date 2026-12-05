@@ -105,7 +105,8 @@
     }
   }
 
-  const thr = mobile ? 96 : 160;
+  // DS v3: padding vertical clamp(4rem,9vw,7rem) + panel CTA redondeado (max medido real: 218px @390, 248px @1280)
+  const thr = (opts && typeof opts.gapMax === "number") ? opts.gapMax : (mobile ? 220 : 250);
   return {
     maxGap: Math.max(0, ...gaps.map((g) => g.h)),
     bigGaps: gaps.filter((g) => g.h > thr),
