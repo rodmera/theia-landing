@@ -161,14 +161,7 @@
     <section class="home-section home-section--hero" id="hero" aria-labelledby="hero-title">
       <div class="container">
         <div class="hero-grid">
-          <div>
-            <h1 class="home-h1" id="hero-title">IA a medida para tu pyme</h1>
-            <p class="home-lead">Configuramos un asistente con tus precios, horarios y reglas en WhatsApp, Instagram y web. Las excepciones pasan a una persona.</p>
-
-            <div class="hero-actions">
-              <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-ink" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-hero','hero');}">Agenda una demo</a>
-            </div>
-
+          <div class="hero-copy-stack">
             <div class="hero-proof hero-trust-google">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
@@ -178,6 +171,13 @@
               </svg>
               <span>Respaldado por <strong>Google for Startups</strong></span>
             </div>
+
+            <h1 class="home-h1" id="hero-title">IA a medida para tu pyme</h1>
+            <p class="home-lead">Configuramos un asistente con tus precios, horarios y reglas en WhatsApp, Instagram y web. Las excepciones pasan a una persona.</p>
+
+            <div class="hero-actions">
+              <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-ink" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-hero','hero');}">Agenda una demo</a>
+            </div>
           </div>
 
           <aside class="hero-aside" id="como-funciona" aria-labelledby="ejemplo-title">
@@ -185,13 +185,16 @@
             <h2 class="home-h2 section-title" id="ejemplo-title">Así responde y deriva con tus reglas</h2>
 
             <div class="example-dialogue">
-              <div class="dialogue-turn">
+              <div class="dialogue-turn dialogue-turn--client">
                 <span class="dialogue-role">Consulta entrante</span>
                 <p>¿Cuánto cuesta el despacho a Providencia y hacen descuento por volumen?</p>
               </div>
-              <div class="dialogue-turn">
-                <span class="dialogue-role">Asistente TheIA</span>
-                <p>Según la lista vigente, el despacho en Providencia es de $5.900 en horario hábil. Para descuentos por volumen derivo tu consulta a un ejecutivo con el resumen.</p>
+              <div class="dialogue-turn dialogue-turn--bot">
+                <span class="dialogue-avatar" aria-hidden="true"><i></i><i></i></span>
+                <div class="dialogue-bubble-bot">
+                  <span class="dialogue-role">Asistente TheIA</span>
+                  <p>Según la lista vigente, el despacho en Providencia es de $5.900 en horario hábil. Para descuentos por volumen derivo tu consulta a un ejecutivo con el resumen.</p>
+                </div>
               </div>
               <div class="dialogue-turn dialogue-turn--handoff">
                 <span class="dialogue-role">Traspaso humano</span>
@@ -203,48 +206,51 @@
       </div>
     </section>
 
-    <!-- Bloque 2: Para quién + Qué hacemos -->
+    <!-- Bloque 2a: Para quién es -->
     <section class="home-section home-section--alt" id="que-hacemos" aria-labelledby="que-hacemos-title">
       <div class="container">
         <span class="eyebrow-label">Para quién es</span>
         <h2 class="home-h2 section-title" id="que-hacemos-title">Pensado para dueños y equipos comerciales</h2>
 
-        <div class="scope-layout">
-          <div class="audience-stack">
-            <div class="audience-item">
-              <h3>Dueño o founder</h3>
-              <p>Define precios, márgenes y excepciones sin sumar complejidad técnica.</p>
-            </div>
-            <div class="audience-item">
-              <h3>Operaciones y comercial</h3>
-              <p>Centraliza cotizaciones, agenda y derivaciones en un mismo flujo.</p>
-            </div>
+        <div class="audience-stack">
+          <div class="audience-item">
+            <h3>Dueño o founder</h3>
+            <p>Define precios, márgenes y excepciones sin sumar complejidad técnica.</p>
           </div>
-
-          <div>
-            <span class="eyebrow-label" style="display:block;margin-bottom:8px;">Cómo trabajamos</span>
-            <div class="services-editorial">
-              <article class="service-row">
-                <span class="service-row__num">01</span>
-                <div>
-                  <h3 class="service-row__title">Configuramos</h3>
-                  <p class="service-row__desc">El asistente aprende cómo opera tu empresa, con tus precios, reglas y excepciones. Cuando algo falta o cambió, lo marca y una persona de TheIA lo corrige.</p>
-                </div>
-              </article>
-
-              <article class="service-row">
-                <span class="service-row__num">02</span>
-                <div>
-                  <h3 class="service-row__title">Integramos</h3>
-                  <p class="service-row__desc">Unimos tus canales, el correo con adjuntos, la agenda y el CRM.</p>
-                </div>
-              </article>
-            </div>
-
-            <div class="services-footer-link">
-              <a href="/servicios" class="link-editorial--paper">Ver detalle de servicios</a>
-            </div>
+          <div class="audience-item">
+            <h3>Operaciones y comercial</h3>
+            <p>Centraliza cotizaciones, agenda y derivaciones en un mismo flujo.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque 2b: Cómo trabajamos -->
+    <section class="home-section" id="como-trabajamos" aria-labelledby="como-trabajamos-title">
+      <div class="container">
+        <span class="eyebrow-label">Cómo trabajamos</span>
+        <h2 class="home-h2 section-title" id="como-trabajamos-title">Configuramos e integramos tu operación</h2>
+
+        <div class="services-editorial">
+          <article class="service-row">
+            <span class="service-row__num">01</span>
+            <div>
+              <h3 class="service-row__title">Configuramos</h3>
+              <p class="service-row__desc">El asistente aprende cómo opera tu empresa, con tus precios, reglas y excepciones. Cuando algo falta o cambió, lo marca y una persona de TheIA lo corrige.</p>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <span class="service-row__num">02</span>
+            <div>
+              <h3 class="service-row__title">Integramos</h3>
+              <p class="service-row__desc">Unimos tus canales, el correo con adjuntos, la agenda y el CRM.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-footer-link">
+          <a href="/servicios" class="link-editorial--paper">Ver detalle de servicios</a>
         </div>
       </div>
     </section>

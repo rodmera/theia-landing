@@ -950,10 +950,50 @@ body.theme-paper :is(.eyebrow-label, .dash-badge) {
   margin-inline: auto !important;
 }
 
+body.theme-paper main :is(.home-lead, .lead, .section-sub),
 body.theme-paper :is(.home-lead, .lead, .section-sub) {
   font-size: var(--ds-type-lead) !important;
   color: var(--ds-color-muted) !important;
   line-height: 1.6 !important;
+  max-width: var(--ds-space-hero-lead-max) !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+
+/* 1) Hero centrado en un solo eje + píldora Google for Startups */
+body.theme-paper main .hero-copy-stack,
+body.theme-paper main .home-section--hero .container > *,
+body.theme-paper main .hero .container,
+body.theme-paper main .srv-hero .srv-container {
+  text-align: center !important;
+}
+
+body.theme-paper main .hero-copy-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+body.theme-paper main .hero-proof.hero-trust-google {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-radius: var(--ds-radius-pill) !important;
+  background: var(--ds-color-gold-soft) !important;
+  color: var(--ds-color-gold-ink) !important;
+  font-size: var(--ds-type-eyebrow) !important;
+  font-weight: 600 !important;
+  width: fit-content !important;
+}
+
+/* 2) Encabezados de sección centrados en el mismo eje 720px */
+body.theme-paper main :is(h2, .home-h2, .section-title) {
   max-width: var(--ds-space-hero-lead-max) !important;
   margin-inline: auto !important;
   text-align: center !important;
@@ -965,7 +1005,7 @@ body.theme-paper :is(.legal-container, .article-main) :is(h1, h2, h3, p, li, .up
   margin-inline: 0 !important;
 }
 
-/* Navbar v3: franja índigo a todo ancho, interior 1160px, logo 60px sin recolorear, CTA dorado 44px */
+/* 9) Navbar v3: franja índigo a todo ancho, interior 1160px, logo efectivo ~60px sin recolorear, CTA dorado 44px */
 body.theme-paper nav.site-header.site-header--minimal.site-header--paper {
   background: var(--ds-color-brand) !important;
   min-height: var(--ds-size-nav-h) !important;
@@ -973,28 +1013,32 @@ body.theme-paper nav.site-header.site-header--minimal.site-header--paper {
   border-bottom: 1px solid var(--ds-color-rule-dark) !important;
 }
 
-body.theme-paper nav.site-header .site-nav__inner {
+body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__inner {
   max-width: var(--ds-space-nav-max) !important;
 }
 
-body.theme-paper nav.site-header .logo img {
-  height: var(--ds-size-logo-nav-h) !important;
+body.theme-paper nav.site-header.site-header--minimal.site-header--paper .logo img {
+  height: 76px !important;
   width: auto !important;
+  margin: -8px 0 !important;
   filter: none !important;
 }
 
-body.theme-paper nav.site-header .site-nav__link {
+body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__link {
   color: var(--ds-color-on-brand-nav) !important;
   border-radius: var(--ds-radius-pill) !important;
   padding: 10px 14px !important;
   font-weight: 500 !important;
 }
 
-body.theme-paper nav.site-header .site-nav__link:hover {
+body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__link:hover {
   color: var(--ds-color-on-brand) !important;
 }
 
-body.theme-paper nav.site-header .site-nav__demo {
+body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__demo {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   height: var(--ds-size-btn-nav-h) !important;
   min-height: var(--ds-size-btn-nav-h) !important;
   padding: 0 22px !important;
@@ -1003,17 +1047,19 @@ body.theme-paper nav.site-header .site-nav__demo {
   color: var(--ds-color-on-gold) !important;
   font-weight: 700 !important;
   border: 0 !important;
+  white-space: nowrap !important;
 }
 
-body.theme-paper nav.site-header .site-nav__demo:hover {
+body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__demo:hover {
   background: var(--ds-color-gold-hover) !important;
 }
 
 @media (max-width: 720px) {
-  body.theme-paper nav.site-header .menu-toggle {
+  body.theme-paper nav.site-header.site-header--minimal.site-header--paper .menu-toggle {
     display: none !important;
   }
-  body.theme-paper nav.site-header .site-nav {
+  body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav,
+  body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav--minimal {
     display: flex !important;
     position: static !important;
     inset: auto !important;
@@ -1033,23 +1079,240 @@ body.theme-paper nav.site-header .site-nav__demo:hover {
     transform: none !important;
     pointer-events: auto !important;
   }
-  body.theme-paper nav.site-header .site-nav__link,
-  body.theme-paper nav.site-header .site-nav__mobile-links {
+  body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__link,
+  body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__mobile-links {
     display: none !important;
+  }
+  body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__demo {
+    display: inline-flex !important;
+    padding: 0 16px !important;
+    font-size: var(--ds-type-meta) !important;
+  }
+  body.theme-paper nav.site-header.site-header--minimal.site-header--paper .logo img {
+    height: 60px !important;
+    margin: -4px 0 !important;
   }
 }
 
-/* Una sola columna centrada (max 720px): colapsa todos los grids multi-columna a 1fr */
-body.theme-paper :is(
-  .hero-grid, .cards-grid, .grid-2, .grid-3, .pricing-grid, .pricing-cards,
-  .steps-grid, .features-grid, .pillars-grid, .trust-pillars, .compare-grid,
-  .cases-grid, .cases-list, .blog-grid, .service-grid, .bento-grid, .two-col
+/* 3 & 10) Una sola columna centrada (max 720px): colapsa TODOS los grids multi-columna del sitio a 1fr */
+body.theme-paper main :is(
+  .hero-grid, .scope-layout, .pricing-asymmetric, .steps-list,
+  .alcance-grid, .componentes-grid, .steps, .cases-grid, .policy-grid,
+  .trust-legal-grid, .trust-pillars-grid, .featured-post, .post-grid,
+  .inm-grid, .inm-trust-strip, .steps-grid, .capability-grid, .cred-grid,
+  .arch-layer-card, .b2b-grid, .loop-grid, .lean-grid, .related-grid,
+  .pricing-cards, .audiences-grid, .pricing-grid, .cards-grid, .cards-grid-3,
+  .grid-2, .grid-3, .features-grid, .pillars-grid, .trust-pillars, .compare-grid,
+  .cases-list, .blog-grid, .service-grid, .bento-grid, .two-col, .article-wrapper,
+  .pricing-features-box .inc-list
 ) {
   display: grid !important;
   grid-template-columns: 1fr !important;
   gap: var(--ds-space-gap-card) !important;
   max-width: var(--layout-max) !important;
   margin-inline: auto !important;
+}
+
+/* Para quién es: 2 filas apiladas en una tarjeta blanca radius 28 */
+body.theme-paper main .audience-stack {
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+  max-width: var(--layout-max) !important;
+  margin: 32px auto 0 auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+body.theme-paper main .audience-item {
+  padding: 28px 32px !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--ds-color-border) !important;
+  text-align: left !important;
+}
+
+body.theme-paper main .audience-item:last-child {
+  border-bottom: 0 !important;
+}
+
+body.theme-paper main .audience-item p {
+  margin: 6px 0 0 0 !important;
+  color: var(--ds-color-muted) !important;
+  max-width: none !important;
+}
+
+/* Cómo trabajamos: tarjetas apiladas con número circular índigo a la izquierda */
+body.theme-paper main .services-editorial {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--ds-space-gap-card) !important;
+  max-width: var(--layout-max) !important;
+  margin: 32px auto 0 auto !important;
+  border: 0 !important;
+  border-top: 0 !important;
+}
+
+body.theme-paper main .service-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+  padding: 28px 32px !important;
+  text-align: left !important;
+}
+
+body.theme-paper main .service-row__num {
+  flex: none !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: var(--ds-radius-pill) !important;
+  background: var(--ds-color-brand) !important;
+  color: var(--ds-color-on-brand) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: var(--ds-type-body) !important;
+  font-weight: 600 !important;
+}
+
+body.theme-paper main .service-row__desc {
+  margin: 6px 0 0 0 !important;
+  color: var(--ds-color-muted) !important;
+  max-width: none !important;
+}
+
+body.theme-paper main .services-footer-link {
+  text-align: center !important;
+  margin-top: 24px !important;
+}
+
+/* 4) Ejemplo de chat: tarjeta centrada con burbuja cliente gris izq + burbuja TheIA índigo der + avatar dorado */
+body.theme-paper main .hero-aside {
+  border: 0 !important;
+  border-left: 0 !important;
+  padding: 0 !important;
+  margin: 24px auto 0 auto !important;
+  max-width: var(--layout-max) !important;
+  width: 100% !important;
+}
+
+body.theme-paper main .example-dialogue {
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+  box-shadow: var(--ds-shadow-chat-example) !important;
+  max-width: 560px !important;
+  margin: 24px auto 0 auto !important;
+  padding: 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  text-align: left !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-turn {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-turn--client {
+  align-self: flex-start !important;
+  max-width: 88% !important;
+  background: var(--ds-color-chip) !important;
+  color: var(--ds-color-ink) !important;
+  border-radius: 20px 20px 20px 6px !important;
+  padding: 14px 18px !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-turn--client .dialogue-role {
+  display: block !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  color: var(--ds-color-muted) !important;
+  margin-bottom: 4px !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-turn--client p {
+  margin: 0 !important;
+  color: var(--ds-color-ink) !important;
+  max-width: none !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-turn--bot {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  align-self: flex-end !important;
+  max-width: 92% !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-avatar {
+  flex: none !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: var(--ds-radius-pill) !important;
+  background: var(--ds-color-gold) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-avatar i {
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: var(--ds-radius-pill) !important;
+  background: var(--ds-color-eye-blue) !important;
+  display: block !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-bubble-bot {
+  background: var(--ds-color-brand) !important;
+  color: var(--ds-color-on-brand) !important;
+  border-radius: 20px 20px 6px 20px !important;
+  padding: 14px 18px !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-bubble-bot .dialogue-role {
+  display: block !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  color: var(--ds-color-on-brand-nav) !important;
+  margin-bottom: 4px !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-bubble-bot p {
+  margin: 0 !important;
+  color: var(--ds-color-on-brand) !important;
+  max-width: none !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-turn--handoff {
+  background: var(--ds-color-blue-tint) !important;
+  color: var(--ds-color-brand) !important;
+  border-radius: 14px !important;
+  padding: 12px 16px !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-turn--handoff .dialogue-role {
+  display: block !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  color: var(--ds-color-brand) !important;
+  margin-bottom: 2px !important;
+}
+
+body.theme-paper main .example-dialogue .dialogue-turn--handoff p {
+  margin: 0 !important;
+  font-size: var(--ds-type-meta) !important;
+  color: var(--ds-color-ink) !important;
+  max-width: none !important;
 }
 
 body.theme-paper :is(.hero-actions, .hero-ctas, .cta-actions) {
@@ -1060,7 +1323,12 @@ body.theme-paper :is(.hero-actions, .hero-ctas, .cta-actions) {
   gap: 12px !important;
 }
 
-/* Botones píldora v3 */
+/* 5) Botones píldora v3: índigo de marca con texto blanco */
+body.theme-paper main a.btn.btn-ink,
+body.theme-paper main a.btn.btn-gold,
+body.theme-paper main a.btn.btn-primary,
+body.theme-paper main a.btn,
+body.theme-paper main button.btn,
 body.theme-paper :is(.btn, .btn-ink, .btn-gold, .btn-primary) {
   height: var(--btn-h) !important;
   min-height: var(--btn-h) !important;
@@ -1074,12 +1342,17 @@ body.theme-paper :is(.btn, .btn-ink, .btn-gold, .btn-primary) {
   box-shadow: var(--ds-shadow-none) !important;
 }
 
+body.theme-paper main a.btn.btn-ink:hover,
+body.theme-paper main a.btn.btn-gold:hover,
+body.theme-paper main a.btn.btn-primary:hover,
+body.theme-paper main a.btn:hover,
+body.theme-paper main button.btn:hover,
 body.theme-paper :is(.btn, .btn-ink, .btn-gold, .btn-primary):hover {
   background: var(--ds-color-brand-hover) !important;
   border-color: var(--ds-color-brand-hover) !important;
 }
 
-body.theme-paper :is(.btn-secondary, .btn-outline) {
+body.theme-paper main :is(.btn-secondary, .btn-outline) {
   height: var(--btn-h) !important;
   min-height: var(--btn-h) !important;
   padding: 0 28px !important;
@@ -1090,12 +1363,12 @@ body.theme-paper :is(.btn-secondary, .btn-outline) {
   font-weight: 600 !important;
 }
 
-body.theme-paper :is(.cta-final, .srv-cta, .abono-box) :is(.btn, .btn-ink, .btn-gold) {
+body.theme-paper main :is(.cta-final, .srv-cta, .abono-box, #cierre) :is(.btn, .btn-ink, .btn-gold) {
   height: var(--ds-size-btn-cta-h) !important;
   min-height: var(--ds-size-btn-cta-h) !important;
 }
 
-/* Tarjetas apiladas radius 28 sin sombra + excepción ejemplo de chat */
+/* Tarjetas apiladas radius 28 sin sombra */
 body.theme-paper :is(.theia-card, .card, .lean-card, .price-card, .alcance-card, .trust-pillar-card, .pricing-features-box) {
   background: var(--ds-color-surface) !important;
   border: 1px solid var(--ds-color-border) !important;
@@ -1104,24 +1377,87 @@ body.theme-paper :is(.theia-card, .card, .lean-card, .price-card, .alcance-card,
   text-align: left !important;
 }
 
-body.theme-paper .example-dialogue {
+/* 6) Panel CTA final en blue-tint radius 40, centrado, sin barra lateral */
+body.theme-paper main #cierre {
   background: var(--ds-color-surface) !important;
-  border: 1px solid var(--ds-color-border) !important;
-  border-radius: var(--ds-radius-card) !important;
-  box-shadow: var(--ds-shadow-chat-example) !important;
-  max-width: var(--layout-max) !important;
-  margin-inline: auto !important;
-  text-align: left !important;
 }
 
-/* Panel CTA final en blue-tint radius 40 */
-body.theme-paper :is(.cta-final .container, .abono-box, .srv-cta .srv-container) {
+body.theme-paper main :is(#cierre .closing-block, .cta-final .container, .abono-box, .srv-cta .srv-container) {
   background: var(--ds-color-blue-tint) !important;
   border-radius: var(--ds-radius-cta-panel) !important;
+  padding: 56px 32px !important;
   text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 16px !important;
+  max-width: var(--layout-max) !important;
+  margin-inline: auto !important;
 }
 
-/* Bandas alternas tonal (incl. #precios en v3: fondo claro tonal con tarjetas blancas) */
+body.theme-paper main .closing-criterion {
+  border: 0 !important;
+  border-left: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  max-width: var(--ds-space-hero-lead-max) !important;
+  text-align: center !important;
+  color: var(--ds-color-muted) !important;
+}
+
+/* 7) FAQ acordeón a ancho completo 720px + icono '+' circular a la derecha */
+body.theme-paper main .faq-list {
+  width: 100% !important;
+  max-width: var(--layout-max) !important;
+  margin: 32px auto 0 auto !important;
+  border-top: 1px solid var(--ds-color-border) !important;
+}
+
+body.theme-paper main details.faq-item {
+  width: 100% !important;
+  border-bottom: 1px solid var(--ds-color-border) !important;
+  border-top: 0 !important;
+  margin: 0 !important;
+}
+
+body.theme-paper main details.faq-item > summary {
+  width: 100% !important;
+  max-width: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 20px 8px !important;
+  text-align: left !important;
+  font-weight: 600 !important;
+  color: var(--ds-color-ink) !important;
+  border-radius: 12px !important;
+}
+
+body.theme-paper main details.faq-item > summary:hover {
+  background: var(--ds-color-surface-tonal) !important;
+}
+
+body.theme-paper main details.faq-item > summary::after {
+  flex: none !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: var(--ds-radius-pill) !important;
+  background: var(--ds-color-chip) !important;
+  color: var(--ds-color-brand) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-left: auto !important;
+}
+
+body.theme-paper main details.faq-item .faq-item__body {
+  text-align: left !important;
+  padding: 0 48px 20px 8px !important;
+  color: var(--ds-color-muted) !important;
+}
+
+/* Bandas alternas tonal (incl. #precios en v3: fondo claro tonal con tarjetas blancas apiladas) */
 body.theme-paper :is(.home-section--alt, .section-alt, .ds-alt-band, section#precios, .home-section--dark) {
   background: var(--ds-color-surface-tonal) !important;
   color: var(--ds-color-ink) !important;
@@ -1143,7 +1479,12 @@ body.theme-paper :is(section#precios, .home-section--dark) .price-piece {
   background: var(--ds-color-surface) !important;
   border: 1px solid var(--ds-color-border) !important;
   border-radius: var(--ds-radius-card) !important;
-  padding: 28px !important;
+  padding: 32px !important;
+  width: 100% !important;
+}
+
+body.theme-paper :is(section#precios, .home-section--dark) .price-piece:nth-child(2) {
+  border: 2px solid var(--ds-color-brand) !important;
 }
 
 body.theme-paper :is(section#precios, .home-section--dark) .price-piece__figure {
@@ -1152,56 +1493,97 @@ body.theme-paper :is(section#precios, .home-section--dark) .price-piece__figure 
   font-weight: 600 !important;
 }
 
-/* Enlaces editoriales en color marca */
-body.theme-paper .link-editorial--paper {
-  color: var(--ds-color-brand) !important;
+body.theme-paper :is(section#precios, .home-section--dark) .pricing-channel-note {
+  text-align: center !important;
+  max-width: var(--layout-max) !important;
+  margin: 24px auto 0 auto !important;
 }
 
-/* Footer v3: índigo centrado con logo 96px sin recolorear */
+/* Enlaces editoriales en color marca */
+body.theme-paper main a.link-editorial--paper,
+body.theme-paper .link-editorial--paper {
+  color: var(--ds-color-brand) !important;
+  text-decoration-color: var(--ds-color-brand) !important;
+}
+
+/* 8) Footer v3: índigo compacto, logo 96px, links en filas horizontales centradas con wrap */
 body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper {
   background: var(--ds-color-brand) !important;
   color: var(--ds-color-on-brand) !important;
   border-top: 1px solid var(--ds-color-rule-dark) !important;
+  padding: 56px var(--layout-gutter) 36px !important;
   text-align: center !important;
 }
 
-body.theme-paper footer.site-footer .footer-inner {
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-inner {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  gap: 24px !important;
+  gap: 16px !important;
 }
 
-body.theme-paper footer.site-footer .footer-col,
-body.theme-paper footer.site-footer .footer-links-group {
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-col {
+  display: flex !important;
+  flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
+  gap: 8px !important;
+  width: 100% !important;
 }
 
-body.theme-paper footer.site-footer .footer-col--brand .logo img {
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-col h4 {
+  display: none !important;
+}
+
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-links-group {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px 24px !important;
+}
+
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-col--brand .logo img {
   height: var(--ds-size-logo-footer-h) !important;
   width: auto !important;
   margin-inline: auto !important;
   filter: none !important;
 }
 
-body.theme-paper footer.site-footer :is(p, a, .footer-copy) {
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper :is(p, a, .footer-copy) {
   color: var(--ds-color-on-brand-muted) !important;
   text-align: center !important;
+  min-height: var(--ds-size-tap) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
-body.theme-paper footer.site-footer .footer-bottom {
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-col--brand p,
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-copy {
+  min-height: 0 !important;
+  display: block !important;
+}
+
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-bottom {
   display: flex !important;
-  flex-direction: column !important;
+  flex-direction: column-reverse !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
-  gap: 12px !important;
+  gap: 8px !important;
+  margin-top: 16px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--ds-color-rule-dark) !important;
 }
 
-body.theme-paper footer.site-footer .footer-legal-links {
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-legal-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
   justify-content: center !important;
+  gap: 8px 24px !important;
 }
 
 /* WebChat pre-chat alineado a Inter + marca */
