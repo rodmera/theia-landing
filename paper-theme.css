@@ -4,39 +4,39 @@
 
 :root,
 body.theme-paper {
-  --bg: #fbf9f5;
-  --bg2: #f3efe6;
-  --bg3: #ebe4d7;
-  --paper: #fbf9f5;
-  --paper-alt: #f3efe6;
-  --ink: #0f172a;
-  --ink-sub: #334155;
-  --ink-muted: #57534e;
-  --text: #0f172a;
-  --text-sub: #334155;
-  --text-muted: #57534e;
-  --sub: #334155;
+  --bg: #ffffff;
+  --bg2: #f7f6fc;
+  --bg3: #f1f0f8;
+  --paper: #ffffff;
+  --paper-alt: #f7f6fc;
+  --ink: #1f1b3a;
+  --ink-sub: #55526b;
+  --ink-muted: #55526b;
+  --text: #1f1b3a;
+  --text-sub: #55526b;
+  --text-muted: #55526b;
+  --sub: #55526b;
   --card: #ffffff;
-  --gold: #855e00;
-  --gold-ink: #855e00;
-  --gold-light: #0f172a;
-  --gold-glow: rgba(133, 94, 0, 0.14);
-  --indigo: #0f172a;
-  --indigo-light: #334155;
+  --gold: #6b4e0c;
+  --gold-ink: #6b4e0c;
+  --gold-light: #483984;
+  --gold-glow: rgba(72, 57, 132, 0.12);
+  --indigo: #483984;
+  --indigo-light: #55526b;
   --glass: #ffffff;
-  --glass-hover: #f3efe6;
-  --glass-border: #d6cfc2;
-  --glass-border-gold: rgba(133, 94, 0, 0.35);
-  --hairline: #d6cfc2;
-  --rule: #d6cfc2;
-  --rule-dark: rgba(251, 249, 245, 0.18);
-  --dark-text: #fbf9f5;
-  --dark-muted: #94a3b8;
-  --chrome-bg: #0f172a;
-  --chrome-text: #f8fafc;
-  --chrome-sub: #cbd5e1;
-  --chrome-gold: #d4af37;
-  --chrome-gold-hover: #e5c158;
+  --glass-hover: #f7f6fc;
+  --glass-border: #e4e2f0;
+  --glass-border-gold: #cfcbe6;
+  --hairline: #e4e2f0;
+  --rule: #e4e2f0;
+  --rule-dark: rgba(255, 255, 255, 0.16);
+  --dark-text: #ffffff;
+  --dark-muted: #d6d2ee;
+  --chrome-bg: #483984;
+  --chrome-text: #ffffff;
+  --chrome-sub: #e4e1f5;
+  --chrome-gold: #d2b166;
+  --chrome-gold-hover: #dcc07b;
   --green: #15803d;
   --green-bright: #25D366;
 }
@@ -45,7 +45,7 @@ html,
 body.theme-paper {
   background: var(--paper) !important;
   color: var(--ink) !important;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   overflow-x: clip;
 }
 
@@ -366,15 +366,15 @@ body.theme-paper .blog-header h1,
 body.theme-paper .post-header h1,
 body.theme-paper main#main-content > h1 {
   font-family: 'Merriweather', Georgia, serif !important;
-  font-weight: 900 !important;
-  font-size: clamp(1.85rem, 4.5vw, 3rem) !important;
-  line-height: 1.14 !important;
-  letter-spacing: -0.02em !important;
+  font-weight: 700 !important;
+  font-size: var(--type-h1, clamp(2.125rem, 1.35rem + 3.2vw, 3.75rem)) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.01em !important;
   color: var(--ink) !important;
-  text-align: left !important;
-  margin-left: 0 !important;
+  text-align: center !important;
+  margin-left: auto !important;
   margin-right: auto !important;
-  max-width: 22ch;
+  max-width: var(--ds-space-hero-text-max, 900px);
 }
 
 body.theme-paper .hero p,

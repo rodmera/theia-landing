@@ -6,6 +6,7 @@
 /* ds:tokens:start */
 :root {
   --ds-color-brand: #483984;
+  --ds-color-brand-hover: #3c2f70;
   --ds-color-ink: #1f1b3a;
   --ds-color-muted: #55526b;
   --ds-color-surface: #ffffff;
@@ -13,34 +14,40 @@
   --ds-color-chip: #f1f0f8;
   --ds-color-border: #e4e2f0;
   --ds-color-border-secondary: #cfcbe6;
+  --ds-color-rule-dark: rgba(255, 255, 255, 0.16);
   --ds-color-blue-tint: #e8ecfa;
   --ds-color-gold: #d2b166;
+  --ds-color-gold-hover: #dcc07b;
   --ds-color-gold-soft: #f8f0dc;
   --ds-color-gold-ink: #6b4e0c;
   --ds-color-on-gold: #26204f;
   --ds-color-on-brand: #ffffff;
   --ds-color-on-brand-nav: #e4e1f5;
   --ds-color-on-brand-muted: #d6d2ee;
+  --ds-color-focus-light: #483984;
+  --ds-color-focus-dark: #d2b166;
   --ds-color-eye-blue: #98a8d8;
   --ds-color-green: #15803d;
   --ds-color-green-bright: #25D366;
   --ds-font-heading: "Merriweather", Georgia, serif;
   --ds-font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --type-h1: clamp(34px, 5.2vw, 60px);
-  --type-h2: clamp(26px, 3.4vw, 36px);
-  --type-h3: 18px;
-  --ds-type-body: 16px;
-  --ds-type-lead: clamp(17px, 1.8vw, 20px);
-  --ds-type-eyebrow: 14px;
-  --ds-type-meta: 14px;
-  --ds-type-chip: 15px;
-  --ds-type-price: clamp(36px, 5vw, 48px);
+  --type-h1: clamp(2.125rem, 1.35rem + 3.2vw, 3.75rem);
+  --type-h2: clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem);
+  --type-h3: 1.125rem;
+  --ds-type-body: 1rem;
+  --ds-type-lead: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  --ds-type-eyebrow: 0.875rem;
+  --ds-type-meta: 0.875rem;
+  --ds-type-chip: 0.9375rem;
+  --ds-type-price: clamp(2.25rem, 1.5rem + 2.5vw, 3rem);
   --layout-max: 720px;
   --ds-space-hero-text-max: 900px;
   --ds-space-hero-lead-max: 640px;
   --ds-space-nav-max: 1160px;
   --layout-gutter: 24px;
-  --ds-space-section-y: clamp(64px, 9vw, 112px);
+  --ds-space-section-y: clamp(4rem, 9vw, 7rem);
+  --space-hero-top-m: 7.5rem;
+  --space-hero-top-d: 8.5rem;
   --ds-space-gap-card: 20px;
   --ds-space-chat-reserve: 54px;
   --btn-radius: 999px;
@@ -61,28 +68,35 @@
 }
 /* ds:tokens:end */
 
-/* Alias de compatibilidad v2 -> v3 (solo referencias var(), cero literales) mientras Paso 3 migra las páginas */
+/* Alias de compatibilidad v2 -> v3 (100% referencias var(), cero literales) */
 :root {
   --ds-color-paper: var(--ds-color-surface);
   --ds-color-paper-alt: var(--ds-color-surface-tonal);
+  --ds-color-paper-alt-2: var(--ds-color-chip);
   --ds-color-card: var(--ds-color-surface);
   --ds-color-card-border: var(--ds-color-border);
   --ds-color-rule: var(--ds-color-border);
-  --ds-color-rule-dark: rgba(255, 255, 255, 0.16);
   --ds-color-ink-sub: var(--ds-color-muted);
   --ds-color-ink-muted: var(--ds-color-muted);
+  --ds-color-dark-text: var(--ds-color-on-brand);
+  --ds-color-dark-muted: var(--ds-color-on-brand-muted);
   --ds-color-chrome-bg: var(--ds-color-brand);
   --ds-color-chrome-text: var(--ds-color-on-brand);
   --ds-color-chrome-sub: var(--ds-color-on-brand-nav);
   --ds-color-chrome-gold: var(--ds-color-gold);
-  --ds-color-btn-hover: var(--ds-color-brand);
+  --ds-color-chrome-gold-hover: var(--ds-color-gold-hover);
+  --ds-color-btn-hover: var(--ds-color-brand-hover);
+  --ds-type-lead-m: var(--ds-type-lead);
+  --ds-type-lead-d: var(--ds-type-lead);
+  --rhythm-m: var(--ds-space-section-y);
+  --rhythm-d: var(--ds-space-section-y);
   --space-sec-m: var(--ds-space-section-y);
   --space-sec-d: var(--ds-space-section-y);
-  --space-hero-top-m: 96px;
-  --space-hero-top-d: 120px;
+  --ds-space-gap-card-m: var(--ds-space-gap-card);
+  --ds-space-gap-card-d: var(--ds-space-gap-card);
 }
 
-/* 1) Contenedor único: 1016px interior (20px móvil / 132px a 1280px) */
+/* 1) Contenedor único: 720px columna centrada (nav 1160px) */
 body.theme-paper :is(.container, .home-container, .srv-container, .footer-inner, .site-footer__inner, .site-nav__inner, .hero-inner, .orq-hero-inner, .trust-hero-inner, .blog-container) {
   width: 100% !important;
   max-width: calc(var(--layout-max) + 2 * var(--layout-gutter)) !important;
@@ -139,26 +153,29 @@ body.theme-paper :is(.hero-actions, .hero-ctas, .hero-cta, .srv-hero__actions, .
   text-align: left !important;
 }
 
-/* 3) Escala tipográfica canónica (h1 > h2 > h3) */
+/* 3) Escala tipográfica canónica v3 (Merriweather 700, centrada) */
 body.theme-paper :is(main h1, main.legal-container h1, main#main-content.container h1, #main-content h1, .blog-container h1) {
-  font-family: "Merriweather", Georgia, serif !important;
-  font-weight: 900 !important;
+  font-family: var(--ds-font-heading) !important;
+  font-weight: 700 !important;
   font-size: var(--type-h1) !important;
   line-height: 1.15 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.01em !important;
   text-wrap: balance !important;
-  max-width: 22ch !important;
-  margin: 0 0 16px 0 !important;
+  max-width: var(--ds-space-hero-text-max) !important;
+  margin: 0 auto 16px auto !important;
+  text-align: center !important;
 }
 
 body.theme-paper main h2 {
-  font-family: "Merriweather", Georgia, serif !important;
-  font-weight: 900 !important;
+  font-family: var(--ds-font-heading) !important;
+  font-weight: 700 !important;
   font-size: var(--type-h2) !important;
-  line-height: 1.22 !important;
-  letter-spacing: -0.015em !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.005em !important;
   text-wrap: balance !important;
-  margin: 0 0 20px 0 !important;
+  max-width: var(--ds-space-hero-lead-max) !important;
+  margin: 0 auto 20px auto !important;
+  text-align: center !important;
 }
 
 body.theme-paper main h3 {
@@ -854,8 +871,346 @@ body.theme-paper #theia-powered a {
 /* Zonas táctiles >= 44px en móvil para controles y enlaces de blog/artículos */
 @media (max-width: 767px) {
   body.theme-paper :is(.blog-container .filter-pill, .article-main a:not(p a):not(li a), .post-back a) {
-    min-height: 44px !important;
+    min-height: var(--ds-size-tap) !important;
     display: inline-flex !important;
     align-items: center !important;
   }
+}
+
+/* ==========================================================================
+   DESIGN SYSTEM v3 — ÍNDIGO & DORADO MINIMALISTA (UNA SOLA COLUMNA CENTRADA)
+   Todas las propiedades derivadas de tokens.json (--ds-*), sin literales.
+   ========================================================================== */
+
+body.theme-paper {
+  background: var(--ds-color-surface) !important;
+  color: var(--ds-color-ink) !important;
+  font-family: var(--ds-font-body) !important;
+  font-size: var(--ds-type-body) !important;
+  line-height: 1.6 !important;
+}
+
+/* Foco accesible: índigo sobre superficies claras (>= 8.9:1), dorado solo sobre índigo */
+body.theme-paper :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ds-color-focus-light) !important;
+  outline-offset: 2px !important;
+}
+
+body.theme-paper :is(nav.site-header, footer.site-footer) :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--ds-color-focus-dark) !important;
+  outline-offset: 2px !important;
+}
+
+/* Tipografía v3: Merriweather 700 en títulos, Inter en el resto */
+body.theme-paper :is(main h1, main h2, main h3, header h1, section h1, section h2, section h3, h1, h2, h3, .section-title) {
+  font-family: var(--ds-font-heading) !important;
+  font-weight: 700 !important;
+  color: var(--ds-color-ink) !important;
+}
+
+body.theme-paper h1 {
+  font-size: var(--type-h1) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.01em !important;
+  max-width: var(--ds-space-hero-text-max) !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+
+body.theme-paper :is(h2, .section-title) {
+  font-size: var(--type-h2) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.005em !important;
+  max-width: var(--ds-space-hero-lead-max) !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+
+body.theme-paper h3 {
+  font-size: var(--type-h3) !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+}
+
+body.theme-paper :is(p, li, span, a, button, label, input, summary, td, th) {
+  font-family: var(--ds-font-body);
+}
+
+body.theme-paper :is(.eyebrow-label, .dash-badge) {
+  font-family: var(--ds-font-body) !important;
+  font-size: var(--ds-type-eyebrow) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--ds-color-brand) !important;
+  background: transparent !important;
+  border: 0 !important;
+  display: block !important;
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+
+body.theme-paper :is(.home-lead, .lead, .section-sub) {
+  font-size: var(--ds-type-lead) !important;
+  color: var(--ds-color-muted) !important;
+  line-height: 1.6 !important;
+  max-width: var(--ds-space-hero-lead-max) !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+
+/* Prosa larga en legales y artículos del blog: lectura izquierda */
+body.theme-paper :is(.legal-container, .article-main) :is(h1, h2, h3, p, li, .updated) {
+  text-align: left !important;
+  margin-inline: 0 !important;
+}
+
+/* Navbar v3: franja índigo a todo ancho, interior 1160px, logo 60px sin recolorear, CTA dorado 44px */
+body.theme-paper nav.site-header.site-header--minimal.site-header--paper {
+  background: var(--ds-color-brand) !important;
+  min-height: var(--ds-size-nav-h) !important;
+  padding: 6px var(--layout-gutter) !important;
+  border-bottom: 1px solid var(--ds-color-rule-dark) !important;
+}
+
+body.theme-paper nav.site-header .site-nav__inner {
+  max-width: var(--ds-space-nav-max) !important;
+}
+
+body.theme-paper nav.site-header .logo img {
+  height: var(--ds-size-logo-nav-h) !important;
+  width: auto !important;
+  filter: none !important;
+}
+
+body.theme-paper nav.site-header .site-nav__link {
+  color: var(--ds-color-on-brand-nav) !important;
+  border-radius: var(--ds-radius-pill) !important;
+  padding: 10px 14px !important;
+  font-weight: 500 !important;
+}
+
+body.theme-paper nav.site-header .site-nav__link:hover {
+  color: var(--ds-color-on-brand) !important;
+}
+
+body.theme-paper nav.site-header .site-nav__demo {
+  height: var(--ds-size-btn-nav-h) !important;
+  min-height: var(--ds-size-btn-nav-h) !important;
+  padding: 0 22px !important;
+  border-radius: var(--btn-radius) !important;
+  background: var(--ds-color-gold) !important;
+  color: var(--ds-color-on-gold) !important;
+  font-weight: 700 !important;
+  border: 0 !important;
+}
+
+body.theme-paper nav.site-header .site-nav__demo:hover {
+  background: var(--ds-color-gold-hover) !important;
+}
+
+@media (max-width: 720px) {
+  body.theme-paper nav.site-header .menu-toggle {
+    display: none !important;
+  }
+  body.theme-paper nav.site-header .site-nav {
+    display: flex !important;
+    position: static !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: var(--ds-shadow-none) !important;
+    width: auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  body.theme-paper nav.site-header .site-nav__link,
+  body.theme-paper nav.site-header .site-nav__mobile-links {
+    display: none !important;
+  }
+}
+
+/* Una sola columna centrada (max 720px): colapsa todos los grids multi-columna a 1fr */
+body.theme-paper :is(
+  .hero-grid, .cards-grid, .grid-2, .grid-3, .pricing-grid, .pricing-cards,
+  .steps-grid, .features-grid, .pillars-grid, .trust-pillars, .compare-grid,
+  .cases-grid, .cases-list, .blog-grid, .service-grid, .bento-grid, .two-col
+) {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: var(--ds-space-gap-card) !important;
+  max-width: var(--layout-max) !important;
+  margin-inline: auto !important;
+}
+
+body.theme-paper :is(.hero-actions, .hero-ctas, .cta-actions) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+/* Botones píldora v3 */
+body.theme-paper :is(.btn, .btn-ink, .btn-gold, .btn-primary) {
+  height: var(--btn-h) !important;
+  min-height: var(--btn-h) !important;
+  padding: 0 32px !important;
+  border-radius: var(--btn-radius) !important;
+  background: var(--ds-color-brand) !important;
+  color: var(--ds-color-on-brand) !important;
+  border: 1px solid var(--ds-color-brand) !important;
+  font-family: var(--ds-font-body) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--ds-shadow-none) !important;
+}
+
+body.theme-paper :is(.btn, .btn-ink, .btn-gold, .btn-primary):hover {
+  background: var(--ds-color-brand-hover) !important;
+  border-color: var(--ds-color-brand-hover) !important;
+}
+
+body.theme-paper :is(.btn-secondary, .btn-outline) {
+  height: var(--btn-h) !important;
+  min-height: var(--btn-h) !important;
+  padding: 0 28px !important;
+  border-radius: var(--btn-radius) !important;
+  background: transparent !important;
+  color: var(--ds-color-brand) !important;
+  border: 1px solid var(--ds-color-border-secondary) !important;
+  font-weight: 600 !important;
+}
+
+body.theme-paper :is(.cta-final, .srv-cta, .abono-box) :is(.btn, .btn-ink, .btn-gold) {
+  height: var(--ds-size-btn-cta-h) !important;
+  min-height: var(--ds-size-btn-cta-h) !important;
+}
+
+/* Tarjetas apiladas radius 28 sin sombra + excepción ejemplo de chat */
+body.theme-paper :is(.theia-card, .card, .lean-card, .price-card, .alcance-card, .trust-pillar-card, .pricing-features-box) {
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+  box-shadow: var(--ds-shadow-none) !important;
+  text-align: left !important;
+}
+
+body.theme-paper .example-dialogue {
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+  box-shadow: var(--ds-shadow-chat-example) !important;
+  max-width: var(--layout-max) !important;
+  margin-inline: auto !important;
+  text-align: left !important;
+}
+
+/* Panel CTA final en blue-tint radius 40 */
+body.theme-paper :is(.cta-final .container, .abono-box, .srv-cta .srv-container) {
+  background: var(--ds-color-blue-tint) !important;
+  border-radius: var(--ds-radius-cta-panel) !important;
+  text-align: center !important;
+}
+
+/* Bandas alternas tonal (incl. #precios en v3: fondo claro tonal con tarjetas blancas) */
+body.theme-paper :is(.home-section--alt, .section-alt, .ds-alt-band, section#precios, .home-section--dark) {
+  background: var(--ds-color-surface-tonal) !important;
+  color: var(--ds-color-ink) !important;
+}
+
+body.theme-paper :is(section#precios, .home-section--dark) :is(h2, h3, .section-title, .price-piece__title, .price-piece__figure, .price-stat__num) {
+  color: var(--ds-color-ink) !important;
+}
+
+body.theme-paper :is(section#precios, .home-section--dark) :is(p, .home-copy, .price-piece__unit, .price-stat__label, .pricing-channel-note) {
+  color: var(--ds-color-muted) !important;
+}
+
+body.theme-paper :is(section#precios, .home-section--dark) :is(.eyebrow-label, .price-piece__tag, a, .link-editorial) {
+  color: var(--ds-color-brand) !important;
+}
+
+body.theme-paper :is(section#precios, .home-section--dark) .price-piece {
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+  padding: 28px !important;
+}
+
+body.theme-paper :is(section#precios, .home-section--dark) .price-piece__figure {
+  font-family: var(--ds-font-body) !important;
+  font-size: var(--ds-type-price) !important;
+  font-weight: 600 !important;
+}
+
+/* Enlaces editoriales en color marca */
+body.theme-paper .link-editorial--paper {
+  color: var(--ds-color-brand) !important;
+}
+
+/* Footer v3: índigo centrado con logo 96px sin recolorear */
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper {
+  background: var(--ds-color-brand) !important;
+  color: var(--ds-color-on-brand) !important;
+  border-top: 1px solid var(--ds-color-rule-dark) !important;
+  text-align: center !important;
+}
+
+body.theme-paper footer.site-footer .footer-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 24px !important;
+}
+
+body.theme-paper footer.site-footer .footer-col,
+body.theme-paper footer.site-footer .footer-links-group {
+  align-items: center !important;
+  text-align: center !important;
+}
+
+body.theme-paper footer.site-footer .footer-col--brand .logo img {
+  height: var(--ds-size-logo-footer-h) !important;
+  width: auto !important;
+  margin-inline: auto !important;
+  filter: none !important;
+}
+
+body.theme-paper footer.site-footer :is(p, a, .footer-copy) {
+  color: var(--ds-color-on-brand-muted) !important;
+  text-align: center !important;
+}
+
+body.theme-paper footer.site-footer .footer-bottom {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 12px !important;
+}
+
+body.theme-paper footer.site-footer .footer-legal-links {
+  justify-content: center !important;
+}
+
+/* WebChat pre-chat alineado a Inter + marca */
+body.theme-paper :is(#theia-prechat, #theia-prechat input, #theia-prechat button, #theia-prechat-btn, #theia-powered) {
+  font-family: var(--ds-font-body) !important;
+}
+
+body.theme-paper :is(#theia-prechat button, #theia-prechat-btn) {
+  background: var(--ds-color-brand) !important;
+  border-color: var(--ds-color-brand) !important;
+  color: var(--ds-color-on-brand) !important;
 }

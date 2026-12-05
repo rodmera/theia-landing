@@ -8,44 +8,53 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../tokens-minimal.css" />
-  <link rel="stylesheet" href="../../site-nav.css" />
-  <link rel="stylesheet" href="../../site-footer.css" />
-  <link rel="stylesheet" href="../../paper-theme.css" />
   <link rel="stylesheet" href="../../site-layout.css" />
   <style>
+    body { margin: 0; background: var(--ds-color-surface); color: var(--ds-color-ink); font-family: var(--ds-font-body); }
+    .ds-ref-band { padding: var(--ds-space-section-y) var(--layout-gutter); }
+    .ds-ref-band--tonal { background: var(--ds-color-surface-tonal); }
+    .ds-ref-inner { max-width: var(--layout-max); margin: 0 auto; }
+    .ds-ref-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .ds-ref-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--ds-radius-pill); background: var(--ds-color-gold-soft); color: var(--ds-color-gold-ink); font-size: var(--ds-type-eyebrow); font-weight: 600; }
+    .ds-ref-pill i { width: 8px; height: 8px; border-radius: var(--ds-radius-pill); background: var(--ds-color-gold); display: inline-block; }
+    .ds-ref-hero h1 { margin: 0; font-family: var(--ds-font-heading); font-size: var(--type-h1); font-weight: 700; line-height: 1.15; }
+    .ds-ref-hero p { margin: 0; max-width: var(--ds-space-hero-lead-max); font-size: var(--ds-type-lead); color: var(--ds-color-muted); line-height: 1.6; }
+    .ds-ref-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .ds-ref-btn-p { display: inline-flex; align-items: center; justify-content: center; height: var(--btn-h); padding: 0 32px; border-radius: var(--btn-radius); background: var(--ds-color-brand); color: var(--ds-color-on-brand); font-weight: 600; text-decoration: none; }
+    .ds-ref-btn-s { display: inline-flex; align-items: center; justify-content: center; height: var(--btn-h); padding: 0 28px; border-radius: var(--btn-radius); border: 1px solid var(--ds-color-border-secondary); color: var(--ds-color-brand); font-weight: 600; text-decoration: none; }
     .ds-swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .ds-swatch { border: 1px solid var(--ds-color-card-border); border-radius: var(--ds-radius-card); background: var(--ds-color-card); overflow: hidden; }
-    .ds-swatch__chip { height: 52px; border-bottom: 1px solid var(--ds-color-card-border); }
-    .ds-swatch__meta { padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; }
-    .ds-swatch__meta code { font-size: 0.78rem; color: var(--ds-color-ink-sub); }
-    .ds-swatch__meta span { font-size: 0.8rem; color: var(--ds-color-ink-muted); line-height: 1.4; }
-    .ds-token-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.875rem; }
-    .ds-token-table th, .ds-token-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--ds-color-card-border); }
-    .ds-alt-band { background: var(--ds-color-paper-alt); }
+    .ds-swatch { border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-card); background: var(--ds-color-surface); overflow: hidden; }
+    .ds-swatch__chip { height: 52px; border-bottom: 1px solid var(--ds-color-border); }
+    .ds-swatch__meta { padding: 14px; display: flex; flex-direction: column; gap: 4px; font-size: var(--ds-type-meta); }
+    .ds-swatch__meta code { font-size: 0.78rem; color: var(--ds-color-brand); }
+    .ds-swatch__meta span { font-size: 0.8rem; color: var(--ds-color-muted); line-height: 1.4; }
+    .ds-token-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: var(--ds-type-meta); }
+    .ds-token-table th, .ds-token-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--ds-color-border); }
+    :focus-visible { outline: 2px solid var(--ds-color-focus-light); outline-offset: 2px; }
   </style>
 </head>
-<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
+<body>
   <main id="main-content">
-    <section class="hero">
-      <div class="container">
-        <div class="dash-badge">Referencia interna · v3.0.0</div>
+    <section class="ds-ref-band">
+      <div class="ds-ref-inner ds-ref-hero">
+        <span class="ds-ref-pill"><i></i> Referencia interna · v3.0.0</span>
         <h1>Design System TheIA v3</h1>
-        <p class="lead">Muestra viva de tokens y componentes del sistema Índigo &amp; Dorado Minimalista de theia.cl, enlazando las hojas CSS reales del repositorio.</p>
-        <div class="hero-actions">
-          <a href="#componentes" class="btn btn-gold">Agenda una demo</a>
-          <a href="#paleta" class="link-editorial--paper">Ver paleta y tokens</a>
+        <p>Muestra viva de tokens y componentes del sistema Índigo &amp; Dorado Minimalista de theia.cl, sincronizada desde tokens.json.</p>
+        <div class="ds-ref-actions">
+          <a href="#paleta" class="ds-ref-btn-p">Agenda una demo</a>
+          <a href="#paleta" class="ds-ref-btn-s">Ver paleta y tokens</a>
         </div>
       </div>
     </section>
 
-    <section id="paleta" class="ds-alt-band">
-      <div class="container">
-        <span class="eyebrow-label">Tokens generados desde tokens.json</span>
-        <h2 class="section-title">Paleta, tipografía y medidas</h2>
+    <section id="paleta" class="ds-ref-band ds-ref-band--tonal">
+      <div class="ds-ref-inner">
+        <p style="font-size:var(--ds-type-eyebrow);font-weight:600;color:var(--ds-color-brand);margin:0 0 8px">Tokens generados desde tokens.json</p>
+        <h2 style="font-family:var(--ds-font-heading);font-size:var(--type-h2);font-weight:700;margin:0 0 24px">Paleta, tipografía y medidas</h2>
         <!-- ds:ref:start -->
 <div class="ds-swatch-grid">
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#483984;"></div><div class="ds-swatch__meta"><strong>brand</strong><code>#483984</code><code>--ds-color-brand</code><span>Índigo de marca: botones primarios, acentos, eyebrows, fondo del menú y footer</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#3c2f70;"></div><div class="ds-swatch__meta"><strong>brand-hover</strong><code>#3c2f70</code><code>--ds-color-brand-hover</code><span>Hover de botones primarios sobre fondo claro</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#1f1b3a;"></div><div class="ds-swatch__meta"><strong>ink</strong><code>#1f1b3a</code><code>--ds-color-ink</code><span>Títulos y texto fuerte sobre superficies claras</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#55526b;"></div><div class="ds-swatch__meta"><strong>muted</strong><code>#55526b</code><code>--ds-color-muted</code><span>Texto secundario y descripciones (contraste &gt;= 4.5:1 sobre #ffffff y #f7f6fc)</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#ffffff;"></div><div class="ds-swatch__meta"><strong>surface</strong><code>#ffffff</code><code>--ds-color-surface</code><span>Lienzo principal blanco y fondo de tarjetas</span></div></div>
@@ -53,34 +62,40 @@
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#f1f0f8;"></div><div class="ds-swatch__meta"><strong>chip</strong><code>#f1f0f8</code><code>--ds-color-chip</code><span>Fondo de chips/etiquetas y burbuja de cliente en ejemplo de chat</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#e4e2f0;"></div><div class="ds-swatch__meta"><strong>border</strong><code>#e4e2f0</code><code>--ds-color-border</code><span>Borde 1px de tarjetas, divisores internos y ejemplo de chat</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#cfcbe6;"></div><div class="ds-swatch__meta"><strong>border-secondary</strong><code>#cfcbe6</code><code>--ds-color-border-secondary</code><span>Borde 1px de botones secundarios sobre fondo claro</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:rgba(255, 255, 255, 0.16);"></div><div class="ds-swatch__meta"><strong>rule-dark</strong><code>rgba(255, 255, 255, 0.16)</code><code>--ds-color-rule-dark</code><span>Divisores sutiles sobre menú y footer índigo</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#e8ecfa;"></div><div class="ds-swatch__meta"><strong>blue-tint</strong><code>#e8ecfa</code><code>--ds-color-blue-tint</code><span>Chips azules, badge de canal y fondo del panel CTA final</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#d2b166;"></div><div class="ds-swatch__meta"><strong>gold</strong><code>#d2b166</code><code>--ds-color-gold</code><span>Acento dorado de marca: CTA del menú/oscuro, avatar y punto de píldora (NUNCA texto sobre blanco)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#dcc07b;"></div><div class="ds-swatch__meta"><strong>gold-hover</strong><code>#dcc07b</code><code>--ds-color-gold-hover</code><span>Hover del botón CTA dorado sobre fondo índigo</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#f8f0dc;"></div><div class="ds-swatch__meta"><strong>gold-soft</strong><code>#f8f0dc</code><code>--ds-color-gold-soft</code><span>Fondo de chips dorados (ej. Google for Startups, Pack Despegue)</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#6b4e0c;"></div><div class="ds-swatch__meta"><strong>gold-ink</strong><code>#6b4e0c</code><code>--ds-color-gold-ink</code><span>Texto e íconos sobre fondo gold-soft (contraste WCAG AA)</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#26204f;"></div><div class="ds-swatch__meta"><strong>on-gold</strong><code>#26204f</code><code>--ds-color-on-gold</code><span>Texto sobre botón dorado (contraste ~6.4:1)</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#ffffff;"></div><div class="ds-swatch__meta"><strong>on-brand</strong><code>#ffffff</code><code>--ds-color-on-brand</code><span>Texto principal sobre fondo brand (botones primarios, burbuja TheIA, footer)</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#e4e1f5;"></div><div class="ds-swatch__meta"><strong>on-brand-nav</strong><code>#e4e1f5</code><code>--ds-color-on-brand-nav</code><span>Links del menú sobre fondo brand</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#d6d2ee;"></div><div class="ds-swatch__meta"><strong>on-brand-muted</strong><code>#d6d2ee</code><code>--ds-color-on-brand-muted</code><span>Texto secundario y enlaces legales en el footer índigo</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#483984;"></div><div class="ds-swatch__meta"><strong>focus-light</strong><code>#483984</code><code>--ds-color-focus-light</code><span>Anillo de foco visible sobre superficies claras (contraste &gt;= 8.9:1 sobre blanco, WCAG 1.4.11)</span></div></div>
+  <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#d2b166;"></div><div class="ds-swatch__meta"><strong>focus-dark</strong><code>#d2b166</code><code>--ds-color-focus-dark</code><span>Anillo de foco visible sobre menú y footer índigo (contraste &gt;= 5.8:1, WCAG 1.4.11)</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#98a8d8;"></div><div class="ds-swatch__meta"><strong>eye-blue</strong><code>#98a8d8</code><code>--ds-color-eye-blue</code><span>Detalle decorativo (ojos del avatar en el ejemplo de chat)</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#15803d;"></div><div class="ds-swatch__meta"><strong>green</strong><code>#15803d</code><code>--ds-color-green</code><span>Estado positivo / confirmación sobre fondo claro</span></div></div>
   <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#25D366;"></div><div class="ds-swatch__meta"><strong>green-bright</strong><code>#25D366</code><code>--ds-color-green-bright</code><span>Exclusivo para marca oficial de WhatsApp</span></div></div>
 </div>
 <table class="ds-token-table"><thead><tr><th>Token</th><th>CSS</th><th>Valor</th></tr></thead><tbody>
-<tr><td>type.h1</td><td><code>--type-h1</code></td><td><code>clamp(34px, 5.2vw, 60px)</code></td></tr>
-<tr><td>type.h2</td><td><code>--type-h2</code></td><td><code>clamp(26px, 3.4vw, 36px)</code></td></tr>
-<tr><td>type.h3</td><td><code>--type-h3</code></td><td><code>18px</code></td></tr>
-<tr><td>type.body</td><td><code>--ds-type-body</code></td><td><code>16px</code></td></tr>
-<tr><td>type.lead</td><td><code>--ds-type-lead</code></td><td><code>clamp(17px, 1.8vw, 20px)</code></td></tr>
-<tr><td>type.eyebrow</td><td><code>--ds-type-eyebrow</code></td><td><code>14px</code></td></tr>
-<tr><td>type.meta</td><td><code>--ds-type-meta</code></td><td><code>14px</code></td></tr>
-<tr><td>type.chip</td><td><code>--ds-type-chip</code></td><td><code>15px</code></td></tr>
-<tr><td>type.price</td><td><code>--ds-type-price</code></td><td><code>clamp(36px, 5vw, 48px)</code></td></tr>
+<tr><td>type.h1</td><td><code>--type-h1</code></td><td><code>clamp(2.125rem, 1.35rem + 3.2vw, 3.75rem)</code></td></tr>
+<tr><td>type.h2</td><td><code>--type-h2</code></td><td><code>clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem)</code></td></tr>
+<tr><td>type.h3</td><td><code>--type-h3</code></td><td><code>1.125rem</code></td></tr>
+<tr><td>type.body</td><td><code>--ds-type-body</code></td><td><code>1rem</code></td></tr>
+<tr><td>type.lead</td><td><code>--ds-type-lead</code></td><td><code>clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem)</code></td></tr>
+<tr><td>type.eyebrow</td><td><code>--ds-type-eyebrow</code></td><td><code>0.875rem</code></td></tr>
+<tr><td>type.meta</td><td><code>--ds-type-meta</code></td><td><code>0.875rem</code></td></tr>
+<tr><td>type.chip</td><td><code>--ds-type-chip</code></td><td><code>0.9375rem</code></td></tr>
+<tr><td>type.price</td><td><code>--ds-type-price</code></td><td><code>clamp(2.25rem, 1.5rem + 2.5vw, 3rem)</code></td></tr>
 <tr><td>space.layout-max</td><td><code>--layout-max</code></td><td><code>720px</code></td></tr>
 <tr><td>space.hero-text-max</td><td><code>--ds-space-hero-text-max</code></td><td><code>900px</code></td></tr>
 <tr><td>space.hero-lead-max</td><td><code>--ds-space-hero-lead-max</code></td><td><code>640px</code></td></tr>
 <tr><td>space.nav-max</td><td><code>--ds-space-nav-max</code></td><td><code>1160px</code></td></tr>
 <tr><td>space.layout-gutter</td><td><code>--layout-gutter</code></td><td><code>24px</code></td></tr>
-<tr><td>space.section-y</td><td><code>--ds-space-section-y</code></td><td><code>clamp(64px, 9vw, 112px)</code></td></tr>
+<tr><td>space.section-y</td><td><code>--ds-space-section-y</code></td><td><code>clamp(4rem, 9vw, 7rem)</code></td></tr>
+<tr><td>space.hero-top-m</td><td><code>--space-hero-top-m</code></td><td><code>7.5rem</code></td></tr>
+<tr><td>space.hero-top-d</td><td><code>--space-hero-top-d</code></td><td><code>8.5rem</code></td></tr>
 <tr><td>space.gap-card</td><td><code>--ds-space-gap-card</code></td><td><code>20px</code></td></tr>
 <tr><td>space.chat-reserve</td><td><code>--ds-space-chat-reserve</code></td><td><code>54px</code></td></tr>
 <tr><td>radius.btn</td><td><code>--btn-radius</code></td><td><code>999px</code></td></tr>
@@ -98,50 +113,6 @@
 <tr><td>size.chat</td><td><code>--ds-size-chat</code></td><td><code>44px</code></td></tr>
 </tbody></table>
 <!-- ds:ref:end -->
-      </div>
-    </section>
-
-    <section id="componentes">
-      <div class="container">
-        <span class="eyebrow-label">Escala y componentes</span>
-        <h2 class="section-title">Jerarquía tipográfica y tarjetas</h2>
-        <h3>Encabezado H3 en Merriweather 700</h3>
-        <p>Párrafo de cuerpo a 16px con interlineado 1.6 y medida máxima de 45ch para lectura cómoda en móvil y escritorio.</p>
-        <div class="cards-grid-3" style="margin-top: 20px;">
-          <article class="card">
-            <h3>Tarjeta estándar (.card)</h3>
-            <p>Fondo paper-alt, borde 1px, radio 10px, padding 16px 24px, sin sombra ni icono.</p>
-          </article>
-          <article class="lean-card">
-            <h3>Tarjeta sobre arena (.lean-card)</h3>
-            <p>Fondo blanco #ffffff para contrastar sobre bandas paper-alt.</p>
-          </article>
-          <article class="price-card">
-            <div class="price-type">Tarjeta de precio</div>
-            <div class="price-amount">$50.000</div>
-            <div class="price-clp">CLP + IVA · 100% abonable</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="ds-alt-band">
-      <div class="container">
-        <h2 class="section-title">FAQ y banda CTA final</h2>
-        <div class="faq-list" style="margin-bottom: 24px;">
-          <details class="faq-item">
-            <summary>¿Cómo se actualiza un token del Design System?</summary>
-            <p>Se edita docs/design-system/tokens.json y se ejecuta python3 tools/sync-design-tokens.py.</p>
-          </details>
-        </div>
-        <div class="abono-box">
-          <h2 class="section-title abono-title">Parte con datos reales de tu operación</h2>
-          <p class="abono-desc">Componente .abono-box reutilizado en bandas de cierre con CTA único.</p>
-          <div class="cta-btns">
-            <a href="#main-content" class="btn btn-gold">Agenda una demo</a>
-            <a href="#paleta" class="link-editorial--paper">Ver tokens →</a>
-          </div>
-        </div>
       </div>
     </section>
   </main>

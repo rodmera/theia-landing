@@ -67,15 +67,15 @@ def test_minimal_pages_have_3_column_footer_without_linkedin():
 
 @pytest.mark.parametrize("path", ["/", "/servicios.html", "/precios.html", "/inmobiliaria"])
 def test_footer_minimal_layout_playwright(desktop_page, mobile_page, path):
-    """Verifica el footer minimalista de 3 columnas en desktop y sin overflow en mobile."""
+    """Verifica el footer v3 índigo centrado en columna única en desktop y sin overflow en mobile."""
     desktop_page.goto(f"{BASE}{path}", wait_until="domcontentloaded")
     footer = desktop_page.locator("footer.site-footer--minimal")
     assert footer.is_visible(), f"Footer minimalista no visible en {path}"
     cols = footer.locator(".footer-col")
-    assert cols.count() == 3, f"Se esperaban 3 columnas en {path}, encontradas {cols.count()}"
+    assert cols.count() == 3, f"Se esperaban 3 bloques en {path}, encontrados {cols.count()}"
     boxes = [cols.nth(i).bounding_box() for i in range(3)]
     assert all(b is not None for b in boxes)
-    assert boxes[0]["x"] < boxes[1]["x"] < boxes[2]["x"], f"Columnas no horizontales en desktop en {path}"
+    assert boxes[0]["y"] < boxes[1]["y"] < boxes[2]["y"], f"Bloques del footer no apilados en columna única en {path}"
     assert footer.locator(".footer-bottom").is_visible()
 
     mobile_page.goto(f"{BASE}{path}", wait_until="domcontentloaded")

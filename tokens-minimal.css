@@ -11,17 +11,17 @@
   --gold-light: #ebca73;
   --green: #25D366;
 
-  /* Paleta papel cálido v2 (contraste WCAG AA/AAA verificado) */
-  --paper: #fbf9f5;
-  --paper-alt: #f3efe6;
-  --ink: #0f172a;
-  --ink-sub: #334155;
-  --ink-muted: #57534e;
-  --gold-ink: #855e00;
-  --rule: #d6cfc2;
-  --rule-dark: rgba(251, 249, 245, 0.18);
-  --dark-text: #fbf9f5;
-  --dark-muted: #94a3b8;
+  /* Paleta DS v3 Índigo & Dorado Minimalista (contraste WCAG AA verificado) */
+  --paper: #ffffff;
+  --paper-alt: #f7f6fc;
+  --ink: #1f1b3a;
+  --ink-sub: #55526b;
+  --ink-muted: #55526b;
+  --gold-ink: #6b4e0c;
+  --rule: #e4e2f0;
+  --rule-dark: rgba(255, 255, 255, 0.16);
+  --dark-text: #ffffff;
+  --dark-muted: #d6d2ee;
 
 
   --radius-sm: 8px;

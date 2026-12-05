@@ -2,15 +2,15 @@
 /* site-nav.css — Arquitectura de navegación pública homologada TheIA (TASK-202608192246) */
 
 :root {
-  --site-nav-bg: #0f172a;
-  --site-nav-bg2: #1e293b;
+  --site-nav-bg: #483984;
+  --site-nav-bg2: #3c2f70;
   --site-nav-text: #ffffff;
-  --site-nav-text-sub: var(--text-muted, rgba(255, 255, 255, 0.57));
-  --site-nav-gold: #d4af37;
-  --site-nav-gold-light: #f3e5ab;
-  --site-nav-border: rgba(255, 255, 255, 0.12);
-  --site-nav-border-gold: rgba(212, 175, 55, 0.25);
-  --site-nav-gold-glow: rgba(212, 175, 55, 0.15);
+  --site-nav-text-sub: #e4e1f5;
+  --site-nav-gold: #d2b166;
+  --site-nav-gold-light: #f8f0dc;
+  --site-nav-border: rgba(255, 255, 255, 0.16);
+  --site-nav-border-gold: rgba(210, 177, 102, 0.35);
+  --site-nav-gold-glow: rgba(210, 177, 102, 0.18);
 }
 
 /* Header de navegación canónico (Navbar fijo en una sola fila) */

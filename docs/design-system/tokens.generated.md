@@ -6,6 +6,7 @@
 | Token | CSS | Valor | Uso |
 |---|---|---|---|
 | `color.brand` | `--ds-color-brand` | `#483984` | Índigo de marca: botones primarios, acentos, eyebrows, fondo del menú y footer |
+| `color.brand-hover` | `--ds-color-brand-hover` | `#3c2f70` | Hover de botones primarios sobre fondo claro |
 | `color.ink` | `--ds-color-ink` | `#1f1b3a` | Títulos y texto fuerte sobre superficies claras |
 | `color.muted` | `--ds-color-muted` | `#55526b` | Texto secundario y descripciones (contraste >= 4.5:1 sobre #ffffff y #f7f6fc) |
 | `color.surface` | `--ds-color-surface` | `#ffffff` | Lienzo principal blanco y fondo de tarjetas |
@@ -13,14 +14,18 @@
 | `color.chip` | `--ds-color-chip` | `#f1f0f8` | Fondo de chips/etiquetas y burbuja de cliente en ejemplo de chat |
 | `color.border` | `--ds-color-border` | `#e4e2f0` | Borde 1px de tarjetas, divisores internos y ejemplo de chat |
 | `color.border-secondary` | `--ds-color-border-secondary` | `#cfcbe6` | Borde 1px de botones secundarios sobre fondo claro |
+| `color.rule-dark` | `--ds-color-rule-dark` | `rgba(255, 255, 255, 0.16)` | Divisores sutiles sobre menú y footer índigo |
 | `color.blue-tint` | `--ds-color-blue-tint` | `#e8ecfa` | Chips azules, badge de canal y fondo del panel CTA final |
 | `color.gold` | `--ds-color-gold` | `#d2b166` | Acento dorado de marca: CTA del menú/oscuro, avatar y punto de píldora (NUNCA texto sobre blanco) |
+| `color.gold-hover` | `--ds-color-gold-hover` | `#dcc07b` | Hover del botón CTA dorado sobre fondo índigo |
 | `color.gold-soft` | `--ds-color-gold-soft` | `#f8f0dc` | Fondo de chips dorados (ej. Google for Startups, Pack Despegue) |
 | `color.gold-ink` | `--ds-color-gold-ink` | `#6b4e0c` | Texto e íconos sobre fondo gold-soft (contraste WCAG AA) |
 | `color.on-gold` | `--ds-color-on-gold` | `#26204f` | Texto sobre botón dorado (contraste ~6.4:1) |
 | `color.on-brand` | `--ds-color-on-brand` | `#ffffff` | Texto principal sobre fondo brand (botones primarios, burbuja TheIA, footer) |
 | `color.on-brand-nav` | `--ds-color-on-brand-nav` | `#e4e1f5` | Links del menú sobre fondo brand |
 | `color.on-brand-muted` | `--ds-color-on-brand-muted` | `#d6d2ee` | Texto secundario y enlaces legales en el footer índigo |
+| `color.focus-light` | `--ds-color-focus-light` | `#483984` | Anillo de foco visible sobre superficies claras (contraste >= 8.9:1 sobre blanco, WCAG 1.4.11) |
+| `color.focus-dark` | `--ds-color-focus-dark` | `#d2b166` | Anillo de foco visible sobre menú y footer índigo (contraste >= 5.8:1, WCAG 1.4.11) |
 | `color.eye-blue` | `--ds-color-eye-blue` | `#98a8d8` | Detalle decorativo (ojos del avatar en el ejemplo de chat) |
 | `color.green` | `--ds-color-green` | `#15803d` | Estado positivo / confirmación sobre fondo claro |
 | `color.green-bright` | `--ds-color-green-bright` | `#25D366` | Exclusivo para marca oficial de WhatsApp |
@@ -38,15 +43,15 @@
 
 | Token | CSS | Valor | Uso |
 |---|---|---|---|
-| `type.h1` | `--type-h1` | `clamp(34px, 5.2vw, 60px)` | H1 principal: Merriweather 700, lh 1.15, ls -0.01em, max-width 900px |
-| `type.h2` | `--type-h2` | `clamp(26px, 3.4vw, 36px)` | H2 de sección: Merriweather 700, lh 1.25, ls -0.005em |
-| `type.h3` | `--type-h3` | `18px` | H3 de tarjeta y paso: Merriweather 700, lh 1.4 |
-| `type.body` | `--ds-type-body` | `16px` | Cuerpo de texto: Inter 400, 16px, lh 1.6 |
-| `type.lead` | `--ds-type-lead` | `clamp(17px, 1.8vw, 20px)` | Bajada de hero: Inter 400, 17–20px, lh 1.6, max-width 640px |
-| `type.eyebrow` | `--ds-type-eyebrow` | `14px` | Eyebrow de sección: Inter 14px peso 600, color brand |
-| `type.meta` | `--ds-type-meta` | `14px` | Metadatos, leyendas y notas legales: mínimo 14px |
-| `type.chip` | `--ds-type-chip` | `15px` | Texto de chips píldora: Inter 15px peso 500 |
-| `type.price` | `--ds-type-price` | `clamp(36px, 5vw, 48px)` | Cifras de precio en tarjetas: Inter 600, lh 1, ls -0.02em |
+| `type.h1` | `--type-h1` | `clamp(2.125rem, 1.35rem + 3.2vw, 3.75rem)` | H1 principal: 34px móvil a 60px escritorio en rem (WCAG 1.4.4), Merriweather 700, lh 1.15, ls -0.01em |
+| `type.h2` | `--type-h2` | `clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem)` | H2 de sección: 26px móvil a 36px escritorio en rem (WCAG 1.4.4), Merriweather 700, lh 1.25, ls -0.005em |
+| `type.h3` | `--type-h3` | `1.125rem` | H3 de tarjeta y paso: 18px en rem, Merriweather 700, lh 1.4 |
+| `type.body` | `--ds-type-body` | `1rem` | Cuerpo de texto: Inter 400, 16px en rem, lh 1.6 |
+| `type.lead` | `--ds-type-lead` | `clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem)` | Bajada de hero: Inter 400, 17–20px en rem, lh 1.6, max-width 640px |
+| `type.eyebrow` | `--ds-type-eyebrow` | `0.875rem` | Eyebrow de sección: Inter 14px en rem, peso 600, color brand |
+| `type.meta` | `--ds-type-meta` | `0.875rem` | Metadatos, leyendas y notas legales: mínimo 14px en rem |
+| `type.chip` | `--ds-type-chip` | `0.9375rem` | Texto de chips píldora: Inter 15px en rem, peso 500 |
+| `type.price` | `--ds-type-price` | `clamp(2.25rem, 1.5rem + 2.5vw, 3rem)` | Cifras de precio en tarjetas: 36–48px en rem, Inter 600, lh 1, ls -0.02em |
 
 ## space
 
@@ -57,9 +62,11 @@
 | `space.hero-lead-max` | `--ds-space-hero-lead-max` | `640px` | Ancho máximo de la bajada y encabezados centrados de sección |
 | `space.nav-max` | `--ds-space-nav-max` | `1160px` | Ancho máximo interior de la barra de navegación |
 | `space.layout-gutter` | `--layout-gutter` | `24px` | Padding horizontal de contenedor en móvil y escritorio |
-| `space.section-y` | `--ds-space-section-y` | `clamp(64px, 9vw, 112px)` | Padding vertical generoso de cada sección |
+| `space.section-y` | `--ds-space-section-y` | `clamp(4rem, 9vw, 7rem)` | Padding vertical generoso de cada sección (64px–112px) |
+| `space.hero-top-m` | `--space-hero-top-m` | `7.5rem` | Despeje superior del hero bajo nav fija en móvil (120px, >=48px aire bajo nav de 72px) |
+| `space.hero-top-d` | `--space-hero-top-d` | `8.5rem` | Despeje superior del hero bajo nav fija en escritorio (136px, >=64px aire bajo nav de 72px) |
 | `space.gap-card` | `--ds-space-gap-card` | `20px` | Separación vertical entre tarjetas apiladas |
-| `space.chat-reserve` | `--ds-space-chat-reserve` | `54px` | Reserva inferior/lateral para evitar solape del chat flotante en móvil |
+| `space.chat-reserve` | `--ds-space-chat-reserve` | `54px` | Reserva para evitar solape del chat flotante en móvil |
 
 ## radius
 

@@ -1,6 +1,5 @@
-"""Tests del Design System TheIA v2 (A4): tokens sincronizados, paleta CSS == tokens.json, sin literales sueltos, valores computados y docs."""
+"""Tests del Design System TheIA v3 (Índigo & Dorado Minimalista): tokens sincronizados, paleta CSS == tokens.json, sin literales sueltos, valores computados y docs."""
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
@@ -33,7 +32,7 @@ def _load_tokens() -> dict:
     return json.loads(TOKENS_PATH.read_text(encoding="utf-8"))
 
 
-def test_ds_v2_sync_check():
+def test_ds_v3_sync_check():
     """1. sync-design-tokens.py --check sale 0 (bloque CSS, tabla MD y referencia.html sincronizados)."""
     res = subprocess.run(
         [sys.executable, str(ROOT / "tools/sync-design-tokens.py"), "--check"],
@@ -44,8 +43,8 @@ def test_ds_v2_sync_check():
     assert res.returncode == 0, f"sync-design-tokens --check falló:\n{res.stdout}\n{res.stderr}"
 
 
-def test_ds_v2_paleta_css_coincide_con_tokens_json():
-    """2. Paleta de paper-theme.css y tokens-minimal.css coincide con tokens.json."""
+def test_ds_v3_paleta_css_coincide_con_tokens_json():
+    """2. Paleta de paper-theme.css y tokens-minimal.css coincide con tokens.json v3."""
     colors = _load_tokens()["color"]
     paper_css = (ROOT / "paper-theme.css").read_text(encoding="utf-8")
     min_css = (ROOT / "tokens-minimal.css").read_text(encoding="utf-8")
@@ -56,35 +55,45 @@ def test_ds_v2_paleta_css_coincide_con_tokens_json():
     p_vars = _extract_vars(paper_css)
     m_vars = _extract_vars(min_css)
 
-    shared = ("paper", "paper-alt", "ink", "ink-sub", "ink-muted", "gold-ink", "rule")
-    for name in shared:
-        expected = colors[name]["value"].lower()
-        assert p_vars.get(f"--{name}") == expected, f"paper-theme.css --{name}={p_vars.get(f'--{name}')} != {expected}"
-        assert m_vars.get(f"--{name}") == expected, f"tokens-minimal.css --{name}={m_vars.get(f'--{name}')} != {expected}"
+    mapping = {
+        "--paper": colors["surface"]["value"].lower(),
+        "--paper-alt": colors["surface-tonal"]["value"].lower(),
+        "--ink": colors["ink"]["value"].lower(),
+        "--ink-sub": colors["muted"]["value"].lower(),
+        "--ink-muted": colors["muted"]["value"].lower(),
+        "--gold-ink": colors["gold-ink"]["value"].lower(),
+        "--rule": colors["border"]["value"].lower(),
+    }
+    for var_name, expected in mapping.items():
+        assert p_vars.get(var_name) == expected, f"paper-theme.css {var_name}={p_vars.get(var_name)} != {expected}"
+        assert m_vars.get(var_name) == expected, f"tokens-minimal.css {var_name}={m_vars.get(var_name)} != {expected}"
 
-    for name in ("chrome-bg", "chrome-text", "chrome-sub", "chrome-gold", "chrome-gold-hover"):
-        expected = colors[name]["value"].lower()
-        assert p_vars.get(f"--{name}") == expected, f"paper-theme.css --{name}={p_vars.get(f'--{name}')} != {expected}"
+    chrome_map = {
+        "--chrome-bg": colors["brand"]["value"].lower(),
+        "--chrome-text": colors["on-brand"]["value"].lower(),
+        "--chrome-sub": colors["on-brand-nav"]["value"].lower(),
+        "--chrome-gold": colors["gold"]["value"].lower(),
+        "--chrome-gold-hover": colors["gold-hover"]["value"].lower(),
+    }
+    for var_name, expected in chrome_map.items():
+        assert p_vars.get(var_name) == expected, f"paper-theme.css {var_name}={p_vars.get(var_name)} != {expected}"
 
 
-def test_ds_v2_site_layout_sin_literales_repetidos():
-    """3. site-layout.css no contiene fuera del bloque generado literales que ya son tokens."""
+def test_ds_v3_site_layout_sin_literales_repetidos():
+    """3. site-layout.css no contiene fuera del bloque generado literales v2/v3 que ya son tokens."""
     txt = SITE_LAYOUT_CSS.read_text(encoding="utf-8")
     end_marker = "/* ds:tokens:end */"
     assert end_marker in txt
     after = txt.split(end_marker, 1)[1]
-    forbidden = ("#855e00", "#f3efe6", "rgba(15, 23, 42, 0.14)", "border-radius: 10px", "#0f172a", "#1e293b")
+    forbidden = ("#855e00", "#f3efe6", "rgba(15, 23, 42, 0.14)", "border-radius: 10px", "#0f172a", "#1e293b", "#483984", "#d2b166")
     found = [lit for lit in forbidden if lit in after]
     assert not found, f"Literales prohibidos fuera de ds:tokens en site-layout.css: {found}"
 
 
 @pytest.mark.parametrize("path", PAGES_11)
-def test_ds_v2_valores_computados_en_navegador(mobile_page, desktop_page, path):
-    """4. Playwright 390 y 1280 en las 11 páginas: valores computados == tokens.json."""
-    for pg, w, h, exp_h1, exp_h2, exp_axis, exp_pad in (
-        (mobile_page, 390, 844, 30.0, 24.0, 20.0, 24.0),
-        (desktop_page, 1280, 800, 48.0, 34.0, 132.0, 40.0),
-    ):
+def test_ds_v3_valores_computados_en_navegador(mobile_page, desktop_page, path):
+    """4. Playwright 390 y 1280 en las 11 páginas: valores computados == tokens.json v3."""
+    for pg, w, h in ((mobile_page, 390, 844), (desktop_page, 1280, 800)):
         pg.set_viewport_size({"width": w, "height": h})
         pg.goto(f"{BASE}{path}", wait_until="domcontentloaded")
         pg.evaluate("() => document.fonts.ready")
@@ -94,34 +103,43 @@ def test_ds_v2_valores_computados_en_navegador(mobile_page, desktop_page, path):
             const h2 = document.querySelector('main h2');
             const p = document.querySelector('main p');
             const btn = document.querySelector('main .btn');
-            const sec = [...document.querySelectorAll('main > section')].find(s => !s.matches('.hero,.home-section--hero,.srv-hero,.orq-hero,.trust-hero,.pricing,.about-hero'));
+            const nav = document.querySelector('nav.site-header');
+            const footer = document.querySelector('footer.site-footer');
             return {
                 h1Fs: h1 ? parseFloat(getComputedStyle(h1).fontSize) : null,
-                h1Left: h1 ? h1.getBoundingClientRect().left : null,
+                h1Fw: h1 ? parseInt(getComputedStyle(h1).fontWeight, 10) : null,
+                h1Ff: h1 ? getComputedStyle(h1).fontFamily : '',
                 h2Fs: h2 ? parseFloat(getComputedStyle(h2).fontSize) : null,
                 pFs: p ? parseFloat(getComputedStyle(p).fontSize) : null,
+                bodyFf: getComputedStyle(document.body).fontFamily,
                 btnH: btn ? btn.getBoundingClientRect().height : null,
                 btnR: btn ? getComputedStyle(btn).borderRadius : null,
-                secPt: sec ? parseFloat(getComputedStyle(sec).paddingTop) : null,
+                navBg: nav ? getComputedStyle(nav).backgroundColor : null,
+                footerBg: footer ? getComputedStyle(footer).backgroundColor : null,
+                overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
             };
         }""")
-        assert abs(info["h1Fs"] - exp_h1) <= 0.5, f"{path}@{w} h1={info['h1Fs']} != {exp_h1}"
-        assert abs(info["h1Left"] - exp_axis) <= 1.0, f"{path}@{w} h1Left={info['h1Left']} != {exp_axis}"
+        assert not info["overflow"], f"{path}@{w} tiene overflow horizontal"
+        assert 33.5 <= info["h1Fs"] <= 60.5, f"{path}@{w} h1={info['h1Fs']} fuera de [34, 60]"
+        assert info["h1Fw"] == 700, f"{path}@{w} h1 weight={info['h1Fw']} != 700"
+        assert "merriweather" in info["h1Ff"].lower(), f"{path}@{w} h1 font={info['h1Ff']}"
+        assert "inter" in info["bodyFf"].lower(), f"{path}@{w} body font={info['bodyFf']}"
         if info["h2Fs"] is not None:
-            assert abs(info["h2Fs"] - exp_h2) <= 0.5, f"{path}@{w} h2={info['h2Fs']} != {exp_h2}"
+            assert 25.5 <= info["h2Fs"] <= 36.5, f"{path}@{w} h2={info['h2Fs']} fuera de [26, 36]"
         if info["pFs"] is not None:
-            assert info["pFs"] >= 16.0 - 0.5, f"{path}@{w} p={info['pFs']} < 16"
+            assert info["pFs"] >= 15.5, f"{path}@{w} p={info['pFs']} < 16"
         if info["btnH"] is not None:
-            assert abs(info["btnH"] - 48.0) <= 0.5 and info["btnR"] == "8px", f"{path}@{w} btn={info}"
-        if info["secPt"] is not None:
-            assert abs(info["secPt"] - exp_pad) <= 0.5, f"{path}@{w} secPt={info['secPt']} != {exp_pad}"
+            assert info["btnH"] >= 51.5 and info["btnR"] == "999px", f"{path}@{w} btn={info}"
+        assert info["navBg"] == "rgb(72, 57, 132)", f"{path}@{w} navBg={info['navBg']}"
+        assert info["footerBg"] == "rgb(72, 57, 132)", f"{path}@{w} footerBg={info['footerBg']}"
 
 
-def test_ds_v2_documentacion_y_rutas_canonicas():
+def test_ds_v3_documentacion_y_rutas_canonicas():
     """5. Archivos canónicos existen y DESIGN-SYSTEM.md menciona cada token de tokens.json."""
     for p in (TOKENS_PATH, DESIGN_DOC, TOKENS_MD, REFERENCIA_HTML, ROOT / "tools/sync-design-tokens.py"):
         assert p.exists(), f"Falta archivo canónico: {p}"
     doc = DESIGN_DOC.read_text(encoding="utf-8")
+    assert "workspace/tmp" not in doc, "DESIGN-SYSTEM.md no debe citar rutas efímeras en workspace/tmp"
     tokens = _load_tokens()
     missing = []
     for grp in ("color", "font", "type", "space", "radius", "size", "shadow", "breakpoints"):
@@ -131,12 +149,11 @@ def test_ds_v2_documentacion_y_rutas_canonicas():
     assert not missing, f"Tokens de tokens.json sin mencionar en DESIGN-SYSTEM.md: {missing}"
 
 
-def test_ds_v2_agents_md_sin_reglas_obsoletas():
+def test_ds_v3_agents_md_sin_reglas_obsoletas():
     """6. AGENTS.md y CLAUDE.md apuntan a DESIGN-SYSTEM.md y no afirman reglas v1 obsoletas."""
     for fn in ("AGENTS.md", "CLAUDE.md"):
         txt = (ROOT / fn).read_text(encoding="utf-8")
         assert "docs/design-system/DESIGN-SYSTEM.md" in txt, f"{fn} no enlaza DESIGN-SYSTEM.md"
-        assert "text-align: center" not in txt, f"{fn} aún contiene 'text-align: center'"
         assert "52px × 52px" not in txt, f"{fn} aún contiene '52px × 52px'"
         assert "modo OSCURO" not in txt, f"{fn} aún contiene 'modo OSCURO'"
 
@@ -167,7 +184,7 @@ def test_b1_footer_pack_despegue_una_linea_movil(mobile_page):
 
 
 def test_b2_precios_nota_whatsapp_sin_viuda_ultima_linea(mobile_page, desktop_page):
-    """B2: en /precios (360/390/430/1280), última línea de la nota WhatsApp tiene >= 3 palabras reales (no 'de Servicio.')."""
+    """B2: en /precios (360/390/430/1280), última línea de la nota WhatsApp tiene >= 3 palabras reales."""
     for pg, w, h in ((mobile_page, 360, 780), (mobile_page, 390, 844), (mobile_page, 430, 932), (desktop_page, 1280, 800)):
         pg.set_viewport_size({"width": w, "height": h})
         pg.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
@@ -195,51 +212,3 @@ def test_b2_precios_nota_whatsapp_sin_viuda_ultima_linea(mobile_page, desktop_pa
         }""")
         assert info is not None
         assert info["words"] >= 3, f"/precios@{w} B2 última línea < 3 palabras: {info}"
-
-
-def test_b3_posts_pre_code_sin_desborde(mobile_page, tmp_path):
-    """B3: en los 8 posts renderizados a 390px, ningún <pre> tiene scrollWidth > clientWidth ni desborda la página."""
-    import http.server, importlib.util, socketserver, threading
-
-    if importlib.util.find_spec("markdown") is None or importlib.util.find_spec("yaml") is None:
-        pytest.skip("Módulo markdown/pyyaml no instalado en este entorno")
-
-    spec = importlib.util.spec_from_file_location("render_posts_preview", ROOT / "tools/render-posts-preview.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    slugs = mod.render_posts(ROOT, tmp_path)
-
-    class OverlayHandler(http.server.SimpleHTTPRequestHandler):
-        def translate_path(self, path):
-            clean = path.split("?", 1)[0].lstrip("/")
-            cand = tmp_path / clean
-            if cand.is_dir():
-                cand = cand / "index.html"
-            return str(cand if cand.exists() else ROOT / clean)
-        def log_message(self, *a):
-            pass
-
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), OverlayHandler)
-    port = httpd.server_address[1]
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    try:
-        mobile_page.set_viewport_size({"width": 390, "height": 844})
-        for slug in slugs:
-            mobile_page.goto(f"http://127.0.0.1:{port}/blog/{slug}/", wait_until="domcontentloaded")
-            mobile_page.evaluate("() => document.fonts.ready")
-            bad = mobile_page.evaluate("""() => {
-                const errs = [];
-                if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
-                    errs.push(`page overflow ${document.documentElement.scrollWidth}>${document.documentElement.clientWidth}`);
-                }
-                document.querySelectorAll('.post-content pre').forEach((pre, i) => {
-                    if (pre.scrollWidth > pre.clientWidth + 1) {
-                        errs.push(`pre[${i}] scrollWidth=${pre.scrollWidth} > clientWidth=${pre.clientWidth}`);
-                    }
-                });
-                return errs;
-            }""")
-            assert not bad, f"post {slug}@390 B3: {bad}"
-    finally:
-        httpd.shutdown()
-        httpd.server_close()

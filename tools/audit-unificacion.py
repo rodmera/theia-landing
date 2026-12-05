@@ -194,7 +194,7 @@ _JS_EFFECTIVE_CONTRAST = """() => {
             if (bg[3] > 0.001) chain.push(bg);
             cur = cur.parentElement;
         }
-        let col = [251, 249, 245, 1];
+        let col = [255, 255, 255, 1];
         for (let i = chain.length - 1; i >= 0; i--) col = blend(chain[i], col);
         return col;
     }
@@ -241,16 +241,16 @@ _JS_EFFECTIVE_CONTRAST = """() => {
         }
     }
 
-    // Verificar nav y footer: fondo oscuro sólido #0f172a y contraste del logo original /logo.png
+    // Verificar nav y footer: fondo índigo de marca #483984 y contraste del logo original /logo-nav.png
     const logoWhite = [255, 255, 255, 1];
-    const logoGold = [212, 175, 55, 1];
+    const logoGold = [210, 177, 102, 1];
     for (const sel of ['nav.site-header', 'footer.site-footer']) {
         const container = document.querySelector(sel);
         if (!container) continue;
         const cbg = effectiveBg(container);
         const bgStr = `rgb(${Math.round(cbg[0])},${Math.round(cbg[1])},${Math.round(cbg[2])})`;
-        if (Math.round(cbg[0]) !== 15 || Math.round(cbg[1]) !== 23 || Math.round(cbg[2]) !== 42) {
-            fails.push(`${sel} bg=${bgStr} != rgb(15,23,42)`);
+        if (Math.round(cbg[0]) !== 72 || Math.round(cbg[1]) !== 57 || Math.round(cbg[2]) !== 132) {
+            fails.push(`${sel} bg=${bgStr} != rgb(72,57,132)`);
         }
         const img = container.querySelector('img[src*="/logo-nav.png"]');
         if (!img || !img.complete || img.naturalWidth === 0) {
