@@ -420,9 +420,12 @@ def test_movil_hero_y_panel_cta_centrados(mobile_page, path):
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
 def test_footer_movil_compacto_y_sin_franja_blanca(mobile_page, path):
-    """DS v3: en 390px, footer <= 480px y sin franja blanca bajo el footer."""
-    _open(mobile_page, path, viewport=MOBILE_VP)
-    mobile_page.evaluate("() => { document.body.style.paddingBottom = '0'; }")
+    """DS v3: en 390px, footer <= 480px y sin franja blanca tras aceptar el banner por UI real."""
+    _open(mobile_page, path, viewport=MOBILE_VP, hide_cookies=False)
+    reject_btn = mobile_page.locator("#theia-cc-reject")
+    if reject_btn.is_visible():
+        reject_btn.click()
+        mobile_page.wait_for_timeout(100)
     res = mobile_page.evaluate("""() => {
         const f = document.querySelector('footer.site-footer');
         if (!f) return { err: 'sin footer' };
