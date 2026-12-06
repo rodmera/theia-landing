@@ -419,27 +419,40 @@ def test_movil_hero_y_panel_cta_centrados(mobile_page, path):
 
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
-def test_footer_movil_compacto_y_sin_franja_blanca(mobile_page, path):
-    """DS v3: en 390px, footer <= 480px y sin franja blanca tras cerrar el banner de cookies por UI real."""
-    mobile_page.context.clear_cookies()
+def test_footer_movil_compacto_y_sin_franja_blanca(browser, path):
+    """DS v3: en 390px, footer <= 480px, sin franja blanca tras cerrar el banner por UI real y links distinguibles."""
+    ctx = browser.new_context(viewport=MOBILE_VP, is_mobile=True, has_touch=True)
+    pg = ctx.new_page()
     try:
-        _open(mobile_page, path, viewport=MOBILE_VP, hide_cookies=False)
-        reject_btn = mobile_page.locator("#theia-cc-reject")
+        pg.goto(BASE + path, wait_until="domcontentloaded")
+        pg.evaluate("() => document.fonts.ready")
+        reject_btn = pg.locator("#theia-cc-reject")
         reject_btn.wait_for(state="visible", timeout=5000)
         reject_btn.click()
-        mobile_page.locator("#theia-cookie-banner").wait_for(state="hidden", timeout=5000)
-        res = mobile_page.evaluate("""() => {
+        pg.locator("#theia-cookie-banner").wait_for(state="hidden", timeout=5000)
+        res = pg.evaluate("""() => {
             const f = document.querySelector('footer.site-footer');
             if (!f) return { err: 'sin footer' };
             const fr = f.getBoundingClientRect();
+            const p = f.querySelector('p');
+            const pColor = p ? getComputedStyle(p).color : '';
+            const linkIssues = [];
+            for (const a of f.querySelectorAll('a:not(.logo)')) {
+                const cs = getComputedStyle(a);
+                const hasUl = (cs.textDecorationLine || '').includes('underline') || parseFloat(cs.borderBottomWidth || '0') > 0;
+                if (!hasUl) linkIssues.push(`sin subrayado: ${a.innerText.trim()}`);
+                if (pColor && cs.color === pColor) linkIssues.push(`indistinguible de <p>: ${a.innerText.trim()} (${cs.color})`);
+            }
             return {
                 h: Math.round(fr.height),
                 bot: Math.round(fr.bottom + window.scrollY),
                 docH: document.documentElement.scrollHeight,
+                linkIssues,
             };
         }""")
         assert "err" not in res, f"{path}: {res}"
         assert res["h"] <= 480, f"{path}@390 footer demasiado alto: {res['h']}px > 480px"
         assert res["docH"] <= res["bot"] + 2, f"{path}@390 franja blanca bajo footer: docH={res['docH']} > bot={res['bot']}"
+        assert not res["linkIssues"], f"{path}@390 links de footer no distinguibles: {res['linkIssues']}"
     finally:
-        mobile_page.context.clear_cookies()
+        ctx.close()

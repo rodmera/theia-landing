@@ -221,20 +221,31 @@ JS_PROBE = r"""
   }
   out.centerIssues = centerIssues;
 
-  // 12. DS v3 móvil (<=720px): footer compacto <=480px y sin franja blanca bajo el footer
+  // 12. DS v3 footer: compacto <=480px en móvil, sin franja blanca y links distinguibles del texto no-link
   const footerIssues = [];
-  if (vw <= 720 && document.body.classList.contains('theme-paper')) {
+  if (document.body.classList.contains('theme-paper')) {
     const f = document.querySelector('footer.site-footer');
     if (f && vis(f)) {
       const fr = f.getBoundingClientRect();
-      if (Math.round(fr.height) > 480) {
-        footerIssues.push(`footer móvil alto=${Math.round(fr.height)}px > 480px`);
+      if (vw <= 720) {
+        if (Math.round(fr.height) > 480) {
+          footerIssues.push(`footer móvil alto=${Math.round(fr.height)}px > 480px`);
+        }
+        const cb = document.getElementById('theia-cookie-banner');
+        const cbVis = cb && cs(cb).display !== 'none' && cs(cb).visibility !== 'hidden';
+        if (!cbVis && document.documentElement.scrollHeight > Math.round(fr.bottom + sy) + 2) {
+          footerIssues.push(`franja bajo footer: docH=${document.documentElement.scrollHeight} > footerBot=${Math.round(fr.bottom + sy)}`);
+        }
       }
-      const cb = document.getElementById('theia-cookie-banner');
-      const cbVis = cb && cs(cb).display !== 'none' && cs(cb).visibility !== 'hidden';
-      if (!cbVis && document.documentElement.scrollHeight > Math.round(fr.bottom + sy) + 2) {
-        footerIssues.push(`franja bajo footer: docH=${document.documentElement.scrollHeight} > footerBot=${Math.round(fr.bottom + sy)}`);
-      }
+      const pEl = f.querySelector('p');
+      const pCol = pEl ? cs(pEl).color : '';
+      f.querySelectorAll('a:not(.logo)').forEach(a => {
+        if (!vis(a)) return;
+        const acs = cs(a);
+        const hasUl = (acs.textDecorationLine || '').includes('underline') || parseFloat(acs.borderBottomWidth || '0') > 0;
+        if (!hasUl) footerIssues.push(`link footer sin subrayado '${a.innerText.trim().slice(0, 20)}'`);
+        if (pCol && acs.color === pCol) footerIssues.push(`link footer mismo color que texto no-link '${a.innerText.trim().slice(0, 20)}'`);
+      });
     }
   }
   out.footerIssues = footerIssues;

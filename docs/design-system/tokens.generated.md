@@ -23,7 +23,9 @@
 | `color.on-gold` | `--ds-color-on-gold` | `#26204f` | Texto sobre botón dorado (contraste ~6.4:1) |
 | `color.on-brand` | `--ds-color-on-brand` | `#ffffff` | Texto principal sobre fondo brand (botones primarios, burbuja TheIA, footer) |
 | `color.on-brand-nav` | `--ds-color-on-brand-nav` | `#e4e1f5` | Links del menú sobre fondo brand |
-| `color.on-brand-muted` | `--ds-color-on-brand-muted` | `#d6d2ee` | Texto secundario y enlaces legales en el footer índigo |
+| `color.on-brand-muted` | `--ds-color-on-brand-muted` | `#d6d2ee` | Texto secundario en superficies brand |
+| `color.on-brand-soft` | `--ds-color-on-brand-soft` | `rgba(255, 255, 255, 0.74)` | Texto no clicable en footer índigo (tagline y copyright, contraste >= 6.0:1, sin subrayado) |
+| `color.on-brand-underline` | `--ds-color-on-brand-underline` | `rgba(255, 255, 255, 0.45)` | Subrayado fino 1px visible en reposo para links del footer índigo |
 | `color.focus-light` | `--ds-color-focus-light` | `#483984` | Anillo de foco visible sobre superficies claras (contraste >= 8.9:1 sobre blanco, WCAG 1.4.11) |
 | `color.focus-dark` | `--ds-color-focus-dark` | `#d2b166` | Anillo de foco visible sobre menú y footer índigo (contraste >= 5.8:1, WCAG 1.4.11) |
 | `color.eye-blue` | `--ds-color-eye-blue` | `#98a8d8` | Detalle decorativo (ojos del avatar en el ejemplo de chat) |
