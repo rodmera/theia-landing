@@ -187,9 +187,9 @@ JS_PROBE = r"""
   }
   out.fixedOverlaps = overlaps.slice(0, 6);
 
-  // 11. DS v3 móvil (<768px): botones/links de hero y panel CTA centrados (<=2px) y panel CTA con margen lateral >=16px
+  // 11. DS v3 móvil (<=720px): botones/links de hero y panel CTA centrados (<=2px) y panel CTA con margen lateral >=16px
   const centerIssues = [];
-  if (vw < 768 && document.body.classList.contains('theme-paper') && !document.querySelector('main.legal-container, .article-main, .blog-container')) {
+  if (vw <= 720 && document.body.classList.contains('theme-paper') && !document.querySelector('main.legal-container, .article-main, .blog-container')) {
     const cx = vw / 2;
     const h1 = document.querySelector('main h1');
     const heroSec = h1 ? (h1.closest('section, header') || document.querySelector('main')) : null;

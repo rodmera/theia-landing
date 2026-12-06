@@ -937,20 +937,11 @@ body.theme-paper :is(.eyebrow-label, .dash-badge) {
   margin-inline: auto !important;
 }
 
-body.theme-paper main :is(.hero, .srv-hero, .orq-hero, .trust-hero, .about-hero, .home-section--hero, .pricing) > .container > p:not(.eyebrow):not(.hero-meta),
-body.theme-paper main :is(section, header) :is(p.home-lead, p.lead, p.hero-sub, p.srv-hero__sub, p.section-sub),
-body.theme-paper main :is(section, header) :is(.home-lead, .lead, .section-sub),
-body.theme-paper main p.home-lead,
-body.theme-paper main p.lead,
-body.theme-paper main p.hero-sub,
-body.theme-paper main p.srv-hero__sub,
-body.theme-paper main p.section-sub {
+body.theme-paper main :is(section, header) :is(p.home-lead, p.lead, p.hero-sub, p.srv-hero__sub, p.section-sub) {
   font-size: var(--ds-type-lead) !important;
   color: var(--ds-color-muted) !important;
   line-height: 1.6 !important;
   max-width: var(--ds-space-hero-lead-max) !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
   margin-inline: auto !important;
   text-align: center !important;
 }
@@ -1339,7 +1330,7 @@ body.theme-paper main .example-dialogue .dialogue-turn--handoff p {
 }
 
 body.theme-paper main :is(.hero-actions, .hero-ctas, .hero-cta, .srv-hero__actions, .cta-btns, .cta-actions, .actions),
-body.theme-paper main :is(.hero, .srv-hero, .orq-hero, .trust-hero, .about-hero, .pricing) div:has(> a.btn, > button.btn),
+body.theme-paper main :is(.hero, .srv-hero, .orq-hero, .trust-hero, .about-hero) div[style*="flex"]:has(> a.btn, > button.btn),
 body.theme-paper :is(.hero-actions, .hero-ctas, .cta-btns, .cta-actions) {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -1352,7 +1343,7 @@ body.theme-paper :is(.hero-actions, .hero-ctas, .cta-btns, .cta-actions) {
 
 @media (max-width: 720px) {
   body.theme-paper main :is(.hero-actions, .hero-ctas, .hero-cta, .srv-hero__actions, .cta-btns, .cta-actions, .actions),
-  body.theme-paper main :is(.hero, .srv-hero, .orq-hero, .trust-hero, .about-hero, .pricing) div:has(> a.btn, > button.btn) {
+  body.theme-paper main :is(.hero, .srv-hero, .orq-hero, .trust-hero, .about-hero) div[style*="flex"]:has(> a.btn, > button.btn) {
     flex-direction: column !important;
     align-items: center !important;
   }
