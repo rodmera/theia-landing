@@ -59,3 +59,18 @@ def test_detecta_criterios_spec_extendidos(tmp_path):
     assert r.returncode == 1, r.stdout + r.stderr
     for kind in ("cuerpo", "tap", "jerarquia", "eje", "tapado"):
         assert kind in r.stdout, r.stdout
+
+
+def test_detecta_desalineacion_movil_v3(tmp_path):
+    bad_center = """<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+<body class="theme-paper" style="margin:0;font:16px sans-serif"><main>
+<section class="hero" style="padding:24px"><h1 style="font-size:36px;text-align:center">Titulo</h1>
+<a href="#x" class="btn" style="display:inline-flex;align-items:center;height:48px">Agenda una demo</a></section>
+<section class="cta-final" style="padding:0"><div class="abono-box" style="padding:24px;width:100%;box-sizing:border-box">
+<a href="#y" class="btn" style="display:inline-flex;align-items:center;height:48px">Demo</a></div></section>
+</main></body>"""
+    r = run(tmp_path, bad_center, "bad_center.html")
+    if r.returncode == 2:
+        pytest.skip("chromium de Playwright no disponible")
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert "centrado_movil" in r.stdout, r.stdout

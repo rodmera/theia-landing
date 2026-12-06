@@ -186,6 +186,40 @@ JS_PROBE = r"""
     });
   }
   out.fixedOverlaps = overlaps.slice(0, 6);
+
+  // 11. DS v3 móvil (<768px): botones/links de hero y panel CTA centrados (<=2px) y panel CTA con margen lateral >=16px
+  const centerIssues = [];
+  if (vw < 768 && document.body.classList.contains('theme-paper') && !document.querySelector('main.legal-container, .article-main, .blog-container')) {
+    const cx = vw / 2;
+    const h1 = document.querySelector('main h1');
+    const heroSec = h1 ? (h1.closest('section, header') || document.querySelector('main')) : null;
+    if (heroSec) {
+      heroSec.querySelectorAll('a.btn, button.btn, a.link-editorial--paper, button.link-editorial--paper').forEach(el => {
+        if (!vis(el) || el.closest('.about-body')) return;
+        const r = el.getBoundingClientRect();
+        const dx = Math.round((r.left + r.right) / 2 - cx);
+        if (Math.abs(dx) > 2) {
+          centerIssues.push(`hero ${sel(el)} dx=${dx}px (${el.innerText.trim().slice(0, 20)})`);
+        }
+      });
+    }
+    const ctaPanel = document.querySelector('#cierre .closing-block, .abono-box, .srv-cta .srv-container, .cta-final > .container:not(:has(.abono-box))');
+    if (ctaPanel && vis(ctaPanel)) {
+      const pr = ctaPanel.getBoundingClientRect();
+      if (Math.round(pr.left) < 16 || Math.round(vw - pr.right) < 16) {
+        centerIssues.push(`panel CTA ${sel(ctaPanel)} margen=(${Math.round(pr.left)}, ${Math.round(vw - pr.right)}) < 16px`);
+      }
+      ctaPanel.querySelectorAll('a.btn, button.btn, a.link-editorial--paper, button.link-editorial--paper').forEach(el => {
+        if (!vis(el)) return;
+        const r = el.getBoundingClientRect();
+        const dx = Math.round((r.left + r.right) / 2 - cx);
+        if (Math.abs(dx) > 2) {
+          centerIssues.push(`panel ${sel(el)} dx=${dx}px (${el.innerText.trim().slice(0, 20)})`);
+        }
+      });
+    }
+  }
+  out.centerIssues = centerIssues;
   return out;
 }
 """
@@ -218,4 +252,6 @@ def summarize(results, gap_m, gap_d):
             fails.append((path, w, "eje", f">2 ejes izquierdos: {m['leftGroups']}"))
         for x in m.get("fixedOverlaps", []):
             fails.append((path, w, "tapado", f"{x['fixed']} tapa {x['target']} ({x['ix']}x{x['iy']} px)"))
+        for x in m.get("centerIssues", []):
+            fails.append((path, w, "centrado_movil", x))
     return fails

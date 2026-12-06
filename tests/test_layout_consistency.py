@@ -381,3 +381,38 @@ def test_blog_posts_tienen_balance_y_sin_viudas_css():
     assert "site-layout.css" in layout_html
     assert 'class="article-main"' in layout_html
     assert 'class="post-content"' in layout_html
+
+
+@pytest.mark.parametrize("path", [p for p in MAIN_PAGES if p not in LEGAL_PAGES])
+def test_movil_hero_y_panel_cta_centrados(mobile_page, path):
+    """DS v3: en 390px, botones/links del hero y panel CTA centrados (<=2px) y panel CTA con margen >=16px."""
+    _open(mobile_page, path, viewport=MOBILE_VP)
+    issues = mobile_page.evaluate("""() => {
+        const vw = window.innerWidth, cx = vw / 2, errs = [];
+        const h1 = document.querySelector('main h1');
+        const hero = h1 ? (h1.closest('section, header') || document.querySelector('main')) : null;
+        if (hero) {
+            for (const el of hero.querySelectorAll('a.btn, button.btn, a.link-editorial--paper, button.link-editorial--paper')) {
+                if (el.closest('.about-body')) continue;
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) continue;
+                const dx = Math.round((r.left + r.right) / 2 - cx);
+                if (Math.abs(dx) > 2) errs.push(`hero '${el.innerText.trim().slice(0, 20)}' dx=${dx}`);
+            }
+        }
+        const panel = document.querySelector('#cierre .closing-block, .abono-box, .srv-cta .srv-container, .cta-final > .container:not(:has(.abono-box))');
+        if (panel) {
+            const pr = panel.getBoundingClientRect();
+            if (Math.round(pr.left) < 16 || Math.round(vw - pr.right) < 16) {
+                errs.push(`panel CTA margen=(${Math.round(pr.left)}, ${Math.round(vw - pr.right)}) < 16`);
+            }
+            for (const el of panel.querySelectorAll('a.btn, button.btn, a.link-editorial--paper, button.link-editorial--paper')) {
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) continue;
+                const dx = Math.round((r.left + r.right) / 2 - cx);
+                if (Math.abs(dx) > 2) errs.push(`panel '${el.innerText.trim().slice(0, 20)}' dx=${dx}`);
+            }
+        }
+        return errs;
+    }""")
+    assert not issues, f"{path}@390 desalineado: {issues}"
