@@ -1582,7 +1582,7 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper {
   background: var(--ds-color-brand) !important;
   color: var(--ds-color-on-brand) !important;
   border-top: 1px solid var(--ds-color-rule-dark) !important;
-  padding: 40px var(--layout-gutter) 32px !important;
+  padding: 24px var(--layout-gutter) 20px !important;
   text-align: center !important;
 }
 
@@ -1591,7 +1591,8 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .foo
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  gap: 16px !important;
+  padding-inline: 0 !important;
+  gap: 2px !important;
 }
 
 body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-col {
@@ -1599,7 +1600,7 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .foo
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  gap: 8px !important;
+  gap: 4px !important;
   width: 100% !important;
 }
 
@@ -1613,7 +1614,11 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .foo
   flex-wrap: wrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 8px 24px !important;
+  gap: 0 12px !important;
+}
+
+body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-col--brand .logo {
+  margin-bottom: 0 !important;
 }
 
 body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-col--brand .logo img {
@@ -1626,11 +1631,15 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .foo
 body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper :is(p, .footer-copy) {
   color: var(--ds-color-on-brand-muted) !important;
   text-align: center !important;
+  font-size: var(--ds-type-meta) !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
 }
 
 body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper a {
   color: var(--ds-color-on-brand-muted) !important;
   text-align: center !important;
+  font-size: var(--ds-type-meta) !important;
   min-height: var(--ds-size-tap) !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -1643,9 +1652,9 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .foo
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
-  gap: 8px !important;
-  margin-top: 16px !important;
-  padding-top: 16px !important;
+  gap: 2px !important;
+  margin-top: 4px !important;
+  padding-top: 8px !important;
   border-top: 1px solid var(--ds-color-rule-dark) !important;
 }
 
@@ -1653,7 +1662,7 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .foo
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: center !important;
-  gap: 8px 24px !important;
+  gap: 0 16px !important;
 }
 
 /* WebChat pre-chat alineado a Inter + marca */

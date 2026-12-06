@@ -220,6 +220,24 @@ JS_PROBE = r"""
     }
   }
   out.centerIssues = centerIssues;
+
+  // 12. DS v3 móvil (<=720px): footer compacto <=480px y sin franja blanca bajo el footer
+  const footerIssues = [];
+  if (vw <= 720 && document.body.classList.contains('theme-paper')) {
+    const f = document.querySelector('footer.site-footer');
+    if (f && vis(f)) {
+      const fr = f.getBoundingClientRect();
+      if (Math.round(fr.height) > 480) {
+        footerIssues.push(`footer móvil alto=${Math.round(fr.height)}px > 480px`);
+      }
+      const cb = document.getElementById('theia-cookie-banner');
+      const cbVis = cb && cs(cb).display !== 'none' && cs(cb).visibility !== 'hidden';
+      if (!cbVis && document.documentElement.scrollHeight > Math.round(fr.bottom + sy) + 2) {
+        footerIssues.push(`franja bajo footer: docH=${document.documentElement.scrollHeight} > footerBot=${Math.round(fr.bottom + sy)}`);
+      }
+    }
+  }
+  out.footerIssues = footerIssues;
   return out;
 }
 """
@@ -254,4 +272,6 @@ def summarize(results, gap_m, gap_d):
             fails.append((path, w, "tapado", f"{x['fixed']} tapa {x['target']} ({x['ix']}x{x['iy']} px)"))
         for x in m.get("centerIssues", []):
             fails.append((path, w, "centrado_movil", x))
+        for x in m.get("footerIssues", []):
+            fails.append((path, w, "footer_movil", x))
     return fails

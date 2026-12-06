@@ -416,3 +416,23 @@ def test_movil_hero_y_panel_cta_centrados(mobile_page, path):
         return errs;
     }""")
     assert not issues, f"{path}@390 desalineado: {issues}"
+
+
+@pytest.mark.parametrize("path", MAIN_PAGES)
+def test_footer_movil_compacto_y_sin_franja_blanca(mobile_page, path):
+    """DS v3: en 390px, footer <= 480px y sin franja blanca bajo el footer."""
+    _open(mobile_page, path, viewport=MOBILE_VP)
+    mobile_page.evaluate("() => { document.body.style.paddingBottom = '0'; }")
+    res = mobile_page.evaluate("""() => {
+        const f = document.querySelector('footer.site-footer');
+        if (!f) return { err: 'sin footer' };
+        const fr = f.getBoundingClientRect();
+        return {
+            h: Math.round(fr.height),
+            bot: Math.round(fr.bottom + window.scrollY),
+            docH: document.documentElement.scrollHeight,
+        };
+    }""")
+    assert "err" not in res, f"{path}: {res}"
+    assert res["h"] <= 480, f"{path}@390 footer demasiado alto: {res['h']}px > 480px"
+    assert res["docH"] <= res["bot"] + 2, f"{path}@390 franja blanca bajo footer: docH={res['docH']} > bot={res['bot']}"
