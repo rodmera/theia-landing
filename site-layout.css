@@ -46,8 +46,8 @@
   --ds-space-nav-max: 1160px;
   --layout-gutter: 24px;
   --ds-space-section-y: clamp(4rem, 9vw, 7rem);
-  --space-hero-top-m: 7.5rem;
-  --space-hero-top-d: 8.75rem;
+  --space-hero-top-m: 8rem;
+  --space-hero-top-d: 9.25rem;
   --ds-space-gap-card: 20px;
   --ds-space-chat-reserve: 54px;
   --btn-radius: 999px;
@@ -58,8 +58,8 @@
   --btn-h: 52px;
   --ds-size-btn-nav-h: 44px;
   --ds-size-btn-cta-h: 56px;
-  --ds-size-nav-h: 72px;
-  --ds-size-logo-nav-h: 60px;
+  --ds-size-nav-h: 80px;
+  --ds-size-logo-nav-h: 52px;
   --ds-size-logo-footer-h: 96px;
   --ds-size-tap: 44px;
   --ds-size-chat: 44px;
@@ -994,11 +994,15 @@ body.theme-paper :is(.legal-container, .article-main) :is(h1, h2, h3, p, li, .up
   margin-inline: 0 !important;
 }
 
-/* 9) Navbar v3: franja índigo a todo ancho, interior 1160px, logo efectivo ~60px sin recolorear, CTA dorado 44px */
+/* 9) Navbar v3: franja índigo a todo ancho, alto 80px, logo 52px sin recolorear (>=14px aire), CTA dorado 44px */
+body.theme-paper main [id] {
+  scroll-margin-top: calc(var(--ds-size-nav-h) + 16px);
+}
+
 body.theme-paper nav.site-header.site-header--minimal.site-header--paper {
   background: var(--ds-color-brand) !important;
   min-height: var(--ds-size-nav-h) !important;
-  padding: 6px var(--layout-gutter) !important;
+  padding: 14px var(--layout-gutter) !important;
   border-bottom: 1px solid var(--ds-color-rule-dark) !important;
 }
 
@@ -1007,9 +1011,9 @@ body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-n
 }
 
 body.theme-paper nav.site-header.site-header--minimal.site-header--paper .logo img {
-  height: 76px !important;
+  height: var(--ds-size-logo-nav-h) !important;
   width: auto !important;
-  margin: -8px 0 !important;
+  margin: 0 !important;
   filter: none !important;
 }
 
@@ -1075,11 +1079,8 @@ body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-n
   body.theme-paper nav.site-header.site-header--minimal.site-header--paper .site-nav__demo {
     display: inline-flex !important;
     padding: 0 16px !important;
+    margin: 0 !important;
     font-size: var(--ds-type-meta) !important;
-  }
-  body.theme-paper nav.site-header.site-header--minimal.site-header--paper .logo img {
-    height: 60px !important;
-    margin: -4px 0 !important;
   }
 }
 

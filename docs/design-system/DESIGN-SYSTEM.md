@@ -8,7 +8,7 @@
 | Superficie | Sistema vigente | Notas |
 |---|---|---|
 | `theia.cl` — todas las páginas activas (inicio, servicios, precios, orquestación, casos, nosotros, auditoría, inmobiliaria, confianza, privacidad, términos, `/blog/` y posts) | **v3 Índigo & Dorado Minimalista** (este doc) | Una sola columna centrada (`max-width: 720px`), paleta de marca (`#483984`, `#d2b166`, `#e8ecfa`), `Merriweather 700` + `Inter`. |
-| `_includes` compartidos (`nav-minimal.html`, `footer-minimal.html`) | **v3 Índigo & Dorado Minimalista** | Menú y footer índigo (`#483984`) con `/logo-nav.png` sin recolorear (`60px` menú, `96px` footer). |
+| `_includes` compartidos (`nav-minimal.html`, `footer-minimal.html`) | **v3 Índigo & Dorado Minimalista** | Menú y footer índigo (`#483984`) con `/logo-nav.png` sin recolorear (`52px` menú, `96px` footer). |
 | Plantillas de cotización/firma, WebChat widget, RRSS (`theia_photo_post.py`), `theia-diagram` y panel admin | **En transición desde v1/v2** | Heredan tokens v3 progresivamente; no usar hex v2 (`#fbf9f5`, `#0f172a`) en nuevas piezas de `theia.cl`. |
 
 ## 1. Principios
@@ -22,8 +22,8 @@
 
 - **Colores (`color.*`):** `brand` (`#483984`), `brand-hover` (`#3c2f70`), `ink` (`#1f1b3a`), `muted` (`#55526b`, contraste ≥ 4.5:1 sobre `#ffffff` y `#f7f6fc`), `surface` (`#ffffff`), `surface-tonal` (`#f7f6fc`), `chip` (`#f1f0f8`), `border` (`#e4e2f0`), `border-secondary` (`#cfcbe6`), `rule-dark` (`rgba(255, 255, 255, 0.16)`), `blue-tint` (`#e8ecfa`), `gold` (`#d2b166`, **NUNCA como texto sobre blanco**; solo relleno/acento), `gold-hover` (`#dcc07b`), `gold-soft` (`#f8f0dc`), `gold-ink` (`#6b4e0c`), `on-gold` (`#26204f`, contraste ~6.4:1), `on-brand` (`#ffffff`), `on-brand-nav` (`#e4e1f5`), `on-brand-muted` (`#d6d2ee`), `focus-light` (`#483984`, contraste ≥ 8.9:1 sobre claro), `focus-dark` (`#d2b166`, contraste ≥ 5.8:1 solo sobre índigo), `eye-blue` (`#98a8d8`), `green` (`#15803d`), `green-bright` (`#25D366`, solo WhatsApp).
 - **Tipografía (`font.*`, `type.*`):** `font.heading` (`Merriweather`, `weights-heading`: `700`), `font.body` (`Inter`, `weights-body`: `400, 500, 600, 700`, `display=swap`). Escala en `rem` (WCAG 1.4.4): `type.h1` (`clamp(2.125rem, 1.35rem + 3.2vw, 3.75rem)` = `34–60px`, lh `1.15`, ls `-0.01em`), `type.h2` (`clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem)` = `26–36px`, lh `1.25`, ls `-0.005em`), `type.h3` (`1.125rem` = `18px`, lh `1.4`), `type.body` (`1rem` = `16px`, lh `1.6`), `type.lead` (`clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem)` = `17–20px`, lh `1.6`), `type.eyebrow` (`0.875rem` = `14px`, peso `600`, color `brand`), `type.meta` (`0.875rem` = `14px`), `type.chip` (`0.9375rem` = `15px`, peso `500`), `type.price` (`clamp(2.25rem, 1.5rem + 2.5vw, 3rem)` = `36–48px`, Inter `600`).
-- **Espaciado (`space.*`):** `layout-max` (`720px`), `hero-text-max` (`900px`), `hero-lead-max` (`640px`), `nav-max` (`1160px`), `layout-gutter` (`24px`), `section-y` (`clamp(4rem, 9vw, 7rem)` = `64–112px`), `hero-top-m` (`7.5rem` = `120px`), `hero-top-d` (`8.75rem` = `140px`), `gap-card` (`20px`), `chat-reserve` (`54px`).
-- **Radios (`radius.*`), tamaños (`size.*`), sombras (`shadow.*`) y breakpoints (`breakpoints.*`):** `radius.btn` (`999px`), `radius.card` (`28px`), `radius.cta-panel` (`40px`), `radius.pill` (`999px`), `radius.circle` (`50%`); `size.btn-h` (`52px`), `size.btn-nav-h` (`44px`), `size.btn-cta-h` (`56px`), `size.nav-h` (`72px`), `size.logo-nav-h` (`60px`), `size.logo-footer-h` (`96px`), `size.tap` (`44px`), `size.chat` (`44px`); `shadow.none` (`none`), `shadow.chat-example` (`0 8px 32px rgba(72, 57, 132, 0.08)`); `breakpoints.mobile` (`720px`).
+- **Espaciado (`space.*`):** `layout-max` (`720px`), `hero-text-max` (`900px`), `hero-lead-max` (`640px`), `nav-max` (`1160px`), `layout-gutter` (`24px`), `section-y` (`clamp(4rem, 9vw, 7rem)` = `64–112px`), `hero-top-m` (`8rem` = `128px`), `hero-top-d` (`9.25rem` = `148px`), `gap-card` (`20px`), `chat-reserve` (`54px`).
+- **Radios (`radius.*`), tamaños (`size.*`), sombras (`shadow.*`) y breakpoints (`breakpoints.*`):** `radius.btn` (`999px`), `radius.card` (`28px`), `radius.cta-panel` (`40px`), `radius.pill` (`999px`), `radius.circle` (`50%`); `size.btn-h` (`52px`), `size.btn-nav-h` (`44px`), `size.btn-cta-h` (`56px`), `size.nav-h` (`80px`), `size.logo-nav-h` (`52px`), `size.logo-footer-h` (`96px`), `size.tap` (`44px`), `size.chat` (`44px`); `shadow.none` (`none`), `shadow.chat-example` (`0 8px 32px rgba(72, 57, 132, 0.08)`); `breakpoints.mobile` (`720px`).
 
 ## 3. Layout y ritmo
 
@@ -35,7 +35,7 @@
 
 | Componente | Reglas clave v3 |
 |---|---|
-| **Menú (`nav`)** | Franja `brand` (`#483984`) a todo el ancho, alto ~`72px`, interior `max-width: 1160px`, logo `/logo-nav.png` a `60px` de alto **sin recolorear**, links en `on-brand-nav` (`#e4e1f5`), CTA dorado (`#d2b166` / `on-gold` `#26204f`, `44px`, píldora). En `≤ 720px`: links colapsan y queda logo + CTA. |
+| **Menú (`nav`)** | Franja `brand` (`#483984`) a todo el ancho, alto `80px`, interior `max-width: 1160px`, logo `/logo-nav.png` a `52px` de alto **sin recolorear** (`14px` de aire arriba y abajo), links en `on-brand-nav` (`#e4e1f5`), CTA dorado (`#d2b166` / `on-gold` `#26204f`, `44px`, píldora). En `≤ 720px`: links colapsan y queda logo + CTA. |
 | **Botones** | Píldora (`radius: 999px`), `Inter 600`. Altos: hero `52px`, menú `44px`, CTA final `56px`. Primario: fondo `brand` (`#483984`), texto `#ffffff`. Secundario: borde `#cfcbe6`, texto `brand`. En menú/oscuro: dorado `#d2b166` con `on-gold` `#26204f`. Un único CTA primario por vista: «Agenda una demo». |
 | **Tarjetas** | `border-radius: 28px`, `border: 1px solid #e4e2f0`, fondo `#ffffff`, sin sombra, apiladas a `max-width: 720px`. Única sombra permitida: tarjeta del ejemplo de chat (`0 8px 32px rgba(72, 57, 132, 0.08)`). |
 | **Chips** | Píldora (`999px`), `Inter 15px 500`, fondo `chip` (`#f1f0f8`), `gold-soft` (`#f8f0dc` + `gold-ink` `#6b4e0c`) o `blue-tint` (`#e8ecfa` + `brand` `#483984`). |
@@ -89,7 +89,7 @@
 | Layout | Eje izquierdo único `1016px` (`20/132px`), grids 2–3 cols, hero 2 cols | Una sola columna centrada (`max-width: 720px`), sin secciones en 2 cols |
 | Ritmo | `24px` móvil / `40px` escritorio (`48/80px` entre bandas) | `clamp(4rem, 9vw, 7rem)` (`64–112px`) vertical, `24px` horizontal |
 | Forma | Botón `8px` (`48px`), tarjeta `10px`, sin sombras | Botón píldora `999px` (`52/44/56px`), tarjeta `28px`, panel CTA `40px`, sombra solo en ejemplo de chat |
-| Menú / Footer | Chrome `#0f172a`, logo `52px`, footer alineado a izquierda | Franja `#483984` (`1160px`), logo `60px` menú / `96px` footer (sin recolorear), footer centrado |
+| Menú / Footer | Chrome `#0f172a`, logo `52px`, footer alineado a izquierda | Franja `#483984` (`1160px`, `80px` alto), logo `52px` menú (`14px` aire) / `96px` footer (sin recolorear), footer centrado |
 
 ### Changelog
 - **`3.0.0` (2026-12-04):** Rediseño completo aprobado por Rodrigo. Paleta de marca índigo `#483984` + dorado `#d2b166` + azul claro `#e8ecfa`, columna única centrada `720px`, `Merriweather 700` + `Inter 400/500/600/700` en `rem`, botones píldora `999px`, tarjetas `28px`, panel CTA `40px`, foco accesible `#483984` sobre claro / `#d2b166` sobre índigo, menú/footer índigo con `/logo-nav.png` sin recolorear. Depreca v2 Papel Editorial y v1 Oscuro.

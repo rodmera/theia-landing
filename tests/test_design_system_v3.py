@@ -105,6 +105,11 @@ def test_ds_v3_valores_computados_en_navegador(mobile_page, desktop_page, path):
             const btn = document.querySelector('main .btn');
             const nav = document.querySelector('nav.site-header');
             const footer = document.querySelector('footer.site-footer');
+            const logo = nav ? nav.querySelector('.logo img') : null;
+            const navBtn = nav ? nav.querySelector('.site-nav__demo') : null;
+            const nr = nav ? nav.getBoundingClientRect() : null;
+            const lr = logo ? logo.getBoundingClientRect() : null;
+            const br = navBtn ? navBtn.getBoundingClientRect() : null;
             return {
                 h1Fs: h1 ? parseFloat(getComputedStyle(h1).fontSize) : null,
                 h1Fw: h1 ? parseInt(getComputedStyle(h1).fontWeight, 10) : null,
@@ -115,11 +120,20 @@ def test_ds_v3_valores_computados_en_navegador(mobile_page, desktop_page, path):
                 btnH: btn ? btn.getBoundingClientRect().height : null,
                 btnR: btn ? getComputedStyle(btn).borderRadius : null,
                 navBg: nav ? getComputedStyle(nav).backgroundColor : null,
+                navH: nr ? Math.round(nr.height) : null,
+                logoH: lr ? Math.round(lr.height) : null,
+                logoAirTop: (nr && lr) ? Math.round(lr.top - nr.top) : null,
+                logoAirBot: (nr && lr) ? Math.round(nr.bottom - lr.bottom) : null,
+                navBtnCenterDy: (lr && br) ? Math.round(Math.abs((lr.top + lr.bottom) / 2 - (br.top + br.bottom) / 2)) : null,
                 footerBg: footer ? getComputedStyle(footer).backgroundColor : null,
                 overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
             };
         }""")
         assert not info["overflow"], f"{path}@{w} tiene overflow horizontal"
+        assert info["navH"] is not None and info["navH"] >= 79, f"{path}@{w} navH={info['navH']} < 80"
+        assert info["logoH"] == 52, f"{path}@{w} logoH={info['logoH']} != 52"
+        assert info["logoAirTop"] >= 13 and info["logoAirBot"] >= 13, f"{path}@{w} logo air=({info['logoAirTop']}, {info['logoAirBot']}) < 14"
+        assert info["navBtnCenterDy"] <= 2, f"{path}@{w} navBtnCenterDy={info['navBtnCenterDy']} > 2"
         if w == 390:
             assert 33.5 <= info["h1Fs"] <= 42.0, f"{path}@390 h1={info['h1Fs']} fuera de [34, 42]"
         else:

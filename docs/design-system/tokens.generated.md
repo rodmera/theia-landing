@@ -63,8 +63,8 @@
 | `space.nav-max` | `--ds-space-nav-max` | `1160px` | Ancho máximo interior de la barra de navegación |
 | `space.layout-gutter` | `--layout-gutter` | `24px` | Padding horizontal de contenedor en móvil y escritorio |
 | `space.section-y` | `--ds-space-section-y` | `clamp(4rem, 9vw, 7rem)` | Padding vertical generoso de cada sección (64px–112px) |
-| `space.hero-top-m` | `--space-hero-top-m` | `7.5rem` | Despeje superior del hero bajo nav fija en móvil (120px, >=48px aire bajo nav de 72px) |
-| `space.hero-top-d` | `--space-hero-top-d` | `8.75rem` | Despeje superior del hero bajo nav fija en escritorio (140px, >=64px aire bajo nav de 72px) |
+| `space.hero-top-m` | `--space-hero-top-m` | `8rem` | Despeje superior del hero bajo nav fija de 80px en móvil (128px, >=47px aire bajo nav) |
+| `space.hero-top-d` | `--space-hero-top-d` | `9.25rem` | Despeje superior del hero bajo nav fija de 80px en escritorio (148px, >=67px aire bajo nav) |
 | `space.gap-card` | `--ds-space-gap-card` | `20px` | Separación vertical entre tarjetas apiladas |
 | `space.chat-reserve` | `--ds-space-chat-reserve` | `54px` | Reserva para evitar solape del chat flotante en móvil |
 
@@ -85,8 +85,8 @@
 | `size.btn-h` | `--btn-h` | `52px` | Alto de botones del hero (primario y secundario) |
 | `size.btn-nav-h` | `--ds-size-btn-nav-h` | `44px` | Alto del botón CTA dorado en la barra de navegación |
 | `size.btn-cta-h` | `--ds-size-btn-cta-h` | `56px` | Alto del botón primario en el panel CTA final |
-| `size.nav-h` | `--ds-size-nav-h` | `72px` | Alto aproximado de la franja de navegación índigo |
-| `size.logo-nav-h` | `--ds-size-logo-nav-h` | `60px` | Alto del logo /logo-nav.png en el menú (sin recolorear) |
+| `size.nav-h` | `--ds-size-nav-h` | `80px` | Alto de la franja de navegación índigo (logo 52px + 14px de aire arriba y abajo) |
+| `size.logo-nav-h` | `--ds-size-logo-nav-h` | `52px` | Alto del logo /logo-nav.png en el menú (sin recolorear, >=14px aire vertical) |
 | `size.logo-footer-h` | `--ds-size-logo-footer-h` | `96px` | Alto del logo /logo-nav.png centrado en el footer |
 | `size.tap` | `--ds-size-tap` | `44px` | Alto mínimo táctil accesible (WCAG) |
 | `size.chat` | `--ds-size-chat` | `44px` | Tamaño del botón flotante de WebChat |
