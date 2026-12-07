@@ -1,7 +1,7 @@
 ---
 title: "¿Cuánto cuesta un agente de IA en Chile en 2026? Costos reales en CLP"
-description: "Qué incluye el costo de un agente de IA en Chile en 2026: configuración, mensajería WhatsApp, supervisión y CRM, en CLP."
-excerpt: "Qué incluye el costo de un agente de IA en Chile en 2026: configuración, mensajería WhatsApp, supervisión y CRM, en CLP."
+description: "Qué incluye el costo de un agente de IA en Chile en 2026: configuración, mensajería WhatsApp, canales y CRM, en CLP."
+excerpt: "Qué incluye el costo de un agente de IA en Chile en 2026: configuración, mensajería WhatsApp, canales y CRM, en CLP."
 category: Guía
 reading_time: 5
 author: Equipo TheIA
