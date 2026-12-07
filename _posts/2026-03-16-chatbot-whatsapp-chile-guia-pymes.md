@@ -70,7 +70,7 @@ Al evaluar opciones, pregunta:
 4. **¿Escala a humano?** La IA no reemplaza todo — debe saber cuándo derivar
 5. **¿Cuánto demora la implementación?** Si toma semanas, probablemente es demasiado complejo
 
-## ¿Cuánto cuesta realmente?
+## ¿Cuánto cuesta realmente?
 
 El precio que ves en una página de precios rara vez es el costo real. Hay costos ocultos como cobro por conversación, API keys y canales adicionales. Lo desglosamos todo en: [Cuánto cuesta un agente IA para tu negocio en Chile (2026)](/blog/cuanto-cuesta-agente-ia-chile/).
 

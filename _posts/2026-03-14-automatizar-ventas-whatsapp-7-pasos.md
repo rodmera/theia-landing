@@ -9,7 +9,7 @@ Automatizar ventas por WhatsApp no significa convertir tu negocio en un robot fr
 
 Estos son los 7 pasos para hacerlo bien.
 
-## Paso 1: Identifica tus conversaciones repetitivas
+## Paso 1: Identifica tus conversaciones repetitivas
 
 Antes de automatizar, necesitas saber **qué** automatizar. Revisa tus últimos 50 mensajes de WhatsApp y clasifica:
 
