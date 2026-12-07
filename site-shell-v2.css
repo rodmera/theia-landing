@@ -410,6 +410,11 @@ body.theme-paper :is(.featured-meta, .post-card-meta, .post-meta, .related-card)
   margin-bottom: 0 !important;
 }
 
+body.theme-paper .badge.featured-label::before {
+  content: none !important;
+  display: none !important;
+}
+
 body.theme-paper .badge.subproc-tag {
   white-space: normal !important;
   text-transform: none !important;
