@@ -208,7 +208,7 @@ body.theme-paper :is(main.legal-container h2, main#main-content.container > h2, 
 
 /* Cuerpo 16px mínimo; 45ch en Jakarta Sans ≈ 58-72 cpl (<=78); text-wrap:pretty */
 body.theme-paper main :is(p, li, dd, td, summary, .home-copy, .section-sub, .audience-col__lead, .pricing-block p, .editorial-list li, .dialogue-turn p, .closing-criterion, .faq-answer, details p) {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+  font-family: var(--ds-font-body) !important;
   font-size: 1rem !important;
   line-height: 1.6 !important;
   text-wrap: pretty !important;
@@ -940,6 +940,7 @@ body.theme-paper :is(.eyebrow-label, .dash-badge) {
 }
 
 body.theme-paper main :is(section, header) :is(p.home-lead, p.lead, p.hero-sub, p.srv-hero__sub, p.section-sub) {
+  font-family: var(--ds-font-body) !important;
   font-size: var(--ds-type-lead) !important;
   color: var(--ds-color-muted) !important;
   line-height: 1.6 !important;

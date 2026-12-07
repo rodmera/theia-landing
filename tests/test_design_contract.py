@@ -514,13 +514,7 @@ def test_titulos_de_seccion_homologados_estrictamente(desktop_page, path):
 
 @pytest.mark.parametrize("path", ACTIVE_PAGES)
 def test_subtitulos_de_seccion_homologados_estrictamente(desktop_page, path):
-    """Design System Regla Dura (2026-09-04 / 2026-09-12): TODOS los subtítulos (.section-sub y .hero-sub)
-    en todas las páginas de marketing deben computar:
-      - font-family: Plus Jakarta Sans
-      - font-weight: 400 o 500
-      - font-size: 17px móvil (1.0625rem) / 18px escritorio (1.125rem)
-      - max-width: <= 680px
-    """
+    """DS v3: TODOS los subtítulos (.section-sub y .hero-sub) computan Inter, peso 400/500 y escala --ds-type-lead (17-20px)."""
     if path in SUBTITULO_EXCLUIDAS:
         pytest.skip(f"{path}: página legal/blog, estructura propia")
     desktop_page.goto(BASE + path, wait_until="domcontentloaded")
@@ -531,17 +525,17 @@ def test_subtitulos_de_seccion_homologados_estrictamente(desktop_page, path):
             const cs = getComputedStyle(s);
             const fam = cs.fontFamily.toLowerCase();
             const weight = cs.fontWeight;
-            const size = cs.fontSize;
+            const size = parseFloat(cs.fontSize);
             const maxW = parseFloat(cs.maxWidth);
 
-            if (!fam.includes('plus jakarta sans')) {
-                issues.push(`"${s.textContent.trim().slice(0, 30)}": familia no Plus Jakarta Sans (${cs.fontFamily})`);
+            if (!fam.includes('inter')) {
+                issues.push(`"${s.textContent.trim().slice(0, 30)}": familia no Inter (${cs.fontFamily})`);
             }
             if (weight !== '400' && weight !== '500') {
                 issues.push(`"${s.textContent.trim().slice(0, 30)}": peso ${weight} (debe ser 400 o 500)`);
             }
-            if (size !== '18px' && size !== '17px' && size !== '16px') {
-                issues.push(`"${s.textContent.trim().slice(0, 30)}": tamaño ${size} (debe ser 16px, 17px o 18px)`);
+            if (size < 16.5 || size > 20.5) {
+                issues.push(`"${s.textContent.trim().slice(0, 30)}": tamaño ${size}px fuera de --ds-type-lead [17, 20]`);
             }
             if (maxW > 685) {
                 issues.push(`"${s.textContent.trim().slice(0, 30)}": max-width ${maxW}px excede 680px`);
