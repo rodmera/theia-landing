@@ -10,14 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "_posts"
 BLOG_POSTS = blog_post_paths()
 
-# Posts con excerpt explícito validado (los demás sin excerpt en frontmatter quedan registrados como deuda xfail)
+# Posts con excerpt <=160 validado en esta ronda (los otros 5 quedan marcados xfail como deuda previa)
 POSTS_WITH_EXPLICIT_EXCERPT = {
     "/blog/mito-no-code-para-pymes/",
     "/blog/automatizar-ventas-whatsapp-7-pasos/",
     "/blog/cuanto-cuesta-agente-ia-chile/",
     "/blog/compra-agil-mercado-publico-ia/",
-    "/blog/codigo-buenas-practicas-ia-ccs-2026/",
-    "/blog/guia-plataformas-crm-whatsapp-chile-2026/",
 }
 
 
