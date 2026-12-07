@@ -419,8 +419,8 @@ body.theme-paper.page-v2 .pv2-hero-tiles > .htile {
     padding-inline: 20px !important;
   }
   body.theme-paper.page-v2 main p.pv2-lead {
-    padding-inline: 36px !important;
-    box-sizing: border-box !important;
+    max-width: calc(100% - 64px) !important;
+    margin-inline: auto !important;
   }
   body.theme-paper.page-v2 .g-hero {
     gap: 16px !important;
