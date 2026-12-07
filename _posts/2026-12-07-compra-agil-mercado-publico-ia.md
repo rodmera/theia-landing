@@ -69,4 +69,4 @@ Con esa síntesis validada, el dueño puede confirmar en minutos con su distribu
 
 Si vendes o quieres empezar a vender a organismos públicos y prefieres probar este método sobre una oportunidad real antes de comprometer una operación mensual, en TheIA incluimos un análisis revisado de Compra Ágil dentro del [Pack Despegue](/auditoria-contactabilidad) ($50.000 CLP + IVA, 100 % abonable si después contratas una suscripción mensual).
 
-Para entender cómo se estructuran los costos mensuales de operar IA configurada y supervisada para tu negocio en pesos chilenos, puedes revisar también nuestra guía sobre [cuánto cuesta un agente de IA en Chile](/blog/cuanto-cuesta-agente-ia-chile/).
+Para entender cómo se estructuran los costos mensuales de operar IA configurada y supervisada para tu negocio en pesos chilenos, puedes revisar también nuestro [desglose de precios y costos en CLP](/blog/cuanto-cuesta-agente-ia-chile/).

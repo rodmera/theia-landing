@@ -136,7 +136,7 @@ Y si quieres ver las [funciones completas](/funciones) de un agente IA o compara
 
 ## Empieza hoy
 
-No necesitas un equipo de tecnología ni meses de implementación. [Agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA) y te mostramos cómo se ve esto funcionando con tu negocio real.
+No necesitas un equipo técnico interno ni proyectos de meses. Puedes [agendar una demo breve](https://calendar.app.google/ZDjEtqCXTJVxzi7bA) para ver cómo operaría este flujo con tus mensajes y tu catálogo.
 
 ---
 
