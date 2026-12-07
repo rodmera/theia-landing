@@ -1,0 +1,420 @@
+/* pages-v2.css — Sistema visual v2 compartido para las 8 páginas internas de theia.cl
+ * Se carga después de site-shell-v2.css en:
+ * servicios, precios, nosotros, confianza, auditoria-contactabilidad, orquestacion, casos, inmobiliaria.
+ */
+
+body.theme-paper.page-v2 {
+  background: var(--ds-color-surface) !important;
+  color: var(--ds-color-ink) !important;
+  font-family: var(--ds-font-body) !important;
+}
+
+body.theme-paper.page-v2 a {
+  text-decoration: none;
+}
+
+body.theme-paper.page-v2 main :is(section, header),
+body.theme-paper.page-v2 main#main-content > section {
+  padding-inline: 0 !important;
+}
+
+body.theme-paper.page-v2 .pv2-wrap {
+  width: 100% !important;
+  max-width: var(--ds-space-container-wide) !important;
+  margin-inline: auto !important;
+  padding-inline: 32px !important;
+  box-sizing: border-box !important;
+}
+
+/* Tipografía canónica DS v3/v2 (escala única h1 > h2 > h3 en todas las páginas) */
+body.theme-paper.page-v2 :is(h1, h2, h3) {
+  font-family: var(--ds-font-heading) !important;
+  font-weight: 700 !important;
+  text-wrap: balance !important;
+}
+
+body.theme-paper.page-v2 #main-content h1.pv2-h1 {
+  margin: 0 !important;
+  font-size: var(--type-h1) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ds-color-ink) !important;
+  text-align: left !important;
+  max-width: none !important;
+}
+
+body.theme-paper.page-v2 #main-content .pv2-hero-center h1.pv2-h1 {
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+
+body.theme-paper.page-v2 main h2.pv2-h2 {
+  margin: 0 !important;
+  font-size: var(--type-h2) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--ds-color-ink) !important;
+  max-width: none !important;
+  text-align: left !important;
+}
+
+body.theme-paper.page-v2 main h3.pv2-h3 {
+  margin: 0 !important;
+  font-size: var(--type-h3) !important;
+  line-height: 1.35 !important;
+  color: var(--ds-color-ink) !important;
+  text-align: left !important;
+}
+
+body.theme-paper.page-v2 main p.pv2-lead {
+  margin: 0 !important;
+  font-family: var(--ds-font-body) !important;
+  font-size: var(--ds-type-lead) !important;
+  line-height: 1.65 !important;
+  color: var(--ds-color-muted) !important;
+  max-width: 640px !important;
+  text-align: left !important;
+}
+
+body.theme-paper.page-v2 .pv2-sec-head {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  max-width: var(--layout-max) !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+
+body.theme-paper.page-v2 .pv2-sec-head.pv2-center,
+body.theme-paper.page-v2 .pv2-hero-center {
+  align-items: center !important;
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+
+body.theme-paper.page-v2 .pv2-sec-head.pv2-center :is(h2.pv2-h2, p.pv2-lead),
+body.theme-paper.page-v2 .pv2-hero-center :is(h1.pv2-h1, h2.pv2-h2, p.pv2-lead) {
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+
+body.theme-paper.page-v2 .badge {
+  margin-bottom: 0 !important;
+}
+
+/* Secciones y Hero v2 */
+body.theme-paper.page-v2 section.pv2-hero {
+  background: radial-gradient(circle at 1px 1px, #e9e6f6 1px, transparent 0) 0 0 / 22px 22px, #fbfaff !important;
+  padding: calc(var(--ds-size-nav-h) + clamp(36px, 4.5vw, 60px)) 0 clamp(44px, 5.5vw, 64px) !important;
+  border-bottom: 1px solid #eeecf7 !important;
+}
+
+body.theme-paper.page-v2 .pv2-section {
+  padding: clamp(44px, 5vw, 68px) 0 !important;
+  background: var(--ds-color-surface) !important;
+}
+
+body.theme-paper.page-v2 .pv2-section--tint {
+  background: #fbfaff !important;
+  border-top: 1px solid #eeecf7 !important;
+  border-bottom: 1px solid #eeecf7 !important;
+}
+
+body.theme-paper.page-v2 .pv2-section--dark {
+  background: var(--ds-color-brand) !important;
+  color: var(--ds-color-on-brand) !important;
+}
+
+body.theme-paper.page-v2 .pv2-section--dark h2.pv2-h2 {
+  color: var(--ds-color-on-brand) !important;
+}
+
+body.theme-paper.page-v2 .pv2-section--dark .badge {
+  background: var(--ds-color-rule-dark) !important;
+  color: var(--ds-color-on-brand) !important;
+}
+
+body.theme-paper.page-v2 .steps-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 27px;
+  height: 2px;
+  background: #e6e3f3;
+}
+
+body.theme-paper.page-v2 .pv2-hero-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 22px !important;
+  text-align: left !important;
+}
+
+body.theme-paper.page-v2 .pv2-hero-ctas {
+  display: flex !important;
+  gap: 12px !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+}
+
+body.theme-paper.page-v2 .pv2-hero-center .pv2-hero-ctas {
+  justify-content: center !important;
+}
+
+/* Tarjetas, botones y grillas v2 */
+body.theme-paper.page-v2 .pv2-card {
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border-v2) !important;
+  border-radius: var(--ds-radius-card-v2) !important;
+  box-shadow: var(--ds-shadow-card-v2) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+
+body.theme-paper.page-v2 :is(a.pv2-btn-p, a.pv2-btn-s, a.pv2-btn-g-lg, a.pv2-btn-wa-outline, button.pv2-btn-p, button.pv2-btn-s) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  height: var(--btn-h) !important;
+  min-height: var(--btn-h) !important;
+  padding: 0 28px !important;
+  border-radius: var(--btn-radius) !important;
+  font-family: var(--ds-font-body) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+body.theme-paper.page-v2 :is(a.pv2-btn-p, button.pv2-btn-p) {
+  background: var(--ds-color-brand) !important;
+  color: var(--ds-color-on-brand) !important;
+  border: 1px solid var(--ds-color-brand) !important;
+}
+
+body.theme-paper.page-v2 :is(a.pv2-btn-p, button.pv2-btn-p):hover {
+  background: var(--ds-color-brand-hover) !important;
+}
+
+body.theme-paper.page-v2 :is(a.pv2-btn-s, button.pv2-btn-s) {
+  padding: 0 24px !important;
+  background: var(--ds-color-surface) !important;
+  color: var(--ds-color-brand) !important;
+  border: 1px solid var(--ds-color-border-secondary) !important;
+}
+
+body.theme-paper.page-v2 :is(a.pv2-btn-s, button.pv2-btn-s):hover {
+  background: var(--ds-color-surface-tonal) !important;
+}
+
+body.theme-paper.page-v2 a.pv2-btn-g-lg {
+  background: var(--ds-color-gold) !important;
+  color: var(--ds-color-on-gold) !important;
+  border: 1px solid var(--ds-color-gold) !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+body.theme-paper.page-v2 a.pv2-btn-g-lg:hover {
+  background: var(--ds-color-gold-hover) !important;
+}
+
+body.theme-paper.page-v2 a.pv2-btn-wa-outline {
+  padding: 0 20px !important;
+  background: transparent !important;
+  color: var(--ds-color-on-brand) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+body.theme-paper.page-v2 a.pv2-btn-wa-outline:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Grillas desktop */
+body.theme-paper.page-v2 .g-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
+  gap: 56px !important;
+  align-items: center !important;
+}
+
+body.theme-paper.page-v2 .g-2 {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+}
+
+body.theme-paper.page-v2 .g-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+}
+
+body.theme-paper.page-v2 .g-4 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+body.theme-paper.page-v2 .g-2-wide {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) !important;
+  gap: 56px !important;
+  align-items: center !important;
+}
+
+body.theme-paper.page-v2 .compare {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 0 !important;
+}
+
+body.theme-paper.page-v2 .rev > :first-child {
+  order: 2;
+}
+
+/* Bloque CTA final v2 */
+body.theme-paper.page-v2 .pv2-cta-box {
+  border-radius: var(--ds-radius-cta-v2) !important;
+  padding: clamp(40px, 6vw, 68px) clamp(24px, 5vw, 64px) !important;
+  background-color: var(--ds-color-brand) !important;
+  background-image: linear-gradient(135deg, #483984 0%, #3b2f73 100%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 20px !important;
+  color: var(--ds-color-on-brand) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+body.theme-paper.page-v2 .pv2-cta-box h2.pv2-h2 {
+  color: var(--ds-color-on-brand) !important;
+  text-align: center !important;
+  max-width: 680px !important;
+}
+
+body.theme-paper.page-v2 .pv2-cta-box p {
+  color: var(--ds-color-on-brand-nav) !important;
+  text-align: center !important;
+  margin: 0 !important;
+  max-width: 560px !important;
+}
+
+body.theme-paper.page-v2 .pv2-cta-actions {
+  display: flex !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* FAQ details v2 */
+body.theme-paper.page-v2 details.pv2-faq-item {
+  padding: 20px 24px !important;
+}
+
+body.theme-paper.page-v2 details.pv2-faq-item summary {
+  list-style: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 16px !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  color: var(--ds-color-ink) !important;
+  min-height: 44px !important;
+}
+
+body.theme-paper.page-v2 details.pv2-faq-item summary::-webkit-details-marker {
+  display: none !important;
+}
+
+body.theme-paper.page-v2 details.pv2-faq-item p {
+  margin: 12px 0 0 0 !important;
+  color: var(--ds-color-muted) !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  text-align: left !important;
+}
+
+/* Animación SVG */
+body.theme-paper.page-v2 .flowline {
+  animation: pv2flowdash 1.2s linear infinite;
+}
+
+@keyframes pv2flowdash {
+  to { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-paper.page-v2 .flowline { animation: none; }
+}
+
+/* Responsive <=960px */
+@media (max-width: 960px) {
+  body.theme-paper.page-v2 :is(.g-hero, .g-2-wide, .g-3) {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+  body.theme-paper.page-v2 .g-4 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  body.theme-paper.page-v2 .rev > :first-child {
+    order: 0;
+  }
+}
+
+/* Responsive <=720px: 1 columna obligatoria en TODAS las grillas */
+@media (max-width: 720px) {
+  body.theme-paper.page-v2 .pv2-wrap {
+    padding-inline: 20px !important;
+  }
+  body.theme-paper.page-v2 :is(.g-hero, .g-2, .g-2-wide, .g-3, .g-4, .compare, .intg, .pv2-grid-collapse) {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  body.theme-paper.page-v2 :is(.pv2-hero-copy, .pv2-sec-head, .svctext) {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  body.theme-paper.page-v2 :is(#main-content h1.pv2-h1, main h2.pv2-h2, main p.pv2-lead) {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+  body.theme-paper.page-v2 .pv2-hero-ctas,
+  body.theme-paper.page-v2 .pv2-cta-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  body.theme-paper.page-v2 .chips {
+    justify-content: center !important;
+  }
+  body.theme-paper.page-v2 .intg > div {
+    width: 100% !important;
+  }
+  body.theme-paper.page-v2 .htile {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+  body.theme-paper.page-v2 .compare-right {
+    border-left: none !important;
+    border-top: 1px solid var(--ds-color-border-v2) !important;
+  }
+  body.theme-paper.page-v2 .pv2-flex-col-mobile {
+    flex-direction: column !important;
+  }
+  body.theme-paper.page-v2 .steps-line {
+    display: none !important;
+  }
+}

@@ -48,8 +48,20 @@ HOME_V2_LINKS = [
     '<link rel="stylesheet" href="/home-v2-footer.css" />',
 ]
 
+PAGE_V2_LINK = '<link rel="stylesheet" href="/pages-v2.css" />'
+PAGE_V2_NAMES = {
+    "servicios.html",
+    "precios.html",
+    "nosotros.html",
+    "confianza.html",
+    "auditoria-contactabilidad.html",
+    "orquestacion.html",
+    "casos.html",
+    "inmobiliaria.html",
+}
+
 SHARED_LINK_RX = re.compile(
-    r'[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme|site-layout|site-shell-v2)\.css"[^>]*/?>[ \t]*\r?\n?',
+    r'[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme|site-layout|site-shell-v2|pages-v2)\.css"[^>]*/?>[ \t]*\r?\n?',
     re.IGNORECASE,
 )
 HOME_V2_LINK_RX = re.compile(
@@ -97,10 +109,12 @@ def _sync_head(html: str, page: pathlib.Path) -> str:
         cleaned = before + base_block + cleaned[m_style.start():]
     else:
         cleaned = cleaned.rstrip() + "\n" + base_block
-    # paper-theme.css, site-layout.css y site-shell-v2.css al final de <head> (home-v2 CSS al final en index.html)
+    # paper-theme.css, site-layout.css y site-shell-v2.css al final de <head> (home-v2/pages-v2 CSS al final)
     tail = [PAPER_LINK, LAYOUT_LINK, SHELL_V2_LINK]
     if is_home:
         tail.extend(HOME_V2_LINKS)
+    elif page.name in PAGE_V2_NAMES and page.parent == ROOT:
+        tail.append(PAGE_V2_LINK)
     cleaned = cleaned.rstrip() + "\n  " + "\n  ".join(tail) + "\n"
     return html[:m_head.start()] + head_open + cleaned + head_close + html[m_head.end():]
 

@@ -76,375 +76,18 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap"
     rel="stylesheet" />
+<link rel="stylesheet" href="/site-cards.css">
+  <script src="/site-nav.js" defer></script>
   <link rel="stylesheet" href="/tokens-minimal.css" />
   <link rel="stylesheet" href="/site-nav.css" />
   <link rel="stylesheet" href="/site-footer.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0f172a;
-      --bg2: #1e293b;
-      --bg3: #334155;
-      --glass: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-border-gold: rgba(212, 175, 55, 0.4);
-      --gold: #d4af37;
-      --gold-light: #ebca73;
-      --gold-glow: rgba(212, 175, 55, 0.25);
-      --indigo: #0f172a;
-      --indigo-light: #0f172a;
-      --indigo-soft: #818cf8;
-      --rose: #e0667e;
-      --text: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.7);
-      --text-muted: rgba(255, 255, 255, 0.62);
-      --green: #34c77b;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-    }
-
-    section {
-      position: relative;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    /* Nav */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.1rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .logo { display: flex; align-items: center; text-decoration: none; }
-    .logo img { height: 100px; width: auto; display: block; }
-
-    .nav-cta { display: flex; align-items: center; gap: 0.75rem; }
-    .nav-cta {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .nav-cta .btn-ghost {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-sub);
-      font-weight: 500;
-      font-size: 0.84rem;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-cta .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border-color: transparent;
-    }
-
-    .nav-cta .btn-ghost.active {
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.08);
-      border-color: var(--glass-border-gold);
-      font-weight: 700;
-    }
-
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.6rem 1.35rem; border-radius: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700;
-      text-decoration: none; cursor: pointer; border: none; transition: all 0.22s ease; text-align: center;
-     white-space: nowrap; }
-
-    .btn svg { flex-shrink: 0; }
-
-    .btn-ghost {
-      background: transparent; color: var(--text-sub); border: 1px solid var(--glass-border);
-    }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #0f172a; font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
-
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
-
-    .gold { color: var(--gold); }
-
-    .section-title {
-      font-family: 'Merriweather', serif; font-weight: 900;
-      font-size: clamp(2rem, 3.5vw, 3rem); letter-spacing: -0.02em;
-      line-height: 1.2; text-align: center; margin-bottom: 0.75rem;
-    }
-
-    .section-sub {
-      text-align: center; color: var(--text-sub); font-size: 1.05rem;
-      line-height: 1.7; max-width: 620px; margin: 0 auto 3rem;
-    }
-
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.5s ease, transform 0.5s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    .dash-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--glass-border-gold);
-      border-radius: 100px;
-      padding: 0.35rem 1.1rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin: 0 auto 1.25rem auto;
-    }
-
-    /* About Section */
-    .about-hero {
-      padding: 10rem 2rem 4rem;
-      background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
-      text-align: center;
-    }
-
-    .founder-card {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--glass);
-      border: 1px solid var(--glass-border-gold);
-      border-radius: 24px;
-      padding: 3rem;
-      text-align: left;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .founder-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .founder-header {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .founder-avatar {
-      width: 90px; height: 90px; border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: var(--bg3);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Merriweather', serif;
-      font-size: 2rem; font-weight: 900; color: var(--gold);
-      flex-shrink: 0;
-    }
-
-    .founder-info h2,
-    .founder-info h3,
-    .founder-info .founder-name {
-      font-family: 'Merriweather', serif; font-weight: 900;
-      font-size: 1.5rem; margin-bottom: 0.25rem;
-    }
-
-    .founder-info .role {
-      color: var(--gold); font-weight: 700; font-size: 0.9rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .founder-info .location {
-      color: var(--text-muted); font-size: 0.82rem;
-    }
-
-    .founder-bio {
-      color: var(--text-sub); font-size: 0.95rem; line-height: 1.8;
-      margin-bottom: 1.75rem;
-    }
-
-    .founder-bio p { margin-bottom: 1rem; }
-    .founder-bio p:last-child { margin-bottom: 0; }
-
-    .founder-links {
-      display: flex; gap: 0.75rem; flex-wrap: wrap;
-    }
-
-    /* Credentials */
-    .credentials {
-      padding: 4rem 2rem 5rem;
-    }
-
-    .cred-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .cred-card {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 1.5rem 1.75rem;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-
-    .cred-card:hover {
-      border-color: var(--glass-border-gold);
-      transform: translateY(-3px);
-    }
-
-    .cred-card h3 {
-      font-family: 'Merriweather', serif; font-size: 1.05rem; font-weight: 700;
-      color: var(--gold-light); margin-bottom: 1.25rem;
-    }
-
-    .cred-list {
-      list-style: none;
-      display: flex; flex-direction: column; gap: 0.85rem;
-    }
-
-    .cred-list li {
-      display: block;
-      font-size: 0.88rem; color: var(--text-sub); line-height: 1.6;
-    }
-
-    /* Experience / Capabilities */
-    .experience {
-      padding: 3rem 2rem 5rem;
-    }
-
-    .capability-grid {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .capability-card {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 1.5rem 1.75rem;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-
-    @media (max-width: 768px) {
-      .cred-grid, .capability-grid {
-        grid-template-columns: 1fr !important;
-      }
-      .experience, .cred-section {
-        padding: 2rem 1rem 3rem;
-      }
-      .capability-card {
-        padding: 1.25rem 1.25rem;
-      }
-    }
-
-    .capability-card:hover {
-      border-color: var(--glass-border-gold);
-      transform: translateY(-3px);
-    }
-
-    .capability-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-
-    .capability-title {
-      font-family: 'Merriweather', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-
-    .capability-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid var(--glass-border-gold);
-      padding: 0.2rem 0.6rem;
-      border-radius: 24px;
-    }
-
-    .capability-desc {
-      font-size: 0.88rem;
-      color: var(--text-sub);
-      line-height: 1.6;
-    }
-
-    @media (max-width: 768px) {
-      .capability-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* CTA */
-    .about-cta {
-      padding: 3rem 2rem 6rem;
-      text-align: center;
-    }
-
-    /* Footer */
-    /* Mobile Menu */
-    .menu-toggle {
-      display: none; background: none; border: none; cursor: pointer;
-      flex-direction: column; gap: 5px; padding: 8px;
-    }
-    .menu-toggle span {
-      display: block; width: 22px; height: 2px; background: var(--text-sub);
-      border-radius: 2px; transition: all 0.3s;
-    }
-
-    @media (max-width: 768px) {
-      nav { padding: 0.75rem 1.25rem; }
-      .logo img { height: 60px; }
-      .menu-toggle { display: flex; }
-      .about-hero { padding: 8rem 1.25rem 3rem; }
-      .founder-card { padding: 2rem 1.5rem; }
-      .founder-header { flex-direction: column; text-align: center; }
-      .founder-avatar { width: 80px; height: 80px; font-size: 1.8rem; }
-      .credentials { padding: 3rem 1.25rem 4rem; }
-      .experience { padding: 2.5rem 1.25rem 4rem; }
-      .exp-item { flex-direction: column; align-items: flex-start; }
-    }
-
-    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
-  </style>
-  <link rel="stylesheet" href="/site-cards.css">
-  <script src="/site-nav.js" defer></script>
   <link rel="stylesheet" href="/paper-theme.css" />
   <link rel="stylesheet" href="/site-layout.css" />
   <link rel="stylesheet" href="/site-shell-v2.css" />
+  <link rel="stylesheet" href="/pages-v2.css" />
 </head>
 
-<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
+<body class="theme-paper page-v2" data-no-wa-float="1" data-minimal-widget="1">
   <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
   <nav class="site-header site-header--minimal site-header--paper" aria-label="Navegación principal">
@@ -465,27 +108,51 @@
     </div>
   </nav>
   <main id="main-content">
-
-  <section class="about-hero">
-    <div class="container">
-      <div class="reveal" style="margin-bottom: 1.5rem;">
+<section id="hero" class="pv2-hero">
+    <div class="pv2-wrap " style="display:flex;justify-content:center">
+      <div class="pv2-hero-copy pv2-hero-center">
         <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Nosotros</span>
-        <h1 class="section-title">Sobre <span class="gold">TheIA.</span></h1>
-        <p class="section-sub">Configuramos e integramos asistentes de inteligencia artificial para MiPymes en Chile, con acompañamiento directo y supervisión humana.</p>
+        <h1 class="pv2-h1">Una empresa chilena que diseña flujos de IA para&nbsp;pymes</h1>
+        <p class="pv2-lead" style="max-width:560px">Con acompañamiento directo y una persona siempre al mando.</p>
+        <div class="pv2-hero-ctas"><a class="btn pv2-btn-p" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-nosotros','nosotros');}">Agenda una demo de 30 min</a></div>
       </div>
+      
+    </div>
+  </section>
 
-      <div class="about-body reveal" style="margin-top: 24px;">
-        <p style="margin-bottom: 16px;">Cada asistente se configura sobre los precios, horarios y reglas de tu empresa. Cuando algo falta o cambia, una persona de TheIA ajusta la configuración contigo.</p>
-        <p style="margin-bottom: 24px;">Operamos desde Providencia, Santiago, en horario hábil chileno, con suscripción mensual sin permanencia. Revisa nuestra infraestructura y resguardo de datos en <a href="/confianza" class="link-editorial--paper">Confianza y privacidad</a>.</p>
-        <div class="hero-actions">
-          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-gold" onclick="theiaTrackCTA('demo','nosotros')">Agenda una demo</a>
-          <a href="/servicios" class="link-editorial--paper">Ver servicios</a>
+  <section class="pv2-section">
+    <div class="pv2-wrap" style="display:flex;flex-direction:column;gap:40px">
+<div class="g-2-wide" style="align-items:center"><div class="mcenter" style="display:flex;flex-direction:column;gap:18px"><span class="badge"><span class="badge-dot" aria-hidden="true"></span>Lo usamos primero</span><h2 class="pv2-h2 section-title">Operamos TheIA con nuestro propio equipo de agentes</h2><p class="pv2-lead">Lo que te ofrecemos, lo probamos primero en casa.</p></div><div style="background-color:#2a2157;background-image:linear-gradient(160deg,#3b2f73,#2a2157);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(42,33,87,0.14)"><div style="display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.10)"><span style="width:9px;height:9px;border-radius:999px;background:#ef8f7a"></span><span style="width:9px;height:9px;border-radius:999px;background:#d2b166"></span><span style="width:9px;height:9px;border-radius:999px;background:#7fc792"></span><span style="margin-left:10px;font-size:12px;color:#cfc8f3;font-weight:600">Nuestro propio equipo de agentes</span></div><div style="padding:22px"><div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:#d2b166;color:#26204f"><div style="width:40px;height:40px;border-radius:12px;background:rgba(38,32,79,0.12);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 7l4 3.5M18 7l-4 3.5M6 17l4-3.5M18 17l-4-3.5"/></svg></div><div><strong style="display:block;font-size:15px">Agente coordinador</strong><span style="font-size:12px">Reparte el trabajo y revisa</span></div></div><div class="g-2" style="gap:10px"><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)"><div style="width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,0.10);color:#cfc8f3;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><strong style="display:block;font-size:14px;color:#ffffff">Atención</strong><span style="font-size:12px;color:#cfc8f3">Responde y agenda</span></div></div><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)"><div style="width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,0.10);color:#cfc8f3;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><strong style="display:block;font-size:14px;color:#ffffff">Operación</strong><span style="font-size:12px;color:#cfc8f3">Cotiza y ordena</span></div></div><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)"><div style="width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,0.10);color:#cfc8f3;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><div><strong style="display:block;font-size:14px;color:#ffffff">Desarrollo</strong><span style="font-size:12px;color:#cfc8f3">Construye y prueba</span></div></div><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)"><div style="width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,0.10);color:#cfc8f3;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><strong style="display:block;font-size:14px;color:#ffffff">Reportes</strong><span style="font-size:12px;color:#cfc8f3">Mide y avisa</span></div></div></div><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.10);color:#ffffff"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d2b166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span style="font-size:14px;font-weight:600">Una persona aprueba lo importante</span></div></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="pv2-section pv2-section--tint">
+    <div class="pv2-wrap" style="display:flex;flex-direction:column;gap:40px">
+      <div class="pv2-sec-head pv2-center"><span class="badge"><span class="badge-dot" aria-hidden="true"></span>Cómo trabajamos</span><h2 class="pv2-h2 section-title">Tres cosas que no cambian</h2></div>
+      <div class="g-3"><article class="pv2-card" style="padding:28px;display:flex;flex-direction:column;gap:14px;"><div style="width:52px;height:52px;border-radius:16px;background:#f1effa;color:#483984;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3 class="pv2-h3">Una persona al mando</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#55526b">La IA prepara, tú decides.</p></article><article class="pv2-card" style="padding:28px;display:flex;flex-direction:column;gap:14px;"><div style="width:52px;height:52px;border-radius:16px;background:#f1effa;color:#483984;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h3 class="pv2-h3">Tus reglas, no las nuestras</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#55526b">Tus precios, horarios y criterios.</p></article><article class="pv2-card" style="padding:28px;display:flex;flex-direction:column;gap:14px;"><div style="width:52px;height:52px;border-radius:16px;background:#f8f0dc;color:#6b4e0c;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div><h3 class="pv2-h3">Cerca de ti</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#55526b">Providencia, Santiago. Horario hábil chileno.</p></article></div>
+    </div>
+  </section>
+
+  <section class="pv2-section">
+    <div class="pv2-wrap" style="display:flex;flex-direction:column;gap:40px">
+      <div class="pv2-sec-head pv2-center"><span class="badge"><span class="badge-dot" aria-hidden="true"></span>Respaldo</span><h2 class="pv2-h2 section-title">Programas que nos acompañan</h2></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px"><img src="/nvidia-inception-program-badge.svg" alt="Miembro de NVIDIA Inception Program" width="180" height="77" style="width:180px;height:auto;display:block" /><div style="display:flex;flex-direction:column;gap:8px"><span style='display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600'><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.7 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>Parte de Google for Startups</span><span style='display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600'><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a6 6 0 0 0-11.6-1.5A4.5 4.5 0 0 0 6.5 18H18a4 4 0 0 0 0-8z"/></svg>Desarrollado en Google Cloud</span></div></div>
+    </div>
+  </section>
+
+  <section id="demo" class="pv2-section">
+    <div class="pv2-wrap">
+      <div class="pv2-cta-box">
+        <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.10) 1px,transparent 0) 0 0/22px 22px"></div>
+        <h2 class="pv2-h2 section-title">Conversemos tu caso</h2>
+        <div class="pv2-hero-ctas">
+          <a class="btn-g" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-nosotros','nosotros');}" style="height:52px;padding:0 28px;font-size:16px">Agenda una demo</a>
+          <a class="pv2-btn-wa-outline" href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('wa-nosotros','nosotros');}" style="display:inline-flex;align-items:center;height:52px;padding:0 20px;border-radius:999px;color:#ffffff;font-weight:600;border:1px solid rgba(255,255,255,0.35)">Escríbenos por WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
-
-    </main>
+  </main>
 <footer class="site-footer site-footer--paper site-footer--home-v2">
     <div class="footer-inner">
       <div class="footer-col footer-col--brand">
