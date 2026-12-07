@@ -74,3 +74,15 @@ def test_detecta_desalineacion_movil_v3(tmp_path):
         pytest.skip("chromium de Playwright no disponible")
     assert r.returncode == 1, r.stdout + r.stderr
     assert "centrado_movil" in r.stdout, r.stdout
+
+
+def test_detecta_descentrado_eje_v3(tmp_path):
+    bad_axis = """<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+<body class="theme-paper" style="margin:0;font:16px sans-serif"><main>
+<section style="padding:24px"><h1 style="font-size:36px;width:200px;margin:0">Titulo corrido</h1></section>
+</main></body>"""
+    r = run(tmp_path, bad_axis, "bad_axis.html")
+    if r.returncode == 2:
+        pytest.skip("chromium de Playwright no disponible")
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert "eje" in r.stdout and "h1 dx=" in r.stdout, r.stdout

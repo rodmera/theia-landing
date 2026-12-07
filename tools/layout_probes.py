@@ -127,34 +127,62 @@ JS_PROBE = r"""
   }
   out.hierarchy = hierarchy;
 
-  // 9. un solo eje izquierdo en contenido principal (tolerancia 2px; máx 2 grupos incluyendo listas)
+  // 9. Eje: en DS v3 comercial (theme-paper sin legal/blog) valida eje CENTRAL (<=2px) y 0 grids multi-col;
+  // en páginas legales/artículos/legacy mantiene eje izquierdo único (<=2 grupos).
   const leftGroups = [];
+  const centerAxisIssues = [];
+  const isV3Centered = document.body.classList.contains('theme-paper') && !document.querySelector('main.legal-container, .article-main');
   if (rootSel) {
-    const h1 = document.querySelector(`${rootSel} h1`) || document.querySelector('h1');
-    const baseLeft = h1 ? Math.round(h1.getBoundingClientRect().left) : 0;
-    const vals = [];
-    document.querySelectorAll(`${rootSel} h1, ${rootSel} h2, ${rootSel} p, ${rootSel} .btn, ${rootSel} .card, ${rootSel} .price-card`).forEach(e => {
-      if (!vis(e) || fixedAncestor(e) || e.closest('[hidden], details:not([open]), blockquote')) return;
-      const r = e.getBoundingClientRect();
-      if (r.right <= 0 || r.left >= vw) return;
-      let inSecondary = false, cur = e;
-      while (cur && cur !== document.body) {
-        const p = cur.parentElement;
-        if (p) {
-          const pcs = cs(p);
-          if (pcs.display === 'grid' && pcs.gridTemplateColumns.trim().split(/\s+/).length >= 2) {
-            if (Math.round(cur.getBoundingClientRect().left) > baseLeft + 40) { inSecondary = true; break; }
-          }
+    if (isV3Centered) {
+      const cx = vw / 2;
+      document.querySelectorAll(`${rootSel} *`).forEach(el => {
+        if (!vis(el) || el.closest('table')) return;
+        const ecs = cs(el);
+        if (ecs.display === 'grid') {
+          const cols = ecs.gridTemplateColumns.trim().split(/\\s+/).filter(Boolean);
+          if (cols.length >= 2) centerAxisIssues.push(`grid ${cols.length} cols en ${sel(el)}`);
         }
-        cur = p;
+      });
+      const h1 = document.querySelector(`${rootSel} h1`);
+      if (h1 && vis(h1)) {
+        const r = h1.getBoundingClientRect();
+        const dx = Math.round((r.left + r.right) / 2 - cx);
+        if (Math.abs(dx) > 2) centerAxisIssues.push(`h1 dx=${dx}px`);
       }
-      if (!inSecondary) vals.push(Math.round(r.left));
-    });
-    for (const v of vals.sort((a, b) => a - b)) {
-      if (!leftGroups.length || Math.abs(v - leftGroups[leftGroups.length - 1]) > 2) leftGroups.push(v);
+      document.querySelectorAll(`${rootSel} h2.section-title`).forEach(h2 => {
+        if (!vis(h2) || h2.closest('.theia-card, .card, .price-card, .alcance-card')) return;
+        const r = h2.getBoundingClientRect();
+        const dx = Math.round((r.left + r.right) / 2 - cx);
+        if (Math.abs(dx) > 2) centerAxisIssues.push(`h2 '${h2.innerText.trim().slice(0, 20)}' dx=${dx}px`);
+      });
+    } else {
+      const h1 = document.querySelector(`${rootSel} h1`) || document.querySelector('h1');
+      const baseLeft = h1 ? Math.round(h1.getBoundingClientRect().left) : 0;
+      const vals = [];
+      document.querySelectorAll(`${rootSel} h1, ${rootSel} h2, ${rootSel} p, ${rootSel} .btn, ${rootSel} .card, ${rootSel} .price-card`).forEach(e => {
+        if (!vis(e) || fixedAncestor(e) || e.closest('[hidden], details:not([open]), blockquote')) return;
+        const r = e.getBoundingClientRect();
+        if (r.right <= 0 || r.left >= vw) return;
+        let inSecondary = false, cur = e;
+        while (cur && cur !== document.body) {
+          const p = cur.parentElement;
+          if (p) {
+            const pcs = cs(p);
+            if (pcs.display === 'grid' && pcs.gridTemplateColumns.trim().split(/\s+/).length >= 2) {
+              if (Math.round(cur.getBoundingClientRect().left) > baseLeft + 40) { inSecondary = true; break; }
+            }
+          }
+          cur = p;
+        }
+        if (!inSecondary) vals.push(Math.round(r.left));
+      });
+      for (const v of vals.sort((a, b) => a - b)) {
+        if (!leftGroups.length || Math.abs(v - leftGroups[leftGroups.length - 1]) > 2) leftGroups.push(v);
+      }
     }
   }
   out.leftGroups = leftGroups;
+  out.centerAxisIssues = centerAxisIssues;
 
   // 10. elementos fijos/flotantes que tapen texto en reposo (scrollY = 0)
   window.scrollTo(0, 0);
@@ -279,6 +307,8 @@ def summarize(results, gap_m, gap_d):
             fails.append((path, w, "jerarquia", x))
         if len(m.get("leftGroups", [])) > 2:
             fails.append((path, w, "eje", f">2 ejes izquierdos: {m['leftGroups']}"))
+        for x in m.get("centerAxisIssues", []):
+            fails.append((path, w, "eje", x))
         for x in m.get("fixedOverlaps", []):
             fails.append((path, w, "tapado", f"{x['fixed']} tapa {x['target']} ({x['ix']}x{x['iy']} px)"))
         for x in m.get("centerIssues", []):
