@@ -360,8 +360,9 @@ body.theme-paper:not(.home-v2) .post-table-wrap {
 
 body.theme-paper:not(.home-v2) .post-content table {
   width: 100% !important;
+  table-layout: auto !important;
   border-collapse: collapse !important;
-  font-size: 0.9375rem !important;
+  font-size: 0.875rem !important;
   margin: 0 !important;
 }
 
@@ -370,15 +371,17 @@ body.theme-paper:not(.home-v2) .post-content th {
   color: var(--ds-color-ink) !important;
   font-weight: 700 !important;
   text-align: left !important;
-  padding: 12px 16px !important;
+  padding: 10px 10px !important;
   border-bottom: 1px solid var(--ds-color-border-v2) !important;
+  overflow-wrap: anywhere !important;
 }
 
 body.theme-paper:not(.home-v2) .post-content td {
   color: var(--ds-color-ink) !important;
-  padding: 12px 16px !important;
+  padding: 10px 10px !important;
   border-bottom: 1px solid var(--ds-color-border-v2) !important;
   text-align: left !important;
+  overflow-wrap: anywhere !important;
 }
 
 body.theme-paper:not(.home-v2) .post-content tbody tr:last-child td {
