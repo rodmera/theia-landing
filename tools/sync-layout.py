@@ -41,9 +41,19 @@ SHARED_LINKS = [
 ]
 PAPER_LINK = '<link rel="stylesheet" href="/paper-theme.css" />'
 LAYOUT_LINK = '<link rel="stylesheet" href="/site-layout.css" />'
+SHELL_V2_LINK = '<link rel="stylesheet" href="/site-shell-v2.css" />'
+HOME_V2_LINKS = [
+    '<link rel="stylesheet" href="/home-minimal.css" />',
+    '<link rel="stylesheet" href="/home-v2-sections.css" />',
+    '<link rel="stylesheet" href="/home-v2-footer.css" />',
+]
 
 SHARED_LINK_RX = re.compile(
-    r'[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme|site-layout)\.css"[^>]*/?>[ \t]*\r?\n?',
+    r'[ \t]*<link\b[^>]*href="/?(?:tokens-minimal|site-nav|site-footer|paper-nav|paper-theme|site-layout|site-shell-v2)\.css"[^>]*/?>[ \t]*\r?\n?',
+    re.IGNORECASE,
+)
+HOME_V2_LINK_RX = re.compile(
+    r'[ \t]*<link\b[^>]*href="/?(?:home-minimal|home-v2-sections|home-v2-footer)\.css"[^>]*/?>[ \t]*\r?\n?',
     re.IGNORECASE,
 )
 
@@ -55,6 +65,7 @@ def _nav_for_page(page: pathlib.Path) -> str:
         "servicios.html": "/servicios",
         "precios.html": "/precios",
         "nosotros.html": "/nosotros",
+        "blog/index.html": "/blog/",
     }
     active = route_map.get(rel)
     if active:
@@ -66,13 +77,16 @@ def _nav_for_page(page: pathlib.Path) -> str:
     return nav
 
 
-def _sync_head(html: str) -> str:
+def _sync_head(html: str, page: pathlib.Path) -> str:
     m_head = re.search(r"(<head\b[^>]*>)(.*?)(</head>)", html, re.DOTALL | re.IGNORECASE)
     if not m_head:
         return html
     head_open, head_inner, head_close = m_head.group(1), m_head.group(2), m_head.group(3)
     # Limpiar links duplicados de hojas compartidas y re-inyectarlas en orden canónico
     cleaned = SHARED_LINK_RX.sub("", head_inner)
+    is_home = page.name == "index.html" and page.parent == ROOT
+    if is_home:
+        cleaned = HOME_V2_LINK_RX.sub("", cleaned)
     if "cc-init.js" not in cleaned:
         cleaned = '  <script src="/cc-init.js"></script>\n' + cleaned.lstrip("\n")
     # Insertar tokens-minimal, site-nav y site-footer antes del primer <style> o antes de </head>
@@ -83,8 +97,11 @@ def _sync_head(html: str) -> str:
         cleaned = before + base_block + cleaned[m_style.start():]
     else:
         cleaned = cleaned.rstrip() + "\n" + base_block
-    # paper-theme.css y site-layout.css SIEMPRE al final de <head> para gobernar sobre cualquier <style> inline
-    cleaned = cleaned.rstrip() + "\n  " + PAPER_LINK + "\n  " + LAYOUT_LINK + "\n"
+    # paper-theme.css, site-layout.css y site-shell-v2.css al final de <head> (home-v2 CSS al final en index.html)
+    tail = [PAPER_LINK, LAYOUT_LINK, SHELL_V2_LINK]
+    if is_home:
+        tail.extend(HOME_V2_LINKS)
+    cleaned = cleaned.rstrip() + "\n  " + "\n  ".join(tail) + "\n"
     return html[:m_head.start()] + head_open + cleaned + head_close + html[m_head.end():]
 
 
@@ -210,7 +227,7 @@ def sync_all() -> list[str]:
     updated = []
     for page in TARGET_PAGES:
         orig = page.read_text(encoding="utf-8")
-        html = _sync_head(orig)
+        html = _sync_head(orig, page)
         html = _sync_body_tag(html)
         html = _sync_nav(html, page)
         html = _sync_footer(html)

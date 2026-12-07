@@ -1,0 +1,445 @@
+/* site-shell-v2.css — Shell v2 compartido para todas las páginas reales de theia.cl
+ * Se carga después de site-layout.css (y antes de home-minimal.css en index.html).
+ * Nav v2 (1200px, logo 52px, 5 links + CTA), Footer v2 (4 cols + NVIDIA + Google for Startups),
+ * contenedor 1200px con grillas que colapsan a 1 col <=720px, componente único .badge,
+ * botones y tarjetas v2.
+ */
+
+/* 1) Nav v2 (1200px, 5 links + CTA dorado) */
+body.theme-paper nav.site-header.site-header--paper {
+  padding-inline: max(32px, calc((100% - var(--ds-space-container-wide)) / 2 + 32px)) !important;
+}
+
+body.theme-paper nav.site-header .site-nav__link {
+  color: var(--ds-color-on-brand-nav) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  padding: 10px 14px !important;
+  border-radius: var(--ds-radius-pill) !important;
+  white-space: nowrap !important;
+}
+
+body.theme-paper nav.site-header .site-nav__link:hover,
+body.theme-paper nav.site-header .site-nav__link[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--ds-color-on-brand) !important;
+}
+
+/* 2) Footer v2 de 4 columnas */
+body.theme-paper footer.site-footer.site-footer--home-v2 {
+  background: var(--ds-color-brand) !important;
+  padding: 40px 0 28px !important;
+  color: var(--ds-color-on-brand-nav) !important;
+  text-align: left !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-inner {
+  width: 100% !important;
+  max-width: var(--ds-space-container-wide) !important;
+  margin-inline: auto !important;
+  padding-inline: 32px !important;
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr !important;
+  gap: 40px !important;
+  align-items: start !important;
+  text-align: left !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 6px !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-col--brand {
+  gap: 16px !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-col--brand .logo img {
+  height: 64px !important;
+  width: auto !important;
+  display: block !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .hv2-nvidia-badge {
+  width: 168px !important;
+  height: auto !important;
+  display: block !important;
+  margin-top: 4px;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-col--brand p {
+  margin: 0 !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+  color: var(--ds-color-on-brand-muted) !important;
+  max-width: 300px !important;
+  text-align: left !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-col--brand p.hv2-foot-gfs {
+  font-size: 0.875rem !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-col h4 {
+  display: block !important;
+  margin: 0 0 8px 0 !important;
+  font-family: var(--ds-font-body) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--ds-color-gold) !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-links-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 a:not(.logo) {
+  color: var(--ds-color-on-brand) !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(255, 255, 255, 0.35) !important;
+  text-underline-offset: 4px !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  line-height: 2 !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 a:not(.logo):hover,
+body.theme-paper footer.site-footer--home-v2 a:not(.logo):focus-visible {
+  color: var(--ds-color-gold) !important;
+  text-decoration-color: var(--ds-color-gold) !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 a:focus-visible {
+  outline: 2px solid var(--ds-color-focus-dark) !important;
+  outline-offset: 3px !important;
+  border-radius: 6px !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-bottom {
+  width: 100% !important;
+  max-width: var(--ds-space-container-wide) !important;
+  margin: 40px auto 0 auto !important;
+  padding: 24px 32px 0 32px !important;
+  border-top: 1px solid var(--ds-color-rule-dark) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-copy {
+  margin: 0 !important;
+  font-size: 0.875rem !important;
+  color: var(--ds-color-on-brand-muted) !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-legal-links {
+  display: flex !important;
+  gap: 20px !important;
+  align-items: center !important;
+}
+
+body.theme-paper footer.site-footer--home-v2 .footer-legal-links a {
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+}
+
+/* 3) Contenedor 1200px en páginas internas y blog */
+body.theme-paper:not(.home-v2) :is(
+  .container, .home-container, .srv-container, .hero-inner,
+  .orq-hero-inner, .trust-hero-inner, .blog-container
+) {
+  max-width: var(--ds-space-container-wide) !important;
+  padding-inline: 32px !important;
+}
+
+body.theme-paper:not(.home-v2) main:not(.container):not(.legal-container) > section:not(:has(> .container, > .home-container, > .srv-container, > .hero-inner)) {
+  padding-inline: max(32px, calc((100% - var(--ds-space-container-wide)) / 2 + 32px)) !important;
+}
+
+/* Legales: ancho de lectura cómodo centrado dentro del shell 1200px */
+body.theme-paper:not(.home-v2) .legal-container {
+  max-width: calc(68ch + 64px) !important;
+  padding-inline: 32px !important;
+}
+
+/* 4) Grillas v2 en desktop (>720px / >960px) que colapsan a 1 columna <=720px */
+body.theme-paper:not(.home-v2) main :is(
+  .audiences-grid, .pricing-grid, .pricing-cards, .alcance-grid,
+  .componentes-grid, .cases-grid, .trust-legal-grid,
+  .pricing-features-box .inc-list
+) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+}
+
+body.theme-paper:not(.home-v2) main :is(
+  .cards-grid-3, .trust-pillars-grid, .lean-grid, .post-grid, .related-grid
+) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+}
+
+/* Blog: tarjeta destacada sin foto de banco (ancho completo limpio) */
+body.theme-paper:not(.home-v2) main .featured-post {
+  display: block !important;
+  max-width: 100% !important;
+  margin: 0 auto 32px auto !important;
+  padding: 36px 40px !important;
+  text-decoration: none !important;
+}
+
+body.theme-paper:not(.home-v2) main .featured-post .featured-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  padding: 0 !important;
+}
+
+body.theme-paper:not(.home-v2) main .featured-post .featured-meta,
+body.theme-paper:not(.home-v2) main .post-card .post-card-meta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+body.theme-paper:not(.home-v2) main .featured-post .featured-title {
+  font-family: var(--ds-font-heading) !important;
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.28 !important;
+  color: var(--ds-color-ink) !important;
+  text-align: left !important;
+}
+
+body.theme-paper:not(.home-v2) main .featured-post .featured-excerpt,
+body.theme-paper:not(.home-v2) main .post-card .post-card-excerpt {
+  color: var(--ds-color-muted) !important;
+  font-size: var(--ds-type-body) !important;
+  line-height: 1.6 !important;
+  text-align: left !important;
+  max-width: 72ch !important;
+  margin: 0 !important;
+}
+
+body.theme-paper:not(.home-v2) main .post-card {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 28px !important;
+  text-decoration: none !important;
+}
+
+body.theme-paper:not(.home-v2) main .post-card .post-card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+
+body.theme-paper:not(.home-v2) main .post-card .post-card-title {
+  font-family: var(--ds-font-heading) !important;
+  font-size: var(--type-h3) !important;
+  font-weight: 700 !important;
+  line-height: 1.38 !important;
+  color: var(--ds-color-ink) !important;
+  text-align: left !important;
+}
+
+body.theme-paper:not(.home-v2) main :is(.featured-read, .post-card-read) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  color: var(--ds-color-brand) !important;
+}
+
+/* Blog post layout: TOC lateral + artículo dentro de 1200px */
+body.theme-paper:not(.home-v2) .article-wrapper {
+  display: grid !important;
+  grid-template-columns: 220px minmax(0, 760px) !important;
+  justify-content: center !important;
+  gap: 48px !important;
+  max-width: var(--ds-space-container-wide) !important;
+  margin-inline: auto !important;
+  padding: var(--space-hero-top-d) 32px 64px !important;
+}
+
+body.theme-paper:not(.home-v2) .article-wrapper .post-article {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* 5) Tarjetas v2 (radius 24px, borde v2, sombra suave v2) */
+body.theme-paper:not(.home-v2) :is(
+  .theia-card, .card, .lean-card, .price-card, .alcance-card,
+  .trust-pillar-card, .pricing-features-box, .pillar-row,
+  .post-card, .featured-post, .related-card, .audience-col,
+  .service-row, .faq-item
+) {
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border-v2) !important;
+  border-radius: var(--ds-radius-card-v2) !important;
+  box-shadow: var(--ds-shadow-card-v2) !important;
+}
+
+body.theme-paper:not(.home-v2) :is(.pricing-features-box, .pillars-list, .faq-list, .editorial-list, .audience-stack, .services-editorial) {
+  max-width: 100% !important;
+}
+
+body.theme-paper:not(.home-v2) main :is(#cierre .closing-block, .abono-box, .srv-cta .srv-container, .cta-final > .container:not(:has(.abono-box))) {
+  max-width: var(--ds-space-container-wide) !important;
+  border-radius: var(--ds-radius-cta-v2) !important;
+}
+
+body.theme-paper:not(.home-v2) main :is(#cierre, .cta-final, .srv-cta) > .container:has(.abono-box),
+body.theme-paper:not(.home-v2) main :is(#cierre, .cta-final, .srv-cta) > .container:has(.closing-block) {
+  max-width: var(--ds-space-container-wide) !important;
+}
+
+/* 6) Componente único .badge para eyebrows, etiquetas y filtros del blog */
+body.theme-paper .badge.filter-pill {
+  cursor: pointer !important;
+  min-height: var(--ds-size-tap) !important;
+  padding: 0 18px !important;
+  margin-bottom: 0 !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+body.theme-paper .badge.filter-pill:hover {
+  background: var(--ds-color-border-v2) !important;
+}
+
+body.theme-paper .badge.filter-pill.active {
+  background: var(--ds-color-brand) !important;
+  color: var(--ds-color-on-brand) !important;
+}
+
+body.theme-paper .filter-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin-bottom: 32px !important;
+  padding-bottom: 24px !important;
+  border-bottom: 1px solid var(--ds-color-border-v2) !important;
+}
+
+body.theme-paper :is(.featured-meta, .post-card-meta, .post-meta, .related-card) .badge {
+  margin-bottom: 0 !important;
+}
+
+/* 7) Botones v2 */
+body.theme-paper:not(.home-v2) main :is(a.btn-secondary, a.btn-outline, button.btn-secondary, button.btn-outline) {
+  background: var(--ds-color-surface) !important;
+  color: var(--ds-color-brand) !important;
+  border: 1px solid var(--ds-color-border-secondary) !important;
+}
+
+/* 8) Responsive <=960px */
+@media (max-width: 960px) {
+  body.theme-paper nav.site-header .site-nav:not(.active):not(.is-open) .site-nav__link {
+    display: none !important;
+  }
+  body.theme-paper footer.site-footer--home-v2 .footer-inner {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  body.theme-paper:not(.home-v2) main :is(.cards-grid-3, .trust-pillars-grid, .lean-grid, .post-grid, .related-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.theme-paper:not(.home-v2) .article-wrapper {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    padding-top: var(--space-hero-top-m) !important;
+  }
+  body.theme-paper:not(.home-v2) .article-wrapper .toc-sidebar {
+    display: none !important;
+  }
+}
+
+/* 9) Responsive <=720px: 1 columna obligatoria y padding 20px */
+@media (max-width: 720px) {
+  body.theme-paper nav.site-header.site-header--paper {
+    padding-inline: 20px !important;
+  }
+  body.theme-paper:not(.home-v2) :is(
+    .container, .home-container, .srv-container, .hero-inner,
+    .orq-hero-inner, .trust-hero-inner, .blog-container, .legal-container
+  ),
+  body.theme-paper:not(.home-v2) :is(main.legal-container, main.container, main :is(.container, .home-container, .srv-container, .legal-container, .blog-container)):not(:is(.container, .home-container, .srv-container, .legal-container, .blog-container) *) {
+    padding-inline: 20px !important;
+  }
+  body.theme-paper:not(.home-v2) main:not(.container):not(.legal-container) > section:not(:has(> .container, > .home-container, > .srv-container, > .hero-inner)) {
+    padding-inline: 20px !important;
+  }
+  body.theme-paper:not(.home-v2) main :is(
+    .audiences-grid, .pricing-grid, .pricing-cards, .alcance-grid,
+    .componentes-grid, .cases-grid, .trust-legal-grid,
+    .pricing-features-box .inc-list,
+    .cards-grid-3, .trust-pillars-grid, .lean-grid, .post-grid, .related-grid
+  ) {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  body.theme-paper:not(.home-v2) main .featured-post {
+    padding: 24px 20px !important;
+  }
+  body.theme-paper:not(.home-v2) .article-wrapper {
+    padding-inline: 20px !important;
+  }
+  body.theme-paper footer.site-footer--home-v2 {
+    padding: 48px 0 28px !important;
+    text-align: center !important;
+  }
+  body.theme-paper footer.site-footer--home-v2 .footer-inner {
+    grid-template-columns: 1fr !important;
+    padding-inline: 20px !important;
+    gap: 28px !important;
+    text-align: center !important;
+  }
+  body.theme-paper footer.site-footer--home-v2 :is(.footer-col, .footer-links-group) {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  body.theme-paper footer.site-footer--home-v2 .footer-col--brand p {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+  body.theme-paper footer.site-footer--home-v2 .footer-bottom {
+    padding-inline: 20px !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  body.theme-paper footer.site-footer--home-v2 .footer-legal-links {
+    justify-content: center !important;
+  }
+}
