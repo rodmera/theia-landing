@@ -12,7 +12,7 @@ COTIZ_HTML = ROOT / "cotizaciones-agendamiento.html"
 
 def test_home_features_solicitudes_and_asesor_comercial_cards():
     html = INDEX_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
-    assert "excepciones pasan a una persona" in html.lower()
+    assert "tu equipo aprueba" in html.lower() or "la ia prepara, tú apruebas" in html.lower()
     assert "CRM" in html
     assert "Valora Design" not in html
 

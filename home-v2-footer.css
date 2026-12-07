@@ -93,6 +93,7 @@ body.theme-paper.home-v2 footer.site-footer--home-v2 .footer-legal-links a { fon
   body.theme-paper.home-v2 .hv2-compare-right--radial { border-left: none !important; border-top: 1px solid var(--ds-color-border-v2) !important; }
   body.theme-paper.home-v2 .hv2-stat { flex-direction: column !important; gap: 12px !important; }
   body.theme-paper.home-v2 .hv2-stat-arrow { transform: rotate(90deg); }
+  body.theme-paper.home-v2 .hv2-g4keep { flex-wrap: wrap !important; }
   body.theme-paper.home-v2 .hv2-cap-node,
   body.theme-paper.home-v2 .hv2-step,
   body.theme-paper.home-v2 .hv2-tl-item { flex: 1 1 42%; }

@@ -70,7 +70,7 @@
   const emptyBlocks = [];
   for (const e of document.querySelectorAll("main *")) {
     if (fixedAnc(e) || hiddenAnc(e)) continue;
-    if (["IMG", "SVG", "VIDEO", "CANVAS", "IFRAME", "INPUT", "BUTTON", "PICTURE"].includes(e.tagName)) continue;
+    if (e.closest("svg") || ["IMG", "SVG", "VIDEO", "CANVAS", "IFRAME", "INPUT", "BUTTON", "PICTURE"].includes(e.tagName.toUpperCase())) continue;
     const q = e.getBoundingClientRect();
     if (q.height < (mobile ? 90 : 160) || q.width < vw * 0.3) continue;
     if (e.innerText && e.innerText.trim().length) continue;

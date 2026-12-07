@@ -4,8 +4,8 @@
 body.theme-paper.home-v2 .hv2-cap-copy { display: flex; flex-direction: column; gap: 20px; text-align: left; }
 body.theme-paper.home-v2 .hv2-cap-copy :is(h2.hv2-h2, p.hv2-lead) { text-align: left !important; margin-inline: 0 !important; }
 body.theme-paper.home-v2 .hv2-cap-visual { padding: 36px 24px !important; }
-body.theme-paper.home-v2 .hv2-g4keep { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 8px; position: relative; }
-body.theme-paper.home-v2 .hv2-cap-node { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; position: relative; z-index: 1; flex: 1 1 110px; }
+body.theme-paper.home-v2 .hv2-g4keep { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 20px 8px; position: relative; }
+body.theme-paper.home-v2 .hv2-cap-node { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; position: relative; z-index: 1; flex: 1 1 88px; }
 body.theme-paper.home-v2 .hv2-cap-circle { width: 72px; height: 72px; border-radius: var(--ds-radius-pill); background: var(--ds-color-badge-bg); color: var(--ds-color-brand); display: flex; align-items: center; justify-content: center; border: 4px solid var(--ds-color-surface); }
 body.theme-paper.home-v2 .hv2-cap-circle--gold { background: var(--ds-color-gold-soft); color: var(--ds-color-gold-ink); }
 body.theme-paper.home-v2 .hv2-cap-node strong { font-size: 1rem; color: var(--ds-color-ink); }
