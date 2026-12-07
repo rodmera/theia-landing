@@ -111,8 +111,12 @@ body.theme-paper.page-v2 section.pv2-hero {
 }
 
 body.theme-paper.page-v2 .pv2-section {
-  padding: clamp(44px, 5vw, 68px) 0 !important;
+  padding: clamp(32px, 4vw, 48px) 0 !important;
   background: var(--ds-color-surface) !important;
+}
+
+body.theme-paper.page-v2 section#demo.pv2-section {
+  padding: 8px 0 36px !important;
 }
 
 body.theme-paper.page-v2 .pv2-section--tint {
@@ -283,7 +287,7 @@ body.theme-paper.page-v2 .rev > :first-child {
 /* Bloque CTA final v2 */
 body.theme-paper.page-v2 .pv2-cta-box {
   border-radius: var(--ds-radius-cta-v2) !important;
-  padding: clamp(40px, 6vw, 68px) clamp(24px, 5vw, 64px) !important;
+  padding: clamp(32px, 4.5vw, 48px) clamp(24px, 5vw, 56px) !important;
   background-color: var(--ds-color-brand) !important;
   background-image: linear-gradient(135deg, #483984 0%, #3b2f73 100%) !important;
   display: flex !important;
@@ -413,10 +417,31 @@ body.theme-paper.page-v2 .pv2-hero-tiles > .htile {
     padding-top: 16px !important;
   }
   body.theme-paper.page-v2 .pv2-services-stack {
-    gap: 24px !important;
+    gap: 20px !important;
   }
   body.theme-paper.page-v2 .pv2-services-stack > .g-2-wide {
-    gap: 16px !important;
+    gap: 14px !important;
+  }
+  body.theme-paper.page-v2 .pv2-services-stack .svctext {
+    gap: 10px !important;
+  }
+  body.theme-paper.page-v2 .pv2-services-stack div[style*="padding:22px"] {
+    padding: 14px !important;
+  }
+  body.theme-paper.page-v2 .pv2-services-stack div[style*="padding:12px 14px"],
+  body.theme-paper.page-v2 .pv2-services-stack div[style*="padding:14px 16px"],
+  body.theme-paper.page-v2 .pv2-services-stack div[style*="padding:10px 12px"] {
+    padding: 7px 10px !important;
+  }
+  body.theme-paper.page-v2 .pv2-services-stack .chips {
+    gap: 6px !important;
+  }
+  body.theme-paper.page-v2 .pv2-services-stack .chips > span {
+    padding: 4px 10px !important;
+    font-size: 13px !important;
+  }
+  body.theme-paper.page-v2 .pv2-card[style*="padding:32px"] {
+    padding: 20px !important;
   }
   body.theme-paper.page-v2 .pv2-hero-tiles {
     padding: 16px !important;
