@@ -102,44 +102,57 @@ def test_detecta_grid_multicolumna_v3(tmp_path):
 
 
 def test_home_v2_390px_una_columna_centrada_y_desktop_multicolumna(mobile_page, desktop_page):
-    """Contrato v2: en 390px toda la Home v2 colapsa a 1 columna centrada (0 grids layout >=2 cols) y en 1280px permite grillas multicolumna."""
+    """Contrato v2: en 390px toda la Home v2 colapsa a 1 columna centrada, sin overflow en 1024px y grillas multicolumna en 1280px."""
     from conftest import BASE
 
-    mobile_page.set_viewport_size({"width": 390, "height": 844})
-    mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
-    mobile_page.evaluate("() => document.fonts.ready")
-    mob = mobile_page.evaluate("""() => {
-        const vw = window.innerWidth;
-        const cx = vw / 2;
-        const multi = [];
-        document.querySelectorAll('main *').forEach(el => {
-            if (el.closest('table') || el.classList.contains('hv2-funnel-row')) return;
-            const cs = getComputedStyle(el);
-            if (cs.display === 'none' || cs.visibility === 'hidden') return;
-            if (cs.display === 'grid' || cs.display === 'inline-grid') {
-                const cols = cs.gridTemplateColumns.trim().split(/\\s+/).filter(Boolean);
-                if (cols.length >= 2) multi.push(el.className || el.tagName);
-            }
-        });
-        const misaligned = [];
-        document.querySelectorAll('main h1, main h2.section-title').forEach(h => {
-            const r = h.getBoundingClientRect();
-            const dx = Math.round((r.left + r.right) / 2 - cx);
-            if (Math.abs(dx) > 2) misaligned.push(`${h.tagName}:${dx}px`);
-        });
-        return { multi, misaligned, overflow: document.documentElement.scrollWidth > vw + 1 };
-    }""")
-    assert not mob["overflow"], f"Home v2@390 tiene overflow: {mob}"
-    assert not mob["multi"], f"Home v2@390 debe ser 1 columna, grids multicolumna: {mob['multi']}"
-    assert not mob["misaligned"], f"Home v2@390 títulos descentrados: {mob['misaligned']}"
+    prev_m = mobile_page.viewport_size
+    prev_d = desktop_page.viewport_size
+    try:
+        mobile_page.set_viewport_size({"width": 390, "height": 844})
+        mobile_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+        mobile_page.evaluate("() => document.fonts.ready")
+        mob = mobile_page.evaluate("""() => {
+            const vw = window.innerWidth;
+            const cx = vw / 2;
+            const multi = [];
+            document.querySelectorAll('main *').forEach(el => {
+                if (el.closest('table') || el.classList.contains('hv2-funnel-row')) return;
+                const cs = getComputedStyle(el);
+                if (cs.display === 'none' || cs.visibility === 'hidden') return;
+                if (cs.display === 'grid' || cs.display === 'inline-grid') {
+                    const cols = cs.gridTemplateColumns.trim().split(/\\s+/).filter(Boolean);
+                    if (cols.length >= 2) multi.push(el.className || el.tagName);
+                }
+            });
+            const misaligned = [];
+            document.querySelectorAll('main h1, main h2.section-title').forEach(h => {
+                const r = h.getBoundingClientRect();
+                const dx = Math.round((r.left + r.right) / 2 - cx);
+                if (Math.abs(dx) > 2) misaligned.push(`${h.tagName}:${dx}px`);
+            });
+            return { multi, misaligned, overflow: document.documentElement.scrollWidth > vw + 1 };
+        }""")
+        assert not mob["overflow"], f"Home v2@390 tiene overflow: {mob}"
+        assert not mob["multi"], f"Home v2@390 debe ser 1 columna, grids multicolumna: {mob['multi']}"
+        assert not mob["misaligned"], f"Home v2@390 títulos descentrados: {mob['misaligned']}"
 
-    desktop_page.set_viewport_size({"width": 1280, "height": 800})
-    desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
-    desk = desktop_page.evaluate("""() => {
-        const heroCols = getComputedStyle(document.querySelector('#hero .hv2-g-hero')).gridTemplateColumns.trim().split(/\\s+/).length;
-        const srvCols = getComputedStyle(document.querySelector('#servicios .hv2-g-2')).gridTemplateColumns.trim().split(/\\s+/).length;
-        const wrapMax = getComputedStyle(document.querySelector('#hero .hv2-wrap')).maxWidth;
-        return { heroCols, srvCols, wrapMax };
-    }""")
-    assert desk["heroCols"] == 2 and desk["srvCols"] == 2, f"Home v2@1280 debe usar grillas 2 cols: {desk}"
-    assert desk["wrapMax"] == "1200px", f"Home v2@1280 contenedor debe ser 1200px: {desk}"
+        desktop_page.set_viewport_size({"width": 1024, "height": 800})
+        desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+        ov_1024 = desktop_page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
+        assert not ov_1024, "Home v2@1024 tiene overflow horizontal"
+
+        desktop_page.set_viewport_size({"width": 1280, "height": 800})
+        desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
+        desk = desktop_page.evaluate("""() => {
+            const heroCols = getComputedStyle(document.querySelector('#hero .hv2-g-hero')).gridTemplateColumns.trim().split(/\\s+/).length;
+            const srvCols = getComputedStyle(document.querySelector('#servicios .hv2-g-2')).gridTemplateColumns.trim().split(/\\s+/).length;
+            const wrapMax = getComputedStyle(document.querySelector('#hero .hv2-wrap')).maxWidth;
+            return { heroCols, srvCols, wrapMax };
+        }""")
+        assert desk["heroCols"] == 2 and desk["srvCols"] == 2, f"Home v2@1280 debe usar grillas 2 cols: {desk}"
+        assert desk["wrapMax"] == "1200px", f"Home v2@1280 contenedor debe ser 1200px: {desk}"
+    finally:
+        if prev_m:
+            mobile_page.set_viewport_size(prev_m)
+        if prev_d:
+            desktop_page.set_viewport_size(prev_d)

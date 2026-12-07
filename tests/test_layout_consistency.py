@@ -458,8 +458,8 @@ def test_footer_movil_compacto_y_sin_franja_blanca(browser, path):
             };
         }""")
         assert "err" not in res, f"{path}: {res}"
-        if res["isMinimal"]:
-            assert res["h"] <= 480, f"{path}@390 footer demasiado alto: {res['h']}px > 480px"
+        max_footer_h = 480 if res["isMinimal"] else 1350
+        assert res["h"] <= max_footer_h, f"{path}@390 footer demasiado alto: {res['h']}px > {max_footer_h}px"
         assert res["docH"] <= res["bot"] + 2, f"{path}@390 franja blanca bajo footer: docH={res['docH']} > bot={res['bot']}"
         assert not res["linkIssues"], f"{path}@390 links de footer no distinguibles: {res['linkIssues']}"
     finally:

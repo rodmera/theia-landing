@@ -70,7 +70,8 @@ body.theme-paper.home-v2 details.hv2-faq-item { padding: 20px 24px !important; b
 body.theme-paper.home-v2 details.hv2-faq-item > summary { list-style: none !important; cursor: pointer; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 16px !important; font-family: var(--ds-font-body) !important; font-size: 1.0625rem !important; font-weight: 600 !important; color: var(--ds-color-ink) !important; padding: 0 !important; min-height: 44px; }
 body.theme-paper.home-v2 details.hv2-faq-item > summary::-webkit-details-marker { display: none; }
 body.theme-paper.home-v2 details.hv2-faq-item > summary::after { display: none !important; content: none !important; }
-body.theme-paper.home-v2 .hv2-faq-plus { color: var(--ds-color-brand); font-weight: 600; flex: none; }
+body.theme-paper.home-v2 .hv2-faq-plus { color: var(--ds-color-brand); font-weight: 600; flex: none; display: inline-block; transition: transform 0.2s ease; }
+body.theme-paper.home-v2 details.hv2-faq-item[open] .hv2-faq-plus { transform: rotate(45deg); }
 body.theme-paper.home-v2 details.hv2-faq-item p { margin: 12px 0 0 !important; font-size: 1rem !important; line-height: 1.6 !important; color: var(--ds-color-muted) !important; }
 body.theme-paper.home-v2 .hv2-mail-link { color: var(--ds-color-brand) !important; text-decoration: underline !important; text-underline-offset: 3px !important; }
 

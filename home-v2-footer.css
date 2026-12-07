@@ -67,13 +67,18 @@ body.theme-paper.home-v2 footer.site-footer--home-v2 .footer-copy { margin: 0 !i
 body.theme-paper.home-v2 footer.site-footer--home-v2 .footer-legal-links { display: flex !important; gap: 20px !important; align-items: center !important; }
 body.theme-paper.home-v2 footer.site-footer--home-v2 .footer-legal-links a { font-size: 0.875rem !important; line-height: 1.6 !important; }
 
+/* Responsive <=1120px: apila hero para evitar compresión del diagrama de flujo */
+@media (max-width: 1120px) {
+  body.theme-paper.home-v2 .hv2-g-hero { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+
 /* Responsive <=960px */
 @media (max-width: 960px) {
-  body.theme-paper.home-v2 :is(.hv2-g-hero, .hv2-g-2-wide) { grid-template-columns: 1fr !important; gap: 40px !important; }
+  body.theme-paper.home-v2 .hv2-g-2-wide { grid-template-columns: 1fr !important; gap: 40px !important; }
   body.theme-paper.home-v2 .hv2-g-4 { grid-template-columns: 1fr 1fr !important; }
   body.theme-paper.home-v2 .hv2-steps-line { display: none !important; }
   body.theme-paper.home-v2 footer.site-footer--home-v2 .footer-inner { grid-template-columns: 1fr 1fr !important; }
-  body.theme-paper.home-v2 nav.site-header .site-nav__link { display: none !important; }
+  body.theme-paper.home-v2 nav.site-header .site-nav:not(.active):not(.is-open) .site-nav__link { display: none; }
 }
 
 /* Responsive <=720px: 1 columna centrada obligatoria */

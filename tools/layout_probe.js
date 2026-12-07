@@ -219,7 +219,7 @@
     const h1 = document.querySelector('main h1');
     const heroSec = h1 ? (h1.closest('section, header') || document.querySelector('main')) : null;
     if (heroSec) {
-      heroSec.querySelectorAll('a.btn, button.btn, a.link-editorial--paper, button.link-editorial--paper').forEach(el => {
+      heroSec.querySelectorAll('a.btn, button.btn, a.hv2-btn-s, a.link-editorial--paper, button.link-editorial--paper').forEach(el => {
         if (!vis(el) || el.closest('.about-body')) return;
         const r = el.getBoundingClientRect();
         const dx = Math.round((r.left + r.right) / 2 - cx);
@@ -228,13 +228,13 @@
         }
       });
     }
-    const ctaPanel = document.querySelector('#cierre .closing-block, .abono-box, .srv-cta .srv-container, .cta-final > .container:not(:has(.abono-box))');
+    const ctaPanel = document.querySelector('#cierre .closing-block, .hv2-cta-box, .abono-box, .srv-cta .srv-container, .cta-final > .container:not(:has(.abono-box))');
     if (ctaPanel && vis(ctaPanel)) {
       const pr = ctaPanel.getBoundingClientRect();
       if (Math.round(pr.left) < 16 || Math.round(vw - pr.right) < 16) {
         centerIssues.push(`panel CTA ${sel(ctaPanel)} margen=(${Math.round(pr.left)}, ${Math.round(vw - pr.right)}) < 16px`);
       }
-      ctaPanel.querySelectorAll('a.btn, button.btn, a.link-editorial--paper, button.link-editorial--paper').forEach(el => {
+      ctaPanel.querySelectorAll('a.btn, button.btn, a.hv2-btn-g-lg, a.hv2-btn-wa-outline, a.link-editorial--paper, button.link-editorial--paper').forEach(el => {
         if (!vis(el)) return;
         const r = el.getBoundingClientRect();
         const dx = Math.round((r.left + r.right) / 2 - cx);
@@ -252,14 +252,15 @@
     const f = document.querySelector('footer.site-footer');
     if (f && vis(f)) {
       const fr = f.getBoundingClientRect();
+      const curSy = window.scrollY;
       if (vw <= 720) {
         if (f.classList.contains('site-footer--minimal') && Math.round(fr.height) > 480) {
           footerIssues.push(`footer móvil alto=${Math.round(fr.height)}px > 480px`);
         }
         const cb = document.getElementById('theia-cookie-banner');
         const cbVis = cb && cs(cb).display !== 'none' && cs(cb).visibility !== 'hidden';
-        if (!cbVis && document.documentElement.scrollHeight > Math.round(fr.bottom + sy) + 2) {
-          footerIssues.push(`franja bajo footer: docH=${document.documentElement.scrollHeight} > footerBot=${Math.round(fr.bottom + sy)}`);
+        if (!cbVis && document.documentElement.scrollHeight > Math.round(fr.bottom + curSy) + 2) {
+          footerIssues.push(`franja bajo footer: docH=${document.documentElement.scrollHeight} > footerBot=${Math.round(fr.bottom + curSy)}`);
         }
       }
       const pEl = f.querySelector('p');
