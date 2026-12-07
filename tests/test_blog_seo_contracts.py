@@ -97,3 +97,30 @@ def test_c11d_mito_no_code_enlazado_en_cuerpo_desde_dos_posts():
     assert len(linking_posts) >= 2, f"Solo {len(linking_posts)} posts enlazan en cuerpo a {target}: {linking_posts}"
     assert "/blog/self-service-vs-llave-en-mano-chatbot-pyme/" in linking_posts
     assert "/blog/agente-ia-vs-chatbot-tradicional/" in linking_posts
+
+
+def test_compra_agil_24h_atribuido_a_directiva_35_y_no_decreto_661():
+    """En Compra Ágil, las 24 horas se atribuyen a la Directiva 35/2025 en su propio párrafo y no a los arts. 97-98 del Decreto 661."""
+    _, body = _parse_frontmatter(_slug_to_post_file("/blog/compra-agil-mercado-publico-ia/"))
+    directiva_url = "https://capacitacion.chilecompra.cl/pluginfile.php/166210/mod_folder/content/0/Directiva%2035.%20Compra%20%C3%81gil.pdf"
+    assert directiva_url in body
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
+    p_24 = [p for p in paragraphs if "24 horas" in p]
+    assert len(p_24) >= 1, "Debe mencionar el mínimo de 24 horas"
+    for p in p_24:
+        assert directiva_url in p, f"La mención de 24 horas debe estar en el mismo párrafo que la Directiva 35/2025: {p}"
+        assert "661" not in p and "97" not in p and "98" not in p, (
+            f"El párrafo de 24 horas no debe atribuirse al Decreto 661 ni a los arts. 97-98: {p}"
+        )
+
+
+def test_cuanto_cuesta_excerpt_sin_supervision_y_bajo_160():
+    """El excerpt y description de cuanto-cuesta no contienen 'supervisión' y siguen <= 160 chars."""
+    fm, _ = _parse_frontmatter(_slug_to_post_file("/blog/cuanto-cuesta-agente-ia-chile/"))
+    excerpt = fm.get("excerpt", "").strip()
+    desc = fm.get("description", "").strip()
+    expected = "Qué incluye el costo de un agente de IA en Chile en 2026: configuración, mensajería WhatsApp, canales y CRM, en CLP."
+    assert excerpt == expected
+    assert desc == expected
+    assert "supervisión" not in excerpt.lower() and "supervision" not in excerpt.lower()
+    assert len(excerpt) <= 160
