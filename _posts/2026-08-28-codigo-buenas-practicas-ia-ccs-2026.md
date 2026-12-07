@@ -42,7 +42,7 @@ La confianza de nuestros clientes se fundamenta en el resguardo riguroso de su i
 Invitamos a fundadores, gerentes comerciales y equipos de operaciones a revisar el marco normativo completo elaborado por el gremio:
 
 - **Documento fuente:** Puedes descargar el [Código de Buenas Prácticas de Inteligencia Artificial 2026 de la CCS (PDF)](https://stablobccsprod.blob.core.windows.net/ccs/2026/08/codigo_IA_CCS_2026_IMP.pdf).
-- **Políticas técnicas de seguridad:** Conoce en detalle nuestras medidas de enmascaramiento y arquitectura en la página de [Cumplimiento y Privacidad](/cumplimiento).
+- **Políticas técnicas de seguridad:** Conoce en detalle nuestras medidas de enmascaramiento y arquitectura en la página de [Confianza y Privacidad](/confianza).
 
 ---
 

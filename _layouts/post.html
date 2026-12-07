@@ -772,6 +772,17 @@
         </ul>
       </div>
 
+      {% if page.summary and page.summary.size > 0 %}
+      <aside class="post-summary" aria-label="En resumen">
+        <div class="post-summary__title">En resumen</div>
+        <ul class="post-summary__list">
+          {% for item in page.summary %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </aside>
+      {% endif %}
+
       <div class="post-content" id="post-content">
         {{ content }}
       </div>

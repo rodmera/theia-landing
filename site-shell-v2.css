@@ -312,6 +312,40 @@ body.theme-paper:not(.home-v2) .article-wrapper .post-article {
   width: 100% !important;
 }
 
+/* Caja "En resumen" en artículos con page.summary */
+body.theme-paper .post-summary {
+  background: var(--ds-color-surface-tonal) !important;
+  border: 1px solid var(--ds-color-border-v2) !important;
+  border-left: 4px solid var(--ds-color-brand) !important;
+  border-radius: var(--ds-radius-card-v2) !important;
+  padding: 20px 24px !important;
+  margin: 0 0 28px 0 !important;
+  text-align: left !important;
+}
+
+body.theme-paper .post-summary__title {
+  font-family: var(--ds-font-heading) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--ds-color-brand) !important;
+  margin: 0 0 10px 0 !important;
+}
+
+body.theme-paper .post-summary__list {
+  margin: 0 !important;
+  padding-left: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  color: var(--ds-color-ink) !important;
+}
+
+body.theme-paper .post-summary__list li {
+  font-size: 0.9375rem !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+}
+
 /* 5) Tarjetas v2 (radius 24px, borde v2, sombra suave v2) */
 body.theme-paper:not(.home-v2) :is(
   .theia-card, .card, .lean-card, .price-card, .alcance-card,
