@@ -3,7 +3,8 @@
 body.theme-paper.home-v2 { background: var(--ds-color-surface) !important; color: var(--ds-color-ink) !important; font-family: var(--ds-font-body) !important; }
 body.theme-paper.home-v2 a { text-decoration: none; }
 body.theme-paper.home-v2 .hv2-wrap { width: 100% !important; max-width: var(--ds-space-container-wide) !important; margin-inline: auto !important; padding-inline: 32px !important; box-sizing: border-box !important; }
-body.theme-paper.home-v2 main :is(section, header) { padding-inline: 0 !important; }
+body.theme-paper.home-v2 main :is(section, header),
+body.theme-paper.home-v2 main#main-content > section { padding-inline: 0 !important; }
 body.theme-paper.home-v2 nav.site-header.site-header--paper { padding-inline: max(32px, calc((100% - var(--ds-space-container-wide)) / 2 + 32px)) !important; }
 body.theme-paper.home-v2 nav.site-header .site-nav__link { color: var(--ds-color-on-brand-nav) !important; font-size: 0.9375rem !important; font-weight: 500 !important; padding: 10px 14px !important; border-radius: var(--ds-radius-pill) !important; }
 body.theme-paper.home-v2 nav.site-header .site-nav__link:hover { background: rgba(255, 255, 255, 0.12) !important; color: var(--ds-color-on-brand) !important; }
