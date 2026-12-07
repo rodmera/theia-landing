@@ -56,7 +56,7 @@ body.theme-paper.home-v2 section#precios { background: #fbfaff !important; borde
 body.theme-paper.home-v2 .hv2-pricing-grid { max-width: 960px !important; margin-inline: auto !important; width: 100% !important; }
 body.theme-paper.home-v2 .hv2-price-card { padding: 36px !important; display: flex !important; flex-direction: column !important; gap: 18px !important; }
 body.theme-paper.home-v2 .hv2-price-card--featured { border: 2px solid var(--ds-color-brand) !important; }
-body.theme-paper.home-v2 .hv2-price-card h3 { margin: 0 !important; font-size: 1.5rem !important; color: var(--ds-color-ink) !important; }
+body.theme-paper.home-v2 .hv2-price-card h3 { margin: 0 !important; font-size: var(--type-h3) !important; color: var(--ds-color-ink) !important; }
 body.theme-paper.home-v2 .hv2-price-amount { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 body.theme-paper.home-v2 .hv2-price-num { font-family: var(--ds-font-heading) !important; font-size: 2.5rem !important; font-weight: 700 !important; color: var(--ds-color-ink) !important; line-height: 1.1 !important; }
 body.theme-paper.home-v2 .hv2-price-unit { font-size: 0.9375rem; color: var(--ds-color-muted); }
@@ -76,7 +76,7 @@ body.theme-paper.home-v2 .hv2-mail-link { color: var(--ds-color-brand) !importan
 
 body.theme-paper.home-v2 section#demo { padding: 16px 0 clamp(36px, 4vw, 48px) !important; background: var(--ds-color-surface) !important; }
 body.theme-paper.home-v2 .hv2-cta-box { border-radius: var(--ds-radius-cta-v2); padding: clamp(32px, 4vw, 48px) clamp(24px, 5vw, 56px); background-color: var(--ds-color-brand) !important; background-image: linear-gradient(135deg, var(--ds-color-brand) 0%, #3b2f73 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; color: var(--ds-color-on-brand); position: relative; overflow: hidden; }
-body.theme-paper.home-v2 .hv2-cta-dots { position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.1) 1px, transparent 0) 0 0 / 22px 22px; pointer-events: none; }
+body.theme-paper.home-v2 .hv2-cta-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.1) 1px, transparent 0) 0 0 / 22px 22px; pointer-events: none; }
 body.theme-paper.home-v2 .hv2-cta-box h2.hv2-h2 { color: var(--ds-color-on-brand) !important; max-width: var(--layout-max) !important; text-align: center !important; position: relative; }
 body.theme-paper.home-v2 .hv2-cta-box p.hv2-lead { color: var(--ds-color-on-brand-muted) !important; max-width: 600px !important; text-align: center !important; position: relative; }
 body.theme-paper.home-v2 .hv2-cta-actions { display: flex !important; gap: 12px !important; align-items: center !important; flex-wrap: wrap !important; justify-content: center !important; position: relative; }

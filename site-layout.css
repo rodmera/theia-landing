@@ -932,7 +932,7 @@ body.theme-paper :is(p, li, button, label, input, summary, td, th) {
   font-family: var(--ds-font-body);
 }
 
-/* Componente único de etiqueta: .badge (pill #f1effa, texto brand 13px 600 uppercase, punto dorado) */
+/* Componente único de etiqueta: .badge (pill token badge-bg, texto brand 13px 600 uppercase, punto dorado) */
 body.theme-paper .badge {
   display: inline-flex !important;
   align-items: center !important;
@@ -962,7 +962,7 @@ body.theme-paper .badge .badge-dot {
 }
 
 body.theme-paper .badge--on-dark {
-  background: rgba(255, 255, 255, 0.12) !important;
+  background: var(--ds-color-rule-dark) !important;
   color: var(--ds-color-on-brand) !important;
 }
 

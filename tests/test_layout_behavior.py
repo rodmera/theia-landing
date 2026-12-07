@@ -88,17 +88,26 @@ def test_skip_link_y_cookie_banner(mobile_page):
 
 
 def test_hero_dos_columnas_desktop_y_una_movil(mobile_page, desktop_page):
-    """DS v3: una sola columna centrada en desktop y móvil (aside#como-funciona apilado bajo h1)."""
-    for page, vp, label in ((desktop_page, DESKTOP_VP, "1280"), (mobile_page, MOBILE_VP, "390")):
-        _open(page, "/", viewport=vp)
-        res = page.evaluate("""() => {
-            const aside = document.querySelector('aside#como-funciona');
-            const h1 = document.querySelector('main h1');
-            if (!aside || !h1) return { ok: false, reason: 'faltan nodos' };
-            const ar = aside.getBoundingClientRect(), hr = h1.getBoundingClientRect();
-            return { ok: ar.top >= hr.bottom - 2, arTop: ar.top, hrBottom: hr.bottom };
-        }""")
-        assert res["ok"], f"Home@{label} DS v3 debe apilar aside bajo hero: {res}"
+    """Home v2: en desktop (1280px) el diagrama va a la derecha del hero; en móvil (390px) se apila abajo."""
+    _open(desktop_page, "/", viewport=DESKTOP_VP)
+    res_d = desktop_page.evaluate("""() => {
+        const visual = document.querySelector('#hero .hv2-hero-visual');
+        const copy = document.querySelector('#hero .hv2-hero-copy');
+        if (!visual || !copy) return { ok: false, reason: 'faltan nodos' };
+        const vr = visual.getBoundingClientRect(), cr = copy.getBoundingClientRect();
+        return { ok: vr.left >= cr.right - 2, vLeft: vr.left, cRight: cr.right };
+    }""")
+    assert res_d["ok"], f"Home@1280 debe mostrar el diagrama a la derecha del copy: {res_d}"
+
+    _open(mobile_page, "/", viewport=MOBILE_VP)
+    res_m = mobile_page.evaluate("""() => {
+        const visual = document.querySelector('#hero .hv2-hero-visual');
+        const copy = document.querySelector('#hero .hv2-hero-copy');
+        if (!visual || !copy) return { ok: false, reason: 'faltan nodos' };
+        const vr = visual.getBoundingClientRect(), cr = copy.getBoundingClientRect();
+        return { ok: vr.top >= cr.bottom - 2, vTop: vr.top, cBottom: cr.bottom };
+    }""")
+    assert res_m["ok"], f"Home@390 debe apilar el diagrama bajo el copy: {res_m}"
 
 
 @pytest.mark.parametrize("path", MAIN_PAGES)

@@ -42,9 +42,9 @@ body.theme-paper.home-v2 :is(h1, h2, h3) {
   text-wrap: balance !important;
 }
 
-body.theme-paper.home-v2 main h1.hv2-h1 {
+body.theme-paper.home-v2 #main-content h1.hv2-h1 {
   margin: 0 !important;
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.625rem) !important;
+  font-size: var(--type-h1) !important;
   line-height: 1.12 !important;
   letter-spacing: -0.015em !important;
   color: var(--ds-color-ink) !important;
@@ -237,5 +237,5 @@ body.theme-paper.home-v2 .hv2-timeline-item span { font-size: 0.9375rem; color: 
 
 body.theme-paper.home-v2 .hv2-service-card { padding: 26px !important; display: flex !important; flex-direction: column !important; gap: 12px !important; }
 body.theme-paper.home-v2 .hv2-service-num { font-size: 0.8125rem; font-weight: 700; color: #7c5f14; letter-spacing: 0.08em; }
-body.theme-paper.home-v2 .hv2-service-card h3 { margin: 0 !important; font-size: 1.375rem !important; line-height: 1.3 !important; color: var(--ds-color-ink) !important; }
+body.theme-paper.home-v2 .hv2-service-card h3 { margin: 0 !important; font-size: var(--type-h3) !important; line-height: 1.35 !important; color: var(--ds-color-ink) !important; }
 body.theme-paper.home-v2 .hv2-service-card p { margin: 0 !important; font-size: 1rem !important; line-height: 1.6 !important; color: var(--ds-color-muted) !important; }

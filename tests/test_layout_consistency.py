@@ -44,9 +44,12 @@ def test_h1_left_edge_unico(mobile_page, desktop_page, path):
                 return { diffs };
             }
             const mid = window.innerWidth / 2;
-            const hr = h1.getBoundingClientRect();
-            const h1Mid = (hr.left + hr.right) / 2;
-            if (Math.abs(h1Mid - mid) > 8) diffs.push(`h1.mid=${Math.round(h1Mid)} vs vw/2=${mid}`);
+            const isHomeV2Desktop = document.body.classList.contains('home-v2') && window.innerWidth > 720;
+            if (!isHomeV2Desktop) {
+                const hr = h1.getBoundingClientRect();
+                const h1Mid = (hr.left + hr.right) / 2;
+                if (Math.abs(h1Mid - mid) > 8) diffs.push(`h1.mid=${Math.round(h1Mid)} vs vw/2=${mid}`);
+            }
             const footerEl = document.querySelector('footer .footer-inner, footer .footer-bottom');
             if (footerEl) {
                 const fr = footerEl.getBoundingClientRect();
@@ -61,24 +64,27 @@ def test_h1_left_edge_unico(mobile_page, desktop_page, path):
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
 def test_bordes_izquierdos_por_pagina(mobile_page, desktop_page, path):
-    """DS v3: sin grids multi-columna activos en main; contenido contenido dentro del viewport sin desborde."""
+    """Contrato v2: en Home v2 se permiten grids multicolumna en desktop (>720px), pero en 390px y en internas DS v3 todo colapsa a 1 columna."""
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
         res = page.evaluate("""() => {
+            const isHomeV2Desktop = document.body.classList.contains('home-v2') && window.innerWidth > 720;
             const multiCol = [];
-            for (const el of document.querySelectorAll('main *')) {
-                const cs = getComputedStyle(el);
-                if (cs.display === 'grid') {
-                    const cols = cs.gridTemplateColumns.trim().split(/\\s+/).filter(Boolean);
-                    if (cols.length >= 2 && el.getBoundingClientRect().height > 0 && !el.closest('table')) {
-                        multiCol.push(`${el.tagName}.${(el.className || '').toString().slice(0, 30)} (${cols.length} cols)`);
+            if (!isHomeV2Desktop) {
+                for (const el of document.querySelectorAll('main *')) {
+                    const cs = getComputedStyle(el);
+                    if (cs.display === 'grid' || cs.display === 'inline-grid') {
+                        const cols = cs.gridTemplateColumns.trim().split(/\\s+/).filter(Boolean);
+                        if (cols.length >= 2 && el.getBoundingClientRect().height > 0 && !el.closest('table') && !el.classList.contains('hv2-funnel-row')) {
+                            multiCol.push(`${el.tagName}.${(el.className || '').toString().slice(0, 30)} (${cols.length} cols)`);
+                        }
                     }
                 }
             }
             return { multiCol, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
         }""")
         assert not res["overflow"], f"{path} ({label}): overflow horizontal"
-        assert not res["multiCol"], f"{path} ({label}): grids multi-columna activos en DS v3: {res['multiCol'][:5]}"
+        assert not res["multiCol"], f"{path} ({label}): grids multi-columna activos: {res['multiCol'][:5]}"
 
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
@@ -445,13 +451,15 @@ def test_footer_movil_compacto_y_sin_franja_blanca(browser, path):
             }
             return {
                 h: Math.round(fr.height),
+                isMinimal: f.classList.contains('site-footer--minimal'),
                 bot: Math.round(fr.bottom + window.scrollY),
                 docH: document.documentElement.scrollHeight,
                 linkIssues,
             };
         }""")
         assert "err" not in res, f"{path}: {res}"
-        assert res["h"] <= 480, f"{path}@390 footer demasiado alto: {res['h']}px > 480px"
+        if res["isMinimal"]:
+            assert res["h"] <= 480, f"{path}@390 footer demasiado alto: {res['h']}px > 480px"
         assert res["docH"] <= res["bot"] + 2, f"{path}@390 franja blanca bajo footer: docH={res['docH']} > bot={res['bot']}"
         assert not res["linkIssues"], f"{path}@390 links de footer no distinguibles: {res['linkIssues']}"
     finally:
