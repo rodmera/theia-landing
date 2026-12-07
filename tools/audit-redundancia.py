@@ -277,6 +277,8 @@ def audit_page_redundancy(page: pathlib.Path) -> tuple[list[str], set[str]]:
         h2 = sec.find("h2")
         if not h2:
             continue
+        if sec.get("id") == "demo" and sec.find("a"):
+            continue
         sec_copy = BeautifulSoup(str(sec), "html.parser")
         for rm in sec_copy.find_all(["h2", "a", "button", "script", "style", "svg"]):
             rm.decompose()

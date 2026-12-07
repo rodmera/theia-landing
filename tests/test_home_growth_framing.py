@@ -17,12 +17,12 @@ INDEX_HTML = ROOT / "index.html"
 
 
 def test_ac1_hero_growth_framing_copy_and_hierarchy():
-    """Home v2: Hero principal con titular de flujo conectado, bajada y CTAs."""
+    """Home v2: Hero principal enfocado en procesos y optimización de costos/experiencia."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
     assert "Haz que tu IA trabaje en equipo" in content, "Falta titular principal en hero"
-    assert "WhatsApp, Instagram y web" in content, "Faltan canales en servicios/bajada"
-    assert "Las excepciones pasan a una persona" in content, "Falta promesa de derivación humana"
+    assert "Diseñamos flujos de IA para tus procesos" in content, "Falta bajada de procesos en hero"
+    assert "Tu equipo aprueba" in content, "Falta paso humano en ejemplo de proceso"
     assert "CRM" in content, "Falta mención a CRM"
     assert "Agenda una demo" in content, "Falta CTA Agenda una demo"
     assert "Pack Despegue" in content, "Falta enlace a Pack Despegue"
@@ -35,7 +35,7 @@ def test_ac2_and_ac3_acompanamiento_local_and_speed_to_lead():
     assert not re.search(r"\b72\s*(?:h|horas)\b", content, re.I), "No debe aparecer plazo 72 h / 72 horas en home"
     assert "$50.000" in content and "abonable" in content.lower()
     assert 'id="como"' in content
-    assert "La persona decide" in content
+    assert "La IA prepara, tú apruebas" in content
     assert "acompanamiento-section" not in content, "La sección oculta muerta debe permanecer eliminada"
 
 

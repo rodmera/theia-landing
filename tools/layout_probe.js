@@ -22,7 +22,7 @@
     const rg = document.createRange(); rg.selectNodeContents(tn);
     for (const r of rg.getClientRects()) add(pe, r);
   }
-  document.querySelectorAll('img,svg,video,canvas,picture,input,select,textarea').forEach(e => {
+  document.querySelectorAll('img,svg,video,canvas,picture,input,select,textarea,[role="img"],.hv2-iconbox,.hv2-keep-ico,.hv2-cap-circle,.hv2-tl-ico').forEach(e => {
     if (okEl(e)) add(e, e.getBoundingClientRect()); });
   boxes.sort((a, b) => a[0] - b[0]);
   const gaps = []; let curEnd = null, curEl = null;

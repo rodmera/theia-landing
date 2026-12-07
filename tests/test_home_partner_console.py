@@ -33,10 +33,10 @@ def test_ac1_no_simulated_dialogues_and_rules_micro_uis_present():
 
 
 def test_ac2_problem_section_aligned_to_speed_to_lead_and_chilean_business():
-    """Home v2: sección #problema compara planes sueltos vs flujo diseñado por TheIA."""
+    """Home v2: sección #problema compara 4 cuentas sueltas vs 1 flujo conectado con TheIA."""
     content = INDEX_HTML.read_text(encoding="utf-8")
-    assert 'id="problema"' in content and "Hoy, con planes sueltos" in content and "Con un flujo diseñado por TheIA" in content, (
-        "Debe existir la sección #problema con comparación de planes sueltos vs flujo TheIA en index.html"
+    assert 'id="problema"' in content and "4 cuentas, 4 cobros" in content and "1 flujo, todo conectado" in content, (
+        "Debe existir la sección #problema con comparación de 4 cuentas vs 1 flujo TheIA en index.html"
     )
 
 

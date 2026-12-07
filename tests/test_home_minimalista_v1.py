@@ -27,7 +27,7 @@ EMOJI_RE = re.compile(
 
 
 def test_home_has_6_compact_sections_and_required_ids():
-    """Home v2: 9 secciones ordenadas (hero, problema, servicios, capacitacion, como, como-empezamos, precios, faq, demo)."""
+    """Home v2: 10 secciones ordenadas (hero, problema, servicios, capacitacion, como, casos, como-empezamos, precios, faq, demo)."""
     html = INDEX_HTML.read_text(encoding="utf-8")
     sections = re.findall(r'<section\b[^>]*id="([^"]+)"', html)
     expected = [
@@ -36,13 +36,14 @@ def test_home_has_6_compact_sections_and_required_ids():
         "servicios",
         "capacitacion",
         "como",
+        "casos",
         "como-empezamos",
         "precios",
         "faq",
         "demo",
     ]
-    assert sections == expected, f"Se esperaban 9 secciones Home v2 {expected}, encontradas {sections}"
-    assert len(re.findall(r"<section\b", html)) == 9
+    assert sections == expected, f"Se esperaban 10 secciones Home v2 {expected}, encontradas {sections}"
+    assert len(re.findall(r"<section\b", html)) == 10
 
 
 def test_home_hero_cta_above_the_fold_and_height_mobile(mobile_page):

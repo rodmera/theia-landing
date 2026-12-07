@@ -91,9 +91,9 @@ def test_home_no_promete_casos_ni_comparaciones_de_precio():
 
 
 def test_home_empaqueta_operacion_comercial_sin_canales_no_vigentes():
-    """Home v2: la promesa conecta IA en equipo sobre canales reales y no comunica Messenger."""
+    """Home v2: la promesa conecta flujos de IA para procesos y no comunica Messenger."""
     html = (Path(__file__).parent.parent / "index.html").read_text(encoding="utf-8")
-    for text in ["Haz que tu IA trabaje en equipo", "WhatsApp, Instagram y web", "Agenda una demo"]:
+    for text in ["Haz que tu IA trabaje en equipo", "Diseñamos flujos de IA para tus procesos", "Agenda una demo"]:
         assert text in html, f"home no conserva el contrato de oferta: {text}"
     assert "Facebook Messenger" not in html, "home comunica Messenger como canal vigente"
 
