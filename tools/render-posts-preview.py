@@ -3,12 +3,165 @@
 from __future__ import annotations
 
 import datetime
+import html as html_lib
 import pathlib
 import re
 import sys
 
-import markdown
 import yaml
+
+
+def _render_inline(text: str) -> str:
+    """Convierte sintaxis Markdown inline (código, imágenes, enlaces, negrita, cursiva) a HTML."""
+    code_tokens: list[str] = []
+
+    def _stash_code(m: re.Match) -> str:
+        code_tokens.append(f"<code>{html_lib.escape(m.group(1))}</code>")
+        return f"\x00CODE{len(code_tokens) - 1}\x00"
+
+    text = re.sub(r"`([^`]+)`", _stash_code, text)
+    text = html_lib.escape(text, quote=False)
+
+    # Imágenes ![alt](url)
+    text = re.sub(
+        r"!\[([^\]]*)\]\(([^)\s]+)\)",
+        lambda m: f'<img src="{m.group(2)}" alt="{m.group(1)}" loading="lazy" />',
+        text,
+    )
+    # Enlaces [label](url)
+    text = re.sub(
+        r"\[([^\]]+)\]\(([^)\s]+)\)",
+        lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>',
+        text,
+    )
+    # Negrita **texto** y cursiva *texto*
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", text)
+
+    for idx, token in enumerate(code_tokens):
+        text = text.replace(f"\x00CODE{idx}\x00", token)
+    return text
+
+
+def _is_table_sep(line: str) -> bool:
+    s = line.strip()
+    if "|" not in s:
+        return False
+    cells = [c.strip() for c in s.strip("|").split("|")]
+    return bool(cells) and all(re.match(r"^:?-{2,}:?$", c) for c in cells)
+
+
+def _split_table_row(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def markdown_to_html(md_text: str) -> str:
+    """Convierte Markdown GFM de los posts (encabezados, listas, tablas, código, citas, inline) a HTML."""
+    lines = md_text.splitlines()
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        # Bloque de código cercado ```
+        if stripped.startswith("```"):
+            code_lines: list[str] = []
+            i += 1
+            while i < n and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            if i < n:
+                i += 1
+            out.append(f"<pre><code>{html_lib.escape(chr(10).join(code_lines))}</code></pre>")
+            continue
+
+        # Regla horizontal ---
+        if re.match(r"^[-*_]{3,}$", stripped):
+            out.append("<hr />")
+            i += 1
+            continue
+
+        # Encabezados # .. ####
+        m_head = re.match(r"^(#{1,4})\s+(.*)$", stripped)
+        if m_head:
+            lvl = len(m_head.group(1))
+            out.append(f"<h{lvl}>{_render_inline(m_head.group(2).strip())}</h{lvl}>")
+            i += 1
+            continue
+
+        # Tabla GFM
+        if "|" in stripped and i + 1 < n and _is_table_sep(lines[i + 1]):
+            headers = _split_table_row(stripped)
+            i += 2
+            rows: list[list[str]] = []
+            while i < n and "|" in lines[i].strip() and lines[i].strip():
+                rows.append(_split_table_row(lines[i]))
+                i += 1
+            th_html = "".join(f"<th>{_render_inline(h)}</th>" for h in headers)
+            tr_html = "".join(
+                "<tr>" + "".join(f"<td>{_render_inline(c)}</td>" for c in r) + "</tr>"
+                for r in rows
+            )
+            out.append(f"<table><thead><tr>{th_html}</tr></thead><tbody>{tr_html}</tbody></table>")
+            continue
+
+        # Cita >
+        if stripped.startswith(">"):
+            quote_lines: list[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                quote_lines.append(lines[i].strip().lstrip(">").strip())
+                i += 1
+            out.append(f"<blockquote><p>{_render_inline(' '.join(quote_lines))}</p></blockquote>")
+            continue
+
+        # Lista no ordenada - / *
+        if re.match(r"^[-*]\s+", stripped):
+            items: list[str] = []
+            while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
+                items.append(re.sub(r"^[-*]\s+", "", lines[i].strip()))
+                i += 1
+            li_html = "".join(f"<li>{_render_inline(it)}</li>" for it in items)
+            out.append(f"<ul>{li_html}</ul>")
+            continue
+
+        # Lista ordenada 1.
+        if re.match(r"^\d+\.\s+", stripped):
+            items = []
+            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
+                items.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
+                i += 1
+            li_html = "".join(f"<li>{_render_inline(it)}</li>" for it in items)
+            out.append(f"<ol>{li_html}</ol>")
+            continue
+
+        # Párrafo normal (acumula líneas contiguas de texto plano)
+        para_lines: list[str] = [stripped]
+        i += 1
+        while i < n:
+            nxt = lines[i].strip()
+            if (
+                not nxt
+                or nxt.startswith("#")
+                or nxt.startswith("```")
+                or nxt.startswith(">")
+                or re.match(r"^[-*_]{3,}$", nxt)
+                or re.match(r"^[-*]\s+", nxt)
+                or re.match(r"^\d+\.\s+", nxt)
+                or ("|" in nxt and i + 1 < n and _is_table_sep(lines[i + 1]))
+            ):
+                break
+            para_lines.append(nxt)
+            i += 1
+        out.append(f"<p>{_render_inline(' '.join(para_lines))}</p>")
+
+    return "\n".join(out)
 
 
 def render_posts(repo: pathlib.Path, out: pathlib.Path) -> list[str]:
@@ -32,27 +185,62 @@ def render_posts(repo: pathlib.Path, out: pathlib.Path) -> list[str]:
 
     slugs: list[str] = []
     for post in posts:
-        html_body = markdown.markdown(post["body"], extensions=["tables", "fenced_code", "attr_list"])
+        html_body = markdown_to_html(post["body"])
         rendered = layout
         others = [q for q in reversed(posts) if q["url"] != post["url"]][:3]
         rendered = re.sub(r"\{%\s*assign related.*?%\}", "", rendered)
 
+        # Renderizar bloque "En resumen" si existe page.summary
+        summary_items = post.get("summary") or []
+        if summary_items:
+            lis = "\n".join(f"          <li>{_render_inline(str(it))}</li>" for it in summary_items)
+            sum_html = (
+                '<aside class="post-summary" aria-label="En resumen">\n'
+                '        <div class="post-summary__title">En resumen</div>\n'
+                '        <ul class="post-summary__list">\n'
+                f"{lis}\n"
+                '        </ul>\n'
+                '      </aside>'
+            )
+        else:
+            sum_html = ""
+        rendered = re.sub(
+            r"\{%\s*if page\.summary.*?\{%\s*endfor\s*%\}.*?\{%\s*endif\s*%\}",
+            sum_html,
+            rendered,
+            flags=re.S,
+        )
+
+        # Renderizar bloque "Sigue leyendo"
         def _render_related(match: re.Match) -> str:
             block = match.group(1)
             chunks = []
             for q in others:
-                chunk = block.replace("{{ post.url }}", q["url"]).replace("{{ post.title }}", str(q.get("title", "")))
+                chunk = block.replace("{{ post.url }}", q["url"]).replace(
+                    "{{ post.title }}", html_lib.escape(str(q.get("title", "")))
+                )
                 chunk = re.sub(
                     r"\{%\s*if post\.category\s*%\}(.*?)\{%\s*endif\s*%\}",
-                    lambda mm: mm.group(1).replace("{{ post.category }}", str(q.get("category", ""))) if q.get("category") else "",
+                    lambda mm: mm.group(1).replace(
+                        "{{ post.category }}", html_lib.escape(str(q.get("category", "")))
+                    )
+                    if q.get("category")
+                    else "",
                     chunk,
                     flags=re.S,
                 )
                 chunks.append(chunk)
             return "".join(chunks)
 
-        rendered = re.sub(r"\{%\s*for post in related\s*%\}(.*?)\{%\s*endfor\s*%\}", _render_related, rendered, flags=re.S)
+        rendered = re.sub(
+            r"\{%\s*for post in related\s*%\}(.*?)\{%\s*endfor\s*%\}",
+            _render_related,
+            rendered,
+            flags=re.S,
+        )
         rendered = rendered.replace("{% if related.size > 0 %}", "")
+
+        # Otros bloques condicionales de page.<campo>
         rendered = re.sub(
             r"\{%\s*if page\.(\w+)\s*%\}(.*?)\{%\s*endif\s*%\}",
             lambda m: m.group(2) if post.get(m.group(1)) else "",
@@ -61,10 +249,22 @@ def render_posts(repo: pathlib.Path, out: pathlib.Path) -> list[str]:
         )
         rendered = rendered.replace("{% endif %}", "")
         rendered = rendered.replace("{{ content }}", html_body)
-        rendered = re.sub(r"\{\{\s*page\.author\s*\|\s*default:\s*'Equipo TheIA'\s*\}\}", str(post.get("author", "Equipo TheIA")), rendered)
-        rendered = re.sub(r'\{\{\s*page\.date\s*\|\s*date:\s*"%d %b %Y"\s*\}\}', post["date"].strftime("%d %b %Y"), rendered)
-        rendered = re.sub(r"\{\{\s*page\.(\w+)[^}]*\}\}", lambda m: str(post.get(m.group(1), "")), rendered)
-        rendered = re.sub(r"\{%.*?%\}", "", rendered)
+        rendered = re.sub(
+            r"\{\{\s*page\.author\s*\|\s*default:\s*'Equipo TheIA'\s*\}\}",
+            html_lib.escape(str(post.get("author", "Equipo TheIA"))),
+            rendered,
+        )
+        rendered = re.sub(
+            r'\{\{\s*page\.date\s*\|\s*date:\s*"%d %b %Y"\s*\}\}',
+            post["date"].strftime("%d %b %Y"),
+            rendered,
+        )
+        rendered = re.sub(
+            r"\{\{\s*page\.(\w+)[^}]*\}\}",
+            lambda m: html_lib.escape(str(post.get(m.group(1), ""))),
+            rendered,
+        )
+        rendered = re.sub(r"\{%.*?%\}", "", rendered, flags=re.S)
 
         dest = out / "blog" / post["slug"]
         dest.mkdir(parents=True, exist_ok=True)

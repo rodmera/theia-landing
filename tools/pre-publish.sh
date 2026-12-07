@@ -24,42 +24,13 @@ trap cleanup EXIT
 if [ ! -d "$SERVE_DIR" ]; then
   TMP_STAGE="$(mktemp -d)"
   python3 - "$REPO" "$TMP_STAGE" <<'PY'
-import html, pathlib, re, shutil, sys
+import pathlib, shutil, sys
 
 repo = pathlib.Path(sys.argv[1])
 dst = pathlib.Path(sys.argv[2])
 shutil.copytree(repo, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "screenshots", "tests", ".venv", "__pycache__"))
-
-layout = (repo / "_layouts/post.html").read_text(encoding="utf-8")
-for path in sorted((repo / "_posts").glob("*.md")):
-    raw = path.read_text(encoding="utf-8")
-    m = re.match(r"^---\n(.*?)\n---\n(.*)", raw, re.S)
-    if not m:
-        continue
-    fm_txt, body = m.group(1), m.group(2)
-    title_m = re.search(r'^title:\s*["\']?(.*?)["\']?\s*$', fm_txt, re.M)
-    title = title_m.group(1) if title_m else path.stem
-    slug = path.stem[11:]
-    paras = []
-    for blk in re.split(r"\n\s*\n", body.strip()):
-        blk = blk.strip()
-        if not blk or blk.startswith("|"):
-            continue
-        if blk.startswith("### "):
-            paras.append(f"<h3>{html.escape(blk[4:].strip())}</h3>")
-        elif blk.startswith("## "):
-            paras.append(f"<h2>{html.escape(blk[3:].strip())}</h2>")
-        elif blk.startswith("# "):
-            paras.append(f"<h1>{html.escape(blk[2:].strip())}</h1>")
-        else:
-            paras.append(f"<p>{html.escape(blk)}</p>")
-    rendered = layout.replace("{{ page.title }}", html.escape(title)).replace("{{ content }}", "\n".join(paras))
-    rendered = re.sub(r"\{%-?.*?-%\}", "", rendered, flags=re.S)
-    rendered = re.sub(r"\{\{.*?\}\}", "", rendered)
-    out_dir = dst / "blog" / slug
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "index.html").write_text(rendered, encoding="utf-8")
 PY
+  python3 "$REPO/tools/render-posts-preview.py" "$REPO" "$TMP_STAGE" >/dev/null
   SERVE_DIR="$TMP_STAGE"
 fi
 

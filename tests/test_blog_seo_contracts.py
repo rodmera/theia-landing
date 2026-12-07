@@ -127,3 +127,36 @@ def test_cuanto_cuesta_excerpt_sin_supervision_y_bajo_160():
     assert "supervisión" not in desc.lower() and "supervision" not in desc.lower()
     assert len(excerpt) <= 160
     assert len(desc) <= 160
+
+
+def test_rendered_posts_have_no_raw_markdown_or_orphan_read_link(tmp_path):
+    """Ningún post renderizado debe contener Markdown crudo ('**' o ']('), tablas vacías ni Liquid sin resolver."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("render_posts_preview", ROOT / "tools/render-posts-preview.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    slugs = mod.render_posts(ROOT, tmp_path)
+    assert len(slugs) >= 9, f"Se esperaban >= 9 posts renderizados, encontrados {len(slugs)}"
+
+    table_slugs = {
+        "agente-ia-vs-chatbot-tradicional",
+        "cuanto-cuesta-agente-ia-chile",
+        "guia-plataformas-crm-whatsapp-chile-2026",
+    }
+
+    for slug in slugs:
+        html_txt = (tmp_path / "blog" / slug / "index.html").read_text(encoding="utf-8")
+        body = html_txt.split("<body", 1)[1] if "<body" in html_txt else html_txt
+        body_no_script = re.sub(r"<script\b[^>]*>.*?</script>", "", body, flags=re.S | re.I)
+
+        assert "**" not in body_no_script, f"Post {slug} contiene '**' literal en el HTML renderizado"
+        assert "](" not in body_no_script, f"Post {slug} contiene '](' literal en el HTML renderizado"
+        assert "{%" not in body_no_script and "{{" not in body_no_script, (
+            f"Post {slug} contiene tags Liquid sin renderizar"
+        )
+        if slug in table_slugs:
+            assert "<table>" in body_no_script and "<thead>" in body_no_script and "<tbody>" in body_no_script, (
+                f"Post {slug} debe renderizar su tabla Markdown como <table>"
+            )
+

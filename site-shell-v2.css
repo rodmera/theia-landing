@@ -216,6 +216,28 @@ body.theme-paper:not(.home-v2) main :is(
   margin-inline: auto !important;
 }
 
+/* Blog índice: hero alineado a la izquierda en desktop (badge + H1 + bajada) */
+body.theme-paper:not(.home-v2) .blog-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 14px !important;
+  max-width: 760px !important;
+  margin: 0 0 32px 0 !important;
+}
+
+body.theme-paper:not(.home-v2) .blog-header :is(.hero-badge-wrap, h1, .blog-desc),
+body.theme-paper:not(.home-v2) main#main-content .blog-header h1 {
+  text-align: left !important;
+  margin-inline: 0 !important;
+  width: 100% !important;
+}
+
+body.theme-paper:not(.home-v2) .filter-bar {
+  justify-content: flex-start !important;
+}
+
 /* Blog: tarjeta destacada sin foto de banco (ancho completo limpio) */
 body.theme-paper:not(.home-v2) main .featured-post {
   display: block !important;
@@ -307,10 +329,60 @@ body.theme-paper:not(.home-v2) .article-wrapper {
   padding: var(--space-hero-top-d) 32px 64px !important;
 }
 
+body.theme-paper:not(.home-v2) .article-wrapper > div:empty {
+  display: none !important;
+}
+
 body.theme-paper:not(.home-v2) .article-wrapper .post-article,
 body.theme-paper:not(.home-v2) .article-wrapper .article-main {
   max-width: 100% !important;
   width: 100% !important;
+  min-width: 0 !important;
+}
+
+body.theme-paper:not(.home-v2) .article-main .post-footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+/* Tablas v2 en artículos del blog (scroll horizontal seguro en móvil) */
+body.theme-paper:not(.home-v2) .post-table-wrap {
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  margin: 24px 0 !important;
+  border: 1px solid var(--ds-color-border-v2) !important;
+  border-radius: 16px !important;
+  background: var(--ds-color-surface) !important;
+}
+
+body.theme-paper:not(.home-v2) .post-content table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.9375rem !important;
+  margin: 0 !important;
+}
+
+body.theme-paper:not(.home-v2) .post-content th {
+  background: var(--ds-color-surface-tonal) !important;
+  color: var(--ds-color-ink) !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--ds-color-border-v2) !important;
+}
+
+body.theme-paper:not(.home-v2) .post-content td {
+  color: var(--ds-color-ink) !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--ds-color-border-v2) !important;
+  text-align: left !important;
+}
+
+body.theme-paper:not(.home-v2) .post-content tbody tr:last-child td {
+  border-bottom: 0 !important;
 }
 
 body.theme-paper:not(.home-v2) .article-main h1 {
