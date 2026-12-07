@@ -1,5 +1,13 @@
 /* Home v2 — Capacitación, Práctica (5 pasos + 4->1), Casos, Pasos, Precios, FAQ y CTA */
 
+/* SERVICIOS 2x2 */
+body.theme-paper.home-v2 .hv2-service-card { padding: 26px !important; display: flex !important; flex-direction: row !important; gap: 18px !important; align-items: flex-start !important; }
+body.theme-paper.home-v2 .hv2-service-ico { width: 56px; height: 56px; border-radius: 16px; background: var(--ds-color-badge-bg); color: var(--ds-color-brand); display: flex; align-items: center; justify-content: center; flex: none; }
+body.theme-paper.home-v2 .hv2-service-body { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+body.theme-paper.home-v2 .hv2-service-num { font-size: 0.75rem; font-weight: 700; color: #7c5f14; letter-spacing: 0.08em; }
+body.theme-paper.home-v2 .hv2-service-card h3 { margin: 0 !important; font-size: var(--type-h3) !important; line-height: 1.35 !important; color: var(--ds-color-ink) !important; }
+body.theme-paper.home-v2 .hv2-service-card p { margin: 0 !important; font-size: 1rem !important; line-height: 1.5 !important; color: var(--ds-color-muted) !important; }
+
 /* CAPACITACIÓN */
 body.theme-paper.home-v2 .hv2-cap-copy { display: flex; flex-direction: column; gap: 20px; text-align: left; }
 body.theme-paper.home-v2 .hv2-cap-copy :is(h2.hv2-h2, p.hv2-lead) { text-align: left !important; margin-inline: 0 !important; }
