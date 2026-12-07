@@ -1692,6 +1692,9 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .foo
   body.theme-paper :is(.theia-card, .card, .lean-card, .price-card, .alcance-card, .trust-pillar-card, .pricing-features-box, .audience-col) {
     padding: 24px 18px !important;
   }
+  body.theme-paper .audience-col h3 {
+    font-size: 1rem !important;
+  }
   body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper {
     padding: 20px 16px 16px !important;
   }
