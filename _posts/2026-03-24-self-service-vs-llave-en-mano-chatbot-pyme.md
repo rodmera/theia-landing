@@ -43,7 +43,7 @@ Entregas la información de tu negocio — catálogo, preguntas frecuentes, hora
 
 ## El costo oculto del self-service
 
-Muchas plataformas se venden como "fáciles de configurar". Y técnicamente lo son — tienen interfaces drag-and-drop, tutoriales, documentación. Pero hay un costo que no aparece en la página de precios: **tu tiempo**.
+Muchas plataformas se venden como "fáciles de configurar". Y técnicamente lo son — tienen interfaces drag-and-drop, tutoriales, documentación. Pero hay un costo que no aparece en la página de precios: **tu tiempo**. En otro artículo detallamos [por qué el no-code no resuelve la atención de una pyme](/blog/mito-no-code-para-pymes/) cuando el dueño termina manteniendo flujos en lugar de vender.
 
 Si eres dueño de una PYME en Chile, probablemente haces de todo: ventas, operaciones, cobranza, logística. ¿Cuántas horas puedes dedicar a aprender una plataforma nueva?
 

@@ -4,7 +4,7 @@ category: Negocios
 reading_time: 4
 image: /assets/blog/el-mito-no-code.jpg
 author: Equipo TheIA
-excerpt: "Descubre por qué las plataformas 'No-Code' de Inteligencia Artificial pueden ser una trampa de tiempo para las PYMEs. TheIA ofrece una solución llave en mano para vender por WhatsApp sin complicaciones técnicas."
+excerpt: "Por qué armar un agente de IA en plataformas no-code consume semanas de tu negocio, y qué implica optar por una configuración llave en mano."
 ---
 
 ![El mito del no-code para dueños de pymes](/assets/blog/el-mito-no-code.jpg)
