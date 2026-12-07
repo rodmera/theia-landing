@@ -17,12 +17,12 @@ INDEX_HTML = ROOT / "index.html"
 
 
 def test_ac1_hero_growth_framing_copy_and_hierarchy():
-    """Minimalista v11: Hero principal con titular corto (<=6 palabras), bajada y CTAs."""
+    """Home v2: Hero principal con titular de flujo conectado, bajada y CTAs."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert "IA a medida para tu pyme" in content, "Falta titular principal en hero"
-    assert "WhatsApp, Instagram y web" in content, "Faltan canales en bajada del hero"
-    assert "Las excepciones pasan a una persona" in content, "Falta promesa de derivación humana en bajada"
+    assert "Haz que tu IA trabaje en equipo" in content, "Falta titular principal en hero"
+    assert "WhatsApp, Instagram y web" in content, "Faltan canales en servicios/bajada"
+    assert "Las excepciones pasan a una persona" in content, "Falta promesa de derivación humana"
     assert "CRM" in content, "Falta mención a CRM"
     assert "Agenda una demo" in content, "Falta CTA Agenda una demo"
     assert "Pack Despegue" in content, "Falta enlace a Pack Despegue"
@@ -34,8 +34,8 @@ def test_ac2_and_ac3_acompanamiento_local_and_speed_to_lead():
 
     assert not re.search(r"\b72\s*(?:h|horas)\b", content, re.I), "No debe aparecer plazo 72 h / 72 horas en home"
     assert "$50.000" in content and "abonable" in content.lower()
-    assert 'id="como-funciona"' in content
-    assert 'class="closing-criterion"' in content
+    assert 'id="como"' in content
+    assert "La persona decide" in content
     assert "acompanamiento-section" not in content, "La sección oculta muerta debe permanecer eliminada"
 
 
@@ -55,7 +55,7 @@ def test_ac5_design_system_trust_strip_and_logos(desktop_page):
 
     trust_strip = desktop_page.locator(".hero-trust-google")
     assert trust_strip.is_visible()
-    assert "Google for Startups" in trust_strip.inner_text()
+    assert "google for startups" in trust_strip.inner_text().lower()
 
 
 def test_ac6_no_horizontal_overflow_mobile(mobile_page):
@@ -71,13 +71,12 @@ def test_ac6_no_horizontal_overflow_mobile(mobile_page):
 
 
 def test_agentes_especialistas_section_present_and_clean():
-    """Minimalista v11: Verifica la sección #que-hacemos con los 2 ejes de home y sin clínicas dentales."""
+    """Home v2: Verifica la sección #servicios con los 4 ejes y sin clínicas dentales."""
     content = INDEX_HTML.read_text(encoding="utf-8")
 
-    assert 'id="que-hacemos"' in content
-    for eje in ("Configuramos", "Integramos"):
+    assert 'id="servicios"' in content
+    for eje in ("Configuramos", "Integramos", "Hacemos rendir", "Campañas que traen"):
         assert eje in content
-    assert "Hacemos rendir el gasto" not in content
 
     # Verificación de exclusión de clínica dental
     assert "Clínica Dental" not in content

@@ -91,9 +91,9 @@ def test_home_no_promete_casos_ni_comparaciones_de_precio():
 
 
 def test_home_empaqueta_operacion_comercial_sin_canales_no_vigentes():
-    """Minimalista v11: la promesa conecta IA a medida para tu pyme sobre canales reales y no comunica Messenger."""
+    """Home v2: la promesa conecta IA en equipo sobre canales reales y no comunica Messenger."""
     html = (Path(__file__).parent.parent / "index.html").read_text(encoding="utf-8")
-    for text in ["IA a medida para tu pyme", "WhatsApp, Instagram y web", "Agenda una demo"]:
+    for text in ["Haz que tu IA trabaje en equipo", "WhatsApp, Instagram y web", "Agenda una demo"]:
         assert text in html, f"home no conserva el contrato de oferta: {text}"
     assert "Facebook Messenger" not in html, "home comunica Messenger como canal vigente"
 
@@ -252,7 +252,7 @@ def test_crm_va_incluido_en_la_mensualidad():
     """Decisión comercial 2026-07-30: el CRM entra en el plan, no se cobra aparte.
     Si vuelve a ofrecerse como módulo con costo, precios.html y crm.html se contradicen."""
     root = Path(__file__).parent.parent
-    assert "Módulo CRM" in (root / "index.html").read_text(encoding="utf-8"), "index.html no declara el CRM dentro de lo incluido"
+    assert "CRM incluido" in (root / "index.html").read_text(encoding="utf-8"), "index.html no declara el CRM dentro de lo incluido"
     assert "CRM incluido" in (root / "precios.html").read_text(encoding="utf-8"), "precios.html no declara el CRM dentro de lo incluido"
     data = json.loads((root / "data" / "criterios-precios.json").read_text(encoding="utf-8"))
     por_negocio = next(m for m in data["modelos"] if m["id"] == "por-negocio")

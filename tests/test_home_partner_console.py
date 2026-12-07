@@ -33,10 +33,10 @@ def test_ac1_no_simulated_dialogues_and_rules_micro_uis_present():
 
 
 def test_ac2_problem_section_aligned_to_speed_to_lead_and_chilean_business():
-    """Minimalista v2: sección #que-hacemos (fusión Para quién + Qué hacemos) en index.html."""
+    """Home v2: sección #problema compara planes sueltos vs flujo diseñado por TheIA."""
     content = INDEX_HTML.read_text(encoding="utf-8")
-    assert 'id="que-hacemos"' in content and "Dueño o founder" in content and "Operaciones y comercial" in content, (
-        "Debe existir la sección #que-hacemos con roles B2B (Dueño o founder / Operaciones y comercial) en index.html"
+    assert 'id="problema"' in content and "Hoy, con planes sueltos" in content and "Con un flujo diseñado por TheIA" in content, (
+        "Debe existir la sección #problema con comparación de planes sueltos vs flujo TheIA en index.html"
     )
 
 
@@ -107,14 +107,14 @@ def test_ac5_browser_interactive_elements_and_responsive(desktop_page, mobile_pa
     assert len(js_errors) == 0, f"Errores de JS en consola: {js_errors}"
 
 def test_hu_web_036_hero_uses_single_orchestration_artwork_without_fake_product_ui():
-    """Minimalista v1: El hero usa un diseño limpio sin interfaz inventada."""
+    """Home v2: El hero usa diagrama de flujo conectado y texto plano Google for Startups sin app ficticia."""
     content = INDEX_HTML.read_text(encoding="utf-8")
-    hero_match = re.search(r'<section class="home-section home-section--hero".*?</section>', content, re.DOTALL)
+    hero_match = re.search(r'<section id="hero".*?</section>', content, re.DOTALL)
     assert hero_match is not None, "Debe existir la sección #hero en index.html"
     hero = hero_match.group(0)
 
     assert 'Agenda una demo' in hero, "Hero debe contener el CTA principal"
-    assert 'Google for Startups' in hero, "Hero debe contener el respaldo Google for Startups"
+    assert 'Parte de Google for Startups' in hero, "Hero debe contener el respaldo Google for Startups"
     assert 'hero-console' not in hero, "Hero no debe conservar la consola ficticia"
     assert 'hero-stage-' not in hero, "Hero no debe conservar cards de etapas"
     assert 'client-header' not in hero and 'client-channels' not in hero, "Hero no debe simular una aplicación"
@@ -122,14 +122,14 @@ def test_hu_web_036_hero_uses_single_orchestration_artwork_without_fake_product_
 
 
 def test_hu_web_037_hero_ultra_minimalist_centered_layout(desktop_page):
-    """Minimalista v1: Verifica que el Hero use una disposición limpia y acotada."""
+    """Home v2: Verifica que el Hero despliegue contenedor ancho, CTA principal y badge Google for Startups."""
     desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(300)
 
-    hero_inner = desktop_page.locator("#hero .container")
-    assert hero_inner.is_visible(), "El contenedor #hero .container debe ser visible"
+    hero_inner = desktop_page.locator("#hero .hv2-wrap")
+    assert hero_inner.is_visible(), "El contenedor #hero .hv2-wrap debe ser visible"
 
-    btn = desktop_page.locator("#hero .btn-ink")
+    btn = desktop_page.locator("#hero .hv2-btn-p")
     assert btn.is_visible(), "El botón CTA principal debe ser visible en el Hero"
 
     trust = desktop_page.locator(".hero-trust-google")

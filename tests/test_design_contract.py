@@ -194,28 +194,29 @@ def test_no_promesa_de_futuro_en_copy_visible():
 
 
 def test_hero_de_home_usa_imagen_conceptual_de_orquestacion_sin_interfaz_ficticia():
-    """El hero comunica la propuesta de valor con un diseño minimalista centrado, no una app simulada."""
+    """Home v2: el hero comunica la propuesta de valor con diagrama de flujo conectado, sin app simulada."""
     source = (ROOT / "index.html").read_text(encoding="utf-8")
-    hero = source[source.index('<section class="home-section home-section--hero"'):source.index("</section>", source.index('<section class="home-section home-section--hero"'))]
-    for marker in ("IA a medida para tu pyme", "Agenda una demo", "Google for Startups"):
+    start = source.index('<section id="hero"')
+    hero = source[start:source.index("</section>", start)]
+    for marker in ("Haz que tu IA trabaje en equipo", "Agenda una demo", "Parte de Google for Startups"):
         assert marker in hero, f"hero perdió el componente obligatorio: {marker}"
-    for stale in ("hero-console", "hero-stage-", "client-header", "client-channels"):
-        assert stale not in hero, f"hero conserva interfaz ficticia: {stale}"
+    for stale in ("hero-console", "hero-stage-", "client-header", "client-channels", "#4285F4", "google-for-startups-badge.png"):
+        assert stale not in hero, f"hero conserva elemento prohibido: {stale}"
 
 
 def test_hero_orquestacion_respeta_la_composicion_desktop_y_mobile(desktop_page, mobile_page):
-    """El hero minimalista se muestra en desktop y se renderiza responsivamente en teléfono sin desbordes."""
+    """Home v2: el hero 2 cols en desktop y 1 col centrada en móvil renderiza sin desbordes."""
     desktop_page.goto(BASE, wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(300)
     heading = desktop_page.locator("#hero h1").bounding_box()
-    btns = desktop_page.locator("#hero .hero-actions").bounding_box()
+    btns = desktop_page.locator("#hero .hv2-hero-ctas").bounding_box()
     assert heading and btns, "hero sin título o botones en desktop"
     assert btns["y"] > heading["y"], "botones deben ubicarse debajo del título"
 
     mobile_page.goto(BASE, wait_until="domcontentloaded")
     mobile_page.wait_for_timeout(300)
     mob_heading = mobile_page.locator("#hero h1").bounding_box()
-    mob_btns = mobile_page.locator("#hero .hero-actions").bounding_box()
+    mob_btns = mobile_page.locator("#hero .hv2-hero-ctas").bounding_box()
     assert mob_heading and mob_btns, "hero sin elementos en móvil"
     assert mob_btns["y"] > mob_heading["y"], "botones deben ubicarse debajo del título en móvil"
     scroll_w = mobile_page.evaluate("document.documentElement.scrollWidth")
@@ -616,36 +617,35 @@ def test_no_demo_cta_mixed_in_footer_navigation():
 
 
 def test_servicios_especializados_single_focused_cta():
-    """#como-trabajamos en index.html debe tener un único enlace enfocado a /servicios sin botón dual de demo."""
+    """#servicios en Home v2 presenta las 4 tarjetas de servicio sin botones redundantes de demo."""
     index_file = ROOT / "index.html"
     content = index_file.read_text(encoding="utf-8")
-    sec_match = re.search(r'<section[^>]*id=["\']como-trabajamos["\'][^>]*>(.*?)</section>', content, re.DOTALL)
-    assert sec_match, "No se encontró la sección #como-trabajamos en index.html"
+    sec_match = re.search(r'<section[^>]*id=["\']servicios["\'][^>]*>(.*?)</section>', content, re.DOTALL)
+    assert sec_match, "No se encontró la sección #servicios en index.html"
     sec_html = sec_match.group(1)
 
-    assert "/servicios" in sec_html, "Debe contener el enlace principal a /servicios"
+    for titulo in ("Configuramos", "Integramos", "Hacemos rendir", "Campañas que traen"):
+        assert titulo in sec_html, f"Falta servicio {titulo!r} en #servicios"
     assert not re.search(r'Agenda.*demo', sec_html, re.I), (
-        "La sección #como-trabajamos no debe tener botón redundante de agendar demo (canibaliza el enlace al catálogo)."
+        "La sección #servicios no debe tener botones redundantes de agendar demo."
     )
 
 
 def test_home_cards_left_aligned_consistency(desktop_page):
-    """En la home DS v3, las tarjetas .service-row de #como-trabajamos deben tener textos alineados a la izquierda y sin secciones ocultas."""
+    """En Home v2, las 4 tarjetas .hv2-service-card de #servicios alinean texto a la izquierda y sin secciones ocultas."""
     desktop_page.goto(f"{BASE}/", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(300)
 
-    servicios_rows = desktop_page.locator("#como-trabajamos .service-row")
-    count = servicios_rows.count()
-    assert count == 2, f"Se esperaban 2 filas .service-row en #como-trabajamos, encontradas {count}"
+    servicios_cards = desktop_page.locator("#servicios .hv2-service-card")
+    count = servicios_cards.count()
+    assert count == 4, f"Se esperaban 4 tarjetas .hv2-service-card en #servicios, encontradas {count}"
 
     for i in range(count):
-        row = servicios_rows.nth(i)
-        h3 = row.locator("h3").first
-        p = row.locator("p").first
-        h3_align = h3.evaluate("el => window.getComputedStyle(el).textAlign")
-        p_align = p.evaluate("el => window.getComputedStyle(el).textAlign")
-        assert h3_align in ["left", "start"], f"Fila {i} de #como-trabajamos debe tener h3 text-align: left, computa: {h3_align}"
-        assert p_align in ["left", "start"], f"Fila {i} de #como-trabajamos debe tener p text-align: left, computa: {p_align}"
+        card = servicios_cards.nth(i)
+        h3_align = card.locator("h3").first.evaluate("el => window.getComputedStyle(el).textAlign")
+        p_align = card.locator("p").first.evaluate("el => window.getComputedStyle(el).textAlign")
+        assert h3_align in ["left", "start"], f"Tarjeta {i} de #servicios debe tener h3 text-align: left, computa: {h3_align}"
+        assert p_align in ["left", "start"], f"Tarjeta {i} de #servicios debe tener p text-align: left, computa: {p_align}"
 
     acomp_section = desktop_page.locator(".acompanamiento-section")
     triada_section = desktop_page.locator(".triada-productos-section")
@@ -676,9 +676,10 @@ def test_firma_email_theia_design_contract():
     assert 'href="mailto:rodrigo@theia.cl"' in content, "Firma debe tener enlace mailto oficial"
     assert 'href="tel:+56977298344"' in content, "Firma debe tener enlace telefónico oficial"
 
-    # 3. Assets institucionales oficiales presentes
+    # 3. Assets y menciones institucionales (sin logo Google por co-branding Cloud dic-2025)
     assert "logo-nav.png" in content, "Firma debe incluir logo-nav.png"
-    assert "google-for-startups-badge.png" in content, "Firma debe incluir badge Google for Startups"
+    assert "Parte de Google for Startups" in content, "Firma debe incluir texto plano Parte de Google for Startups"
+    assert "google-for-startups-badge.png" not in content, "Firma no debe incluir isotipo/logo de Google"
     assert "nvidia-inception-program-badge.png" in content, "Firma debe incluir badge NVIDIA Inception"
 
     # 4. Paleta canónica TheIA v3 (índigo #483984, dorado #d2b166, ink #1f1b3a, borde #e4e2f0)

@@ -48,10 +48,13 @@ def test_all_pages_link_site_footer_css():
 
 
 def test_minimal_pages_have_3_column_footer_without_linkedin():
-    """Las 35 páginas usan footer minimalista oscuro (#0f172a): 3 columnas, /logo.png, sin LinkedIn, con /privacidad, /terminos.html y /confianza."""
+    """Las páginas usan footer índigo DS v3: 4 columnas en Home v2 (con NVIDIA) y 3 en internas, sin LinkedIn."""
     for html_file in HTML_FILES_WITH_FOOTER:
         content = html_file.read_text(encoding="utf-8")
-        assert "site-footer--minimal" in content, f"{html_file.name} debe usar .site-footer--minimal"
+        is_home = html_file == ROOT / "index.html"
+        expected_class = "site-footer--home-v2" if is_home else "site-footer--minimal"
+        expected_cols = 4 if is_home else 3
+        assert expected_class in content, f"{html_file.name} debe usar .{expected_class}"
         assert "site-footer--paper" in content, f"{html_file.name} debe usar .site-footer--paper"
         assert "/logo-nav.png" in content, f"{html_file.name} debe usar /logo-nav.png"
         foot_start = content.rfind("<footer")
@@ -62,20 +65,26 @@ def test_minimal_pages_have_3_column_footer_without_linkedin():
         assert "/terminos.html" in foot_html, f"{html_file.name} debe enlazar /terminos.html"
         assert "/confianza" in foot_html, f"{html_file.name} debe enlazar /confianza"
         assert "wa.me/12063858350" in foot_html, f"{html_file.name} debe enlazar WhatsApp +1 206 en footer"
-        assert foot_html.count('class="footer-col') == 3, f"{html_file.name} debe tener 3 .footer-col"
+        assert foot_html.count('class="footer-col') == expected_cols, f"{html_file.name} debe tener {expected_cols} .footer-col"
 
 
 @pytest.mark.parametrize("path", ["/", "/servicios.html", "/precios.html", "/inmobiliaria"])
 def test_footer_minimal_layout_playwright(desktop_page, mobile_page, path):
-    """Verifica el footer v3 índigo centrado en columna única en desktop y sin overflow en mobile."""
+    """Verifica el footer índigo en desktop (4 cols Home v2, 3 bloques apilados internas) y sin overflow en mobile."""
     desktop_page.goto(f"{BASE}{path}", wait_until="domcontentloaded")
-    footer = desktop_page.locator("footer.site-footer--minimal")
-    assert footer.is_visible(), f"Footer minimalista no visible en {path}"
+    is_home = path == "/"
+    sel = "footer.site-footer--home-v2" if is_home else "footer.site-footer--minimal"
+    footer = desktop_page.locator(sel)
+    assert footer.is_visible(), f"Footer {sel} no visible en {path}"
     cols = footer.locator(".footer-col")
-    assert cols.count() == 3, f"Se esperaban 3 bloques en {path}, encontrados {cols.count()}"
-    boxes = [cols.nth(i).bounding_box() for i in range(3)]
+    expected = 4 if is_home else 3
+    assert cols.count() == expected, f"Se esperaban {expected} bloques en {path}, encontrados {cols.count()}"
+    boxes = [cols.nth(i).bounding_box() for i in range(expected)]
     assert all(b is not None for b in boxes)
-    assert boxes[0]["y"] < boxes[1]["y"] < boxes[2]["y"], f"Bloques del footer no apilados en columna única en {path}"
+    if is_home:
+        assert boxes[0]["x"] < boxes[1]["x"] < boxes[2]["x"] < boxes[3]["x"], "Footer Home v2 debe desplegar 4 columnas en desktop"
+    else:
+        assert boxes[0]["y"] < boxes[1]["y"] < boxes[2]["y"], f"Bloques del footer no apilados en columna única en {path}"
     assert footer.locator(".footer-bottom").is_visible()
 
     mobile_page.goto(f"{BASE}{path}", wait_until="domcontentloaded")

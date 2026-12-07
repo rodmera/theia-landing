@@ -74,7 +74,7 @@ body.theme-paper.home-v2 .hv2-faq-plus { color: var(--ds-color-brand); font-weig
 body.theme-paper.home-v2 details.hv2-faq-item p { margin: 12px 0 0 !important; font-size: 1rem !important; line-height: 1.6 !important; color: var(--ds-color-muted) !important; }
 body.theme-paper.home-v2 .hv2-mail-link { color: var(--ds-color-brand) !important; text-decoration: underline !important; text-underline-offset: 3px !important; }
 
-body.theme-paper.home-v2 section#demo { padding: 0 0 clamp(36px, 4vw, 48px) !important; background: var(--ds-color-surface) !important; }
+body.theme-paper.home-v2 section#demo { padding: 16px 0 clamp(36px, 4vw, 48px) !important; background: var(--ds-color-surface) !important; }
 body.theme-paper.home-v2 .hv2-cta-box { border-radius: var(--ds-radius-cta-v2); padding: clamp(32px, 4vw, 48px) clamp(24px, 5vw, 56px); background-color: var(--ds-color-brand) !important; background-image: linear-gradient(135deg, var(--ds-color-brand) 0%, #3b2f73 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; color: var(--ds-color-on-brand); position: relative; overflow: hidden; }
 body.theme-paper.home-v2 .hv2-cta-dots { position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.1) 1px, transparent 0) 0 0 / 22px 22px; pointer-events: none; }
 body.theme-paper.home-v2 .hv2-cta-box h2.hv2-h2 { color: var(--ds-color-on-brand) !important; max-width: var(--layout-max) !important; text-align: center !important; position: relative; }
