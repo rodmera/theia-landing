@@ -357,6 +357,15 @@ body.theme-paper :is(.featured-meta, .post-card-meta, .post-meta, .related-card)
   margin-bottom: 0 !important;
 }
 
+body.theme-paper .badge.subproc-tag {
+  white-space: normal !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  margin-bottom: 0 !important;
+}
+
 /* 7) Botones v2 */
 body.theme-paper:not(.home-v2) main :is(a.btn-secondary, a.btn-outline, button.btn-secondary, button.btn-outline) {
   background: var(--ds-color-surface) !important;

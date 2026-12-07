@@ -753,7 +753,7 @@
     <!-- Main Article -->
     <article class="article-main">
       <div class="post-meta">
-        {% if page.category %}<span class="post-tag">{{ page.category }}</span>{% endif %}
+        {% if page.category %}<span class="badge post-tag"><span class="badge-dot" aria-hidden="true"></span>{{ page.category }}</span>{% endif %}
         <span class="post-date">{{ page.date | date: "%d %b %Y" }}</span>
         {% if page.reading_time %}<span class="post-reading">{{ page.reading_time }} min de lectura</span>{% endif %}
         <span class="post-date">Por <a href="/nosotros" style="color:var(--gold-light);text-decoration:none;">{{ page.author | default: 'Equipo TheIA' }}</a></span>
@@ -828,7 +828,7 @@
         <div class="related-grid">
           {% for post in related %}
           <a href="{{ post.url }}" class="related-card">
-            {% if post.category %}<span class="related-card-tag">{{ post.category }}</span>{% endif %}
+            {% if post.category %}<span class="badge related-card-tag"><span class="badge-dot" aria-hidden="true"></span>{{ post.category }}</span>{% endif %}
             <div class="related-card-title">{{ post.title }}</div>
             <span class="related-card-read">Leer &rarr;</span>
           </a>
