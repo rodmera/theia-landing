@@ -104,9 +104,9 @@ body.theme-paper.page-v2 .badge {
 }
 
 /* Secciones y Hero v2 */
-body.theme-paper.page-v2 section.pv2-hero {
+body.theme-paper.page-v2 section#hero.hero.pv2-hero {
   background: radial-gradient(circle at 1px 1px, #e9e6f6 1px, transparent 0) 0 0 / 22px 22px, #fbfaff !important;
-  padding: calc(var(--ds-size-nav-h) + clamp(32px, 4vw, 52px)) 0 clamp(32px, 4vw, 44px) !important;
+  padding: calc(var(--ds-size-nav-h) + clamp(32px, 4vw, 52px)) 0 clamp(28px, 3.5vw, 40px) !important;
   border-bottom: 1px solid #eeecf7 !important;
 }
 
