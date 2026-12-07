@@ -123,14 +123,15 @@
   }
   out.hierarchy = hierarchy;
 
-  // 9. Eje: en DS v3 comercial (theme-paper sin legal/blog) valida eje CENTRAL (<=2px) y 0 grids multi-col;
-  // en Home v2 (body.home-v2) se permite layout multicolumna en desktop (>720px) y se exige 1 columna centrada en móvil (<=720px).
+  // 9. Eje: en shell v2 (todas las páginas activas) se permiten grillas multicolumna en desktop (>720px)
+  // y se exige 1 columna centrada en móvil (<=720px).
   const leftGroups = [];
   const centerAxisIssues = [];
   const isHomeV2 = document.body.classList.contains('home-v2');
+  const hasShellV2 = isHomeV2 || !!document.querySelector('link[href*="site-shell-v2.css"]');
   const isV3Centered = document.body.classList.contains('theme-paper') && !document.querySelector('main.legal-container, .article-main');
   if (rootSel) {
-    if (isV3Centered && (!isHomeV2 || vw <= 720)) {
+    if (isV3Centered && (!hasShellV2 || vw <= 720)) {
       const cx = vw / 2;
       document.querySelectorAll(`${rootSel} *`).forEach(el => {
         if (!vis(el) || el.closest('table') || el.classList.contains('hv2-funnel-row')) return;
@@ -152,7 +153,7 @@
         const dx = Math.round((r.left + r.right) / 2 - cx);
         if (Math.abs(dx) > 2) centerAxisIssues.push(`h2 '${h2.innerText.trim().slice(0, 20)}' dx=${dx}px`);
       });
-    } else if (!isHomeV2) {
+    } else if (!hasShellV2) {
       const h1 = document.querySelector(`${rootSel} h1`) || document.querySelector('h1');
       const baseLeft = h1 ? Math.round(h1.getBoundingClientRect().left) : 0;
       const vals = [];

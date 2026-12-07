@@ -307,9 +307,14 @@ body.theme-paper:not(.home-v2) .article-wrapper {
   padding: var(--space-hero-top-d) 32px 64px !important;
 }
 
-body.theme-paper:not(.home-v2) .article-wrapper .post-article {
+body.theme-paper:not(.home-v2) .article-wrapper .post-article,
+body.theme-paper:not(.home-v2) .article-wrapper .article-main {
   max-width: 100% !important;
   width: 100% !important;
+}
+
+body.theme-paper:not(.home-v2) .article-main h1 {
+  text-wrap: balance !important;
 }
 
 /* Caja "En resumen" en artículos con page.summary */
@@ -442,7 +447,7 @@ body.theme-paper:not(.home-v2) main :is(a.btn-secondary, a.btn-outline, button.b
   }
 }
 
-/* 9) Responsive <=720px: 1 columna obligatoria y padding 20px */
+/* 9) Responsive <=720px: 1 columna obligatoria y reserva lateral para el botón flotante de chat */
 @media (max-width: 720px) {
   body.theme-paper nav.site-header.site-header--paper {
     padding-inline: 20px !important;
@@ -452,10 +457,10 @@ body.theme-paper:not(.home-v2) main :is(a.btn-secondary, a.btn-outline, button.b
     .orq-hero-inner, .trust-hero-inner, .blog-container, .legal-container
   ),
   body.theme-paper:not(.home-v2) :is(main.legal-container, main.container, main :is(.container, .home-container, .srv-container, .legal-container, .blog-container)):not(:is(.container, .home-container, .srv-container, .legal-container, .blog-container) *) {
-    padding-inline: 20px !important;
+    padding-inline: 48px !important;
   }
   body.theme-paper:not(.home-v2) main:not(.container):not(.legal-container) > section:not(:has(> .container, > .home-container, > .srv-container, > .hero-inner)) {
-    padding-inline: 20px !important;
+    padding-inline: 48px !important;
   }
   body.theme-paper:not(.home-v2) main :is(
     .audiences-grid, .pricing-grid, .pricing-cards, .alcance-grid,

@@ -760,6 +760,13 @@
       </div>
 
       <h1>{{ page.title }}</h1>
+      <script>
+        (function () {
+          var h = document.querySelector('.article-main h1');
+          if (!h) return;
+          h.innerHTML = h.innerHTML.replace(/\s+(\S+)\s*$/, '\u00A0$1');
+        })();
+      </script>
 
       <!-- Mobile TOC -->
       <div class="toc-mobile">
