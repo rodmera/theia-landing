@@ -1674,9 +1674,40 @@ body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .foo
 }
 
 @media (max-width: 720px) {
+  body.theme-paper main.legal-container,
+  body.theme-paper main.container,
+  body.theme-paper main :is(.container, .home-container, .srv-container, .legal-container, .blog-container) {
+    padding-inline: 47px !important;
+  }
+  body.theme-paper[data-minimal-widget='1'] #theia-widget-btn,
+  body.theme-paper #theia-widget-btn {
+    right: 2px !important;
+    bottom: 10px !important;
+  }
   body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-col:nth-child(2) .footer-links-group {
     max-width: 310px !important;
     margin-inline: auto !important;
+  }
+}
+
+@media (max-width: 380px) {
+  body.theme-paper :is(.theia-card, .card, .lean-card, .price-card, .alcance-card, .trust-pillar-card, .pricing-features-box, .audience-col) {
+    padding: 24px 18px !important;
+  }
+  body.theme-paper .audience-col h3 {
+    white-space: nowrap !important;
+  }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper {
+    padding: 20px 16px 16px !important;
+  }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper .footer-links-group {
+    gap: 0 8px !important;
+  }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper a:not(.logo) {
+    font-size: 0.84375rem !important;
+  }
+  body.theme-paper footer.site-footer.site-footer--minimal.site-footer--paper :is(p, .footer-copy) {
+    font-size: 0.8125rem !important;
   }
 }
 
