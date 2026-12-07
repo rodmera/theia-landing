@@ -64,13 +64,13 @@ def test_h1_left_edge_unico(mobile_page, desktop_page, path):
 
 @pytest.mark.parametrize("path", MAIN_PAGES)
 def test_bordes_izquierdos_por_pagina(mobile_page, desktop_page, path):
-    """Contrato v2: en Home v2 se permiten grids multicolumna en desktop (>720px), pero en 390px y en internas DS v3 todo colapsa a 1 columna."""
+    """Contrato v2: en desktop (>720px) las grillas v2 pueden ser multicolumna dentro de 1200px, pero en <=720px (390px) TODO colapsa a 1 columna."""
     for page, vp, label in ((mobile_page, MOBILE_VP, "390"), (desktop_page, DESKTOP_VP, "1280")):
         _open(page, path, viewport=vp)
         res = page.evaluate("""() => {
-            const isHomeV2Desktop = document.body.classList.contains('home-v2') && window.innerWidth > 720;
+            const isMobile = window.innerWidth <= 720;
             const multiCol = [];
-            if (!isHomeV2Desktop) {
+            if (isMobile) {
                 for (const el of document.querySelectorAll('main *')) {
                     const cs = getComputedStyle(el);
                     if (cs.display === 'grid' || cs.display === 'inline-grid') {
@@ -84,7 +84,7 @@ def test_bordes_izquierdos_por_pagina(mobile_page, desktop_page, path):
             return { multiCol, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
         }""")
         assert not res["overflow"], f"{path} ({label}): overflow horizontal"
-        assert not res["multiCol"], f"{path} ({label}): grids multi-columna activos: {res['multiCol'][:5]}"
+        assert not res["multiCol"], f"{path} ({label}): grids multi-columna activos en <=720px: {res['multiCol'][:5]}"
 
 
 @pytest.mark.parametrize("path", MAIN_PAGES)

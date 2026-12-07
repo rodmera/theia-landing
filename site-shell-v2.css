@@ -174,9 +174,15 @@ body.theme-paper:not(.home-v2) main:not(.container):not(.legal-container) > sect
 }
 
 /* Legales: ancho de lectura cómodo centrado dentro del shell 1200px */
+body.theme-paper:not(.home-v2) .container.legal-container,
 body.theme-paper:not(.home-v2) .legal-container {
   max-width: calc(68ch + 64px) !important;
   padding-inline: 32px !important;
+}
+
+body.theme-paper:not(.home-v2) .legal-container :is(h1, h2, h3, .hero-badge-wrap) {
+  text-align: left !important;
+  margin-inline: 0 !important;
 }
 
 /* 4) Grillas v2 en desktop (>720px / >960px) que colapsan a 1 columna <=720px */
