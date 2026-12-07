@@ -90,7 +90,11 @@ body.theme-paper.home-v2 footer.site-footer--home-v2 .footer-legal-links a { fon
   body.theme-paper.home-v2 .hv2-badge-start { align-self: center !important; }
   body.theme-paper.home-v2 :is(.hv2-hero-ctas, .hv2-cta-actions) { flex-direction: column !important; align-items: stretch !important; width: 100% !important; }
   body.theme-paper.home-v2 :is(.hv2-compare-left--warm, .hv2-compare-right--radial) { padding: 24px 20px !important; }
-  body.theme-paper.home-v2 .hv2-receipt-row { grid-template-columns: 28px 1fr 48px !important; gap: 8px !important; }
+  body.theme-paper.home-v2 .hv2-receipt-row { gap: 8px !important; }
+  body.theme-paper.home-v2 .hv2-rbar--70 { width: 34px; }
+  body.theme-paper.home-v2 .hv2-rbar--55 { width: 26px; }
+  body.theme-paper.home-v2 .hv2-rbar--85 { width: 41px; }
+  body.theme-paper.home-v2 .hv2-rbar--45 { width: 22px; }
   body.theme-paper.home-v2 .hv2-receipt-sub { display: none !important; }
   body.theme-paper.home-v2 .hv2-compare-right--radial { border-left: none !important; border-top: 1px solid var(--ds-color-border-v2) !important; }
   body.theme-paper.home-v2 .hv2-stat { flex-direction: column !important; gap: 12px !important; }
