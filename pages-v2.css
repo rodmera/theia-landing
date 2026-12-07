@@ -106,12 +106,12 @@ body.theme-paper.page-v2 .badge {
 /* Secciones y Hero v2 */
 body.theme-paper.page-v2 section#hero.hero.pv2-hero {
   background: radial-gradient(circle at 1px 1px, #e9e6f6 1px, transparent 0) 0 0 / 22px 22px, #fbfaff !important;
-  padding: calc(var(--ds-size-nav-h) + clamp(32px, 4vw, 52px)) 0 clamp(28px, 3.5vw, 40px) !important;
+  padding: calc(var(--ds-size-nav-h) + clamp(28px, 3.5vw, 48px)) 0 24px !important;
   border-bottom: 1px solid #eeecf7 !important;
 }
 
 body.theme-paper.page-v2 section#hero + section.pv2-section {
-  padding-top: 28px !important;
+  padding-top: 20px !important;
 }
 
 body.theme-paper.page-v2 .pv2-services-stack {
@@ -419,7 +419,7 @@ body.theme-paper.page-v2 .pv2-hero-tiles > .htile {
     padding-inline: 20px !important;
   }
   body.theme-paper.page-v2 main p.pv2-lead {
-    padding-inline: 28px !important;
+    padding-inline: 36px !important;
     box-sizing: border-box !important;
   }
   body.theme-paper.page-v2 .g-hero {
