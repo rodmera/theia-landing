@@ -12,7 +12,9 @@ Aquí explicamos cómo se estructura el análisis de una Compra Ágil usando int
 
 ## Qué es una Compra Ágil y qué mira un proveedor al leerla
 
-La Compra Ágil es el mecanismo de contratación pública destinado a compras menores de bienes y servicios que los organismos públicos publican en <a href="https://www.mercadopublico.cl/" target="_blank" rel="noopener">Mercado Público</a>. De acuerdo con la <a href="https://www.bcn.cl/leychile/navegar?idNorma=213004" target="_blank" rel="noopener">Ley N° 19.886</a> (modificada por la Ley N° 21.634) y su reglamento vigente en el <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209457" target="_blank" rel="noopener">Decreto N° 661/2024 del Ministerio de Hacienda</a> (artículos 97 y 98), este procedimiento aplica para adquisiciones de hasta **100 UTM** y contempla un plazo mínimo de publicación de **24 horas** para recibir cotizaciones.
+La Compra Ágil es el mecanismo de contratación pública destinado a compras menores de bienes y servicios que los organismos públicos publican en <a href="https://www.mercadopublico.cl/" target="_blank" rel="noopener">Mercado Público</a>. De acuerdo con la <a href="https://www.bcn.cl/leychile/navegar?idNorma=213004" target="_blank" rel="noopener">Ley N° 19.886</a> (modificada por la Ley N° 21.634) y el artículo 97 de su reglamento vigente en el <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209457" target="_blank" rel="noopener">Decreto N° 661/2024 del Ministerio de Hacienda</a>, este procedimiento aplica para adquisiciones de hasta **100 UTM**.
+
+Por su parte, según la <a href="https://capacitacion.chilecompra.cl/pluginfile.php/166210/mod_folder/content/0/Directiva%2035.%20Compra%20%C3%81gil.pdf" target="_blank" rel="noopener">Directiva de Contratación Pública N° 35/2025 de ChileCompra</a>, toda solicitud de Compra Ágil debe permanecer publicada un mínimo de **24 horas** para recibir cotizaciones.
 
 Al abrir una solicitud, un proveedor no solo revisa el título y el monto disponible. Necesita responder varias preguntas operativas antes de invertir horas en armar una oferta:
 
