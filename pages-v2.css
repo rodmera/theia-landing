@@ -110,6 +110,10 @@ body.theme-paper.page-v2 section#hero.hero.pv2-hero {
   border-bottom: 1px solid #eeecf7 !important;
 }
 
+body.theme-paper.page-v2 section#hero + section.pv2-section {
+  padding-top: 28px !important;
+}
+
 body.theme-paper.page-v2 .pv2-services-stack {
   gap: clamp(44px, 5vw, 64px) !important;
 }
@@ -413,6 +417,13 @@ body.theme-paper.page-v2 .pv2-hero-tiles > .htile {
 @media (max-width: 720px) {
   body.theme-paper.page-v2 .pv2-wrap {
     padding-inline: 20px !important;
+  }
+  body.theme-paper.page-v2 main p.pv2-lead {
+    padding-inline: 28px !important;
+    box-sizing: border-box !important;
+  }
+  body.theme-paper.page-v2 .g-hero {
+    gap: 16px !important;
   }
   body.theme-paper.page-v2 .pv2-section {
     padding: 24px 0 !important;
