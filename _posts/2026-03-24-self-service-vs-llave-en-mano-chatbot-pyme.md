@@ -77,7 +77,7 @@ Al final, la pregunta no es "¿cuál es mejor?" sino **"¿cuál se adapta a mi r
 
 Si tienes un equipo de marketing digital con tiempo para configurar y optimizar, el self-service puede darte más flexibilidad. Pero si eres como la mayoría de dueños de PYMEs en Chile — con mil cosas que hacer y poco tiempo libre — lo que necesitas es que alguien te entregue el agente funcionando.
 
-No hay nada de malo en pedir ayuda. De hecho, es la decisión más inteligente que puedes tomar: **invertir en el resultado, no en el proceso.**
+No hay nada de malo en pedir ayuda. De hecho, es la decisión más inteligente que puedes tomar: **invertir en el resultado, no en el proceso.** Lo mismo aplica cuando usas IA para tareas operativas fuera de WhatsApp, como [analizar una Compra Ágil de Mercado Público con revisión humana](/blog/compra-agil-mercado-publico-ia/) antes de decidir si cotizas.
 
 ---
 
