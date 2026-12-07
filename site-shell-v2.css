@@ -173,7 +173,7 @@ body.theme-paper:not(.home-v2) :is(
   padding-inline: 32px !important;
 }
 
-body.theme-paper:not(.home-v2) main:not(.container):not(.legal-container) > section:not(:has(> .container, > .home-container, > .srv-container, > .hero-inner)) {
+body.theme-paper:not(.home-v2) main:not(.container):not(.legal-container) > section:not(:has(> .container, > .home-container, > .srv-container, > .hero-inner, > .orq-hero-inner, > .trust-hero-inner, > .blog-container)) {
   padding-inline: max(32px, calc((100% - var(--ds-space-container-wide)) / 2 + 32px)) !important;
 }
 
@@ -433,9 +433,6 @@ body.theme-paper:not(.home-v2) main :is(a.btn-secondary, a.btn-outline, button.b
 
 /* 8) Responsive <=960px */
 @media (max-width: 960px) {
-  body.theme-paper nav.site-header .site-nav:not(.active):not(.is-open) .site-nav__link {
-    display: none !important;
-  }
   body.theme-paper footer.site-footer--home-v2 .footer-inner {
     grid-template-columns: 1fr 1fr !important;
   }
@@ -454,6 +451,9 @@ body.theme-paper:not(.home-v2) main :is(a.btn-secondary, a.btn-outline, button.b
 
 /* 9) Responsive <=720px: 1 columna obligatoria y reserva lateral para el botón flotante de chat */
 @media (max-width: 720px) {
+  body.theme-paper nav.site-header .site-nav:not(.active):not(.is-open) .site-nav__link {
+    display: none !important;
+  }
   body.theme-paper nav.site-header.site-header--paper {
     padding-inline: 20px !important;
   }
@@ -464,7 +464,7 @@ body.theme-paper:not(.home-v2) main :is(a.btn-secondary, a.btn-outline, button.b
   body.theme-paper:not(.home-v2) :is(main.legal-container, main.container, main :is(.container, .home-container, .srv-container, .legal-container, .blog-container)):not(:is(.container, .home-container, .srv-container, .legal-container, .blog-container) *) {
     padding-inline: 48px !important;
   }
-  body.theme-paper:not(.home-v2) main:not(.container):not(.legal-container) > section:not(:has(> .container, > .home-container, > .srv-container, > .hero-inner)) {
+  body.theme-paper:not(.home-v2) main:not(.container):not(.legal-container) > section:not(:has(> .container, > .home-container, > .srv-container, > .hero-inner, > .orq-hero-inner, > .trust-hero-inner, > .blog-container)) {
     padding-inline: 48px !important;
   }
   body.theme-paper:not(.home-v2) main :is(
