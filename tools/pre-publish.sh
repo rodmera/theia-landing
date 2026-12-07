@@ -5,7 +5,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 
 echo "[pre-publish] 1/2 Corriendo suite pytest..."
-python3 -m pytest tests/ -q --tb=short -n 2 --dist loadfile
+python3 -m pytest tests/ -q --tb=short -n "${PYTEST_WORKERS:-2}" --dist loadfile
 
 PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')"
 SERVE_DIR="$REPO/_site"

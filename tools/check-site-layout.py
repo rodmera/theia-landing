@@ -27,6 +27,7 @@ Uso (desde la raíz del repo theia-landing):
 Sale con código 1 si hay al menos un fallo (2 si no pudo medir).
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import subprocess
@@ -143,6 +144,7 @@ def main():
     ap.add_argument("--changed", nargs="?", const="origin/main", metavar="REF", help="solo páginas tocadas vs REF (default origin/main); CSS/JS/_includes compartidos => todas")
     ap.add_argument("--no-bust", action="store_true", help="no agregar ?cb=<ts> anti-caché")
     ap.add_argument("--json", metavar="ARCHIVO", help="guardar resultado completo en JSON")
+    ap.add_argument("--workers", type=int, default=2, help="hilos Playwright en paralelo (default 2 para 35W TDP)")
     args = ap.parse_args()
 
     base = args.base.rstrip("/")
@@ -168,8 +170,20 @@ def main():
         log("[error] falta playwright: pip install playwright && playwright install chromium")
         return 2
     log(f"[info] {len(urls)} páginas × anchos {widths} contra {base} (huecos >{args.gap_mobile}/{args.gap_desktop} px)")
-    with sync_playwright() as pw:
-        results, errors = measure(pw, urls, widths, args.gap_mobile, args.gap_desktop, not args.no_bust)
+    n_workers = max(1, min(args.workers, len(widths)))
+    if n_workers > 1:
+        def _run_width(w: int):
+            with sync_playwright() as pw:
+                return measure(pw, urls, [w], args.gap_mobile, args.gap_desktop, not args.no_bust)
+
+        results, errors = [], []
+        with ThreadPoolExecutor(max_workers=n_workers) as ex:
+            for r_w, e_w in ex.map(_run_width, widths):
+                results.extend(r_w)
+                errors.extend(e_w)
+    else:
+        with sync_playwright() as pw:
+            results, errors = measure(pw, urls, widths, args.gap_mobile, args.gap_desktop, not args.no_bust)
     fails = summarize(results, args.gap_mobile, args.gap_desktop)
 
     if args.json:
