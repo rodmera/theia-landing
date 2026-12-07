@@ -12,7 +12,9 @@
   --ds-color-surface: #ffffff;
   --ds-color-surface-tonal: #f7f6fc;
   --ds-color-chip: #f1f0f8;
+  --ds-color-badge-bg: #f1effa;
   --ds-color-border: #e4e2f0;
+  --ds-color-border-v2: #e6e3f3;
   --ds-color-border-secondary: #cfcbe6;
   --ds-color-rule-dark: rgba(255, 255, 255, 0.16);
   --ds-color-blue-tint: #e8ecfa;
@@ -39,9 +41,11 @@
   --ds-type-body: 1rem;
   --ds-type-lead: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
   --ds-type-eyebrow: 0.875rem;
+  --ds-type-badge: 0.8125rem;
   --ds-type-meta: 0.875rem;
   --ds-type-chip: 0.9375rem;
   --ds-type-price: clamp(2.25rem, 1.5rem + 2.5vw, 3rem);
+  --ds-space-container-wide: 1200px;
   --layout-max: 720px;
   --ds-space-hero-text-max: 900px;
   --ds-space-hero-lead-max: 640px;
@@ -54,7 +58,9 @@
   --ds-space-chat-reserve: 54px;
   --btn-radius: 999px;
   --ds-radius-card: 28px;
+  --ds-radius-card-v2: 24px;
   --ds-radius-cta-panel: 40px;
+  --ds-radius-cta-v2: 32px;
   --ds-radius-pill: 999px;
   --ds-radius-circle: 50%;
   --btn-h: 52px;
@@ -67,6 +73,7 @@
   --ds-size-chat: 44px;
   --ds-shadow-none: none;
   --ds-shadow-chat-example: 0 8px 32px rgba(72, 57, 132, 0.08);
+  --ds-shadow-card-v2: 0 1px 2px rgba(31, 27, 58, 0.04), 0 12px 32px rgba(31, 27, 58, 0.06);
 }
 /* ds:tokens:end */
 
@@ -923,6 +930,40 @@ body.theme-paper h3 {
 
 body.theme-paper :is(p, li, button, label, input, summary, td, th) {
   font-family: var(--ds-font-body);
+}
+
+/* Componente único de etiqueta: .badge (pill #f1effa, texto brand 13px 600 uppercase, punto dorado) */
+body.theme-paper .badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 7px 14px !important;
+  border-radius: var(--ds-radius-pill) !important;
+  background: var(--ds-color-badge-bg) !important;
+  color: var(--ds-color-brand) !important;
+  font-family: var(--ds-font-body) !important;
+  font-size: var(--ds-type-badge) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+  border: 0 !important;
+  width: auto !important;
+  margin-bottom: 12px;
+}
+
+body.theme-paper .badge .badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-gold);
+  flex: none;
+  display: inline-block;
+}
+
+body.theme-paper .badge--on-dark {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--ds-color-on-brand) !important;
 }
 
 body.theme-paper :is(.eyebrow-label, .dash-badge) {

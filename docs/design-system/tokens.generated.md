@@ -1,5 +1,5 @@
 <!-- Generado por tools/sync-design-tokens.py desde docs/design-system/tokens.json. NO editar a mano. -->
-# Tokens Design System TheIA v3.0.0 (`2026-12-04`)
+# Tokens Design System TheIA v3.1.0 (`2026-12-07`)
 
 ## color
 
@@ -12,7 +12,9 @@
 | `color.surface` | `--ds-color-surface` | `#ffffff` | Lienzo principal blanco y fondo de tarjetas |
 | `color.surface-tonal` | `--ds-color-surface-tonal` | `#f7f6fc` | Bandas alternas de sección y hover suave de FAQ |
 | `color.chip` | `--ds-color-chip` | `#f1f0f8` | Fondo de chips/etiquetas y burbuja de cliente en ejemplo de chat |
+| `color.badge-bg` | `--ds-color-badge-bg` | `#f1effa` | Fondo único del componente .badge (pill con texto brand 13px 600 uppercase y punto dorado) |
 | `color.border` | `--ds-color-border` | `#e4e2f0` | Borde 1px de tarjetas, divisores internos y ejemplo de chat |
+| `color.border-v2` | `--ds-color-border-v2` | `#e6e3f3` | Borde 1px de tarjetas y divisores en layout ancho Home v2 |
 | `color.border-secondary` | `--ds-color-border-secondary` | `#cfcbe6` | Borde 1px de botones secundarios sobre fondo claro |
 | `color.rule-dark` | `--ds-color-rule-dark` | `rgba(255, 255, 255, 0.16)` | Divisores sutiles sobre menú y footer índigo |
 | `color.blue-tint` | `--ds-color-blue-tint` | `#e8ecfa` | Chips azules, badge de canal y fondo del panel CTA final |
@@ -50,7 +52,8 @@
 | `type.h3` | `--type-h3` | `1.125rem` | H3 de tarjeta y paso: 18px en rem, Merriweather 700, lh 1.4 |
 | `type.body` | `--ds-type-body` | `1rem` | Cuerpo de texto: Inter 400, 16px en rem, lh 1.6 |
 | `type.lead` | `--ds-type-lead` | `clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem)` | Bajada de hero: Inter 400, 17–20px en rem, lh 1.6, max-width 640px |
-| `type.eyebrow` | `--ds-type-eyebrow` | `0.875rem` | Eyebrow de sección: Inter 14px en rem, peso 600, color brand |
+| `type.eyebrow` | `--ds-type-eyebrow` | `0.875rem` | Eyebrow legacy de sección: Inter 14px en rem, peso 600, color brand |
+| `type.badge` | `--ds-type-badge` | `0.8125rem` | Componente único .badge: Inter 13px en rem, peso 600, uppercase, letter-spacing 0.06em |
 | `type.meta` | `--ds-type-meta` | `0.875rem` | Metadatos, leyendas y notas legales: mínimo 14px en rem |
 | `type.chip` | `--ds-type-chip` | `0.9375rem` | Texto de chips píldora: Inter 15px en rem, peso 500 |
 | `type.price` | `--ds-type-price` | `clamp(2.25rem, 1.5rem + 2.5vw, 3rem)` | Cifras de precio en tarjetas: 36–48px en rem, Inter 600, lh 1, ls -0.02em |
@@ -59,7 +62,8 @@
 
 | Token | CSS | Valor | Uso |
 |---|---|---|---|
-| `space.layout-max` | `--layout-max` | `720px` | Ancho máximo de columna única centrada para tarjetas y contenido |
+| `space.container-wide` | `--ds-space-container-wide` | `1200px` | Contenedor ancho en desktop para grillas 2/3/4 columnas que colapsan a 1 columna centrada en <=720px |
+| `space.layout-max` | `--layout-max` | `720px` | Ancho máximo de lectura para texto corrido, encabezados de sección y páginas de columna única |
 | `space.hero-text-max` | `--ds-space-hero-text-max` | `900px` | Ancho máximo del titular H1 en el hero |
 | `space.hero-lead-max` | `--ds-space-hero-lead-max` | `640px` | Ancho máximo de la bajada y encabezados centrados de sección |
 | `space.nav-max` | `--ds-space-nav-max` | `1160px` | Ancho máximo interior de la barra de navegación |
@@ -76,7 +80,9 @@
 |---|---|---|---|
 | `radius.btn` | `--btn-radius` | `999px` | Botones píldora (primario, secundario, CTA menú y CTA final) |
 | `radius.card` | `--ds-radius-card` | `28px` | Tarjetas apiladas, ejemplo de chat y bloques de contenido |
+| `radius.card-v2` | `--ds-radius-card-v2` | `24px` | Tarjetas en grillas del layout ancho Home v2 |
 | `radius.cta-panel` | `--ds-radius-cta-panel` | `40px` | Panel CTA final en fondo blue-tint |
+| `radius.cta-v2` | `--ds-radius-cta-v2` | `32px` | Panel CTA final en gradiente índigo Home v2 |
 | `radius.pill` | `--ds-radius-pill` | `999px` | Chips, badges y enlaces del menú |
 | `radius.circle` | `--ds-radius-circle` | `50%` | Avatares, pasos numerados y botón flotante de WebChat |
 
@@ -98,7 +104,8 @@
 | Token | CSS | Valor | Uso |
 |---|---|---|---|
 | `shadow.none` | `--ds-shadow-none` | `none` | Tarjetas y botones sin sombra por defecto |
-| `shadow.chat-example` | `--ds-shadow-chat-example` | `0 8px 32px rgba(72, 57, 132, 0.08)` | Única sombra permitida en contenido: tarjeta del ejemplo de chat del hero |
+| `shadow.chat-example` | `--ds-shadow-chat-example` | `0 8px 32px rgba(72, 57, 132, 0.08)` | Sombra suave en tarjeta de ejemplo de chat |
+| `shadow.card-v2` | `--ds-shadow-card-v2` | `0 1px 2px rgba(31, 27, 58, 0.04), 0 12px 32px rgba(31, 27, 58, 0.06)` | Elevación sutil de tarjetas en el layout ancho Home v2 |
 
 ## breakpoints
 
