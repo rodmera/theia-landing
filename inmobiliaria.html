@@ -110,423 +110,18 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap"
     rel="stylesheet" />
+<link rel="stylesheet" href="/site-cards.css">
+  <script src="/site-nav.js" defer></script>
   <link rel="stylesheet" href="/tokens-minimal.css" />
   <link rel="stylesheet" href="/site-nav.css" />
   <link rel="stylesheet" href="/site-footer.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0f172a;
-      --bg2: #1e293b;
-      --bg3: #334155;
-      --glass: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-border-gold: rgba(212, 175, 55, 0.4);
-      --gold: #d4af37;
-      --gold-light: #ebca73;
-      --gold-glow: rgba(212, 175, 55, 0.25);
-      --indigo: #0f172a;
-      --indigo-light: #0f172a;
-      --indigo-soft: #818cf8;
-      --rose: #e0667e;
-      --text: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.7);
-      --text-muted: rgba(255, 255, 255, 0.62);
-      --green: #34c77b;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    /* Container base */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.6rem 1.35rem; border-radius: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700;
-      text-decoration: none; cursor: pointer; border: none; transition: all 0.22s ease;
-      text-align: center; white-space: nowrap;
-    }
-
-    button.btn { border: none; }
-
-    .dash-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(212, 175, 55, 0.08); border: 1px solid var(--glass-border-gold);
-      border-radius: 100px; padding: 0.3rem 1rem;
-      color: var(--gold-light); font-size: 0.82rem; font-weight: 700;
-      margin-bottom: 1.25rem;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #0f172a !important; font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
-
-    .btn-whatsapp {
-      background: #25D366 !important; color: #0f172a !important; font-weight: 700;
-      padding: 0.85rem 2rem; font-size: 1rem; border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;
-    }
-    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35); }
-
-    .btn-outline-secondary {
-      background: transparent;
-      color: var(--text-sub) !important;
-      border: 1px solid var(--glass-border);
-      border-radius: 8px;
-    }
-    .btn-outline-secondary:hover {
-      border-color: var(--gold);
-      color: var(--text) !important;
-    }
-
-    /* Hero */
-    .hero-vertical {
-      padding: 11rem 0 4.5rem;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .hero-vertical::before {
-      content: '';
-      position: absolute;
-      top: -20%; right: -10%;
-      width: 600px; height: 600px;
-      background: var(--paper);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 900px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    h1.hero-title {
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--text-sub);
-      margin-bottom: 2.25rem;
-      max-width: 680px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-ctas {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 3.5rem;
-    }
-
-    /* Trust Strip */
-    .inm-trust-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      padding: 1.5rem 1.75rem;
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--glass-border);
-      border-radius: 12px;
-      margin-top: 1rem;
-      text-align: left;
-    }
-    .inm-trust-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-    .inm-trust-val {
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: 1.2rem;
-      color: var(--gold);
-    }
-    .inm-trust-lbl {
-      font-size: 0.85rem;
-      color: var(--text-sub);
-    }
-
-    /* Section Titles */
-    .section-title {
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-      color: var(--text);
-      text-align: center;
-    }
-    .section-title span.gold { color: var(--gold); }
-    .section-sub {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      max-width: 680px;
-      margin: 0 auto 3rem;
-      color: var(--text-sub);
-      text-align: center;
-    }
-
-    /* Grid de Casos de Uso / Dolores */
-    .inm-features {
-      padding: 5.5rem 0;
-      background: var(--bg2);
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .inm-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .inm-card {
-      background: var(--bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 2rem 1.75rem;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      transition: all 0.25s ease;
-    }
-    .inm-card:hover {
-      border-color: var(--glass-border-gold);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    }
-
-    .inm-card-icon {
-      width: 52px; height: 52px;
-      border-radius: 12px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--glass-border-gold);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--gold);
-      margin-bottom: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .inm-card-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 1.12rem;
-      color: var(--text);
-      margin-bottom: 0.65rem;
-      line-height: 1.35;
-    }
-
-    .inm-card-desc {
-      font-size: 0.94rem;
-      line-height: 1.6;
-      color: var(--text-sub);
-    }
-
-    /* Como Funciona */
-    .inm-steps {
-      padding: 5.5rem 0;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    .step-box {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 2rem 1.75rem;
-      text-align: left;
-      position: relative;
-    }
-    .step-num {
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: 1.8rem;
-      color: var(--gold);
-      margin-bottom: 0.75rem;
-      opacity: 0.9;
-    }
-    .step-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-    .step-desc {
-      font-size: 0.94rem;
-      line-height: 1.6;
-      color: var(--text-sub);
-    }
-
-    /* Comparativa Table */
-    .inm-compare {
-      padding: 5.5rem 0;
-      background: var(--bg2);
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .compare-table-wrap {
-      background: var(--bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      overflow-x: auto;
-      margin-top: 2rem;
-    }
-    table.compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.95rem;
-    }
-    table.compare-table th {
-      padding: 1.2rem 1.5rem;
-      background: rgba(15, 23, 42, 0.95);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      border-bottom: 2px solid var(--glass-border);
-    }
-    table.compare-table th.col-theia {
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.08);
-      border-bottom-color: var(--gold);
-    }
-    table.compare-table td {
-      padding: 1.1rem 1.5rem;
-      border-bottom: 1px solid var(--glass-border);
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-    table.compare-table td.col-theia {
-      color: var(--text);
-      font-weight: 700;
-      background: rgba(212, 175, 55, 0.04);
-      border-left: 1px solid var(--glass-border-gold);
-      border-right: 1px solid var(--glass-border-gold);
-    }
-    table.compare-table tr:last-child td { border-bottom: none; }
-
-    /* FAQ */
-    .inm-faq {
-      padding: 5.5rem 0;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .faq-list {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .faq-item {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .faq-question {
-      width: 100%;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-    }
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      padding: 0 1.5rem;
-      color: var(--text-sub);
-      font-size: 0.95rem;
-      line-height: 1.65;
-      transition: max-height 0.3s ease, padding 0.3s ease;
-    }
-    .faq-item.active .faq-answer {
-      max-height: 600px;
-      padding: 0 1.5rem 1.35rem;
-    }
-
-    /* CTA Final */
-    .cta-final {
-      padding: 5.5rem 0;
-      background: linear-gradient(180deg, var(--bg) 0%, #070c14 100%);
-      text-align: center;
-    }
-    .cta-btns {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .inm-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .inm-trust-strip { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .inm-grid, .steps-grid { grid-template-columns: 1fr; }
-      .inm-trust-strip { grid-template-columns: 1fr; }
-      .hero-vertical { padding: 7.5rem 0 3.5rem; }
-    }
-
-    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
-  </style>
-
-  <link rel="stylesheet" href="/site-cards.css">
-  <script src="/site-nav.js" defer></script>
   <link rel="stylesheet" href="/paper-theme.css" />
   <link rel="stylesheet" href="/site-layout.css" />
   <link rel="stylesheet" href="/site-shell-v2.css" />
+  <link rel="stylesheet" href="/pages-v2.css" />
 </head>
 
-<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
+<body class="theme-paper page-v2" data-no-wa-float="1" data-minimal-widget="1">
 
   <!-- Navigation -->
   <a href="#main-content" class="skip-link">Saltar al contenido</a>
@@ -549,47 +144,44 @@
     </div>
   </nav>
 <main id="main-content">
-  <section class="hero">
-    <div class="container hero-content">
-      <h1>Asistente de IA para corretaje&nbsp;inmobiliario</h1>
-      <p class="lead">Responde consultas con los valores y atributos reales de tu cartera y agenda visitas con revisión de tus corredores.</p>
-      <div class="cta-btns">
-        <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" class="btn btn-gold" target="_blank" rel="noopener">Agenda una demo</a>
-        <button type="button" class="link-editorial--paper" onclick="openTheiaChat('inmobiliaria')">Probar asistente en vivo</button>
+<section id="hero" class="pv2-hero">
+    <div class="pv2-wrap g-hero" style="">
+      <div class="pv2-hero-copy">
+        <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Inmobiliarias</span>
+        <h1 class="pv2-h1">IA para corredoras de&nbsp;propiedades</h1>
+        <p class="pv2-lead" style="max-width:560px">Responde con los datos reales de tu cartera y agenda visitas.</p>
+        <div class="pv2-hero-ctas"><a class="btn pv2-btn-p" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-inmobiliaria','inmobiliaria');}">Agenda una demo de 30 min</a></div>
       </div>
+      <div style="background:#ffffff;border:1px solid #e6e3f3;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(42,33,87,0.14)"><div style="display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #eeecf7"><span style="width:9px;height:9px;border-radius:999px;background:#ef8f7a"></span><span style="width:9px;height:9px;border-radius:999px;background:#d2b166"></span><span style="width:9px;height:9px;border-radius:999px;background:#7fc792"></span><span style="margin-left:10px;font-size:12px;color:#55526b;font-weight:600">Ficha de propiedad</span></div><div style="padding:22px"><div style="display:flex;flex-direction:column"><div style="height:120px;border-radius:14px;background:linear-gradient(135deg,#e9e6f6,#f8f0dc);display:flex;align-items:center;justify-content:center;color:#483984;margin-bottom:10px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #eeecf7;font-size:14px"><span style="color:#55526b">Superficie</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">72 m²<span style="font-size:11px;font-weight:700;color:#2f7a45;background:#e7f4ea;padding:3px 8px;border-radius:999px">De tu ficha</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #eeecf7;font-size:14px"><span style="color:#55526b">Gastos comunes</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">$95.000<span style="font-size:11px;font-weight:700;color:#2f7a45;background:#e7f4ea;padding:3px 8px;border-radius:999px">De tu ficha</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #eeecf7;font-size:14px"><span style="color:#55526b">Orientación</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">Nororiente<span style="font-size:11px;font-weight:700;color:#2f7a45;background:#e7f4ea;padding:3px 8px;border-radius:999px">De tu ficha</span></span></div><div style="display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:12px;background:#f8f0dc;font-size:14px;font-weight:600;color:#6b4e0c"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Visita agendada con tu corredor</div><p class="meta" style="margin:10px 0 0;font-size:12px;color:#6e6a86">Ejemplo ilustrativo.</p></div></div></div>
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <div class="cards-grid-3">
-        <article class="card">
-          <h3>Fidelidad estricta de fichas</h3>
-          <p>Solo entrega metraje, gastos comunes, orientación y precios que constan en tu ficha oficial; si falta un dato, deriva al corredor.</p>
-        </article>
-        <article class="card">
-          <h3>Agendamiento en Google Calendar</h3>
-          <p>Filtra requisitos básicos que tú definas y propone horarios reales de visita según tu disponibilidad.</p>
-        </article>
-        <article class="card">
-          <h3>Silencio humano&nbsp;automático</h3>
-          <p>Cuando un corredor toma la conversación en WhatsApp, la IA se detiene para no pisar la negociación.</p>
-        </article>
-      </div>
+  <section class="pv2-section pv2-section--tint">
+    <div class="pv2-wrap" style="display:flex;flex-direction:column;gap:40px">
+      <div class="pv2-sec-head pv2-center"><span class="badge"><span class="badge-dot" aria-hidden="true"></span>Qué hace</span><h2 class="pv2-h2 section-title">Tres cosas que importan</h2></div>
+      <div class="g-3"><article class="pv2-card" style="padding:28px;display:flex;flex-direction:column;gap:14px;"><div style="width:52px;height:52px;border-radius:16px;background:#f1effa;color:#483984;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><h3 class="pv2-h3">Solo datos de tu ficha</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#55526b">Si falta algo, deriva al corredor.</p></article><article class="pv2-card" style="padding:28px;display:flex;flex-direction:column;gap:14px;"><div style="width:52px;height:52px;border-radius:16px;background:#f1effa;color:#483984;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3 class="pv2-h3">Agenda visitas</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#55526b">Con tus horarios reales en Google Calendar.</p></article><article class="pv2-card" style="padding:28px;display:flex;flex-direction:column;gap:14px;"><div style="width:52px;height:52px;border-radius:16px;background:#f8f0dc;color:#6b4e0c;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3 class="pv2-h3">Se calla cuando entras tú</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#55526b">No pisa tu negociación.</p></article></div>
     </div>
   </section>
 
-  <section class="cta-final">
-    <div class="container">
-      <h2 class="section-title">Conecta tu cartera de propiedades a tus canales.</h2>
-      <p>Desde $250.000 CLP + IVA/mes por corredora, sin cobro por corredor adicional.</p>
-      <div class="cta-btns">
-        <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" class="btn btn-gold" target="_blank" rel="noopener">Agenda una demo</a>
-        <button type="button" class="link-editorial--paper" onclick="openTheiaChat('inmobiliaria')">Probar asistente en vivo</button>
+  <section class="pv2-section">
+    <div class="pv2-wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><span style="font-size:15px;color:#55526b">Desde</span><span class="serif" style="font-size:44px;font-weight:700">$250.000 <span style="font-size:18px;font-weight:400;color:#55526b">+ IVA/mes</span></span><span style="font-size:16px;color:#55526b">Por corredora, sin cobro por corredor adicional.</span></div>
+    </div>
+  </section>
+
+  <section id="demo" class="pv2-section">
+    <div class="pv2-wrap">
+      <div class="pv2-cta-box">
+        <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.10) 1px,transparent 0) 0 0/22px 22px"></div>
+        <h2 class="pv2-h2 section-title">Conecta tu cartera a tus canales</h2>
+        <div class="pv2-hero-ctas">
+          <a class="btn-g" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-inmobiliaria','inmobiliaria');}" style="height:52px;padding:0 28px;font-size:16px">Agenda una demo</a>
+          <a class="pv2-btn-wa-outline" href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('wa-inmobiliaria','inmobiliaria');}" style="display:inline-flex;align-items:center;height:52px;padding:0 20px;border-radius:999px;color:#ffffff;font-weight:600;border:1px solid rgba(255,255,255,0.35)">Escríbenos por WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
-</main>
+  </main>
 <footer class="site-footer site-footer--paper site-footer--home-v2">
     <div class="footer-inner">
       <div class="footer-col footer-col--brand">

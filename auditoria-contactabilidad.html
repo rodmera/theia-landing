@@ -61,484 +61,18 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap"
     rel="stylesheet" />
+<link rel="stylesheet" href="/site-cards.css">
+  <script src="/site-nav.js" defer></script>
   <link rel="stylesheet" href="/tokens-minimal.css" />
   <link rel="stylesheet" href="/site-nav.css" />
   <link rel="stylesheet" href="/site-footer.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0f172a;
-      --bg2: #1e293b;
-      --bg3: #334155;
-      --glass: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-border-gold: rgba(212, 175, 55, 0.4);
-      --gold: #d4af37;
-      --gold-light: #ebca73;
-      --gold-glow: rgba(212, 175, 55, 0.25);
-      --indigo: #0f172a;
-      --indigo-light: #0f172a;
-      --indigo-soft: #818cf8;
-      --rose: #e0667e;
-      --text: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.7);
-      --text-muted: rgba(255, 255, 255, 0.62);
-      --green: #34c77b;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.4rem;
-      border-radius: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: all 0.22s ease;
-      touch-action: manipulation;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #0f172a !important;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-    .btn-gold:hover {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-      color: #0f172a !important;
-    }
-
-    .btn-ghost {
-      background: var(--glass);
-      color: var(--text);
-      border: 1px solid var(--glass-border);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-1px);
-    }
-
-    .btn-whatsapp {
-      background: #25d366;
-      color: #0f172a;
-      font-weight: 700;
-      padding: 0 1.75rem;
-      height: 48px;
-      border-radius: 12px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
-    }
-    .btn-whatsapp:hover {
-      background: #20bd5a;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 9.5rem 0 4.5rem;
-      text-align: center;
-      position: relative;
-    }
-
-    .dash-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--glass-border-gold);
-      color: var(--gold);
-      padding: 0.35rem 1rem;
-      border-radius: 100px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p.lead {
-      font-size: 1.05rem;
-      color: var(--text-sub);
-      max-width: 760px;
-      margin: 0 auto 2.25rem;
-      line-height: 1.7;
-    }
-
-    /* Tarjeta Precio Pack */
-    .pack-price-box {
-      max-width: 620px;
-      margin: 0 auto 2.5rem;
-      background: rgba(212, 175, 55, 0.05);
-      border: 1px solid var(--glass-border-gold);
-      border-radius: 18px;
-      padding: 1.75rem;
-      text-align: center;
-    }
-
-    .pack-price-tag {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.5rem;
-    }
-
-    .pack-price-amount {
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: clamp(2.2rem, 4vw, 3rem);
-      color: var(--text);
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .pack-price-condition {
-      font-size: 0.92rem;
-      color: var(--text-sub);
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    .pack-price-highlight {
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-
-    .cta-btns {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .cta-btns .btn {
-      margin: 0 !important;
-      height: 48px;
-      padding: 0 1.75rem;
-      font-size: 0.95rem;
-      border-radius: 12px;
-    }
-
-    /* Modulos 2 en 1 */
-    .pack-componentes {
-      padding: 5rem 0;
-      background: var(--bg2);
-      border-top: 1px solid var(--glass-border);
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .componentes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .componente-card {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 2.25rem 2rem;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      transition: all 0.25s ease;
-    }
-
-    .componente-card:hover {
-      border-color: var(--glass-border-gold);
-      transform: translateY(-2px);
-    }
-
-    .componente-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--gold);
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      padding: 0.2rem 0.6rem;
-      border-radius: 8px;
-      margin-bottom: 1.25rem;
-    }
-
-    .componente-title {
-      font-family: 'Merriweather', serif;
-      font-weight: 700;
-      font-size: 1.3rem;
-      color: var(--text);
-      line-height: 1.3;
-      margin-bottom: 0.75rem;
-    }
-
-    .componente-intro {
-      font-size: 0.92rem;
-      color: var(--text-sub);
-      line-height: 1.65;
-      margin-bottom: 1.5rem;
-    }
-
-    .puntos-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      width: 100%;
-    }
-
-    .punto-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--text-sub);
-    }
-
-    .punto-item strong {
-      color: var(--text);
-    }
-
-    .punto-icon {
-      color: var(--gold);
-      flex-shrink: 0;
-      margin-top: 0.2rem;
-    }
-
-    /* Limites de Alcance */
-    .pack-alcance {
-      padding: 5rem 0;
-    }
-
-    .alcance-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      margin-top: 2.5rem;
-    }
-
-    .alcance-card {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .alcance-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.5rem;
-    }
-
-    .alcance-main {
-      font-family: 'Merriweather', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .alcance-desc {
-      color: var(--text-sub);
-      font-size: 0.84rem;
-      line-height: 1.55;
-      margin: 0;
-    }
-
-    /* Caja Garantia Abono */
-    .abono-box {
-      margin-top: 3.5rem;
-      background: rgba(212, 175, 55, 0.06);
-      border: 1px solid var(--glass-border-gold);
-      border-radius: 18px;
-      padding: 2.25rem;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .abono-text {
-      max-width: 680px;
-    }
-
-    .abono-title {
-      font-family: 'Merriweather', serif;
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--gold-light);
-      margin-bottom: 0.5rem;
-    }
-
-    .abono-desc {
-      font-size: 0.92rem;
-      color: var(--text-sub);
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    /* Proceso */
-    .proceso {
-      padding: 5rem 0;
-      background: var(--bg2);
-      border-top: 1px solid var(--glass-border);
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .step-card {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 2rem 1.5rem;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--glass-border-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: 1.15rem;
-      color: var(--gold);
-      margin-bottom: 1.25rem;
-    }
-
-    .step-name {
-      font-family: 'Merriweather', serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
-      margin-bottom: 0.65rem;
-    }
-
-    .step-desc {
-      font-size: 0.88rem;
-      color: var(--text-sub);
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    /* CTA Final */
-    .cta-final {
-      padding: 5.5rem 0;
-      text-align: center;
-      background: var(--bg);
-      border-top: 1px solid var(--glass-border);
-    }
-
-    .section-title {
-      font-family: 'Merriweather', serif;
-      font-weight: 900;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-      text-align: center;
-      color: var(--text);
-    }
-
-    .section-sub {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--text-sub);
-      max-width: 680px;
-      margin: 0 auto 3rem;
-      text-align: center;
-    }
-
-    .gold { color: var(--gold); }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .componentes-grid { grid-template-columns: 1fr; }
-      .alcance-grid { grid-template-columns: repeat(2, 1fr); }
-      .steps { grid-template-columns: 1fr; }
-      .abono-box { flex-direction: column; align-items: flex-start; }
-    }
-    @media (max-width: 560px) {
-      .alcance-grid { grid-template-columns: 1fr; }
-    }
-
-    .skip-link{position:absolute;left:-9999px;top:0;background:#d4af37;color:#0f172a;padding:8px 14px;font-weight:700;z-index:9999;text-decoration:none}.skip-link:focus{left:12px;top:12px}
-  </style>
-
-  <link rel="stylesheet" href="/site-cards.css">
-  <script src="/site-nav.js" defer></script>
   <link rel="stylesheet" href="/paper-theme.css" />
   <link rel="stylesheet" href="/site-layout.css" />
   <link rel="stylesheet" href="/site-shell-v2.css" />
+  <link rel="stylesheet" href="/pages-v2.css" />
 </head>
 
-<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
+<body class="theme-paper page-v2" data-no-wa-float="1" data-minimal-widget="1">
   <!-- Header / Navigation -->
   <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
@@ -560,53 +94,45 @@
     </div>
   </nav>
 <main id="main-content">
-  <section class="hero">
-    <div class="container">
-      <h1>Auditoría de tus canales de atención</h1>
-      <p class="lead">Medimos en vivo cómo responde tu pyme en WhatsApp y web, e incluimos 1 Compra Ágil por $50.000 CLP + IVA (100% abonable).</p>
-      <div class="cta-btns reveal">
-        <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" class="btn btn-gold" target="_blank" rel="noopener">Agenda una demo</a>
-        <a href="https://wa.me/12063858350?text=Hola%2C%20quiero%20contratar%20el%20Pack%20Despegue%20de%2050000" class="link-editorial--paper" target="_blank" rel="noopener">Contratar Pack Despegue por $50.000</a>
+<section id="hero" class="pv2-hero">
+    <div class="pv2-wrap g-hero" style="">
+      <div class="pv2-hero-copy">
+        <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Pack Despegue</span>
+        <h1 class="pv2-h1">Revisamos tu canal y te decimos qué&nbsp;mejorar</h1>
+        <p class="pv2-lead" style="max-width:560px">$50.000 + IVA, pago único. 100% abonable a tu mensualidad.</p>
+        <div class="pv2-hero-ctas"><a class="btn pv2-btn-p" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-auditoria','auditoria');}">Agenda una demo de 30 min</a></div>
       </div>
+      <div style="background:#ffffff;border:1px solid #e6e3f3;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(42,33,87,0.14)"><div style="display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #eeecf7"><span style="width:9px;height:9px;border-radius:999px;background:#ef8f7a"></span><span style="width:9px;height:9px;border-radius:999px;background:#d2b166"></span><span style="width:9px;height:9px;border-radius:999px;background:#7fc792"></span><span style="margin-left:10px;font-size:12px;color:#55526b;font-weight:600">Informe de tu canal</span></div><div style="padding:22px"><div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span style="font-weight:600">Tiempo de respuesta</span></div><div style="height:10px;border-radius:999px;background:#eeecf7;overflow:hidden"><div style="width:45%;height:100%;border-radius:999px;background:#c0604a"></div></div></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span style="font-weight:600">Atención fuera de horario</span></div><div style="height:10px;border-radius:999px;background:#eeecf7;overflow:hidden"><div style="width:25%;height:100%;border-radius:999px;background:#c0604a"></div></div></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span style="font-weight:600">Claridad comercial</span></div><div style="height:10px;border-radius:999px;background:#eeecf7;overflow:hidden"><div style="width:70%;height:100%;border-radius:999px;background:#d2b166"></div></div></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span style="font-weight:600">Compras Ágiles compatibles</span></div><div style="height:10px;border-radius:999px;background:#eeecf7;overflow:hidden"><div style="width:80%;height:100%;border-radius:999px;background:#483984"></div></div></div><div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#f1effa;font-size:14px;font-weight:600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 mejoras priorizadas para ti</div><p class="meta" style="margin:0;font-size:12px;color:#6e6a86">Ejemplo ilustrativo.</p></div></div></div>
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <h2 class="section-title">Qué incluye esta revisión inicial</h2>
-      <div class="alcance-grid">
-        <article class="componente-card reveal theia-card">
-          <span class="badge componente-badge"><span class="badge-dot" aria-hidden="true"></span>Diagnóstico 01</span>
-          <h3>Auditoría <span style="white-space:nowrap;">de contactabilidad</span></h3>
-          <p class="componente-intro">Medimos tiempos de respuesta, fugas en horarios inhábiles y claridad comercial en tus canales actuales.</p>
-        </article>
-        <article class="componente-card reveal theia-card">
-          <span class="badge componente-badge"><span class="badge-dot" aria-hidden="true"></span>Diagnóstico 02</span>
-          <h3>Análisis de Mercado Público</h3>
-          <p class="componente-intro">Mapeo de compras ágiles y licitaciones vigentes compatibles con tu giro y requisitos de admisibilidad.</p>
-        </article>
-        <article class="alcance-card reveal">
-          <span class="badge alcance-tag"><span class="badge-dot" aria-hidden="true"></span>Condiciones</span>
-          <h3 class="alcance-main">$50.000 CLP + IVA</h3>
-          <p class="alcance-desc">Plazo acordado contigo al contratar. El monto es 100% abonable a tu suscripción mensual (desde $250.000 CLP + IVA/mes).</p>
-        </article>
-      </div>
+  <section class="pv2-section pv2-section--tint">
+    <div class="pv2-wrap" style="display:flex;flex-direction:column;gap:40px">
+      <div class="pv2-sec-head pv2-center"><span class="badge"><span class="badge-dot" aria-hidden="true"></span>Qué incluye</span><h2 class="pv2-h2 section-title">Dos revisiones, un informe</h2></div>
+      <div class="g-2" style="max-width:960px;margin:0 auto;width:100%"><article class="pv2-card" style="padding:28px;display:flex;flex-direction:column;gap:14px;"><div style="width:52px;height:52px;border-radius:16px;background:#f1effa;color:#483984;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3 class="pv2-h3">Auditoría de tu canal</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#55526b">Tiempos de respuesta, fuera de horario y claridad comercial.</p></article><article class="pv2-card" style="padding:28px;display:flex;flex-direction:column;gap:14px;"><div style="width:52px;height:52px;border-radius:16px;background:#f8f0dc;color:#6b4e0c;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></svg></div><h3 class="pv2-h3">Análisis de Compra Ágil</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#55526b">1 requerimiento de Mercado Público compatible con tu giro.</p></article></div>
     </div>
   </section>
 
-  <section class="cta-final">
-    <div class="container">
-      <div class="abono-box reveal">
-        <h2 class="section-title abono-title">Parte con datos reales de tu operación</h2>
-        <p class="abono-desc">Una persona de nuestro equipo revisa tu canal y te entrega el informe accionable.</p>
-        <div class="cta-btns reveal">
-          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" class="btn btn-gold" target="_blank" rel="noopener">Agenda una demo</a>
-          <a href="https://wa.me/12063858350?text=Hola%2C%20quiero%20solicitar%20el%20Pack%20Despegue%20de%2050000" class="link-editorial--paper" target="_blank" rel="noopener">Solicitar Pack Despegue →</a>
+  <section class="pv2-section">
+    <div class="pv2-wrap" style="display:flex;flex-direction:column;gap:40px">
+      <div class="pv2-sec-head pv2-center"><span class="badge"><span class="badge-dot" aria-hidden="true"></span>Cómo funciona</span><h2 class="pv2-h2 section-title">En tres pasos</h2></div>
+      <div class="g-3" style="position:relative"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;position:relative"><span style="width:56px;height:56px;border-radius:999px;background:#ffffff;border:2px solid #483984;color:#483984;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">1</span><strong style="font-size:17px">Agendas</strong></div><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;position:relative"><span style="width:56px;height:56px;border-radius:999px;background:#ffffff;border:2px solid #483984;color:#483984;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">2</span><strong style="font-size:17px">Revisamos en vivo</strong></div><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;position:relative"><span style="width:56px;height:56px;border-radius:999px;background:#d2b166;border:2px solid #d2b166;color:#26204f;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">3</span><strong style="font-size:17px">Recibes tu informe</strong></div></div>
+    </div>
+  </section>
+
+  <section id="demo" class="pv2-section">
+    <div class="pv2-wrap">
+      <div class="pv2-cta-box">
+        <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.10) 1px,transparent 0) 0 0/22px 22px"></div>
+        <h2 class="pv2-h2 section-title">Parte con datos reales de tu operación</h2>
+        <div class="pv2-hero-ctas">
+          <a class="btn-g" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-auditoria','auditoria');}" style="height:52px;padding:0 28px;font-size:16px">Agenda una demo</a>
+          <a class="pv2-btn-wa-outline" href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('wa-auditoria','auditoria');}" style="display:inline-flex;align-items:center;height:52px;padding:0 20px;border-radius:999px;color:#ffffff;font-weight:600;border:1px solid rgba(255,255,255,0.35)">Escríbenos por WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
-</main>
+  </main>
 <footer class="site-footer site-footer--paper site-footer--home-v2">
     <div class="footer-inner">
       <div class="footer-col footer-col--brand">
