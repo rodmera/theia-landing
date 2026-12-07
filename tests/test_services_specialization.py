@@ -71,11 +71,11 @@ def test_home_and_servicios_contain_specialized_ai_pillars():
 
 
 def test_desktop_navbar_order_in_browser(desktop_page):
-    """Verifica en desktop que la barra superior renderice Servicios, Precios, Nosotros en orden."""
+    """Verifica en desktop que la barra superior v2 renderice Servicios, Capacitación, Precios, Nosotros, Blog en orden."""
     desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(150)
 
     links = desktop_page.locator(".site-nav > .site-nav__link")
-    assert links.count() == 3
-    texts = [links.nth(i).inner_text().strip() for i in range(3)]
-    assert texts == ["Servicios", "Precios", "Nosotros"], f"Orden inesperado en navbar: {texts}"
+    assert links.count() == 5
+    texts = [links.nth(i).inner_text().strip() for i in range(5)]
+    assert texts == ["Servicios", "Capacitación", "Precios", "Nosotros", "Blog"], f"Orden inesperado en navbar: {texts}"

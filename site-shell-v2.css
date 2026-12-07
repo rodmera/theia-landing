@@ -19,10 +19,14 @@ body.theme-paper nav.site-header .site-nav__link {
   white-space: nowrap !important;
 }
 
-body.theme-paper nav.site-header .site-nav__link:hover,
-body.theme-paper nav.site-header .site-nav__link[aria-current="page"] {
+body.theme-paper nav.site-header .site-nav__link:hover {
   background: rgba(255, 255, 255, 0.12) !important;
   color: var(--ds-color-on-brand) !important;
+}
+
+body.theme-paper nav.site-header .site-nav__link[aria-current="page"] {
+  color: var(--ds-color-on-brand) !important;
+  font-weight: 600 !important;
 }
 
 /* 2) Footer v2 de 4 columnas */
@@ -183,6 +187,10 @@ body.theme-paper:not(.home-v2) .legal-container {
 body.theme-paper:not(.home-v2) .legal-container :is(h1, h2, h3, .hero-badge-wrap) {
   text-align: left !important;
   margin-inline: 0 !important;
+}
+
+body.theme-paper:not(.home-v2) .legal-container > section {
+  padding-block: 20px !important;
 }
 
 /* 4) Grillas v2 en desktop (>720px / >960px) que colapsan a 1 columna <=720px */

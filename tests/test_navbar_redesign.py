@@ -74,13 +74,13 @@ def test_navbar_structure_and_active_state(page_path):
 
 
 def test_navbar_visual_desktop_styles(desktop_page):
-    """Verifica en navegador desktop que los 3 enlaces de navegación sean texto limpio sin bordes."""
+    """Verifica en navegador desktop que los 5 enlaces de navegación v2 sean texto limpio sin bordes."""
     desktop_page.goto(f"{BASE}/precios.html", wait_until="domcontentloaded")
     desktop_page.wait_for_timeout(150)
 
     direct_links = desktop_page.locator(".site-nav > .site-nav__link")
     count = direct_links.count()
-    assert count == 3, f"Se esperaban 3 enlaces de texto directos en desktop (Servicios, Precios, Nosotros), se encontraron {count}"
+    assert count == 5, f"Se esperaban 5 enlaces de texto directos en desktop (Servicios, Capacitación, Precios, Nosotros, Blog), se encontraron {count}"
 
     for i in range(count):
         link = direct_links.nth(i)
