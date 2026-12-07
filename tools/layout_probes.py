@@ -138,8 +138,8 @@ JS_PROBE = r"""
       document.querySelectorAll(`${rootSel} *`).forEach(el => {
         if (!vis(el) || el.closest('table')) return;
         const ecs = cs(el);
-        if (ecs.display === 'grid') {
-          const cols = ecs.gridTemplateColumns.trim().split(/\\s+/).filter(Boolean);
+        if (ecs.display === 'grid' || ecs.display === 'inline-grid') {
+          const cols = ecs.gridTemplateColumns.trim().split(/\s+/).filter(Boolean);
           if (cols.length >= 2) centerAxisIssues.push(`grid ${cols.length} cols en ${sel(el)}`);
         }
       });

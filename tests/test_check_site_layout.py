@@ -86,3 +86,16 @@ def test_detecta_descentrado_eje_v3(tmp_path):
         pytest.skip("chromium de Playwright no disponible")
     assert r.returncode == 1, r.stdout + r.stderr
     assert "eje" in r.stdout and "h1 dx=" in r.stdout, r.stdout
+
+
+def test_detecta_grid_multicolumna_v3(tmp_path):
+    bad_grid = """<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+<body class="theme-paper" style="margin:0;font:16px sans-serif"><main>
+<section style="padding:24px;text-align:center"><h1 style="font-size:36px;margin:0 auto">Titulo centrado</h1>
+<div class="two-cols" style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div>A</div><div>B</div></div>
+</section></main></body>"""
+    r = run(tmp_path, bad_grid, "bad_grid.html")
+    if r.returncode == 2:
+        pytest.skip("chromium de Playwright no disponible")
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert "eje" in r.stdout and "grid 2 cols" in r.stdout, r.stdout
