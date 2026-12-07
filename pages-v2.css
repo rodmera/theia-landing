@@ -189,7 +189,8 @@ body.theme-paper.page-v2 .pv2-card {
   text-align: left !important;
 }
 
-body.theme-paper.page-v2 :is(a.pv2-btn-p, a.pv2-btn-s, a.pv2-btn-g-lg, a.btn-g, a.pv2-btn-wa-outline, button.pv2-btn-p, button.pv2-btn-s) {
+body.theme-paper.page-v2 :is(a.pv2-btn-p, a.pv2-btn-s, a.pv2-btn-g-lg, a.pv2-btn-wa-outline, button.pv2-btn-p, button.pv2-btn-s),
+body.theme-paper.page-v2 .pv2-cta-box a.btn-g {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
