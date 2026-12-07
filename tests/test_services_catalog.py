@@ -22,7 +22,7 @@ def test_servicios_has_three_axes_audiences_and_exclusions():
         assert axis in content, f"servicios.html debe contener el eje '{axis}'"
 
     assert "Dueño o gerencia" in content, "servicios.html debe contener el rol 'Dueño o gerencia'"
-    assert "Comercial y operaciones" in content, "servicios.html debe contener el rol 'Comercial y operaciones'"
+    assert "Área comercial" in content, "servicios.html debe contener el rol 'Área comercial'"
 
     for forbidden in ("Atención por Voz", "Graph Engineering", "30% y un 50%"):
         assert forbidden not in content, f"servicios.html no debe contener '{forbidden}'"
@@ -39,7 +39,7 @@ def test_servicios_layout_in_browser_desktop(desktop_page):
         )
 
     assert desktop_page.get_by_role("heading", name="Dueño o gerencia", exact=True).first.is_visible()
-    assert desktop_page.get_by_role("heading", name="Comercial y operaciones", exact=True).first.is_visible()
+    assert desktop_page.get_by_role("heading", name="Área comercial", exact=True).first.is_visible()
 
     has_overflow = desktop_page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
     assert not has_overflow, "servicios.html tiene overflow horizontal en desktop"

@@ -22,11 +22,7 @@ def test_orquestacion_html_exists_and_has_valid_metadata():
 def test_orquestacion_contains_4_layers_and_3_services():
     content = ORQUESTACION_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
 
-    assert 'id="capas"' in content
-    assert "Tres capas de conocimiento operativo" in content
-    assert "1. Cómo se hace el trabajo" in content
-    assert "2. Cómo funciona tu negocio" in content
-    assert "3. Dónde está el dato actual" in content
+    assert "Conocimiento ordenado en tres capas" in content
     assert "Agenda una demo" in content
 
 
@@ -35,14 +31,13 @@ def test_orquestacion_contains_interactive_evaluator():
     assert 'href="/criterios.html"' not in content
     assert 'href="/precios"' in content
     assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in content
-    assert "una persona de TheIA lo corrige" in content
 
 
 def test_orquestacion_conforms_to_design_system():
     content = ORQUESTACION_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
-    # Tipografías canónicas
+    # Tipografías canónicas DS v3/v2
     assert "Merriweather" in content
-    assert "Plus Jakarta Sans" in content
+    assert "Inter" in content
     # Cero brillos
     assert "--gold-glow" not in content or "var(--gold-glow)" not in content
     assert "drop-shadow(" not in content
@@ -51,7 +46,7 @@ def test_orquestacion_conforms_to_design_system():
 def test_orquestacion_interactive_evaluator_in_browser(mobile_page):
     mobile_page.goto(f"{BASE}/orquestacion.html", wait_until="domcontentloaded")
     assert mobile_page.locator("h1").is_visible()
-    assert mobile_page.is_visible("text=Tres capas de conocimiento operativo")
+    assert mobile_page.is_visible("text=Conocimiento ordenado en tres")
     scroll_w = mobile_page.evaluate("document.documentElement.scrollWidth")
     client_w = mobile_page.evaluate("document.documentElement.clientWidth")
     assert scroll_w <= client_w

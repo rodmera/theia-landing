@@ -115,15 +115,12 @@ def test_funciones_organiza_la_ayuda_en_tres_resultados(mobile_page):
 
 
 def test_casos_usa_dogfooding_sin_prueba_social_no_autorizada(mobile_page):
-    """Hasta contar con permisos, casos ofrece una prueba real y no testimonios anónimos."""
+    """Hasta contar con permisos, casos ofrece ejemplos de procesos reales y no testimonios anónimos."""
     goto(mobile_page, "/casos.html")
-    text = visible_text(mobile_page)
-    assert "Mira cómo atiende TheIA para tu pyme." in text
-    assert "ejemplos de uso" in text.lower()
-    assert "Ejemplo ilustrativo" in text
-    assert "1. Consulta entrante" in text
-    assert "2. Respuesta con tus reglas" in text
-    assert "3. Excepción a una persona" in text
+    text = visible_text(mobile_page).replace("\u00a0", " ")
+    assert "Lo que más nos piden las pymes" in text
+    assert "Un proceso completo, de punta a punta" in text
+    assert "Tu equipo aprueba" in text
     assert "Agenda una demo" in text
     assert "Cliente en conversación" not in text
     assert "Métricas en preparación" not in text

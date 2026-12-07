@@ -43,7 +43,8 @@ body.theme-paper.page-v2 #main-content h1.pv2-h1 {
   max-width: none !important;
 }
 
-body.theme-paper.page-v2 #main-content .pv2-hero-center h1.pv2-h1 {
+body.theme-paper.page-v2 #main-content .pv2-hero-center h1.pv2-h1,
+body.theme-paper.page-v2 #main-content .pv2-sec-head.pv2-center h1.pv2-h1 {
   text-align: center !important;
   margin-inline: auto !important;
 }
@@ -295,6 +296,19 @@ body.theme-paper.page-v2 .pv2-cta-box {
   overflow: hidden !important;
 }
 
+body.theme-paper.page-v2 .pv2-cta-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.10) 1px, transparent 0) 0 0 / 22px 22px;
+  pointer-events: none;
+}
+
+body.theme-paper.page-v2 .pv2-cta-box > * {
+  position: relative;
+  z-index: 1;
+}
+
 body.theme-paper.page-v2 .pv2-cta-box h2.pv2-h2 {
   color: var(--ds-color-on-brand) !important;
   text-align: center !important;
@@ -377,6 +391,15 @@ body.theme-paper.page-v2 .flowline {
 @media (max-width: 720px) {
   body.theme-paper.page-v2 .pv2-wrap {
     padding-inline: 20px !important;
+  }
+  body.theme-paper.page-v2 .pv2-section {
+    padding: 32px 0 !important;
+  }
+  body.theme-paper.page-v2 section#demo.pv2-section {
+    padding-top: 20px !important;
+  }
+  body.theme-paper.page-v2 .pv2-services-stack {
+    gap: 36px !important;
   }
   body.theme-paper.page-v2 :is(.g-hero, .g-2, .g-2-wide, .g-3, .g-4, .compare, .intg, .pv2-grid-collapse) {
     grid-template-columns: 1fr !important;

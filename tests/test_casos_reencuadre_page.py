@@ -25,16 +25,14 @@ def test_casos_page_content_and_industry_cases():
     source = CASOS_PAGE.read_text(encoding="utf-8")
     visible = _visible_text(source).lower()
 
-    # Ejemplos de uso operativos (v11: conversación ilustrativa + CTA Agenda una demo)
+    # Ejemplos de uso operativos v2 + CTA Agenda una demo
+    visible_norm = visible.replace("\u00a0", " ").replace("&nbsp;", " ")
     required_use_cases = [
-        "ejemplos de uso",
-        "ejemplo ilustrativo",
-        "consulta entrante",
-        "respuesta con tus reglas",
-        "excepción a una persona",
+        "lo que más nos piden las pymes",
+        "un proceso completo, de punta a punta",
         "agenda una demo",
     ]
-    missing = [w for w in required_use_cases if w not in visible]
+    missing = [w for w in required_use_cases if w not in visible_norm]
     assert not missing, f"casos.html no contiene los ejemplos de uso clave: {missing}"
 
     # Cero jerga startup

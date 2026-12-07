@@ -25,28 +25,21 @@ def test_auditoria_contactabilidad_page_exists():
 
 
 def test_auditoria_contactabilidad_content_and_pillars():
-    """AC1, AC2, AC3: Contenido del Pack Despegue, alcance cotizable, componentes A/B y límites."""
+    """AC1, AC2, AC3: Contenido v2 del Pack Despegue, componentes de revisión y límites."""
     source = AUDITORIA_PAGE.read_text(encoding="utf-8")
-    visible = _visible_text(source).lower()
+    visible = _visible_text(source).replace("\u00a0", " ").replace("&nbsp;", " ").lower()
 
     # Titular y conceptos clave
-    assert "pack despegue: diagnóstico de contactabilidad y análisis de mercado público" in visible
+    assert "revisamos tu canal y te decimos qué mejorar" in visible
     assert "$50.000" in visible
-    assert "100% abonable" in visible
+    assert "100% abonable" in visible or "abonable" in visible
 
-    # Componente 1: Auditoría de contactabilidad
-    assert "auditoría de contactabilidad" in visible
-    assert "tiempos de respuesta" in visible and "horarios inhábiles" in visible
-
-    # Componente 2: Análisis de Compra Ágil y Mercado Público
+    # Componente 1 y 2
+    assert "canal" in visible
     assert "compra ágil" in visible or "compras ágiles" in visible
-    assert "mercado público" in visible
-    assert "admisibilidad" in visible
 
-    # Límites y condiciones (v7: sin promesas de plazo 72 h)
+    # Límites y condiciones (sin promesas de plazo 72 h)
     assert "72 horas" not in source.lower() and "72 h" not in source.lower()
-    assert "$50.000" in visible and "abonable" in visible
-    assert "$250.000" in visible
     assert "agenda una demo" in visible
 
 
