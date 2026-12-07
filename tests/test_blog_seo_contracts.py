@@ -119,8 +119,11 @@ def test_cuanto_cuesta_excerpt_sin_supervision_y_bajo_160():
     fm, _ = _parse_frontmatter(_slug_to_post_file("/blog/cuanto-cuesta-agente-ia-chile/"))
     excerpt = fm.get("excerpt", "").strip()
     desc = fm.get("description", "").strip()
-    expected = "Qué incluye el costo de un agente de IA en Chile en 2026: configuración, mensajería WhatsApp, canales y CRM, en CLP."
-    assert excerpt == expected
-    assert desc == expected
+    expected_excerpt = "El precio de la página rara vez es el costo real. Qué preguntar y cómo comparar en CLP."
+    expected_desc = "Qué partes componen el costo de usar IA en una pyme en Chile: suscripción, cargos de WhatsApp, modelos de IA, canales e implementación, en pesos."
+    assert excerpt == expected_excerpt
+    assert desc == expected_desc
     assert "supervisión" not in excerpt.lower() and "supervision" not in excerpt.lower()
+    assert "supervisión" not in desc.lower() and "supervision" not in desc.lower()
     assert len(excerpt) <= 160
+    assert len(desc) <= 160

@@ -1,5 +1,5 @@
 ---
-title: "Cómo automatizar un proceso con IA en 7 pasos (con una persona al mando)"
+title: "Cómo automatizar un proceso con IA en 7 pasos (sin perder el control)"
 description: "Secuencia en 7 pasos para automatizar un proceso de tu pyme con IA, desde la consulta hasta el seguimiento: qué decides tú, qué hace la IA y cuándo pasa a una persona."
 excerpt: "De la consulta al seguimiento: qué decides tú, qué hace la IA y cuándo pasa a una persona."
 category: Estrategia

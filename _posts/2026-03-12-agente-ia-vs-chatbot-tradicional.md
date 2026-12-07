@@ -40,7 +40,7 @@ Un flujo de IA conecta las piezas que ya usas:
 - Una persona revisa y decide lo importante.
 - Todo queda registrado y medido.
 
-Y algo clave: **puedes seguir usando los planes de IA que ya pagas**. El trabajo es conectarlos y usar cada modelo donde de verdad aporta.
+Y algo clave: **puedes seguir usando los planes de IA que ya pagas**, sin caer en [la trampa del "No-Code" que termina quitándote horas de operación](/blog/mito-no-code-para-pymes/). El trabajo es conectarlos y usar cada modelo donde de verdad aporta.
 
 ## Comparación rápida
 
