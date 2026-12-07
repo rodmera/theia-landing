@@ -728,9 +728,11 @@ class FrontendUXAuditor:
             start_pos = m_footer.start()
             line_no = content[:start_pos].count("\n") + 1
 
-            # Variante minimalista v1 (decisión 2026-12-03): 3 columnas, LinkedIn prohibido.
+            # Variante minimalista v1 (3 cols) o Home v2 (4 cols): LinkedIn prohibido, 3 enlaces Contacto.
             m_footer_tag = re.search(r"<footer\b([^>]*)>", content)
-            is_minimal = bool(m_footer_tag and "site-footer--minimal" in m_footer_tag.group(1))
+            footer_attrs = m_footer_tag.group(1) if m_footer_tag else ""
+            is_minimal = "site-footer--minimal" in footer_attrs
+            is_home_v2 = "site-footer--home-v2" in footer_attrs
 
             if '<div class="footer-inner">' not in footer_html:
                 self.log_error(
@@ -741,20 +743,20 @@ class FrontendUXAuditor:
             cols = re.findall(r'<div class=["\']footer-col\b[^"\']*["\']>', footer_html)
             expected_cols = 3 if is_minimal else 4
             if len(cols) != expected_cols:
-                detalle = "3 (Marca, Navegación, Contacto)" if is_minimal else "4 canónicas (Marca, Productos, Plataforma, Contacto)"
+                detalle = "3 (Marca, Navegación, Contacto)" if is_minimal else "4 canónicas (Marca, Servicios/Productos, Empresa/Plataforma, Contacto)"
                 self.log_error(
                     file, line_no, "FOOTER-INVALID-COLUMN-COUNT",
                     f"El <footer> tiene {len(cols)} columnas .footer-col en vez de {detalle}."
                 )
 
-            if is_minimal and "linkedin.com" in footer_html.lower():
+            if (is_minimal or is_home_v2) and "linkedin.com" in footer_html.lower():
                 self.log_error(
                     file, line_no, "FOOTER-LINKEDIN-PROHIBIDO",
-                    "El footer minimalista no debe incluir LinkedIn (regla de negocio 2026-12-03)."
+                    "El footer no debe incluir LinkedIn (regla de negocio 2026-12-03)."
                 )
 
-            # 3. Columna Contacto: 4 enlaces en el footer canónico;
-            #    en la variante minimalista basta email + WhatsApp + Instagram.
+            # 3. Columna Contacto: 4 enlaces en el footer legacy;
+            #    en las variantes minimalista y Home v2 basta email + WhatsApp + Instagram.
             m_col4 = re.search(
                 r'<h4>Contacto</h4>\s*<div class=["\']footer-links-group["\']>(.*?)</div>',
                 footer_html, re.DOTALL,
@@ -766,9 +768,9 @@ class FrontendUXAuditor:
                 )
             else:
                 col4_links = re.findall(r'<a\b', m_col4.group(1))
-                minimo = 3 if is_minimal else 4
+                minimo = 3 if (is_minimal or is_home_v2) else 4
                 if len(col4_links) < minimo:
-                    esperado = "Email, WhatsApp e Instagram" if is_minimal else "Email, WhatsApp, LinkedIn e Instagram"
+                    esperado = "Email, WhatsApp e Instagram" if (is_minimal or is_home_v2) else "Email, WhatsApp, LinkedIn e Instagram"
                     self.log_error(
                         file, line_no, "FOOTER-MISSING-SOCIAL-LINKS",
                         f"Columna Contacto solo tiene {len(col4_links)} enlaces. Debe incluir {esperado}."
@@ -791,7 +793,7 @@ class FrontendUXAuditor:
                         file, line_no, "FOOTER-LEGACY-UNSTYLED-CLASSES",
                         "Uso de clases no estilizadas o legacy (.footer-legal o .footer-bottom-inner) en el footer."
                     )
-                # Links legales obligatorios
+                # Links legales obligatorios (en Home v2 /confianza vive en columna Empresa del mismo footer)
                 m_legal = re.search(r'<div class=["\']footer-legal-links["\']>(.*?)</div>', footer_html, re.DOTALL)
                 if m_legal:
                     legal_html = m_legal.group(1)
@@ -799,8 +801,9 @@ class FrontendUXAuditor:
                         self.log_error(file, line_no, "FOOTER-LEGAL-MISSING-PRIVACY", "Falta enlace a /privacidad en .footer-legal-links.")
                     if "/terminos.html" not in legal_html:
                         self.log_error(file, line_no, "FOOTER-LEGAL-MISSING-TERMS", "Falta enlace a /terminos.html en .footer-legal-links.")
-                    if "/confianza" not in legal_html:
-                        self.log_error(file, line_no, "FOOTER-LEGAL-MISSING-TRUST", "Falta enlace a /confianza en .footer-legal-links.")
+                    trust_scope = footer_html if is_home_v2 else legal_html
+                    if "/confianza" not in trust_scope:
+                        self.log_error(file, line_no, "FOOTER-LEGAL-MISSING-TRUST", "Falta enlace a /confianza en el footer.")
 
     def audit_accessibility_and_wcag(self):
         """Audita accesibilidad WCAG AA: alt en imágenes, type en botones, labels en inputs y H1 único."""
@@ -1006,18 +1009,23 @@ class FrontendUXAuditor:
                     "La firma oficial de TheIA debe incorporar la paleta de marca (#483984 / #d2b166)."
                 )
 
-            # 3. Assets Canónicos de TheIA
+            # 3. Assets y menciones institucionales (sin isotipo Google por co-branding Cloud dic-2025)
             required_assets = [
                 "logo-nav.png",
-                "google-for-startups-badge.png",
+                "Google for Startups",
                 "nvidia-inception-program-badge.png",
             ]
             for asset in required_assets:
                 if asset not in content:
                     self.log_error(
                         sig_file, 1, "SIGNATURE-MISSING-ASSET",
-                        f"La firma oficial carece del asset institucional requerido '{asset}'."
+                        f"La firma oficial carece del asset o mención institucional requerida '{asset}'."
                     )
+            if "google-for-startups-badge.png" in content:
+                self.log_error(
+                    sig_file, 1, "SIGNATURE-GOOGLE-LOGO-FORBIDDEN",
+                    "La firma oficial no debe usar el logo/isotipo de Google (solo texto plano 'Parte de Google for Startups')."
+                )
 
     def audit_navbar_hero_clearance(self):
         """Audita que las secciones iniciales / hero tengan padding-top suficiente para no ser solapadas por el navbar fijo (~136px)."""

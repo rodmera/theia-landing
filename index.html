@@ -21,7 +21,7 @@
   <link rel="alternate" type="application/atom+xml" title="TheIA Blog" href="https://theia.cl/feed.xml" />
 
   <meta name="description"
-    content="Configuramos e integramos asistentes de inteligencia artificial para MiPymes en Chile. Pack Despegue $50.000 CLP + IVA (100% abonable) y suscripción desde $250.000 CLP + IVA/mes con CRM incluido." />
+    content="Diseñamos flujos de inteligencia artificial que unen tus canales, tus datos y tu equipo. Pack Despegue $50.000 CLP + IVA (100% abonable) y suscripción desde $250.000 CLP + IVA/mes con CRM incluido." />
   <meta name="author" content="TheIA" />
   <meta name="geo.region" content="CL" />
   <meta name="geo.placename" content="Santiago, Chile" />
@@ -31,18 +31,18 @@
   <meta property="og:url" content="https://theia.cl/" />
   <meta property="og:site_name" content="TheIA" />
   <meta property="og:locale" content="es_CL" />
-  <meta property="og:title" content="TheIA | IA a la medida de tu pyme" />
+  <meta property="og:title" content="TheIA | Haz que tu IA trabaje en equipo, no en planes sueltos" />
   <meta property="og:description"
-    content="Configuramos un asistente con tus precios, horarios y reglas en WhatsApp, Instagram y web. Las excepciones pasan a una persona." />
+    content="Diseñamos flujos que unen tus canales, tus datos y tu equipo, para que cada peso que pones en IA rinda." />
   <meta property="og:image" content="https://theia.cl/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TheIA | IA a la medida de tu pyme" />
+  <meta name="twitter:title" content="TheIA | Haz que tu IA trabaje en equipo, no en planes sueltos" />
   <meta name="twitter:description"
-    content="Configuramos un asistente con tus precios, horarios y reglas en WhatsApp, Instagram y web. Las excepciones pasan a una persona." />
+    content="Diseñamos flujos que unen tus canales, tus datos y tu equipo, para que cada peso que pones en IA rinda." />
   <meta name="twitter:image" content="https://theia.cl/og-image.png" />
 
   <!-- Schema.org JSON-LD -->
@@ -56,7 +56,7 @@
         "name": "TheIA",
         "url": "https://theia.cl",
         "logo": "https://theia.cl/logo.png",
-        "description": "Configuración e integración de asistentes de inteligencia artificial para MiPymes en Chile.",
+        "description": "Configuración, integración y diseño de flujos de inteligencia artificial para pymes en Chile.",
         "email": "hola@theia.cl",
         "areaServed": {
           "@type": "Country",
@@ -84,7 +84,7 @@
             "name": "Pack Despegue",
             "price": "50000",
             "priceCurrency": "CLP",
-            "description": "Pago único 100% abonable a la suscripción. Auditoría de 1 canal en vivo y análisis de 1 Compra Ágil de Mercado Público.",
+            "description": "Pago único 100% abonable a la suscripción. Auditoría de tu canal en vivo y análisis de un requerimiento de Compra Ágil.",
             "url": "https://theia.cl/auditoria-contactabilidad"
           },
           {
@@ -99,7 +99,7 @@
               "unitText": "MONTH",
               "valueAddedTaxIncluded": false
             },
-            "description": "Desde $250.000 CLP + IVA/mes con Módulo CRM incluido y $0 por usuario adicional. Sin contrato de permanencia.",
+            "description": "Desde $250.000 CLP + IVA/mes con CRM incluido y usuarios ilimitados. Sin contrato de permanencia.",
             "url": "https://theia.cl/precios"
           }
         ]
@@ -121,245 +121,353 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="home-minimal.css" />
   <link rel="stylesheet" href="/tokens-minimal.css" />
   <link rel="stylesheet" href="/site-nav.css" />
   <link rel="stylesheet" href="/site-footer.css" />
   <link rel="stylesheet" href="/paper-theme.css" />
   <link rel="stylesheet" href="/site-layout.css" />
+  <link rel="stylesheet" href="/home-minimal.css" />
+  <link rel="stylesheet" href="/home-v2-sections.css" />
+  <link rel="stylesheet" href="/home-v2-footer.css" />
 </head>
 
-<body class="theme-paper" data-no-wa-float="1" data-minimal-widget="1">
+<body class="theme-paper home-v2" data-no-wa-float="1" data-minimal-widget="1">
   <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
+  <!-- NAV -->
   <nav class="site-header site-header--minimal site-header--paper" aria-label="Navegación principal">
-    <a href="/" class="logo" aria-label="TheIA inicio">
-      <img src="/logo-nav.png" alt="TheIA" width="63" height="56" />
+    <a href="/" class="logo" aria-label="TheIA, inicio">
+      <img src="/logo-nav.png" alt="TheIA" width="59" height="52" />
     </a>
-
-    <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav-menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
 
     <div class="nav-cta site-nav site-nav--minimal site-nav--paper" id="site-nav-menu">
       <a href="/servicios" class="site-nav__link">Servicios</a>
+      <a href="/#capacitacion" class="site-nav__link">Capacitación</a>
       <a href="/precios" class="site-nav__link">Precios</a>
       <a href="/nosotros" class="site-nav__link">Nosotros</a>
-
-      <div class="site-nav__mobile-links">
-        <a href="/auditoria-contactabilidad" class="site-nav__link">Pack Despegue</a>
-      </div>
-
+      <a href="/blog/" class="site-nav__link">Blog</a>
       <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="site-nav__demo" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-nav','nav');}">Agenda una demo</a>
     </div>
   </nav>
 
   <main id="main-content">
-    <!-- Bloque 1: Hero -->
-    <section class="home-section home-section--hero" id="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy-stack">
-            <div class="hero-proof hero-trust-google">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.13C3.26 21.3 7.37 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.24a7.19 7.19 0 0 1 0-4.48V6.63H1.29a11.97 11.97 0 0 0 0 10.74l3.99-3.13z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.63l3.99 3.13c.95-2.85 3.6-4.96 6.72-4.96z"/>
-              </svg>
-              <span>Respaldado por <strong>Google for Startups</strong></span>
+    <!-- HERO -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="hv2-wrap hv2-g-hero">
+        <div class="hv2-hero-copy">
+          <span class="badge hero-trust-google"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.7 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>Parte de Google for Startups</span>
+          <h1 class="hv2-h1" id="hero-title">Haz que tu IA trabaje en equipo, no en planes&nbsp;sueltos</h1>
+          <p class="hv2-lead hv2-hero-lead">Muchas pymes pagan planes fijos de IA que se usan a medias y no se conectan entre sí. Diseñamos flujos que unen tus canales, tus datos y tu equipo, para que cada peso que pones en IA rinda.</p>
+          <div class="hv2-hero-ctas">
+            <a class="btn hv2-btn-p" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-hero','hero');}">Agenda una demo de 30 min</a>
+            <a class="btn hv2-btn-s" href="#como">Ver cómo funciona</a>
+          </div>
+          <div class="hv2-hero-checks">
+            <span class="hv2-check-item"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sin permanencia</span>
+            <span class="hv2-check-item"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Usuarios ilimitados</span>
+            <span class="hv2-check-item"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>La persona decide</span>
+          </div>
+        </div>
+
+        <!-- HERO VISUAL: flujo conectado -->
+        <div class="hv2-card hv2-hero-visual" role="img" aria-label="Diagrama: tus canales entran a un asistente TheIA que los conecta con tu agenda, tu CRM, cotizaciones y tu equipo">
+          <div class="hv2-flow-header">
+            <span class="hv2-kicker">Un flujo, todo conectado</span>
+            <span class="hv2-status-online"><span class="hv2-status-dot" aria-hidden="true"></span>En línea</span>
+          </div>
+          <div class="hv2-flow">
+            <div class="hv2-flow-col">
+              <div class="hv2-pill"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</div>
+              <div class="hv2-pill"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram</div>
+              <div class="hv2-pill"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Chat web</div>
+              <div class="hv2-pill"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Correo</div>
             </div>
-
-            <h1 class="home-h1" id="hero-title">IA a medida para tu pyme</h1>
-            <p class="home-lead">Configuramos un asistente con tus precios, horarios y reglas en WhatsApp, Instagram y web. Las excepciones pasan a una persona.</p>
-
-            <div class="hero-actions">
-              <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-ink" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-hero','hero');}">Agenda una demo</a>
+            <div class="hv2-flow-arrow" aria-hidden="true"><svg width="32" height="16" viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h26M22 3l6 5-6 5"/></svg></div>
+            <div class="hv2-flow-hub">
+              <div class="hv2-flow-hub-ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d2b166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 7l4 3.5M18 7l-4 3.5M6 17l4-3.5M18 17l-4-3.5"/></svg></div>
+              <strong>Asistente TheIA</strong>
+              <span>Responde con tus reglas y deriva lo que no sabe</span>
+            </div>
+            <div class="hv2-flow-arrow" aria-hidden="true"><svg width="32" height="16" viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h26M22 3l6 5-6 5"/></svg></div>
+            <div class="hv2-flow-col">
+              <div class="hv2-pill"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a7a2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Agenda</div>
+              <div class="hv2-pill"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a7a2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>CRM</div>
+              <div class="hv2-pill"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a7a2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Cotización</div>
+              <div class="hv2-pill"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a7a2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Tu equipo</div>
             </div>
           </div>
-
-          <aside class="hero-aside" id="como-funciona" aria-labelledby="ejemplo-title">
-            <span class="eyebrow-label">Ejemplo ilustrativo</span>
-            <h2 class="home-h2 section-title" id="ejemplo-title">Así responde y deriva con tus reglas</h2>
-
-            <div class="example-dialogue">
-              <div class="dialogue-turn dialogue-turn--client">
-                <span class="dialogue-role">Consulta entrante</span>
-                <p>¿Cuánto cuesta el despacho a Providencia y hacen descuento por volumen?</p>
-              </div>
-              <div class="dialogue-turn dialogue-turn--bot">
-                <span class="dialogue-avatar" aria-hidden="true"><i></i><i></i></span>
-                <div class="dialogue-bubble-bot">
-                  <span class="dialogue-role">Asistente TheIA</span>
-                  <p>Según la lista vigente, el despacho en Providencia es de $5.900 en horario hábil. Para descuentos por volumen derivo tu consulta a un ejecutivo con el resumen.</p>
-                </div>
-              </div>
-              <div class="dialogue-turn dialogue-turn--handoff">
-                <span class="dialogue-role">Traspaso humano</span>
-                <p>El asistente se detiene y pasa la conversación al equipo comercial.</p>
-              </div>
-            </div>
-          </aside>
+          <div class="hv2-visual-note">Ejemplo ilustrativo. Los canales y conexiones se ajustan a tu negocio.</div>
         </div>
       </div>
     </section>
 
-    <!-- Bloque 2a: Para quién es -->
-    <section class="home-section home-section--alt" id="que-hacemos" aria-labelledby="que-hacemos-title">
-      <div class="container">
-        <span class="eyebrow-label">Para quién es</span>
-        <h2 class="home-h2 section-title" id="que-hacemos-title">Pensado para dueños y equipos comerciales</h2>
-
-        <div class="audience-stack">
-          <div class="audience-item">
-            <h3>Dueño o founder</h3>
-            <p>Define precios, márgenes y excepciones sin sumar complejidad técnica.</p>
+    <!-- PROBLEMA: planes fijos vs flujo -->
+    <section class="hv2-section" id="problema" aria-labelledby="problema-title">
+      <div class="hv2-wrap hv2-stack">
+        <div class="hv2-sec-head hv2-center">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>El problema</span>
+          <h2 class="hv2-h2 section-title" id="problema-title">Pagar más planes de IA no es lo mismo que usar bien la&nbsp;IA</h2>
+          <p class="hv2-lead">Cada herramienta cobra su mensualidad, trabaja sola y alguien del equipo termina copiando datos de una a otra. Se puede ordenar.</p>
+        </div>
+        <div class="hv2-card hv2-compare">
+          <div class="hv2-compare-left">
+            <span class="hv2-compare-label hv2-compare-label--pain">Hoy, con planes sueltos</span>
+            <div class="hv2-flow-col">
+              <div class="hv2-pill hv2-pill-dashed"><span>Chat de IA para redactar</span><span class="hv2-pill-tag">plan fijo</span></div>
+              <div class="hv2-pill hv2-pill-dashed"><span>Herramienta de agenda</span><span class="hv2-pill-tag">plan fijo</span></div>
+              <div class="hv2-pill hv2-pill-dashed"><span>CRM aparte</span><span class="hv2-pill-tag">plan fijo</span></div>
+              <div class="hv2-pill hv2-pill-dashed"><span>Respuestas a mano en WhatsApp</span><span class="hv2-pill-tag">horas del equipo</span></div>
+            </div>
+            <p class="hv2-compare-foot">Nada se conecta, nadie ve el cuadro completo y el gasto crece mes a mes.</p>
           </div>
-          <div class="audience-item">
-            <h3>Operaciones y comercial</h3>
-            <p>Centraliza cotizaciones, agenda y derivaciones en un mismo flujo.</p>
+          <div class="hv2-compare-right">
+            <span class="hv2-compare-label hv2-compare-label--flow">Con un flujo diseñado por TheIA</span>
+            <div class="hv2-timeline">
+              <div class="hv2-timeline-line" aria-hidden="true"></div>
+              <div class="hv2-timeline-items">
+                <div class="hv2-timeline-item"><span class="hv2-timeline-dot" aria-hidden="true"></span><strong>Entra la consulta por cualquier canal</strong><span>WhatsApp, Instagram, web o correo, en una sola bandeja.</span></div>
+                <div class="hv2-timeline-item"><span class="hv2-timeline-dot" aria-hidden="true"></span><strong>La IA responde con tus precios y reglas</strong><span>Usa cada modelo solo donde aporta.</span></div>
+                <div class="hv2-timeline-item"><span class="hv2-timeline-dot hv2-timeline-dot--gold" aria-hidden="true"></span><strong>Agenda, registra y avisa</strong><span>La cita, el dato en el CRM y la alerta a tu equipo, sin copiar a mano.</span></div>
+                <div class="hv2-timeline-item"><span class="hv2-timeline-dot hv2-timeline-dot--gold" aria-hidden="true"></span><strong>Lo delicado pasa a una persona</strong><span>La IA prepara, la persona decide.</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bloque 2b: Cómo trabajamos -->
-    <section class="home-section" id="como-trabajamos" aria-labelledby="como-trabajamos-title">
-      <div class="container">
-        <span class="eyebrow-label">Cómo trabajamos</span>
-        <h2 class="home-h2 section-title" id="como-trabajamos-title">Configuramos e integramos tu operación</h2>
-
-        <div class="services-editorial">
-          <article class="service-row">
-            <span class="service-row__num">01</span>
-            <div>
-              <h3 class="service-row__title">Configuramos</h3>
-              <p class="service-row__desc">El asistente aprende cómo opera tu empresa, con tus precios, reglas y excepciones. Cuando algo falta o cambió, lo marca y una persona de TheIA lo corrige.</p>
-            </div>
+    <!-- SERVICIOS -->
+    <section class="hv2-section hv2-section--tint" id="servicios" aria-labelledby="servicios-title">
+      <div class="hv2-wrap hv2-stack">
+        <div class="hv2-sec-head hv2-center">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Servicios</span>
+          <h2 class="hv2-h2 section-title" id="servicios-title">Cuatro formas de poner la IA a trabajar para&nbsp;ti</h2>
+        </div>
+        <div class="hv2-g-2">
+          <article class="hv2-card hv2-service-card">
+            <div class="hv2-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+            <span class="hv2-service-num">01</span>
+            <h3>Configuramos</h3>
+            <p>Un asistente con tus precios, horarios y reglas en WhatsApp, Instagram y web. Las excepciones pasan a una persona.</p>
           </article>
-
-          <article class="service-row">
-            <span class="service-row__num">02</span>
-            <div>
-              <h3 class="service-row__title">Integramos</h3>
-              <p class="service-row__desc">Unimos tus canales, el correo con adjuntos, la agenda y el CRM.</p>
-            </div>
+          <article class="hv2-card hv2-service-card">
+            <div class="hv2-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+            <span class="hv2-service-num">02</span>
+            <h3>Integramos</h3>
+            <p>Conectamos agenda, CRM y correo. Si llega una solicitud con adjuntos, los datos quedan ordenados donde los necesitas.</p>
+          </article>
+          <article class="hv2-card hv2-service-card">
+            <div class="hv2-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+            <span class="hv2-service-num">03</span>
+            <h3>Hacemos rendir el&nbsp;gasto</h3>
+            <p>Revisamos qué pagas en herramientas y consumo de IA, sacamos suscripciones duplicadas y usamos cada modelo donde sí aporta.</p>
+          </article>
+          <article class="hv2-card hv2-service-card">
+            <div class="hv2-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></div>
+            <span class="hv2-service-num">04</span>
+            <h3>Campañas que traen&nbsp;clientes</h3>
+            <p>Gestionamos tus campañas de Google Ads y la medición en Analytics, y las conectamos al asistente: cada persona que llega desde un anuncio recibe respuesta al tiro, aunque tu equipo esté ocupado.</p>
           </article>
         </div>
-
-        <div class="services-footer-link">
-          <a href="/servicios" class="link-editorial--paper">Ver detalle de servicios</a>
-        </div>
       </div>
     </section>
 
-    <!-- Bloque 3: Precios (ÚNICA sección oscura de contraste) -->
-    <section class="home-section home-section--dark" id="precios" aria-labelledby="precios-title">
-      <div class="container">
-        <span class="eyebrow-label">Precios claros</span>
-        <h2 class="home-h2 section-title" id="precios-title">Precios públicos por negocio, sin cobro por usuario</h2>
+    <!-- CAPACITACION Y DISEÑO DE FLUJOS -->
+    <section class="hv2-section" id="capacitacion" aria-labelledby="capacitacion-title">
+      <div class="hv2-wrap hv2-g-2-wide">
+        <div class="hv2-cap-copy">
+          <span class="badge hv2-badge-start"><span class="badge-dot" aria-hidden="true"></span>Capacitación y diseño de flujos</span>
+          <h2 class="hv2-h2 section-title" id="capacitacion-title">Tu equipo aprende a usar la IA, y tus procesos quedan diseñados para&nbsp;ella</h2>
+          <p class="hv2-lead">No basta con contratar una herramienta. Mapeamos cómo trabaja tu negocio hoy, diseñamos los flujos donde la IA ahorra tiempo de verdad y capacitamos a tu equipo para operarlos y mejorarlos.</p>
+          <ul class="hv2-checklist">
+            <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Talleres prácticos con tus propios casos, no teoría</li>
+            <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Mapa de flujos: qué hace la IA, qué hace cada persona</li>
+            <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Varios asistentes coordinados, como un equipo, cuando el negocio lo necesita</li>
+          </ul>
+          <a class="btn hv2-btn-s hv2-badge-start" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-capacitacion','capacitacion');}">Conversemos tu caso</a>
+        </div>
 
-        <div class="pricing-asymmetric">
-          <div class="price-piece">
-            <span class="price-piece__tag">Puerta de entrada</span>
-            <h3 class="price-piece__title">Pack Despegue</h3>
-            <p class="price-piece__figure">$50.000 <span class="price-piece__unit">CLP + IVA · pago único, 100% abonable</span></p>
-            <p class="home-copy">Auditoría de 1 canal en vivo y análisis de 1 Compra Ágil de Mercado Público.</p>
-            <div class="price-figures-inline">
-              <div>
-                <span class="price-stat__num">Pago único</span>
-                <span class="price-stat__label">sin compromiso mensual</span>
-              </div>
-              <div>
-                <span class="price-stat__num">100%</span>
-                <span class="price-stat__label">abonable al plan</span>
-              </div>
-            </div>
-            <div>
-              <a href="/auditoria-contactabilidad" class="link-editorial">Conocer Pack Despegue</a>
-            </div>
-          </div>
-
-          <div class="price-piece">
-            <span class="price-piece__tag">Operación mensual</span>
-            <h3 class="price-piece__title">Suscripción TheIA</h3>
-            <p class="price-piece__figure">Desde $250.000 <span class="price-piece__unit">CLP + IVA/mes · sin permanencia</span></p>
-            <p class="home-copy">WhatsApp, Instagram DM, WebChat, correo con lectura de adjuntos, agenda, Módulo CRM incluido ($0 por usuario adicional) y acompañamiento operativo.</p>
-            <div>
-              <a href="/precios" class="link-editorial">Ver detalle de precios y alcance</a>
-            </div>
+        <!-- Visual: mapa de flujo -->
+        <div class="hv2-card hv2-stages-card" role="img" aria-label="Mapa de un flujo de IA en cuatro etapas: mapeamos, diseñamos, conectamos y capacitamos">
+          <span class="hv2-kicker">Así trabajamos un flujo</span>
+          <div class="hv2-stages-list">
+            <div class="hv2-stage"><span class="hv2-stage-num">1</span><div><strong>Mapeamos</strong><span>Cómo llegan hoy las consultas y quién hace qué</span></div></div>
+            <div class="hv2-stage hv2-stage--2"><span class="hv2-stage-num">2</span><div><strong>Diseñamos</strong><span>Qué resuelve la IA y dónde entra una persona</span></div></div>
+            <div class="hv2-stage hv2-stage--3"><span class="hv2-stage-num hv2-stage-num--gold">3</span><div><strong>Conectamos</strong><span>Canales, agenda y CRM en un solo flujo</span></div></div>
+            <div class="hv2-stage hv2-stage--4"><span class="hv2-stage-num hv2-stage-num--gold">4</span><div><strong>Capacitamos</strong><span>Tu equipo lo opera y lo mejora</span></div></div>
           </div>
         </div>
-
-        <p class="pricing-channel-note">
-          WhatsApp Business es un canal de terceros operado por Meta, que puede cobrar por mensajes entregados según país y categoría. Revisa el detalle en <a href="/terminos.html">Términos de Servicio</a>.
-        </p>
       </div>
     </section>
 
-    <!-- Bloque 5: FAQ corto (3 preguntas, sin repetir Pack Despegue) -->
-    <section class="home-section" id="faq" aria-labelledby="faq-title">
-      <div class="container">
-        <span class="eyebrow-label">Preguntas frecuentes</span>
-        <h2 class="home-h2 section-title" id="faq-title">Tres dudas antes de partir</h2>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>¿Hay contrato de permanencia?</summary>
-            <div class="faq-item__body">
-              No. La suscripción es mensual y puedes pausar o terminar cuando quieras.
+    <!-- PRODUCTO: chat + panel -->
+    <section id="como" aria-labelledby="como-title">
+      <div class="hv2-wrap hv2-stack">
+        <div class="hv2-sec-head hv2-center">
+          <span class="badge badge--on-dark"><span class="badge-dot" aria-hidden="true"></span>En la práctica</span>
+          <h2 class="hv2-h2 section-title" id="como-title">Responde con tus reglas y tú ves todo en un&nbsp;panel</h2>
+          <p class="hv2-lead">Una bandeja para todos los canales, el historial de cada cliente y la opción de tomar la conversación cuando quieras.</p>
+        </div>
+        <div class="hv2-g-2 hv2-practice-grid">
+          <!-- Chat mock -->
+          <div class="hv2-mock-card">
+            <div class="hv2-mock-head">
+              <div class="hv2-avatar-c" aria-hidden="true">C</div>
+              <div><strong>Cliente por WhatsApp</strong><div class="hv2-mock-sub">Ejemplo ilustrativo: arriendo de bodegas</div></div>
             </div>
+            <div class="hv2-bubble-in">Hola, ¿tienen bodegas chicas disponibles? Necesito unos 6 m². ¿Y dan domicilio tributario?</div>
+            <div class="hv2-bubble-out">Hola. Hoy tenemos una de 6 m² y otra de 7 m². Te puedo agendar una visita. Lo del domicilio tributario te lo confirma una persona del equipo.</div>
+            <div class="hv2-bubble-in">Me sirve ver la de 6 m² el sábado en la mañana.</div>
+            <div class="hv2-bubble-out">Listo, quedó agendada tu visita el sábado a las 11:00. Te avisaremos 24 horas y 1 hora antes.</div>
+            <div class="hv2-lead-pill"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Lead calificado · aviso enviado al equipo</div>
+          </div>
+          <!-- Panel mock -->
+          <div class="hv2-mock-card">
+            <div class="hv2-mock-head hv2-mock-head--between">
+              <strong>Tu panel</strong>
+              <span class="hv2-mock-sub">Ejemplo ilustrativo</span>
+            </div>
+            <span class="hv2-kicker">Embudo de clientes</span>
+            <div class="hv2-funnel">
+              <div class="hv2-funnel-row"><span>Visitantes</span><div class="hv2-bar hv2-bar--1"></div></div>
+              <div class="hv2-funnel-row"><span>Interesados</span><div class="hv2-bar hv2-bar--2"></div></div>
+              <div class="hv2-funnel-row"><span>Calificados</span><div class="hv2-bar hv2-bar--3"></div></div>
+              <div class="hv2-funnel-row"><span>Ventas</span><div class="hv2-bar hv2-bar--4"></div></div>
+            </div>
+            <span class="hv2-kicker">Bandeja unificada</span>
+            <div class="hv2-inbox">
+              <div class="hv2-inbox-row"><span>WhatsApp · domicilio tributario</span><span class="hv2-inbox-tag hv2-inbox-tag--human">Persona</span></div>
+              <div class="hv2-inbox-row"><span>WhatsApp · visita bodega 6 m²</span><span class="hv2-inbox-tag hv2-inbox-tag--ai">Agendado</span></div>
+              <div class="hv2-inbox-row"><span>Correo · cotización con adjunto</span><span class="hv2-inbox-tag hv2-inbox-tag--ai">En CRM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASOS -->
+    <section class="hv2-section" id="como-empezamos" aria-labelledby="pasos-title">
+      <div class="hv2-wrap hv2-stack">
+        <div class="hv2-sec-head hv2-center">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Cómo empezamos</span>
+          <h2 class="hv2-h2 section-title" id="pasos-title">De la primera conversación a tu flujo&nbsp;funcionando</h2>
+        </div>
+        <div class="hv2-g-4">
+          <div class="hv2-steps-line" aria-hidden="true"></div>
+          <div class="hv2-step"><span class="hv2-step-num">1</span><strong>Demo de 30 minutos</strong><span>Conocemos tu negocio y lo que hoy te quita tiempo.</span></div>
+          <div class="hv2-step"><span class="hv2-step-num">2</span><strong>Pack Despegue</strong><span>Revisamos tu canal en vivo y te mostramos qué mejorar.</span></div>
+          <div class="hv2-step"><span class="hv2-step-num">3</span><strong>Puesta en marcha</strong><span>Configuramos, conectamos y probamos contigo.</span></div>
+          <div class="hv2-step"><span class="hv2-step-num hv2-step-num--gold">4</span><strong>Acompañamiento</strong><span>Ajustamos reglas y capacitamos a tu equipo.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section class="hv2-section hv2-section--tint" id="precios" aria-labelledby="precios-title">
+      <div class="hv2-wrap hv2-stack">
+        <div class="hv2-sec-head hv2-center">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Precios</span>
+          <h2 class="hv2-h2 section-title" id="precios-title">Precios claros, sin&nbsp;permanencia</h2>
+          <p class="hv2-lead">Cobramos por negocio, no por usuario. Todo tu equipo entra sin costo extra.</p>
+        </div>
+        <div class="hv2-g-2 hv2-pricing-grid">
+          <article class="hv2-card hv2-price-card">
+            <span class="badge hv2-badge-start"><span class="badge-dot" aria-hidden="true"></span>Puerta de entrada</span>
+            <h3>Pack Despegue</h3>
+            <div class="hv2-price-amount"><span class="hv2-price-num">$50.000</span><span class="hv2-price-unit">+ IVA, pago único</span></div>
+            <p>Auditoría de tu canal en vivo y análisis de un requerimiento de Compra Ágil. 100% abonable a tu mensualidad si contratas.</p>
+            <a class="btn hv2-btn-s hv2-price-cta" href="/auditoria-contactabilidad">Quiero el Pack Despegue</a>
+          </article>
+          <article class="hv2-card hv2-price-card hv2-price-card--featured">
+            <span class="badge hv2-badge-start"><span class="badge-dot" aria-hidden="true"></span>Operación mensual</span>
+            <h3>Suscripción TheIA</h3>
+            <div class="hv2-price-amount"><span class="hv2-price-unit">desde</span><span class="hv2-price-num">$250.000</span><span class="hv2-price-unit">+ IVA/mes</span></div>
+            <ul class="hv2-checklist">
+              <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>WhatsApp, Instagram y chat web</li>
+              <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>CRM incluido y usuarios ilimitados</li>
+              <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Agendamiento y correo con adjuntos</li>
+              <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#483984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sin contrato de permanencia</li>
+            </ul>
+            <a class="btn hv2-btn-p hv2-price-cta" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-precios','precios');}">Agenda una demo</a>
+          </article>
+        </div>
+        <div class="hv2-meta-note">Los mensajes de WhatsApp los cobra Meta según país, categoría y sus reglas vigentes; se informan por separado.</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="hv2-section" id="faq" aria-labelledby="faq-title">
+      <div class="hv2-wrap hv2-g-2-wide hv2-faq-grid">
+        <div class="hv2-sec-head">
+          <span class="badge hv2-badge-start"><span class="badge-dot" aria-hidden="true"></span>Preguntas frecuentes</span>
+          <h2 class="hv2-h2 section-title" id="faq-title">Lo que más nos&nbsp;preguntan</h2>
+          <p class="hv2-lead">¿Otra duda? Escríbenos a <a class="hv2-mail-link" href="mailto:hola@theia.cl">hola@theia.cl</a>.</p>
+        </div>
+        <div class="hv2-faq-list">
+          <details class="hv2-card hv2-faq-item" open>
+            <summary>¿Tengo que dejar los planes de IA que ya pago?<span class="hv2-faq-plus" aria-hidden="true">+</span></summary>
+            <p>No necesariamente. Revisamos lo que usas y te decimos qué conviene mantener, conectar o dejar de pagar.</p>
           </details>
-
-          <details class="faq-item">
-            <summary>¿Los mensajes de WhatsApp están incluidos?</summary>
-            <div class="faq-item__body">
-              No. WhatsApp Business es operado por Meta, que puede aplicar cargos por mensaje entregado según sus tarifas vigentes; el detalle está en <a href="/terminos.html">Términos de Servicio</a>.
-            </div>
+          <details class="hv2-card hv2-faq-item">
+            <summary>¿Hay permanencia?<span class="hv2-faq-plus" aria-hidden="true">+</span></summary>
+            <p>No. La suscripción es mensual y puedes terminarla cuando quieras.</p>
           </details>
-
-          <details class="faq-item">
-            <summary>¿Qué pasa si cambian nuestros precios o reglas?</summary>
-            <div class="faq-item__body">
-              Se actualiza sin reconstruir el flujo; avisas el cambio por correo o WhatsApp y nuestro equipo ajusta la configuración.
-            </div>
+          <details class="hv2-card hv2-faq-item">
+            <summary>¿La capacitación es para cualquier equipo?<span class="hv2-faq-plus" aria-hidden="true">+</span></summary>
+            <p>Sí. Trabajamos con tus casos reales, al ritmo de tu equipo, sin conocimientos técnicos previos.</p>
+          </details>
+          <details class="hv2-card hv2-faq-item">
+            <summary>¿Qué pasa si la IA no sabe responder?<span class="hv2-faq-plus" aria-hidden="true">+</span></summary>
+            <p>Deriva la conversación a una persona de tu equipo, que puede responder desde el mismo panel.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Bloque 6: Cierre + frase de criterio humano -->
-    <section class="home-section home-section--alt" id="cierre" aria-labelledby="cierre-title">
-      <div class="container">
-        <div class="closing-block">
-          <span class="eyebrow-label">Siguiente paso</span>
-          <h2 class="home-h2 section-title" id="cierre-title">Revisamos tu flujo real en 30 minutos</h2>
-          <p class="closing-criterion">La IA responde y ordena lo repetitivo con tus datos; las excepciones comerciales pasan siempre a una persona.</p>
-          <a href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" class="btn btn-ink" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-final','cierre');}">Agenda una demo</a>
+    <!-- CTA -->
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="hv2-wrap">
+        <div class="hv2-cta-box">
+          <div class="hv2-cta-dots" aria-hidden="true"></div>
+          <h2 class="hv2-h2 section-title" id="demo-title">¿Cuánto de tu gasto en IA está trabajando de&nbsp;verdad?</h2>
+          <p class="hv2-lead">En 30 minutos revisamos tu caso y te decimos qué conectar, qué automatizar y qué dejar de pagar.</p>
+          <div class="hv2-cta-actions">
+            <a class="btn hv2-btn-g-lg" href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-final','cierre');}">Agenda una demo</a>
+            <a class="hv2-btn-wa-outline" href="https://wa.me/12063858350" target="_blank" rel="noopener" onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('wa-final','cierre');}">Escríbenos por WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer site-footer--minimal site-footer--paper">
+  <!-- FOOTER -->
+  <footer class="site-footer site-footer--paper site-footer--home-v2">
     <div class="footer-inner">
       <div class="footer-col footer-col--brand">
-        <a href="/" class="logo" aria-label="TheIA inicio">
-          <img src="/logo-nav.png" alt="TheIA" width="81" height="72" />
+        <a href="/" class="logo" aria-label="TheIA, inicio">
+          <img src="/logo-nav.png" alt="TheIA" width="72" height="64" />
         </a>
-        <p>Configuramos e integramos inteligencia artificial para MiPymes en Chile.</p>
+        <p>Configuramos, integramos y diseñamos flujos de inteligencia artificial para pymes en Chile.</p>
+        <img class="hv2-nvidia-badge" src="/nvidia-inception-program-badge.svg" alt="Miembro de NVIDIA Inception Program" width="168" height="72" />
+        <p class="hv2-foot-gfs">Parte de Google for Startups · Desarrollado en Google Cloud</p>
       </div>
 
       <div class="footer-col">
-        <h4>Navegación</h4>
+        <h4>Servicios</h4>
         <div class="footer-links-group">
           <a href="/servicios">Servicios</a>
+          <a href="/#capacitacion">Capacitación</a>
           <a href="/precios">Precios</a>
           <a href="/auditoria-contactabilidad">Pack&nbsp;Despegue</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <div class="footer-links-group">
           <a href="/nosotros">Nosotros</a>
           <a href="/blog/">Blog</a>
+          <a href="/confianza">Confianza</a>
         </div>
       </div>
 
@@ -374,11 +482,10 @@
     </div>
 
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 THEIA SERVICIOS TECNOLÓGICOS SpA. Santiago, Chile.</p>
+      <p class="footer-copy">© 2026 THEIA SERVICIOS TECNOLÓGICOS SpA · Santiago, Chile</p>
       <div class="footer-legal-links">
         <a href="/privacidad">Privacidad</a>
         <a href="/terminos.html">Términos</a>
-        <a href="/confianza">Confianza</a>
       </div>
     </div>
   </footer>

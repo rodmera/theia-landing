@@ -119,8 +119,12 @@ def audit_page(page: pathlib.Path) -> list[str]:
         errs.append(f"{rel}: falta <footer>")
     else:
         foot_html = m_foot.group(0)
-        if "site-footer--minimal" not in foot_html or "site-footer--paper" not in foot_html:
-            errs.append(f"{rel}: <footer> no usa variante site-footer--minimal site-footer--paper")
+        has_valid_footer = (
+            ("site-footer--minimal" in foot_html or "site-footer--home-v2" in foot_html)
+            and "site-footer--paper" in foot_html
+        )
+        if not has_valid_footer:
+            errs.append(f"{rel}: <footer> no usa variante site-footer--minimal/home-v2 site-footer--paper")
         if 'src="/logo-nav.png"' not in foot_html:
             errs.append(f"{rel}: <footer> no usa /logo-nav.png sobre fondo oscuro")
         if "logo-dark.png" in foot_html or "logo-tight.png" in foot_html or 'src="/logo.png"' in foot_html:
