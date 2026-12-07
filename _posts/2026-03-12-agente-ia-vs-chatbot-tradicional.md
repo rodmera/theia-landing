@@ -35,6 +35,8 @@ Bot: ¿Qué categoría te interesa?
 - Cada cambio en tu negocio requiere reprogramar flujos
 - La experiencia se siente robótica y frustrante
 
+Además, muchos negocios intentan armar estos flujos por su cuenta en herramientas visuales y descubren demasiado tarde el costo de mantenerlos; aquí explicamos [por qué las herramientas no-code suelen convertirse en una trampa de tiempo para una pyme](/blog/mito-no-code-para-pymes/).
+
 ## Agente de IA: entiende, decide y actúa
 
 Un agente de IA usa **modelos de lenguaje** (la misma tecnología detrás de ChatGPT y Gemini) para entender lo que el cliente quiere y responder de forma natural:

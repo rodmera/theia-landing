@@ -43,7 +43,7 @@ Entregas la información de tu negocio — catálogo, preguntas frecuentes, hora
 
 ## El costo oculto del self-service
 
-Muchas plataformas se venden como "fáciles de configurar". Y técnicamente lo son — tienen interfaces drag-and-drop, tutoriales, documentación. Pero hay un costo que no aparece en la página de precios: **tu tiempo**.
+Muchas plataformas se venden como "fáciles de configurar". Y técnicamente lo son — tienen interfaces drag-and-drop, tutoriales, documentación. Pero hay un costo que no aparece en la página de precios: **tu tiempo**. En otro artículo detallamos [por qué el no-code no resuelve la atención de una pyme](/blog/mito-no-code-para-pymes/) cuando el dueño termina manteniendo flujos en lugar de vender.
 
 Si eres dueño de una PYME en Chile, probablemente haces de todo: ventas, operaciones, cobranza, logística. ¿Cuántas horas puedes dedicar a aprender una plataforma nueva?
 
@@ -77,7 +77,7 @@ Al final, la pregunta no es "¿cuál es mejor?" sino **"¿cuál se adapta a mi r
 
 Si tienes un equipo de marketing digital con tiempo para configurar y optimizar, el self-service puede darte más flexibilidad. Pero si eres como la mayoría de dueños de PYMEs en Chile — con mil cosas que hacer y poco tiempo libre — lo que necesitas es que alguien te entregue el agente funcionando.
 
-No hay nada de malo en pedir ayuda. De hecho, es la decisión más inteligente que puedes tomar: **invertir en el resultado, no en el proceso.**
+No hay nada de malo en pedir ayuda. De hecho, es la decisión más inteligente que puedes tomar: **invertir en el resultado, no en el proceso.** Lo mismo aplica cuando usas IA para tareas operativas fuera de WhatsApp, como [analizar una Compra Ágil de Mercado Público con revisión humana](/blog/compra-agil-mercado-publico-ia/) antes de decidir si cotizas.
 
 ---
 

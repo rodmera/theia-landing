@@ -1,11 +1,14 @@
 ---
 title: "Cómo Automatizar las Ventas por WhatsApp en 7 Pasos (Sin Perder el Toque Humano)"
 category: Estrategia
-reading_time: 5
+reading_time: 7
 author: Equipo TheIA
+excerpt: "Secuencia operativa en 7 pasos para automatizar ventas por WhatsApp en tu pyme: qué decides tú, qué hace la IA y cuándo traspasar a una persona."
 ---
 
 Automatizar ventas por WhatsApp no significa convertir tu negocio en un robot frío que repite respuestas genéricas. Significa liberar tu tiempo para lo que importa — cerrar ventas grandes, atender clientes VIP, y hacer crecer tu negocio — mientras un agente inteligente maneja el 80% de las conversaciones rutinarias.
+
+Si primero necesitas entender qué es un chatbot de WhatsApp, cómo funciona y qué evaluar antes de elegir proveedor, revisa nuestra [guía de chatbot WhatsApp para pymes en Chile](/blog/chatbot-whatsapp-chile-guia-pymes/). En este artículo nos enfocamos en la **secuencia operativa**: qué decisiones toma el dueño en cada paso, qué ejecuta la IA configurada y qué revisa una persona antes de salir a atender clientes reales.
 
 Estos son los 7 pasos para hacerlo bien.
 
@@ -86,6 +89,39 @@ Una vez que WhatsApp funciona, el mismo agente puede atender:
 
 Esto es lo que se llama **atención omnicanal** — y para el cliente, la experiencia es transparente.
 
+## Secuencia operativa: qué decides tú y qué revisa una persona antes de activar
+
+Un error frecuente al activar un agente de WhatsApp es cargarlo con documentos sueltos y conectarlo de inmediato al número comercial. Para evitar respuestas imprecisas frente a clientes reales, conviene separar responsabilidades antes de encender la operación:
+
+- **Qué decide el dueño del negocio:** define precios vigentes, condiciones de despacho, excepciones que requieren aprobación manual y qué temas nunca debe responder la IA (por ejemplo, reclamos legales, descuentos especiales o devoluciones fuera de política).
+- **Qué configura el equipo técnico:** traduce esas reglas a instrucciones concretas, conecta el catálogo o la agenda y fija límites explícitos para que el agente derive cuando falta un dato en lugar de improvisar.
+- **Qué revisa una persona antes de activar:** se ejecutan conversaciones de prueba con preguntas reales sacadas del historial del negocio —incluyendo mensajes ambiguos, precios especiales y reclamos— y una persona valida respuesta por respuesta antes de abrir el canal al público.
+
+## Ejemplo ilustrativo de conversación con traspaso
+
+El siguiente intercambio es un **ejemplo ilustrativo** de cómo opera la separación entre respuesta configurada y derivación humana en una distribuidora de insumos:
+
+```
+Cliente: Hola, necesito 40 cajas de guantes nitrilo talla M para despacho el jueves a Quilicura. ¿Hacen factura con crédito a 30 días?
+Agente:  Hola. Tenemos disponibilidad de guantes de nitrilo talla M y despachamos a Quilicura los jueves. Para compras con factura y crédito a 30 días necesito que lo valide un ejecutivo comercial. ¿Me confirmas el RUT de tu empresa y un correo para derivar tu solicitud ahora?
+Cliente: Sí, RUT 76.XXX.XXX-K y compras@empresa-ejemplo.cl
+Agente:  Perfecto, ya registré el detalle de las 40 cajas, comuna de despacho y datos de facturación. Te paso con un ejecutivo del equipo para confirmar condiciones de crédito y cerrar la orden.
+```
+
+Observa el límite: la IA resuelve disponibilidad, despacho y captura de datos ordenados, pero no promete crédito ni fija condiciones comerciales que dependen del criterio de una persona.
+
+## Checklist de traspaso a humano
+
+Antes de dar por lista tu configuración, verifica que el agente derive con resumen completo cuando ocurra cualquiera de estas situaciones:
+
+1. **Solicitud fuera de catálogo o volumen mayorista:** cotizaciones a medida, licitaciones o descuentos no publicados.
+2. **Condiciones financieras especiales:** crédito a plazo, facturación especial o acuerdos comerciales previos.
+3. **Señal de reclamo o molestia:** demora en un despacho, producto dañado o pedido de devolución.
+4. **Dato ausente en la base de conocimiento:** si el precio o stock no figura actualizado, el agente avisa y escala sin inventar.
+5. **Petición directa del cliente:** cada vez que la persona escribe que prefiere hablar con un ejecutivo.
+
+Para estimar el presupuesto completo de operar un esquema así en pesos chilenos —incluyendo configuración, mensajería y supervisión—, revisa nuestro desglose de [cuánto cuesta un agente de IA en Chile](/blog/cuanto-cuesta-agente-ia-chile/).
+
 ## El error más común
 
 El mayor error que vemos en PYMEs chilenas es implementar un "chatbot" que en realidad es un menú de opciones disfrazado. El cliente escribe "quiero agendar para el martes" y el bot responde "Selecciona una opción: 1) Horarios 2) Precios 3) Contacto".
@@ -100,7 +136,7 @@ Y si quieres ver las [funciones completas](/funciones) de un agente IA o compara
 
 ## Empieza hoy
 
-No necesitas un equipo de tecnología ni meses de implementación. [Agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA) y te mostramos cómo se ve esto funcionando con tu negocio real.
+No necesitas un equipo técnico interno ni proyectos de meses. Puedes [agendar una demo breve](https://calendar.app.google/ZDjEtqCXTJVxzi7bA) para ver cómo operaría este flujo con tus mensajes y tu catálogo.
 
 ---
 
