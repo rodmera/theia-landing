@@ -387,19 +387,46 @@ body.theme-paper.page-v2 .flowline {
   }
 }
 
+/* Hero tiles flex (2x3 en desktop, 2 cols flex en móvil sin CSS grid) */
+body.theme-paper.page-v2 .pv2-hero-tiles {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  padding: 24px !important;
+}
+
+body.theme-paper.page-v2 .pv2-hero-tiles > .htile {
+  flex: 1 1 calc(50% - 6px) !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
 /* Responsive <=720px: 1 columna obligatoria en TODAS las grillas */
 @media (max-width: 720px) {
   body.theme-paper.page-v2 .pv2-wrap {
     padding-inline: 20px !important;
   }
   body.theme-paper.page-v2 .pv2-section {
-    padding: 32px 0 !important;
+    padding: 24px 0 !important;
   }
   body.theme-paper.page-v2 section#demo.pv2-section {
-    padding-top: 20px !important;
+    padding-top: 16px !important;
   }
   body.theme-paper.page-v2 .pv2-services-stack {
-    gap: 36px !important;
+    gap: 24px !important;
+  }
+  body.theme-paper.page-v2 .pv2-services-stack > .g-2-wide {
+    gap: 16px !important;
+  }
+  body.theme-paper.page-v2 .pv2-hero-tiles {
+    padding: 16px !important;
+    gap: 8px !important;
+  }
+  body.theme-paper.page-v2 .pv2-hero-tiles > .htile {
+    padding: 10px 8px !important;
+  }
+  body.theme-paper.page-v2 .price-card :is(.pv2-btn-p, .pv2-btn-s) {
+    width: 100% !important;
   }
   body.theme-paper.page-v2 :is(.g-hero, .g-2, .g-2-wide, .g-3, .g-4, .compare, .intg, .pv2-grid-collapse) {
     grid-template-columns: 1fr !important;

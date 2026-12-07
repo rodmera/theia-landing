@@ -44,8 +44,8 @@ def test_h1_left_edge_unico(mobile_page, desktop_page, path):
                 return { diffs };
             }
             const mid = window.innerWidth / 2;
-            const isHomeV2Desktop = document.body.classList.contains('home-v2') && window.innerWidth > 720;
-            if (!isHomeV2Desktop) {
+            const isTwoColHeroDesktop = (document.body.classList.contains('home-v2') || (document.body.classList.contains('page-v2') && !!document.querySelector('#hero .g-hero'))) && window.innerWidth > 720;
+            if (!isTwoColHeroDesktop) {
                 const hr = h1.getBoundingClientRect();
                 const h1Mid = (hr.left + hr.right) / 2;
                 if (Math.abs(h1Mid - mid) > 8) diffs.push(`h1.mid=${Math.round(h1Mid)} vs vw/2=${mid}`);
