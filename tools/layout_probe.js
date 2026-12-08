@@ -276,5 +276,15 @@
     }
   }
   out.footerIssues = footerIssues;
+
+  // 13. Badges compactos: ningún .badge visible puede estirarse más de 320px de ancho
+  const badgeIssues = [];
+  document.querySelectorAll('.badge').forEach(b => {
+    if (!vis(b)) return;
+    const w = Math.round(b.getBoundingClientRect().width);
+    if (w > 320) badgeIssues.push(`.badge '${(b.innerText || '').trim().slice(0, 30)}' ancho=${w}px > 320px`);
+  });
+  out.badgeIssues = badgeIssues;
+
   return out;
 }

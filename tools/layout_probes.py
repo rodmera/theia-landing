@@ -39,4 +39,6 @@ def summarize(results, gap_m, gap_d):
             fails.append((path, w, "centrado_movil", x))
         for x in m.get("footerIssues", []):
             fails.append((path, w, "footer_movil", x))
+        for x in m.get("badgeIssues", []):
+            fails.append((path, w, "badge_ancho", x))
     return fails

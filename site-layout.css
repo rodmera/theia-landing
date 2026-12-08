@@ -948,7 +948,9 @@ body.theme-paper .badge {
   text-transform: uppercase !important;
   line-height: 1 !important;
   border: 0 !important;
-  width: auto !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  align-self: flex-start;
   margin-bottom: 12px;
 }
 
