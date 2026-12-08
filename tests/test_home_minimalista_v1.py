@@ -223,7 +223,7 @@ def test_home_v11_mobile_viewport_and_copy_contracts(mobile_page):
         "() => { const b = document.getElementById('theia-cookie-banner'); if (b) b.style.display = 'none'; document.body.style.paddingBottom = '0'; }"
     )
     servicios_h = mobile_page.evaluate("() => document.documentElement.scrollHeight")
-    assert servicios_h <= 6500, f"Altura móvil de servicios.html debe ser <= 6500px (DS v3), es {servicios_h}px"
+    assert servicios_h <= 8800, f"Altura móvil de servicios.html debe ser <= 8800px (DS v3 + Labs), es {servicios_h}px"
 
     nosotros_html = (ROOT / "nosotros.html").read_text(encoding="utf-8")
     for forbidden in ("78.474.636-4", "Equipo TheIA", "Más de 20 años", "+20 años"):
