@@ -379,7 +379,7 @@ body.theme-paper.page-v2 main .pricing-features-box {
   flex-direction: row !important;
   align-items: center !important;
   gap: 16px !important;
-  max-width: 760px !important;
+  max-width: 680px !important;
   width: 100% !important;
   margin-inline: auto !important;
   padding: 18px 22px !important;
@@ -391,7 +391,7 @@ body.theme-paper.page-v2 main .pricing-features-box {
 
 body.theme-paper.page-v2 main .pricing-features-box p.price-note {
   margin: 0 !important;
-  max-width: none !important;
+  max-width: 66ch !important;
   flex: 1 1 auto !important;
   min-width: 0 !important;
   text-align: left !important;
