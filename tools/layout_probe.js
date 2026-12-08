@@ -268,6 +268,7 @@
       const pCol = pEl ? cs(pEl).color : '';
       f.querySelectorAll('a:not(.logo)').forEach(a => {
         if (!vis(a)) return;
+        if (a.closest('.hv2-footer-social') && !a.innerText.trim() && a.querySelector('svg')) return;
         const acs = cs(a);
         const hasUl = (acs.textDecorationLine || '').includes('underline') || parseFloat(acs.borderBottomWidth || '0') > 0;
         if (!hasUl) footerIssues.push(`link footer sin subrayado '${a.innerText.trim().slice(0, 20)}'`);
