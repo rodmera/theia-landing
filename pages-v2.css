@@ -101,6 +101,14 @@ body.theme-paper.page-v2 .pv2-hero-center :is(h1.pv2-h1, h2.pv2-h2, p.pv2-lead) 
 
 body.theme-paper.page-v2 .badge {
   margin-bottom: 0 !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  align-self: flex-start !important;
+}
+
+body.theme-paper.page-v2 .pv2-sec-head.pv2-center .badge,
+body.theme-paper.page-v2 .pv2-hero-center .badge {
+  align-self: center !important;
 }
 
 /* Secciones y Hero v2 */
@@ -124,7 +132,7 @@ body.theme-paper.page-v2 .pv2-section {
 }
 
 body.theme-paper.page-v2 section#demo.pv2-section {
-  padding: 8px 0 36px !important;
+  padding: 32px 0 36px !important;
 }
 
 body.theme-paper.page-v2 .pv2-section--tint {
@@ -345,6 +353,50 @@ body.theme-paper.page-v2 .pv2-cta-actions {
   align-items: center !important;
 }
 
+/* Precios v2: monto y nota de WhatsApp Business */
+body.theme-paper.page-v2 .pv2-price-row {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+body.theme-paper.page-v2 .pv2-price-amount {
+  font-size: 44px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+body.theme-paper.page-v2 .pv2-price-prefix,
+body.theme-paper.page-v2 .pv2-price-meta {
+  font-size: 15px !important;
+  color: var(--ds-color-muted) !important;
+}
+
+body.theme-paper.page-v2 main .pricing-features-box {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px !important;
+  max-width: 760px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  padding: 18px 22px !important;
+  border-radius: 18px !important;
+  background: var(--ds-color-surface) !important;
+  border: 1px solid var(--ds-color-border-v2) !important;
+  box-sizing: border-box !important;
+}
+
+body.theme-paper.page-v2 main .pricing-features-box p.price-note {
+  margin: 0 !important;
+  max-width: none !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
 /* FAQ details v2 */
 body.theme-paper.page-v2 details.pv2-faq-item {
   padding: 20px 24px !important;
@@ -357,6 +409,9 @@ body.theme-paper.page-v2 details.pv2-faq-item summary {
   justify-content: space-between !important;
   align-items: center !important;
   gap: 16px !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
   font-weight: 600 !important;
   font-size: 1rem !important;
   color: var(--ds-color-ink) !important;
@@ -374,6 +429,7 @@ body.theme-paper.page-v2 details.pv2-faq-item summary::after {
 
 body.theme-paper.page-v2 details.pv2-faq-item p {
   margin: 12px 0 0 0 !important;
+  max-width: none !important;
   color: var(--ds-color-muted) !important;
   font-size: 1rem !important;
   line-height: 1.6 !important;
@@ -437,7 +493,7 @@ body.theme-paper.page-v2 .pv2-hero-tiles > .htile {
     padding: 24px 0 !important;
   }
   body.theme-paper.page-v2 section#demo.pv2-section {
-    padding-top: 16px !important;
+    padding-top: 24px !important;
   }
   body.theme-paper.page-v2 .pv2-services-stack {
     gap: 14px !important;
@@ -476,13 +532,45 @@ body.theme-paper.page-v2 .pv2-hero-tiles > .htile {
   body.theme-paper.page-v2 .price-card :is(.pv2-btn-p, .pv2-btn-s) {
     width: 100% !important;
   }
+  body.theme-paper.page-v2 .pv2-price-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+  body.theme-paper.page-v2 .pv2-price-amount {
+    font-size: clamp(28px, 8vw, 34px) !important;
+  }
   body.theme-paper.page-v2 :is(.g-hero, .g-2, .g-2-wide, .g-3, .g-4, .compare, .intg, .pv2-grid-collapse) {
     grid-template-columns: 1fr !important;
     gap: 20px !important;
   }
-  body.theme-paper.page-v2 :is(.pv2-hero-copy, .pv2-sec-head, .svctext) {
+  body.theme-paper.page-v2 .g-4.pv2-included-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  body.theme-paper.page-v2 .g-4.pv2-included-grid > div {
+    flex: 0 0 calc(50% - 5px) !important;
+    box-sizing: border-box !important;
+    padding: 14px 10px !important;
+    gap: 8px !important;
+  }
+  body.theme-paper.page-v2 .g-4.pv2-included-grid > div > div {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+  }
+  body.theme-paper.page-v2 .g-4.pv2-included-grid > div > strong {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+  body.theme-paper.page-v2 :is(.pv2-hero-copy, .pv2-sec-head, .svctext, .mcenter) {
     align-items: center !important;
     text-align: center !important;
+  }
+  body.theme-paper.page-v2 :is(.pv2-hero-copy, .pv2-sec-head, .svctext, .mcenter) > .badge {
+    align-self: center !important;
   }
   body.theme-paper.page-v2 :is(#main-content h1.pv2-h1, main h2.pv2-h2, main p.pv2-lead) {
     text-align: center !important;
