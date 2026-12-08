@@ -132,7 +132,7 @@ body.theme-paper.page-v2 .pv2-section {
 }
 
 body.theme-paper.page-v2 section#demo.pv2-section {
-  padding: 32px 0 36px !important;
+  padding: 28px 0 36px !important;
 }
 
 body.theme-paper.page-v2 .pv2-section--tint {
@@ -306,7 +306,7 @@ body.theme-paper.page-v2 .rev > :first-child {
 /* Bloque CTA final v2 */
 body.theme-paper.page-v2 .pv2-cta-box {
   border-radius: var(--ds-radius-cta-v2) !important;
-  padding: clamp(32px, 4.5vw, 48px) clamp(24px, 5vw, 56px) !important;
+  padding: clamp(28px, 3.5vw, 40px) clamp(24px, 5vw, 56px) !important;
   background-color: var(--ds-color-brand) !important;
   background-image: linear-gradient(135deg, #483984 0%, #3b2f73 100%) !important;
   display: flex !important;
