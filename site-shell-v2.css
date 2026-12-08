@@ -147,13 +147,13 @@ body.theme-paper footer.site-footer--home-v2 .hv2-footer-social {
   align-items: center !important;
   gap: 12px !important;
   margin-top: 4px !important;
-  margin-left: -9px !important;
+  margin-left: -11px !important;
 }
 
 body.theme-paper footer.site-footer--home-v2 .hv2-footer-social a {
-  width: 40px !important;
-  height: 40px !important;
-  min-height: 40px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
