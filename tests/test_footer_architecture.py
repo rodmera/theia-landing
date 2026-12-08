@@ -48,7 +48,7 @@ def test_all_pages_link_site_footer_css():
 
 
 def test_minimal_pages_have_3_column_footer_without_linkedin():
-    """Todas las 13 páginas reales usan el footer v2 índigo de 4 columnas (con badge NVIDIA), sin LinkedIn."""
+    """Todas las 13 páginas reales usan el footer v2 índigo de 4 columnas (con badges y redes)."""
     for html_file in HTML_FILES_WITH_FOOTER:
         content = html_file.read_text(encoding="utf-8")
         assert "site-footer--home-v2" in content, f"{html_file.name} debe usar .site-footer--home-v2"
@@ -57,9 +57,9 @@ def test_minimal_pages_have_3_column_footer_without_linkedin():
         foot_start = content.rfind("<footer")
         assert foot_start != -1, f"{html_file.name} sin <footer>"
         foot_html = content[foot_start:]
-        assert "linkedin" not in foot_html.lower(), f"{html_file.name} no debe contener LinkedIn en footer"
+        assert "https://www.linkedin.com/company/112228768" in foot_html, f"{html_file.name} debe enlazar LinkedIn en footer"
         assert "/nvidia-inception-program-badge.svg" in foot_html, f"{html_file.name} debe incluir badge NVIDIA en footer"
-        assert "Google for Startups" in foot_html, f"{html_file.name} debe incluir texto Google for Startups en footer"
+        assert "Google for Startups" in foot_html, f"{html_file.name} debe incluir badge Google for Startups en footer"
         assert "/privacidad" in foot_html, f"{html_file.name} debe enlazar /privacidad"
         assert "/terminos.html" in foot_html, f"{html_file.name} debe enlazar /terminos.html"
         assert "/confianza" in foot_html, f"{html_file.name} debe enlazar /confianza"

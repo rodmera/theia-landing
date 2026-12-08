@@ -749,7 +749,7 @@ class FrontendUXAuditor:
                     f"El <footer> tiene {len(cols)} columnas .footer-col en vez de {detalle}."
                 )
 
-            if (is_minimal or is_home_v2) and "linkedin.com" in footer_html.lower():
+            if is_minimal and "linkedin.com" in footer_html.lower():
                 self.log_error(
                     file, line_no, "FOOTER-LINKEDIN-PROHIBIDO",
                     "El footer no debe incluir LinkedIn (regla de negocio 2026-12-03)."

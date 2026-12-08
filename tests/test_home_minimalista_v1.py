@@ -85,7 +85,7 @@ def test_home_pricing_faq_and_exclusions(desktop_page):
     low = html.lower()
 
     assert "exit-overlay" not in low
-    assert "linkedin" not in low
+    assert "https://www.linkedin.com/company/112228768" in low
     assert not re.search(r"\b(OpenAI|LangChain|Ollama|DeepSeek)\b", html), (
         "index.html no debe mostrar franja de modelos (OpenAI|LangChain|Ollama|DeepSeek)"
     )

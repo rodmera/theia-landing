@@ -444,6 +444,7 @@ def test_footer_movil_compacto_y_sin_franja_blanca(browser, path):
             const pColor = p ? getComputedStyle(p).color : '';
             const linkIssues = [];
             for (const a of f.querySelectorAll('a:not(.logo)')) {
+                if (a.closest('.hv2-footer-social')) continue;
                 const cs = getComputedStyle(a);
                 const hasUl = (cs.textDecorationLine || '').includes('underline') || parseFloat(cs.borderBottomWidth || '0') > 0;
                 if (!hasUl) linkIssues.push(`sin subrayado: ${a.innerText.trim()}`);

@@ -129,8 +129,6 @@ def audit_page(page: pathlib.Path) -> list[str]:
             errs.append(f"{rel}: <footer> no usa /logo-nav.png sobre fondo oscuro")
         if "logo-dark.png" in foot_html or "logo-tight.png" in foot_html or 'src="/logo.png"' in foot_html:
             errs.append(f"{rel}: <footer> aún referencia logo.png, logo-dark.png o logo-tight.png")
-        if "linkedin" in foot_html.lower():
-            errs.append(f"{rel}: <footer> contiene mención/enlace a LinkedIn")
         if "/terminos.html" not in foot_html:
             errs.append(f"{rel}: <footer> no enlaza a /terminos.html")
 
