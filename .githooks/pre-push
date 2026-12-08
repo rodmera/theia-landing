@@ -59,6 +59,22 @@ while read -r _local_ref _local_sha remote_ref _remote_sha; do
             fi
         fi
 
+        # 4. Compuerta completa pre-publish (misma que GitHub Actions: pytest + check-site-layout)
+        REPO_ROOT="$(git rev-parse --show-toplevel)"
+        PRE_PUBLISH="$REPO_ROOT/tools/pre-publish.sh"
+        if [ "${SKIP_PRE_PUBLISH:-}" = "1" ]; then
+            echo "⚠️  [PRE-PUSH GATE] tools/pre-publish.sh omitido por SKIP_PRE_PUBLISH=1." >&2
+        elif [ ! -x "$PRE_PUBLISH" ]; then
+            echo "❌ [PRE-PUSH GATE ERROR] No existe o no es ejecutable: $PRE_PUBLISH. Bloqueando push." >&2
+            exit 1
+        else
+            echo "🔍 [PRE-PUSH GATE] Corriendo tools/pre-publish.sh (mismo gate que GitHub Actions)..." >&2
+            if ! "$PRE_PUBLISH" </dev/null; then
+                echo "❌ [PRE-PUSH GATE ERROR] tools/pre-publish.sh fallo. Corrige antes de subir a main." >&2
+                exit 1
+            fi
+        fi
+
         echo "✅ [PRE-PUSH GATE] Validaciones locales aprobadas. Procediendo con push a main." >&2
     fi
 done
