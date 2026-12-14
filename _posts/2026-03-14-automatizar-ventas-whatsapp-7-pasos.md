@@ -64,4 +64,4 @@ La IA resolvió stock, despacho y datos. **La condición comercial la decidió u
 
 ## Siguiente paso
 
-Si quieres partir por tu proceso que más se repite, [agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA) o revisa [cuánto cuesta usar IA en tu pyme](/blog/cuanto-cuesta-agente-ia-chile/).
+Si quieres partir por tu proceso que más se repite, [agenda una demo de 30 minutos](/agendar/) o revisa [cuánto cuesta usar IA en tu pyme](/blog/cuanto-cuesta-agente-ia-chile/).

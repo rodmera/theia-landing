@@ -55,4 +55,4 @@ Los que más nos consultan son inmobiliarias, talleres, servicios a empresas, e-
 
 En TheIA la suscripción parte **desde $250.000 + IVA al mes**, con CRM incluido, usuarios ilimitados y sin permanencia. Si prefieres partir con una revisión, el [Pack Despegue](/auditoria-contactabilidad) cuesta $50.000 + IVA y se abona completo a tu mensualidad. Más detalle en [precios](/precios).
 
-[Agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA) y lo vemos con tus mensajes reales.
+[Agenda una demo de 30 minutos](/agendar/) y lo vemos con tus mensajes reales.

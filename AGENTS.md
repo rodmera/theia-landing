@@ -109,7 +109,7 @@ Después del workflow, comprobar que `https://theia.cl/terminos.html` responda H
 
 ## CTAs
 
-- **Agenda una demo:** `https://calendar.app.google/ZDjEtqCXTJVxzi7bA` (30 minutos; CTA secundario cuando el visitante necesita revisar su caso)
+- **Agenda una demo:** `/agendar/` en la misma pestaña (página dedicada con el calendario de Google Calendar embebido para una demo de 30 minutos; el enlace directo del calendario solo vive en el botón de respaldo «Abrir el calendario» de `/agendar/`). La conversión de Google Ads se mide como visita a `/agendar/`.
 - **Habla con TheIA:** el CTA principal de la home abre `theiaChatOpen()` y demuestra el producto en el WebChat propio.
 - **Atribución del CTA:** siempre llamar al helper compartido `openTheiaChat('<source-estable>')`. El widget valida y envía esa fuente al backend; este guarda el primer origen del contacto sin sobrescribir una campaña existente. Usar identificadores breves en minúsculas y guiones (ejemplo: `atencion-whatsapp`), nunca copy visible ni PII.
 - **WhatsApp:** `https://wa.me/12063858350` (número US +1 206 385-8350, botón secundario en hero + sticky mobile). **⛔ DECISIÓN CERRADA (2026-07-18): este número NO se cambia** — es la línea Kapso actual y no hay presupuesto para línea chilena. PROHIBIDO proponer el cambio de número en reviews, HUs o auditorías.

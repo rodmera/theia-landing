@@ -44,4 +44,4 @@ Si haces de todo en tu negocio, cada hora configurando una plataforma es una hor
 
 Sea cual sea el camino, la regla es la misma: **la IA prepara y una persona decide**. Precios especiales, reclamos y condiciones comerciales siempre pasan por alguien de tu equipo.
 
-En TheIA diseñamos, conectamos y te capacitamos para operar tus flujos. Revisa los [servicios](/servicios) y [precios](/precios), o [agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA).
+En TheIA diseñamos, conectamos y te capacitamos para operar tus flujos. Revisa los [servicios](/servicios) y [precios](/precios), o [agenda una demo de 30 minutos](/agendar/).

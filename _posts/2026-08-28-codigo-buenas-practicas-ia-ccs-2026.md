@@ -50,4 +50,4 @@ Invitamos a fundadores, gerentes comerciales y equipos de operaciones a revisar 
 
 Si buscas aumentar tus ventas por WhatsApp e Instagram con la certeza de un sistema respaldado por ingeniería local y principios éticos claros, conversemos.
 
-👉 **[Agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA)** con nuestro equipo para evaluar tu caso de uso.
+👉 **[Agenda una demo de 30 minutos](/agendar/)** con nuestro equipo para evaluar tu caso de uso.

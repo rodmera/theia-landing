@@ -92,4 +92,4 @@ El enfoque desarrollado por **TheIA** responde a una necesidad no resuelta por l
 
 ---
 
-*¿Quieres revisar qué opción calza con tu pyme? [Agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA) para evaluar tu flujo real.*
+*¿Quieres revisar qué opción calza con tu pyme? [Agenda una demo de 30 minutos](/agendar/) para evaluar tu flujo real.*

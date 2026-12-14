@@ -123,3 +123,56 @@ def test_agendar_responsive_layout_and_no_csp_violation(mobile_page, width, min_
         mobile_page.remove_listener("console", _on_console)
         if prev:
             mobile_page.set_viewport_size(prev)
+
+
+def _find_disallowed_calendar_links(root: Path) -> list[str]:
+    """Retorna archivos del sitio/blog que enlazan a calendar.app.google fuera de agendar/index.html."""
+    skip_dirs = {".git", ".venv", ".venv-test", "__pycache__", "screenshots", "docs", "tests", "tools", "_site"}
+    allowed_exts = {".html", ".md", ".js", ".yml", ".yaml"}
+    violations: list[str] = []
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        rel_path = path.relative_to(root)
+        if any(part in skip_dirs for part in rel_path.parts):
+            continue
+        if path.suffix.lower() not in allowed_exts:
+            continue
+        rel = rel_path.as_posix()
+        text = path.read_text(encoding="utf-8", errors="replace")
+        occurrences = text.lower().count("calendar.app.google")
+        if occurrences == 0:
+            continue
+        if rel == "agendar/index.html":
+            soup = BeautifulSoup(text, "html.parser")
+            cal_links = [
+                a for a in soup.find_all("a", href=True) if "calendar.app.google" in a["href"].lower()
+            ]
+            if occurrences != 1 or len(cal_links) != 1 or cal_links[0].get_text(strip=True) != "Abrir el calendario":
+                violations.append(
+                    f"{rel}: referencias inesperadas a calendar.app.google (total={occurrences}, links={len(cal_links)})"
+                )
+        else:
+            violations.append(f"{rel}: contiene referencia prohibida a calendar.app.google")
+    return violations
+
+
+def test_no_calendar_app_google_links_outside_agendar(tmp_path):
+    """Ninguna página, include, layout, script ni post puede enlazar a calendar.app.google fuera de agendar/index.html."""
+    # Autoverificación negativa: detecta violaciones en HTML, JS, agendar/index.html y bajo un ancestro llamado 'tests'.
+    fake_root = tmp_path / "tests" / "repo"
+    (fake_root / "agendar").mkdir(parents=True)
+    (fake_root / "servicios.html").write_text('<a href="https://calendar.app.google/X">Demo</a>', encoding="utf-8")
+    (fake_root / "site-nav.js").write_text('const u = "https://calendar.app.google/X";', encoding="utf-8")
+    (fake_root / "agendar" / "index.html").write_text(
+        '<a href="https://calendar.app.google/X" onclick="open(\'https://calendar.app.google/X\')">Abrir el calendario</a>',
+        encoding="utf-8",
+    )
+    bad = _find_disallowed_calendar_links(fake_root)
+    assert any("servicios.html" in v for v in bad), bad
+    assert any("site-nav.js" in v for v in bad), bad
+    assert any("agendar/index.html" in v for v in bad), bad
+
+    violations = _find_disallowed_calendar_links(ROOT)
+    assert not violations, "Enlaces prohibidos a calendar.app.google:\n- " + "\n- ".join(violations)
+

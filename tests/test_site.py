@@ -74,7 +74,7 @@ def test_ctas_criticos_index(mobile_page):
     html = mobile_page.content()
     # Número BLOQUEADO por decisión de Rodrigo (2026-07-18): el US +1 206. No cambiarlo.
     assert "wa.me/12063858350" in html, "CTA WhatsApp roto o número cambiado (decisión cerrada: es el +1 206)"
-    assert "calendar.app.google" in html, "link de agendar demo roto"
+    assert 'href="/agendar/"' in html, "link de agendar demo roto"
     # los 3 botones del hero visibles en móvil
     # Brochure fuera del hero por decisión (2026-07-19): el sitio es el brochure;
     # el PDF queda solo como asset del bot en conversación (y el archivo vive en el
@@ -298,21 +298,17 @@ def test_demo_es_30_minutos(mobile_page):
         assert not re.search(r"15 minutos", text), f"{path} volvió a ofrecer demo de 15 minutos (es 30)"
 
 
-def test_demo_link_limpio_nueva_pestaña(desktop_page):
-    """QA de Agendamiento: verifica que los enlaces de agendamiento 'Agenda una demo'
-    apunten a la URL de Google Calendar con target='_blank' y rel='noopener', permitiendo
-    que el flujo de agendamiento funcione sin ser bloqueado por políticas de iframe de Google."""
+def test_demo_link_limpio_misma_pestaña(desktop_page):
+    """QA de Agendamiento: los enlaces 'Agenda una demo' apuntan a /agendar/ en la misma pestaña."""
     goto(desktop_page, "/")
     desktop_page.wait_for_timeout(200)
 
     demo_btn = desktop_page.get_by_role("link", name=re.compile(r"Agenda.*demo", re.I)).first
     href = demo_btn.get_attribute("href") or ""
     target = demo_btn.get_attribute("target") or ""
-    rel = demo_btn.get_attribute("rel") or ""
 
-    assert "calendar.app.google" in href, f"El enlace de demo no apunta a Google Calendar: {href}"
-    assert target == "_blank", f"El enlace de demo no tiene target='_blank': {target}"
-    assert "noopener" in rel, f"El enlace de demo no tiene rel='noopener': {rel}"
+    assert href == "/agendar/", f"El enlace de demo no apunta a /agendar/: {href}"
+    assert target == "", f"El enlace de demo debe abrir en la misma pestaña, tiene target={target!r}"
 
 
 @pytest.mark.parametrize("path", PAGES)

@@ -6,6 +6,7 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ### Cambiado
 
+- **Página `/agendar/` y conversión Ads (2026-12-14):** se crea `agendar/index.html` con Google Calendar embebido (`noindex,follow`) y se repuntean todos los CTAs de agendar del sitio y blog hacia `/agendar/` en la misma pestaña.
 - **Tests más rápidos (2026-08-15):** la suite Playwright pasó de ~5+ min (podía colgarse) a ~47 s. Fixtures `mobile_page`/`desktop_page` ahora son session-scope (un contexto de navegador para toda la suite, no uno por test), los waits de navegación se redujeron a 150-200 ms y la suite corre en paralelo con `pytest-xdist -n 4` (local y en el CI `site-tests.yml`). Se agrega `pytest-xdist` a `tests/requirements.txt`.
 - **Atribución del WebChat:** los CTAs que abren “Habla con TheIA” conservan su identificador de landing hasta el primer mensaje; el CRM y analítica pueden distinguir el origen sin reemplazar campañas previas.
 - **CTAs diferenciados:** “Habla con TheIA” abre el WebChat y “Agenda una demo” coordina con el equipo.

@@ -31,7 +31,7 @@ def test_orquestacion_contains_interactive_evaluator():
     content = ORQUESTACION_HTML.read_text(encoding="utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
     assert 'href="/criterios.html"' not in content
     assert 'href="/precios"' in content
-    assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in content
+    assert 'href="/agendar/"' in content
 
 
 def test_orquestacion_conforms_to_design_system():

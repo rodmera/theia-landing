@@ -60,4 +60,4 @@ Hazte tres preguntas:
 2. **¿Cuántas herramientas pagas hoy para eso?** Si son varias y no se conectan, el problema no es el bot.
 3. **¿Quién debe decidir?** Precios especiales, descuentos y reclamos siempre deben pasar por una persona.
 
-Si quieres ver cómo quedaría en tu caso, [agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA) o parte con el [Pack Despegue](/auditoria-contactabilidad).
+Si quieres ver cómo quedaría en tu caso, [agenda una demo de 30 minutos](/agendar/) o parte con el [Pack Despegue](/auditoria-contactabilidad).

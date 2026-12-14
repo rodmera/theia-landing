@@ -44,6 +44,7 @@ DEFAULT_WIDTHS = [360, 390, 430, 1280]
 FALLBACK_PAGES = ["index", "servicios", "precios", "orquestacion", "casos", "nosotros",
                   "auditoria-contactabilidad", "inmobiliaria", "confianza", "privacidad",
                   "terminos.html", "blog"]
+EXTRA_STATIC_PAGES = ["/agendar/"]
 SHARED_RE = re.compile(r"(^|/)(_includes|_layouts)/|\.css$|^site-nav\.js$|^webchat-cta\.js$|^cc-init\.js$")
 IPHONE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 "
              "(KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1")
@@ -108,7 +109,28 @@ def changed_pages(ref):
     return pages, shared
 
 
+def resolve_urls(base, pages_arg, changed_ref):
+    names = list(pages_arg)
+    extra_urls: list[str] = []
+    if changed_ref is not None:
+        pages, shared = changed_pages(changed_ref)
+        names += pages
+        if shared:
+            log(f"[info] cambios compartidos ({', '.join(shared[:5])}{'…' if len(shared) > 5 else ''}) afectan a todo el sitio: mido todas las páginas")
+            extra_urls = [page_url(base, n) for n in names if n.startswith("/")]
+            names = []
+        elif not names:
+            return []
+    if names:
+        return list(dict.fromkeys(page_url(base, n) for n in names))
+    site_urls = pages_from_sitemap(base) or [page_url(base, n) for n in FALLBACK_PAGES]
+    static_extras = [page_url(base, p) for p in EXTRA_STATIC_PAGES]
+    return list(dict.fromkeys(site_urls + static_extras + extra_urls))
+
+
 def measure(pw, urls, widths, gap_m, gap_d, bust):
+    from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+
     results, errors = [], []
     browser = pw.chromium.launch()
     try:
@@ -116,23 +138,28 @@ def measure(pw, urls, widths, gap_m, gap_d, bust):
             mobile = w < 768
             ctx = browser.new_context(viewport={"width": w, "height": 844 if mobile else 800}, device_scale_factor=1,
                                       is_mobile=mobile, has_touch=mobile, user_agent=IPHONE_UA if mobile else None)
-            pg = ctx.new_page()
-            for u in urls:
-                target = u + (("&" if "?" in u else "?") + f"cb={int(time.time())}" if bust else "")
-                try:
+            try:
+                pg = ctx.new_page()
+                for u in urls:
+                    target = u + (("&" if "?" in u else "?") + f"cb={int(time.time())}" if bust else "")
                     try:
-                        pg.goto(target, wait_until="networkidle", timeout=45000)
-                    except Exception:  # noqa: BLE001
-                        pg.goto(target, wait_until="load", timeout=45000)
-                    pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")
-                    pg.evaluate("async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,50));}window.scrollTo(0,0);}")
-                    pg.wait_for_timeout(700)
-                    m = pg.evaluate(JS_PROBE, {"gap": gap_m if mobile else gap_d})
-                except Exception as exc:  # noqa: BLE001
-                    errors.append({"url": u, "width": w, "error": str(exc)[:200]})
-                    continue
-                results.append({"url": u, "width": w, "m": m})
-            ctx.close()
+                        try:
+                            resp = pg.goto(target, wait_until="networkidle", timeout=45000)
+                        except PlaywrightTimeoutError:
+                            resp = pg.goto(target, wait_until="load", timeout=45000)
+                        if resp is not None and resp.status >= 400:
+                            errors.append({"url": u, "width": w, "error": f"HTTP {resp.status}"})
+                            continue
+                        pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")
+                        pg.evaluate("async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,50));}window.scrollTo(0,0);}")
+                        pg.wait_for_timeout(700)
+                        m = pg.evaluate(JS_PROBE, {"gap": gap_m if mobile else gap_d})
+                    except Exception as exc:  # noqa: BLE001
+                        errors.append({"url": u, "width": w, "error": str(exc)[:200]})
+                        continue
+                    results.append({"url": u, "width": w, "m": m})
+            finally:
+                ctx.close()
     finally:
         browser.close()
     return results, errors
@@ -154,23 +181,10 @@ def main():
 
     base = args.base.rstrip("/")
     widths = [int(x) for x in args.widths.split(",") if x.strip()]
-    names = list(args.pages)
-    extra_urls: list[str] = []
-    if args.changed is not None:
-        pages, shared = changed_pages(args.changed)
-        names += pages
-        if shared:
-            log(f"[info] cambios compartidos ({', '.join(shared[:5])}{'…' if len(shared) > 5 else ''}) afectan a todo el sitio: mido todas las páginas")
-            # Preserva páginas explícitas o subcarpetas noindex (p. ej. /agendar/) fuera del sitemap.
-            extra_urls = [page_url(base, n) for n in names if n.startswith("/")]
-            names = []
-        elif not names:
-            print(f"Sin páginas tocadas respecto de {args.changed}: nada que medir. OK")
-            return 0
-    urls = [page_url(base, n) for n in names] if names else None
-    if urls is None:
-        urls = (pages_from_sitemap(base) or [page_url(base, n) for n in FALLBACK_PAGES]) + extra_urls
-    urls = list(dict.fromkeys(urls))
+    urls = resolve_urls(base, args.pages, args.changed)
+    if not urls:
+        print(f"Sin páginas tocadas respecto de {args.changed}: nada que medir. OK")
+        return 0
 
     try:
         from playwright.sync_api import sync_playwright

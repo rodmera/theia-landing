@@ -69,7 +69,7 @@ def test_ccs_pdf_link_contract():
 def test_cta_demo_present_without_broken_js():
     """AC3: CTA de agendamiento de demo presente y sin openTheiaChat que cause error JS."""
     content = POST_PATH.read_text(encoding="utf-8")
-    calendar_url = "https://calendar.app.google/ZDjEtqCXTJVxzi7bA"
+    calendar_url = "/agendar/"
     assert calendar_url in content
     # _layouts/post.html no carga webchat-cta.js, openTheiaChat fallaría
     assert "openTheiaChat(" not in content

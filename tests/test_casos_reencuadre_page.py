@@ -45,4 +45,4 @@ def test_casos_page_ctas_and_attribution():
     """AC4: CTAs y atribución correcta openTheiaChat('casos')."""
     source = CASOS_PAGE.read_text(encoding="utf-8")
     assert "openTheiaChat('casos" in source or "openTheiaChat('casos-cta')" in source, "casos.html no invoca openTheiaChat('casos')"
-    assert "https://calendar.app.google/ZDjEtqCXTJVxzi7bA" in source, "casos.html no tiene enlace a la demo de Google Calendar"
+    assert 'href="/agendar/"' in source, "casos.html no tiene enlace a /agendar/"

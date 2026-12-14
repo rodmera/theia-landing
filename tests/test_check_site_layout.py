@@ -177,3 +177,96 @@ def test_changed_pages_detects_subfolder_noindex_page(monkeypatch):
     assert "/agendar/" in pages, f"changed_pages no detectó /agendar/: {pages}"
     assert "pages-v2.css" in shared
 
+    # Cuando solo cambia un asset compartido (sin agendar/index.html en diff), resolve_urls igual incluye /agendar/.
+    def _fake_shared_only(cmd, **kwargs):
+        return subprocess.CompletedProcess(cmd, 0, stdout="pages-v2.css\n" if "diff" in cmd else "", stderr="")
+
+    monkeypatch.setattr(mod.subprocess, "run", _fake_shared_only)
+    monkeypatch.setattr(mod, "pages_from_sitemap", lambda base: [f"{base}/"])
+    urls = mod.resolve_urls("http://127.0.0.1:8080", [], "origin/main")
+    assert "http://127.0.0.1:8080/agendar/" in urls, f"resolve_urls omitió /agendar/ ante cambio compartido: {urls}"
+
+
+def test_check_site_layout_falla_en_http_404(mobile_page):
+    """Una URL que responde HTTP 404 debe fallar en check-site-layout.py y no pasar como página válida."""
+    from conftest import BASE
+
+    r = subprocess.run(
+        [sys.executable, str(SCRIPT), "/ruta-que-no-existe-404/", "--base", BASE, "--widths", "390", "--no-bust"],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert r.returncode != 0, f"Debió fallar en HTTP 404:\n{r.stdout}\n{r.stderr}"
+    assert "HTTP 404" in r.stdout, r.stdout
+
+
+def test_measure_timeout_fallback_and_cleanup(monkeypatch):
+    """measure() reintenta load solo ante TimeoutError, no ante errores fatales, y cierra ctx/browser en finally."""
+    import importlib.util
+    from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+
+    monkeypatch.syspath_prepend(str(SCRIPT.parent))
+    spec = importlib.util.spec_from_file_location("check_site_layout", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    calls: list[tuple[str, str]] = []
+    closed = {"ctx": 0, "browser": 0}
+
+    class _Resp:
+        status = 200
+
+    class _FakePage:
+        def goto(self, url, wait_until="load", timeout=45000):
+            calls.append((url, wait_until))
+            if "timeout" in url and wait_until == "networkidle":
+                raise PlaywrightTimeoutError("timeout")
+            if "fatal" in url:
+                raise RuntimeError("net::ERR_CONNECTION_REFUSED")
+            return _Resp()
+
+        def evaluate(self, *_a, **_kw):
+            return {"gaps": [], "overflow": False, "widows": [], "tables": [], "brokenImgs": []}
+
+        def wait_for_timeout(self, _ms):
+            pass
+
+    class _FakeCtx:
+        def __init__(self, fail_new_page=False):
+            self._fail = fail_new_page
+
+        def new_page(self):
+            if self._fail:
+                raise RuntimeError("crash al crear página")
+            return _FakePage()
+
+        def close(self):
+            closed["ctx"] += 1
+
+    class _FakeBrowser:
+        def __init__(self, fail_new_page=False):
+            self._fail = fail_new_page
+
+        def new_context(self, **_kw):
+            return _FakeCtx(self._fail)
+
+        def close(self):
+            closed["browser"] += 1
+
+    class _FakePW:
+        def __init__(self, fail_new_page=False):
+            self.chromium = type("C", (), {"launch": lambda _s: _FakeBrowser(fail_new_page)})()
+
+    results, errors = mod.measure(
+        _FakePW(), ["http://x/timeout", "http://x/fatal"], [390], 150, 160, bust=False
+    )
+    assert len(results) == 1 and results[0]["url"] == "http://x/timeout"
+    assert len(errors) == 1 and "ERR_CONNECTION_REFUSED" in errors[0]["error"]
+    assert ("http://x/timeout", "networkidle") in calls and ("http://x/timeout", "load") in calls
+    assert calls.count(("http://x/fatal", "load")) == 0, "No debe reintentar load ante error no-timeout"
+    assert closed == {"ctx": 1, "browser": 1}
+
+    closed["ctx"] = closed["browser"] = 0
+    with pytest.raises(RuntimeError, match="crash al crear página"):
+        mod.measure(_FakePW(fail_new_page=True), ["http://x/ok"], [390], 150, 160, bust=False)
+    assert closed == {"ctx": 1, "browser": 1}, f"ctx/browser no se cerraron tras excepción: {closed}"
+

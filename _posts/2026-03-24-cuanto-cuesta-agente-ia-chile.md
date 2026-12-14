@@ -62,4 +62,4 @@ Si además postulas a licitaciones estatales, puedes ver cómo [analizar una Com
 4. ¿Quién configura y en cuánto tiempo?
 5. ¿Hay permanencia?
 
-¿Quieres saber cuánto rinde hoy tu gasto en IA? Parte con el [Pack Despegue](/auditoria-contactabilidad) ($50.000 + IVA, abonable) o [agenda una demo de 30 minutos](https://calendar.app.google/ZDjEtqCXTJVxzi7bA).
+¿Quieres saber cuánto rinde hoy tu gasto en IA? Parte con el [Pack Despegue](/auditoria-contactabilidad) ($50.000 + IVA, abonable) o [agenda una demo de 30 minutos](/agendar/).
