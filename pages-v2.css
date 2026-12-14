@@ -676,6 +676,8 @@ body.theme-paper.page-v2 .agendar-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
+  align-self: center !important;
+  width: 100%;
   gap: 16px;
   margin-top: 8px;
   text-align: center;

@@ -98,6 +98,13 @@ def test_agendar_responsive_layout_and_primary_cta(mobile_page, width):
         assert btn_box is not None and btn_box["height"] >= 52, (
             f"Botón primario 'Abrir el calendario' < 52px a {width}px: {btn_box}"
         )
+        h1_box = mobile_page.locator("main h1").bounding_box()
+        assert h1_box is not None
+        h1_cx = h1_box["x"] + h1_box["width"] / 2
+        btn_cx = btn_box["x"] + btn_box["width"] / 2
+        assert abs(btn_cx - h1_cx) <= 2, (
+            f"Botón 'Abrir el calendario' descentrado vs H1 a {width}px: btn_cx={btn_cx:.1f}, h1_cx={h1_cx:.1f}"
+        )
         bg = btn.evaluate("el => getComputedStyle(el).backgroundColor")
         assert bg == "rgb(72, 57, 132)", f"Fondo esperado #483984 (rgb(72, 57, 132)), obtuve {bg}"
     finally:
