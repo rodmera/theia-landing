@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Security Meta Tags (frame-src solo en /agendar/ para Google Calendar) -->
+  <!-- Security Meta Tags -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://admin.theia.cl; connect-src 'self' https:; frame-src https://calendar.google.com;">
+    content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://admin.theia.cl; connect-src 'self' https:;">
 
   <!-- Cookie Consent + Analytics -->
   <script src="/cc-init.js"></script>
@@ -64,34 +64,19 @@
   </nav>
 
   <main id="main-content">
-    <section id="hero" class="hero pv2-hero">
+    <section id="hero" class="hero pv2-hero agendar-hero">
       <div class="pv2-wrap">
         <div class="pv2-hero-copy pv2-hero-center">
           <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Demo de 30 minutos</span>
           <h1 class="pv2-h1">Agenda una reunión con&nbsp;TheIA</h1>
           <p class="pv2-lead">Elige un horario y conversamos 30 minutos sobre tu caso. Sin&nbsp;compromiso.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="pv2-section agendar-section">
-      <div class="pv2-wrap">
-        <div class="agendar-wrap">
-          <div class="agendar-frame-card">
-            <iframe
-              class="agendar-iframe"
-              src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3GNttimLhHWbLycf2wzv1_MbgaigmL4gf9dfoG_8RTUEIDzKFuZJlBsz4fmOBemG_RoAlo3j7w?gv=true"
-              title="Calendario para agendar una reunión con TheIA"
-              loading="lazy"></iframe>
-          </div>
-
-          <div class="agendar-fallback">
+          <div class="agendar-actions">
             <a
-              class="pv2-btn-s"
+              class="btn pv2-btn-p"
               href="https://calendar.app.google/ZDjEtqCXTJVxzi7bA"
               target="_blank"
               rel="noopener"
-              onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-agendar-fallback','agendar');}">Abrir el calendario</a>
+              onclick="if(typeof theiaTrackCTA==='function'){theiaTrackCTA('demo-agendar-calendario','agendar');}">Abrir el calendario</a>
             <p class="agendar-wa">
               ¿Prefieres escribir?
               <a

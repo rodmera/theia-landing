@@ -1,5 +1,6 @@
-"""Tests de regresión para /agendar/ (página de agendamiento con Google Calendar embebido)."""
+"""Tests de regresión para /agendar/ (página de agendamiento sin iframe)."""
 from pathlib import Path
+import re
 import urllib.request
 
 from bs4 import BeautifulSoup
@@ -9,10 +10,6 @@ from conftest import BASE
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENDAR_HTML = ROOT / "agendar" / "index.html"
-IFRAME_SRC = (
-    "https://calendar.google.com/calendar/appointments/schedules/"
-    "AcZssZ3GNttimLhHWbLycf2wzv1_MbgaigmL4gf9dfoG_8RTUEIDzKFuZJlBsz4fmOBemG_RoAlo3j7w?gv=true"
-)
 SHORT_CALENDAR_URL = "https://calendar.app.google/ZDjEtqCXTJVxzi7bA"
 WA_URL = "https://wa.me/12063858350"
 
@@ -40,7 +37,7 @@ def test_agendar_routes_resolve_in_local_server():
 
 
 def test_agendar_html_contracts_and_isolation():
-    """Valida title, noindex, canonical, <h1>, iframe, CSP, botón respaldo, WhatsApp y exclusión de sitemap/llms."""
+    """Valida title, noindex, canonical, <h1>, sin iframe/frame-src/nombre personal, botón primario, WhatsApp y exclusión de sitemap/llms."""
     raw = AGENDAR_HTML.read_text(encoding="utf-8")
     soup = BeautifulSoup(raw, "html.parser")
 
@@ -57,28 +54,20 @@ def test_agendar_html_contracts_and_isolation():
     assert h1s[0].get_text(" ", strip=True).replace("\u00a0", " ") == "Agenda una reunión con TheIA"
 
     assert soup.find("meta", attrs={"http-equiv": lambda v: v and v.lower() == "refresh"}) is None
+    assert soup.find("iframe") is None, "/agendar/ no debe contener <iframe>"
+    assert "calendar.google.com" not in raw.lower(), "/agendar/ no debe referenciar calendar.google.com"
+    assert not re.search(r"rodrigo|mera", raw, re.I), "/agendar/ no debe contener nombre personal"
 
     csp = soup.find("meta", attrs={"http-equiv": "Content-Security-Policy"})
     assert csp is not None
-    assert "frame-src https://calendar.google.com" in (csp.get("content") or "")
+    assert "frame-src" not in (csp.get("content") or "").lower(), "/agendar/ no debe incluir excepción frame-src"
 
-    # Ninguna otra página HTML relaja frame-src hacia calendar.google.com
-    for html_path in list(ROOT.glob("*.html")) + [ROOT / "blog/index.html", ROOT / "_layouts/post.html"]:
-        assert "frame-src https://calendar.google.com" not in html_path.read_text(encoding="utf-8", errors="replace"), (
-            f"{html_path.relative_to(ROOT)} no debe relajar frame-src"
-        )
-
-    iframe = soup.find("iframe")
-    assert iframe is not None
-    assert iframe.get("src") == IFRAME_SRC
-    assert iframe.get("title") == "Calendario para agendar una reunión con TheIA"
-    assert iframe.get("loading") == "lazy"
-
-    fallback = soup.find("a", string=lambda s: s and s.strip() == "Abrir el calendario")
-    assert fallback is not None
-    assert fallback.get("href") == SHORT_CALENDAR_URL
-    assert fallback.get("target") == "_blank"
-    assert "noopener" in (fallback.get("rel") or [])
+    primary_cta = soup.find("a", string=lambda s: s and s.strip() == "Abrir el calendario")
+    assert primary_cta is not None
+    assert "pv2-btn-p" in (primary_cta.get("class") or []), "'Abrir el calendario' debe ser botón primario (pv2-btn-p)"
+    assert primary_cta.get("href") == SHORT_CALENDAR_URL
+    assert primary_cta.get("target") == "_blank"
+    assert "noopener" in (primary_cta.get("rel") or [])
 
     wa_links = [a for a in soup.find_all("a", href=WA_URL) if a.find_parent("main")]
     assert wa_links, "Falta enlace a WhatsApp en <main> de /agendar/"
@@ -88,39 +77,30 @@ def test_agendar_html_contracts_and_isolation():
         assert "/agendar" not in content, f"{idx_file} no debe listar /agendar/"
 
 
-@pytest.mark.parametrize("width,min_iframe_h", [(360, 640), (390, 640), (430, 640), (1280, 720)])
-def test_agendar_responsive_layout_and_no_csp_violation(mobile_page, width, min_iframe_h):
-    """Sin desborde horizontal, iframe visible con altura útil y cero violaciones CSP en consola."""
+@pytest.mark.parametrize("width", [360, 390, 430, 1280])
+def test_agendar_responsive_layout_and_primary_cta(mobile_page, width):
+    """Sin desborde horizontal, sin iframe, botón primario >= 52px con fondo de marca y sin nombre personal."""
     prev = mobile_page.viewport_size
-    csp_errors: list[str] = []
-
-    def _on_console(msg):
-        text = msg.text
-        if "Content Security Policy" in text or "frame-src" in text:
-            csp_errors.append(text)
-
-    mobile_page.on("console", _on_console)
     try:
         mobile_page.set_viewport_size({"width": width, "height": 844 if width < 768 else 900})
         mobile_page.goto(f"{BASE}/agendar/", wait_until="domcontentloaded")
-        mobile_page.wait_for_timeout(300)
+        mobile_page.wait_for_timeout(200)
 
         overflow = mobile_page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
         assert not overflow, f"/agendar/ tiene desborde horizontal a {width}px"
+        assert mobile_page.locator("iframe").count() == 0
 
-        box = mobile_page.locator("iframe.agendar-iframe").bounding_box()
-        assert box is not None and box["height"] >= min_iframe_h, (
-            f"Iframe en /agendar/ demasiado bajo a {width}px: {box}"
-        )
-        assert box["width"] > 0 and box["width"] <= width
+        body_text = mobile_page.evaluate("() => document.body.innerText")
+        assert not re.search(r"rodrigo|mera", body_text, re.I)
 
-        btn_box = mobile_page.locator("a", has_text="Abrir el calendario").bounding_box()
-        assert btn_box is not None and btn_box["height"] >= 44, (
-            f"Botón 'Abrir el calendario' < 44px a {width}px: {btn_box}"
+        btn = mobile_page.locator("a.pv2-btn-p", has_text="Abrir el calendario")
+        btn_box = btn.bounding_box()
+        assert btn_box is not None and btn_box["height"] >= 52, (
+            f"Botón primario 'Abrir el calendario' < 52px a {width}px: {btn_box}"
         )
-        assert not csp_errors, f"Violación CSP detectada a {width}px: {csp_errors}"
+        bg = btn.evaluate("el => getComputedStyle(el).backgroundColor")
+        assert bg == "rgb(72, 57, 132)", f"Fondo esperado #483984 (rgb(72, 57, 132)), obtuve {bg}"
     finally:
-        mobile_page.remove_listener("console", _on_console)
         if prev:
             mobile_page.set_viewport_size(prev)
 
