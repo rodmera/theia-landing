@@ -96,6 +96,11 @@ def changed_pages(ref):
             pages.append("index" if n == "index.html" else n[:-5] if n != "terminos.html" else n)
         elif n == "blog/index.html":
             pages.append("blog")
+        elif re.match(r"^([\w-]+)/index\.html$", n):
+            src = REPO / n
+            if src.exists() and 'http-equiv="refresh"' in src.read_text("utf-8", "replace"):
+                continue
+            pages.append("/" + n.split("/", 1)[0] + "/")
         elif n.startswith("_posts/"):
             m = re.match(r"_posts/\d{4}-\d{2}-\d{2}-(.+)\.md$", n)
             if m:
@@ -150,18 +155,21 @@ def main():
     base = args.base.rstrip("/")
     widths = [int(x) for x in args.widths.split(",") if x.strip()]
     names = list(args.pages)
+    extra_urls: list[str] = []
     if args.changed is not None:
         pages, shared = changed_pages(args.changed)
         names += pages
         if shared:
             log(f"[info] cambios compartidos ({', '.join(shared[:5])}{'…' if len(shared) > 5 else ''}) afectan a todo el sitio: mido todas las páginas")
+            # Preserva páginas explícitas o subcarpetas noindex (p. ej. /agendar/) fuera del sitemap.
+            extra_urls = [page_url(base, n) for n in names if n.startswith("/")]
             names = []
         elif not names:
             print(f"Sin páginas tocadas respecto de {args.changed}: nada que medir. OK")
             return 0
     urls = [page_url(base, n) for n in names] if names else None
     if urls is None:
-        urls = pages_from_sitemap(base) or [page_url(base, n) for n in FALLBACK_PAGES]
+        urls = (pages_from_sitemap(base) or [page_url(base, n) for n in FALLBACK_PAGES]) + extra_urls
     urls = list(dict.fromkeys(urls))
 
     try:

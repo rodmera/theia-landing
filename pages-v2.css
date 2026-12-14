@@ -665,3 +665,62 @@ body.theme-paper.page-v2 section#labs p.pv2-lead {
     text-align: center;
   }
 }
+
+/* Página /agendar/ — columna única centrada DS v3 + iframe Google Calendar */
+body.theme-paper.page-v2 .agendar-section {
+  padding-top: 32px !important;
+  padding-bottom: 56px !important;
+}
+
+body.theme-paper.page-v2 .agendar-wrap {
+  width: 100%;
+  max-width: var(--ds-space-layout-max, 720px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+body.theme-paper.page-v2 .agendar-frame-card {
+  width: 100%;
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-card, 28px);
+  overflow: hidden;
+}
+
+body.theme-paper.page-v2 .agendar-iframe {
+  display: block;
+  width: 100%;
+  min-height: 680px;
+  border: 0;
+}
+
+@media (min-width: 768px) {
+  body.theme-paper.page-v2 .agendar-iframe {
+    min-height: 760px;
+  }
+}
+
+body.theme-paper.page-v2 .agendar-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+body.theme-paper.page-v2 .agendar-wa {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ds-color-muted);
+}
+
+body.theme-paper.page-v2 .agendar-wa a {
+  color: var(--ds-color-brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+

@@ -29,6 +29,7 @@ ACTIVE_PAGE_NAMES = [
     "confianza.html",
     "terminos.html",
     "privacidad.html",
+    "agendar/index.html",
     "blog/index.html",
     "_layouts/post.html",
 ]
@@ -58,6 +59,7 @@ PAGE_V2_NAMES = {
     "orquestacion.html",
     "casos.html",
     "inmobiliaria.html",
+    "agendar/index.html",
 }
 
 SHARED_LINK_RX = re.compile(
@@ -113,7 +115,7 @@ def _sync_head(html: str, page: pathlib.Path) -> str:
     tail = [PAPER_LINK, LAYOUT_LINK, SHELL_V2_LINK]
     if is_home:
         tail.extend(HOME_V2_LINKS)
-    elif page.name in PAGE_V2_NAMES and page.parent == ROOT:
+    elif page.relative_to(ROOT).as_posix() in PAGE_V2_NAMES:
         tail.append(PAGE_V2_LINK)
     cleaned = cleaned.rstrip() + "\n  " + "\n  ".join(tail) + "\n"
     return html[:m_head.start()] + head_open + cleaned + head_close + html[m_head.end():]

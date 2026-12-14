@@ -156,3 +156,24 @@ def test_home_v2_390px_una_columna_centrada_y_desktop_multicolumna(mobile_page, 
             mobile_page.set_viewport_size(prev_m)
         if prev_d:
             desktop_page.set_viewport_size(prev_d)
+
+
+def test_changed_pages_detects_subfolder_noindex_page(monkeypatch):
+    """check-site-layout.py debe reconocer subcarpetas como agendar/index.html -> /agendar/."""
+    import importlib.util
+
+    monkeypatch.syspath_prepend(str(SCRIPT.parent))
+    spec = importlib.util.spec_from_file_location("check_site_layout", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.page_url("http://127.0.0.1:8080", "/agendar/") == "http://127.0.0.1:8080/agendar/"
+
+    def _fake_run(cmd, **kwargs):
+        out = "agendar/index.html\npages-v2.css\n" if "diff" in cmd else ""
+        return subprocess.CompletedProcess(cmd, 0, stdout=out, stderr="")
+
+    monkeypatch.setattr(mod.subprocess, "run", _fake_run)
+    pages, shared = mod.changed_pages("origin/main")
+    assert "/agendar/" in pages, f"changed_pages no detectó /agendar/: {pages}"
+    assert "pages-v2.css" in shared
+
