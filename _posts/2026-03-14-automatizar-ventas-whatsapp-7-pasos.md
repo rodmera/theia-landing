@@ -1,5 +1,5 @@
 ---
-title: "Cómo automatizar un proceso con IA en 7 pasos (sin perder el control)"
+title: "Ventas por WhatsApp con IA: 7 pasos"
 description: "Secuencia en 7 pasos para automatizar un proceso de tu pyme con IA, desde la consulta hasta el seguimiento: qué decides tú, qué hace la IA y cuándo pasa a una persona."
 excerpt: "De la consulta al seguimiento: qué decides tú, qué hace la IA y cuándo pasa a una persona."
 category: Estrategia
@@ -49,7 +49,7 @@ Mira en tu panel cuántas consultas llegan, cuánto tardas en responder, qué se
 
 Cuando WhatsApp funciona, el mismo flujo puede atender Instagram y tu web, y puedes pasar al siguiente proceso: correos con adjuntos, reportes o postulaciones a Compra Ágil.
 
-## Ejemplo ilustrativo
+## Ejemplo de ventas por WhatsApp con IA
 
 Una distribuidora recibe este mensaje:
 

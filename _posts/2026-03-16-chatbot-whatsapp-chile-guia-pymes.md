@@ -37,6 +37,8 @@ Bien configurada, con **tus** precios, horarios y reglas:
 - **Prepara borradores** de cotización para que tu equipo apruebe.
 - **Pasa a una persona** lo que no debe decidir sola, con un resumen de la conversación.
 
+Si quieres llevar esto a tu operación con orden, revisa el recorrido de [ventas por WhatsApp en 7 pasos](/blog/automatizar-ventas-whatsapp-7-pasos/).
+
 ## Qué negocios lo aprovechan más
 
 Los que más nos consultan son inmobiliarias, talleres, servicios a empresas, e-commerce y equipos que reciben leads desde anuncios. El patrón se repite: llegan consultas que nadie alcanza a contestar a tiempo y se pierden oportunidades.

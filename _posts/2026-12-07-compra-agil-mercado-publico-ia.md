@@ -1,9 +1,9 @@
 ---
-title: "Cómo analizar una Compra Ágil con IA y quién la revisa"
+title: "Compra Ágil en Mercado Público con IA: guía"
 category: Guía
 reading_time: 6
 author: Equipo TheIA
-excerpt: "Cómo usar IA para revisar requisitos, plazos y admisibilidad de una Compra Ágil en Mercado Público, qué no decide la IA y quién revisa antes de cotizar."
+excerpt: "Cómo usar IA para analizar una Compra Ágil en Mercado Público: requisitos, plazos, admisibilidad y quién revisa antes de cotizar."
 ---
 
 Para muchas pymes chilenas que venden al Estado, el problema de la Compra Ágil no es encontrar solicitudes en Mercado Público, sino revisar a tiempo cada requerimiento y sus adjuntos sin cometer un error de admisibilidad. Cuando el plazo es acotado y el dueño del negocio atiende operaciones, compras y cotizaciones a la vez, leer bases, fichas técnicas y anexos uno por uno suele terminar en dos escenarios: se descarta una oportunidad viable por falta de tiempo, o se envía una oferta incompleta que queda fuera de evaluación.

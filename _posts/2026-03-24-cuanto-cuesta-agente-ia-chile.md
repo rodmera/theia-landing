@@ -52,6 +52,8 @@ Si la configuras tú, el costo es tu tiempo. Si te la entregan funcionando, preg
 
 Si ya pagas planes de IA, **puedes seguir usándolos**: revisamos cuáles conviene mantener, conectar o dejar de pagar.
 
+Si además postulas a licitaciones estatales, puedes ver cómo [analizar una Compra Ágil en Mercado Público con IA](/blog/compra-agil-mercado-publico-ia/) antes de decidir si cotizar.
+
 ## Qué preguntar antes de contratar
 
 1. ¿Cuál es el total mensual, separado de los cargos de Meta?
