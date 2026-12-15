@@ -39,19 +39,19 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "{{ page.title }}",
-    "datePublished": "{{ page.date | date_to_xmlschema }}",
-    "description": "{{ page.excerpt | strip_html | truncate: 160 | escape }}",
-    "dateModified": "{{ page.date | date_to_xmlschema }}",
-    "image": "{% if page.image %}{{ page.image | absolute_url }}{% else %}https://theia.cl/og-image.png{% endif %}",
+    "headline": {{ page.title | jsonify | replace: '</', '<\/' }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify | replace: '</', '<\/' }},
+    "description": {{ page.excerpt | strip_html | truncate: 160 | jsonify | replace: '</', '<\/' }},
+    "dateModified": {{ page.date | date_to_xmlschema | jsonify | replace: '</', '<\/' }},
+    "image": {{ page.image | default: 'https://theia.cl/og-image.png' | absolute_url | jsonify | replace: '</', '<\/' }},
     "author": {
       "@type": "Organization",
-      "name": "{{ page.author | default: 'Equipo TheIA' }}",
+      "name": {{ page.author | default: 'Equipo TheIA' | jsonify | replace: '</', '<\/' }},
       "url": "https://www.linkedin.com/company/112228768/",
       "jobTitle": "Fundador & AI Product Manager"
     },
     "publisher": { "@type": "Organization", "name": "TheIA", "url": "https://theia.cl", "logo": { "@type": "ImageObject", "url": "https://theia.cl/logo.png" } },
-    "mainEntityOfPage": "{{ page.url | absolute_url }}"
+    "mainEntityOfPage": {{ page.url | absolute_url | jsonify | replace: '</', '<\/' }}
   }
   </script>
 

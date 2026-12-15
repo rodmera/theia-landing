@@ -4,11 +4,96 @@ from __future__ import annotations
 
 import datetime
 import html as html_lib
+import json
 import pathlib
 import re
 import sys
 
 import yaml
+
+SITE_URL = "https://theia.cl"
+
+
+def _split_liquid_pipes(expr: str) -> list[str]:
+    parts: list[str] = []
+    cur: list[str] = []
+    quote: str | None = None
+    for ch in expr:
+        if quote:
+            cur.append(ch)
+            if ch == quote:
+                quote = None
+        elif ch in ("'", '"'):
+            quote = ch
+            cur.append(ch)
+        elif ch == "|":
+            parts.append("".join(cur).strip())
+            cur = []
+        else:
+            cur.append(ch)
+    parts.append("".join(cur).strip())
+    return parts
+
+
+def _unquote(token: str) -> str:
+    s = token.strip()
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in ("'", '"'):
+        return s[1:-1]
+    return s
+
+
+def _eval_liquid_expr(expr: str, post: dict) -> str:
+    """Evalúa expresiones {{ page.<campo> | filtro1 | ... }} usadas en _layouts/post.html."""
+    parts = _split_liquid_pipes(expr)
+    m_field = re.match(r"^page\.(\w+)$", parts[0])
+    if not m_field:
+        raise ValueError(f"Expresión Liquid no soportada: {expr!r}")
+    val = post.get(m_field.group(1), "")
+    is_json = False
+    for flt in parts[1:]:
+        if flt == "jsonify":
+            val = json.dumps("" if val is None else str(val), ensure_ascii=False)
+            is_json = True
+        elif flt == "strip_html":
+            val = re.sub(r"<[^>]+>", "", "" if val is None or val is False else str(val))
+        elif flt == "date_to_xmlschema":
+            if isinstance(val, datetime.datetime):
+                val = val.isoformat() if val.tzinfo else f"{val.isoformat()}-03:00"
+            elif isinstance(val, datetime.date):
+                val = f"{val.isoformat()}T00:00:00-03:00"
+            else:
+                val = "" if val is None or val is False else str(val)
+        elif flt == "absolute_url":
+            s = "" if val is None or val is False else str(val)
+            if s and not s.startswith(("http://", "https://")):
+                val = SITE_URL + (s if s.startswith("/") else "/" + s)
+        elif flt.startswith("default:"):
+            default_val = _unquote(flt.split(":", 1)[1])
+            if val is None or val is False or val == "":
+                val = default_val
+        elif flt.startswith("truncate:"):
+            raw_args = flt.split(":", 1)[1].split(",", 1)
+            limit = int(raw_args[0].strip())
+            ellipsis = _unquote(raw_args[1]) if len(raw_args) > 1 else "..."
+            s = "" if val is None or val is False else str(val)
+            if len(s) > limit:
+                cut = max(0, limit - len(ellipsis))
+                val = (s[:cut] + ellipsis)[:limit] if limit < len(ellipsis) else s[:cut] + ellipsis
+            else:
+                val = s
+        elif flt.startswith("date:"):
+            fmt = _unquote(flt.split(":", 1)[1])
+            if isinstance(val, (datetime.date, datetime.datetime)):
+                val = val.strftime(fmt)
+        elif flt.startswith("replace:"):
+            raw_args = flt.split(":", 1)[1].split(",", 1)
+            old_s, new_s = _unquote(raw_args[0]), _unquote(raw_args[1])
+            val = str("" if val is None else val).replace(old_s, new_s)
+        else:
+            raise ValueError(f"Filtro Liquid no soportado en render-posts-preview: {flt!r}")
+    if is_json:
+        return str(val)
+    return html_lib.escape("" if val is None or val is False else str(val))
 
 
 def _render_inline(text: str) -> str:
@@ -250,18 +335,8 @@ def render_posts(repo: pathlib.Path, out: pathlib.Path) -> list[str]:
         rendered = rendered.replace("{% endif %}", "")
         rendered = rendered.replace("{{ content }}", html_body)
         rendered = re.sub(
-            r"\{\{\s*page\.author\s*\|\s*default:\s*'Equipo TheIA'\s*\}\}",
-            html_lib.escape(str(post.get("author", "Equipo TheIA"))),
-            rendered,
-        )
-        rendered = re.sub(
-            r'\{\{\s*page\.date\s*\|\s*date:\s*"%d %b %Y"\s*\}\}',
-            post["date"].strftime("%d %b %Y"),
-            rendered,
-        )
-        rendered = re.sub(
-            r"\{\{\s*page\.(\w+)[^}]*\}\}",
-            lambda m: html_lib.escape(str(post.get(m.group(1), ""))),
+            r"\{\{\s*(page\.[^}]+?)\s*\}\}",
+            lambda m: _eval_liquid_expr(m.group(1), post),
             rendered,
         )
         rendered = re.sub(r"\{%.*?%\}", "", rendered, flags=re.S)
